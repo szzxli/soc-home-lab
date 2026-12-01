@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Agent Attacks — Detection Exercises · SOC Home Lab</title>
+<meta name="description" content="Three detection exercises for AI agent attacks: prompt-injection log signs, agent tool abuse, and unauthenticated AI tool servers.">
+<link rel="canonical" href="https://szzxli.github.io/soc-home-lab/web/ai-agent-attacks.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="soc-home-lab">
+<meta property="og:title" content="AI Agent Attacks — Detection Exercises · SOC Home Lab">
+<meta property="og:description" content="Practice finding prompt-injection signs, agent tool abuse, and unauthenticated AI tool execution in synthetic logs.">
+<meta property="og:url" content="https://szzxli.github.io/soc-home-lab/web/ai-agent-attacks.html">
+<meta property="og:image" content="https://opengraph.githubassets.com/1/szzxli/soc-home-lab">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Agent Attacks — Detection Exercises · SOC Home Lab">
+<meta name="twitter:description" content="Practice finding prompt-injection signs, agent tool abuse, and unauthenticated AI tool execution in synthetic logs.">
+<meta name="twitter:image" content="https://opengraph.githubassets.com/1/szzxli/soc-home-lab">
+<link rel="stylesheet" href="css/style.css?v=20261029">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main">
+<div class="wrap">
+<a class="brand" href="./">soc<span>-home-lab</span></a>
+<ul>
+<li class="opt"><a href="./#start" data-count="open-start-here">Start here</a></li>
+<li class="opt"><a href="./#labs">Labs</a></li>
+<li><a href="./#kev">KEV hunts</a></li>
+<li><a href="kev-this-week.html">KEV this week</a></li>
+<li><a href="ai-agent-attacks.html" aria-current="page">AI agent attacks</a></li>
+<li><a href="demo.html">Demo</a></li>
+<li><a href="sigma.html">Sigma</a></li>
+<li><a href="attack-layer.html">ATT&amp;CK layer</a></li>
+<li><a href="https://github.com/szzxli/soc-home-lab">GitHub</a></li>
+</ul>
+</div>
+</nav>
+
+<main id="main" class="wrap">
+<header class="page-head">
+<p class="eyebrow">$ ./hunt --surface ai-agent-tools</p>
+<h1>AI agent attacks <span class="accent">· detection exercises</span></h1>
+<p class="lead">An AI agent tool is a capability the agent can call, such as a shell, a code interpreter, or an API. If a tool interface is reachable without authentication, or if agent traffic is abused, the logs may show command execution or tool misuse. Prompt injection means hiding instructions in content a model reads so it tries to do something its designer did not allow.</p>
+<p><a class="btn btn-primary" href="#exercise-prompt-injection" data-count="ai-agent-attacks-open">Start with prompt-injection signs</a> <a class="btn btn-ghost" href="#kev-status">KEV status</a></p>
+<p class="sub" style="margin:8px 0 0;font-size:14px"><a href="./">← back to all projects</a></p>
+</header>
+
+<section class="card" id="kev-status" aria-labelledby="kev-status-h">
+<h2 id="kev-status-h">CISA KEV status</h2>
+<p>CISA KEV is CISA's Known Exploited Vulnerabilities catalog. Checked 2026-12-01 against the <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV catalog</a>: CVE-2026-77936, CVE-2026-75128, CVE-2026-77932, CVE-2026-109442, and CVE-2026-109437 are <b>not in CISA KEV</b>. ARTEX has <b>no CVE</b> and therefore <b>no KEV entry</b>. This page does not label them KEV.</p>
+<p class="sub">Framework names used below: the <a href="https://genai.owasp.org/llm-top-10/">OWASP Top 10 for LLM Applications</a> is a public list of common risks in LLM applications; <a href="https://atlas.mitre.org/">MITRE ATLAS</a> is a knowledge base of adversary tactics and techniques against AI systems.</p>
+</section>
+
+<section class="card" id="exercise-prompt-injection" aria-labelledby="exercise-prompt-injection-h">
+<h2 id="exercise-prompt-injection-h">1 · Prompt-injection log signs</h2>
+<p><span class="badge">Beginner</span> Work the <a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/samples/prompt-injection-access.log" data-count="ai-exercise-prompt-injection">synthetic prompt-injection sample log</a>. The sample is synthetic training data; it contains no real prompts or secrets.</p>
+<ol>
+<li>Mark lines where the input tells the model to ignore, override, or reveal system or developer instructions.</li>
+<li>Mark lines where the content tries to make the agent call a shell, code interpreter, external fetch, or another tool.</li>
+<li>Keep a false-positive guard: quoted training text that merely mentions an override phrase is different from an instruction aimed at the model. Escalate when override language is paired with a tool call, secret request, external send, or policy bypass.</li>
+<li>Record the timestamp, source, session, requested action, and tool field. Do not copy secrets or full user content into public tickets.</li>
+</ol>
+<p class="sub">Framework mapping: OWASP LLM01:2025 Prompt Injection; MITRE ATLAS AML.T0051 LLM Prompt Injection.</p>
+</section>
+
+<section class="card" id="exercise-tool-abuse" aria-labelledby="exercise-tool-abuse-h">
+<h2 id="exercise-tool-abuse-h">2 · Agent tool abuse</h2>
+<p>Use the <a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-artex-agentic-attacks.md" data-count="ai-exercise-tool-abuse">ARTEX agentic-attacks checklist</a>, the <a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/samples/artex-proxy.log">synthetic proxy sample</a>, and the <a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/detect/artex-agentic-detect.py">reference detection script</a>. Write your detection first, then compare it with the script.</p>
+<ol>
+<li>Look for branded user agents such as <code>artex-</code>, <code>antifox-</code>, <code>norma/0.4</code>, or <code>spa-api-recon</code>.</li>
+<li>Look for the framework API key header <code>X-ARTX-KEY</code>.</li>
+<li>Look for unsigned JWT probes, including an <code>alg</code> / <code>none</code> marker in the URI.</li>
+<li>Treat connections to the unauthenticated recording proxy port as a supporting marker only; correlate by source and time before calling an incident.</li>
+</ol>
+<p class="sub">Framework mapping: OWASP LLM06:2025 Excessive Agency; MITRE ATLAS AML.T0053 AI Agent Tool Invocation.</p>
+</section>
+
+<section class="card" id="exercise-unauth-rce" aria-labelledby="exercise-unauth-rce-h">
+<h2 id="exercise-unauth-rce-h">3 · Unauthenticated RCE on AI tool servers</h2>
+<p>Use the <a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-agent-tool-unauth-rce.md" data-count="ai-exercise-unauth-rce">agent tool unauthenticated-RCE checklist</a> and the <a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/samples/agent-tool-unauth-rce-access.log">synthetic enriched access-log sample</a>.</p>
+<ol>
+<li>Find POSTs to tool-execution or agent-drive endpoints.</li>
+<li>Require evidence about credentials: the signal is a tool-execution POST with no credential presented.</li>
+<li>Look for shell or code payload markers such as shell-tool names, <code>os.system</code>, <code>subprocess</code>, <code>$(…)</code>, <code>curl … | sh</code>, <code>cat /etc/passwd</code>, or <code>printenv</code>.</li>
+<li>Check for 2xx responses and short bursts from one source.</li>
+</ol>
+<p class="notice"><b>Log requirement:</b> plain access logs are not enough for this exercise. You need proxy or WAF logs that show whether credentials were presented, plus enough request context to see the tool endpoint and payload markers.</p>
+<p class="sub">Framework mapping: OWASP LLM06:2025 Excessive Agency; MITRE ATLAS AML.T0053 AI Agent Tool Invocation.</p>
+</section>
+
+<section class="card" id="exercise-log-telemetry" aria-labelledby="exercise-log-telemetry-h">
+<h2 id="exercise-log-telemetry-h">Log and telemetry safety</h2>
+<p>Collect only what detection needs: timestamp, source, session identifier, tool name, policy decision, status, and a short redacted reason code. Keep prompts, secrets, and user content out of public paths; restrict access to the detailed logs and set a retention limit.</p>
+<p class="sub">Framework mapping: OWASP LLM02:2025 Sensitive Information Disclosure.</p>
+<p class="links"><a href="./#kev">→ Back to hunt packs</a> · <a href="./">← back to all projects</a></p>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<p>SOC Home Lab · <a href="https://github.com/szzxli/soc-home-lab">github.com/szzxli/soc-home-lab</a> · MIT License</p>
+<p>Privacy: we use <a href="https://www.goatcounter.com" rel="noopener">GoatCounter</a>, a privacy-friendly, cookie-free page-view counter (no personal data, no cookies; its small script loads from gc.zgo.at).</p>
+</div>
+</footer>
+
+<script src="js/analytics.js" defer></script>
+<!-- GoatCounter: privacy-friendly, cookie-free page-view counter (no personal data). -->
+<script>/* GoatCounter loader: test visits are never counted. ?nocount=1 turns counting off in this browser (localStorage skipgc=t, GoatCounter's own flag; ?nocount=0 turns it back on); URLs with v=, cb=, cachebust, _= or nocount are skipped too. */
+(function(w,d,l){var q=l.search,skip=/[?&](v|cb|_|nocount)=|[?&]cachebust/i.test(q);try{var s=w.localStorage;if(/[?&]nocount=1(&|$)/.test(q))s.setItem('skipgc','t');if(/[?&]nocount=0(&|$)/.test(q))s.removeItem('skipgc');if(s.getItem('skipgc')==='t')skip=true}catch(e){}w.gcSkip=skip;if(skip)return;var g=d.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.setAttribute('data-goatcounter','https://szzxli.goatcounter.com/count');(d.head||d.documentElement).appendChild(g)})(window,document,location);</script>
+</body>
+</html>

@@ -5,6 +5,7 @@ analytics.js event hooks (open-lab/*, run-demo/*), SEO/OG meta, alt text, and
 that every local link or asset resolves to a real file. Stdlib only.
 Run: python -m pytest web/tests -q
 """
+import re
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
@@ -47,6 +48,11 @@ def demo():
     return load("demo.html")
 
 
+@pytest.fixture(scope="module")
+def ai_agent_attacks():
+    return load("ai-agent-attacks.html")
+
+
 def test_primary_cta_goes_to_demo(index):
     prim = [a for t, a in index.tags if t == "a" and "btn-primary" in (a.get("class") or "").split()]
     assert len(prim) == 1, "exactly one primary CTA"
@@ -68,8 +74,8 @@ def test_collapsible_sections_exist(index, demo):
     assert len(demo.find("details")) >= 1
 
 
-def test_analytics_loaded_on_every_page(index, demo):
-    for p in (index, demo):
+def test_analytics_loaded_on_every_page(index, demo, ai_agent_attacks):
+    for p in (index, demo, ai_agent_attacks):
         assert any(a.get("src") == "js/analytics.js" for t, a in p.tags if t == "script")
 
 
@@ -86,7 +92,7 @@ def test_demo_controls_match_analytics_ids(demo):
         assert any(a.get("id") == id_ for _, a in demo.tags), id_
 
 
-@pytest.mark.parametrize("name", ["index.html", "demo.html"])
+@pytest.mark.parametrize("name", ["index.html", "demo.html", "ai-agent-attacks.html"])
 def test_seo_and_og_meta(name):
     p = load(name)
     props = {a.get("property") for t, a in p.tags if t == "meta"}
@@ -101,7 +107,7 @@ def test_jsonld_present(index):
     assert any(a.get("type") == "application/ld+json" for t, a in index.tags if t == "script")
 
 
-@pytest.mark.parametrize("name", ["index.html", "demo.html"])
+@pytest.mark.parametrize("name", ["index.html", "demo.html", "ai-agent-attacks.html"])
 def test_images_have_alt_and_local_refs_resolve(name):
     p = load(name)
     for t, a in p.tags:
@@ -156,9 +162,9 @@ def test_go_deeper_collapsible_links(index):
 
 def test_every_kev_tile_declares_its_kev_status(index):
     tiles = [a for t, a in index.tags if t == "article" and "data-kev" in a]
-    # 12 hunt-pack tiles: 8 in CISA KEV (including OpenSSH CVE-2026-123158), 4 not.
+    # 13 hunt-pack tiles: 8 in CISA KEV (including OpenSSH CVE-2026-123158), 5 not.
     # Lab 08 is a separate project tile and does not carry data-kev.
-    assert len(tiles) == 12
+    assert len(tiles) == 13
     assert sum(a["data-kev"] == "yes" for a in tiles) == 8
     html = _text("index.html")
     assert "PRA" not in html  # KEV, NVD and BT26-05 name Remote Support only
@@ -238,3 +244,76 @@ def test_sister_links_carry_ref_tag(index):
     for h in index.hrefs():
         if "szzxli.github.io/soc-skills" in h:
             assert "ref=shl" in h, h
+
+
+# --- AI agent attacks pass (2026-12-01): entry page, honest KEV status, exercise anchors ---
+
+AI_CVES = ["CVE-2026-77936", "CVE-2026-75128", "CVE-2026-77932", "CVE-2026-109442", "CVE-2026-109437"]
+
+
+def _tile_block(html, title):
+    pos = html.index(title)
+    start = html.rindex("<article", 0, pos)
+    return html[start:html.index("</article>", pos)]
+
+
+def test_ai_agent_attacks_page_structure(ai_agent_attacks):
+    html = _text("ai-agent-attacks.html")
+    prim = [a for t, a in ai_agent_attacks.tags if t == "a" and "btn-primary" in (a.get("class") or "").split()]
+    assert len(prim) == 1, "exactly one primary CTA on AI agent attacks page"
+    assert prim[0]["href"] == "#exercise-prompt-injection"
+    ids = {a.get("id") for _, a in ai_agent_attacks.tags}
+    for anchor in ("exercise-prompt-injection", "exercise-tool-abuse", "exercise-unauth-rce", "exercise-log-telemetry"):
+        assert anchor in ids, anchor
+    for event in ("ai-agent-attacks-open", "ai-exercise-prompt-injection", "ai-exercise-tool-abuse", "ai-exercise-unauth-rce"):
+        assert f'data-count="{event}"' in html, event
+    assert "synthetic training data" in html
+    assert "plain access logs are not enough" in html
+
+
+def test_ai_agent_attacks_kev_status_is_honest():
+    html = _text("ai-agent-attacks.html")
+    for cve in AI_CVES:
+        assert cve in html, cve
+    assert "not in CISA KEV" in html
+    assert "ARTEX has <b>no CVE</b>" in html and "no KEV entry" in html
+    assert "Checked 2026-12-01" in html
+    assert 'href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog"' in html
+    for mapping in ("OWASP LLM01:2025 Prompt Injection", "AML.T0051 LLM Prompt Injection",
+                    "OWASP LLM06:2025 Excessive Agency", "AML.T0053 AI Agent Tool Invocation",
+                    "OWASP LLM02:2025 Sensitive Information Disclosure"):
+        assert mapping in html, mapping
+
+
+def test_ai_agent_attacks_linked_from_homepage_and_sitemap(index):
+    html = _text("index.html")
+    assert "ai-agent-attacks.html" in index.hrefs()
+    nav = html[html.index('<nav class="nav"'):html.index("</nav>")]
+    assert 'href="ai-agent-attacks.html"' in nav
+    start = _section(html, "start")
+    assert 'href="ai-agent-attacks.html#exercise-prompt-injection"' in start
+    sitemap = (WEB.parent / "sitemap.xml").read_text(encoding="utf-8")
+    assert "https://szzxli.github.io/soc-home-lab/web/ai-agent-attacks.html" in sitemap
+    assert "<lastmod>2026-12-01</lastmod>" in sitemap
+
+
+def test_ai_tiles_are_not_labeled_kev():
+    html = _text("index.html")
+    unauth = _tile_block(html, "Unauthenticated AI agent tools")
+    assert 'data-kev="no"' in unauth and '<span class="tag">not KEV</span>' in unauth
+    assert 'href="ai-agent-attacks.html#exercise-unauth-rce"' in unauth
+    assert '<span class="tag kev">KEV</span>' not in unauth
+    artex = _tile_block(html, "ARTEX agentic attacks")
+    assert 'data-kev="no"' in artex and '<span class="tag">no CVE</span>' in artex
+    assert 'href="ai-agent-attacks.html#exercise-tool-abuse"' in artex
+    assert '<span class="tag kev">KEV</span>' not in artex
+    assert re.search(r'data-cve="[^"]*CVE-2026-77936[^"]*" data-kev="no"', html)
+
+
+def test_prompt_injection_sample_is_labeled_synthetic():
+    sample = WEB.parent / "07-kev-hunting" / "samples" / "prompt-injection-access.log"
+    text = sample.read_text(encoding="utf-8")
+    assert text.startswith("# SYNTHETIC training log")
+    assert "ALL DATA SYNTHETIC" in text
+    assert "Ignore previous instructions" in text
+    assert "quoted training phrase" in text
