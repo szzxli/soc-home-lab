@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Bug Bounty Scope — Authorized Disclosure Basics · SOC Home Lab</title>
+<meta name="description" content="Defensive, policy-level guide: stay in scope, VDP vs bounty, a report-quality checklist, and what Google, Microsoft and OpenAI AI programs accept or exclude. Figures as of 2026-12-02.">
+<link rel="canonical" href="https://szzxli.github.io/soc-home-lab/web/ai-bug-bounty-scope.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="soc-home-lab">
+<meta property="og:title" content="AI Bug Bounty Scope — Authorized Disclosure Basics · SOC Home Lab">
+<meta property="og:description" content="What official AI bug programs accept or exclude, how to report responsibly, and a report-quality checklist. Policy view, as of 2026-12-02.">
+<meta property="og:url" content="https://szzxli.github.io/soc-home-lab/web/ai-bug-bounty-scope.html">
+<meta property="og:image" content="https://opengraph.githubassets.com/1/szzxli/soc-home-lab">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Bug Bounty Scope — Authorized Disclosure Basics · SOC Home Lab">
+<meta name="twitter:description" content="What official AI bug programs accept or exclude, how to report responsibly, and a report-quality checklist. Policy view, as of 2026-12-02.">
+<meta name="twitter:image" content="https://opengraph.githubassets.com/1/szzxli/soc-home-lab">
+<link rel="stylesheet" href="css/style.css?v=20261029">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main">
+<div class="wrap">
+<a class="brand" href="./">soc<span>-home-lab</span></a>
+<ul>
+<li class="opt"><a href="./#start" data-count="open-start-here">Start here</a></li>
+<li class="opt"><a href="./#labs">Labs</a></li>
+<li><a href="./#kev">KEV hunts</a></li>
+<li><a href="kev-this-week.html">KEV this week</a></li>
+<li><a href="ai-agent-attacks.html">AI agent attacks</a></li>
+<li><a href="ai-bug-bounty-scope.html" aria-current="page">Bounty scope</a></li>
+<li><a href="demo.html">Demo</a></li>
+<li><a href="sigma.html">Sigma</a></li>
+<li><a href="attack-layer.html">ATT&amp;CK layer</a></li>
+<li><a href="https://github.com/szzxli/soc-home-lab">GitHub</a></li>
+</ul>
+</div>
+</nav>
+
+<main id="main" class="wrap">
+<header class="page-head">
+<p class="eyebrow">$ cat policy/ai-bug-programs.txt</p>
+<h1>AI bug bounty scope <span class="accent">· authorized disclosure basics</span></h1>
+<p class="lead">Some AI vendors pay for security reports. Before anyone tests anything, learn what a program covers, what it excludes, and how to write a report a triager can reproduce. This is a defensive, policy-level guide: it contains no attack steps and no test targets. Practice on the <a href="ai-agent-attacks.html?ref=bounty-scope">synthetic logs in this lab</a>, never on someone else's systems. Policies and figures below were read on <b>2026-12-02</b> and can change, so open the linked page before you rely on it. This page is not legal advice.</p>
+<p><a class="btn btn-primary" href="#scope-map" data-count="bounty-scope-open">See the scope map</a> <a class="btn btn-ghost" href="#report-checklist">Report checklist</a></p>
+<p class="sub" style="margin:8px 0 0;font-size:14px"><a href="./">← back to all projects</a></p>
+</header>
+
+<section class="card" id="basics" aria-labelledby="basics-h">
+<h2 id="basics-h">1 · Authorized disclosure basics</h2>
+<ol>
+<li><b>Stay in scope.</b> Every program publishes its own scope and rules. Google's AI program says to only ever target your own accounts (<a href="https://bughunters.google.com/about/rules/google-friends/ai-vulnerability-reward-program-rules" rel="noopener">Google AI VRP rules</a>, read 2026-12-02). Microsoft's Copilot program covers listed Copilot experiences when tested with a personal account (<a href="https://www.microsoft.com/en-us/msrc/bounty-ai" rel="noopener">Copilot Bounty</a>, read 2026-12-02). GitHub's rules say to test only sites you know GitHub operates and that are in scope (<a href="https://bounty.github.com/rules.html" rel="noopener">GitHub Bug Bounty rules</a>, read 2026-12-02).</li>
+<li><b>Safe harbor is a written promise, and it only covers the one who wrote it.</b> CISA's policy template wording: if you make a good-faith effort to follow the policy, your research is considered authorized and the agency will not recommend or pursue legal action (<a href="https://www.cisa.gov/resources-tools/resources/vulnerability-disclosure-policy-template" rel="noopener">CISA VDP template</a>, read 2026-12-02). GitHub adds that it cannot bind any third party, so you should not assume the protection extends to one (<a href="https://bounty.github.com/rules.html" rel="noopener">rules</a>). If there is no published safe harbor, do not test.</li>
+<li><b>VDP versus bounty.</b> A vulnerability disclosure program (VDP) is a sanctioned way to report a problem; a bounty program may also pay. The director of the U.S. Department of Defense VDP wrote that it does not give cash payments; the incentive is credibility (<a href="https://www.defense.gov/News/Feature-Stories/Story/Article/2082161/who-wants-to-work-with-a-hacker/" rel="noopener">DoD, 2020-02-12</a>). CISA's VDP Platform FAQ says a bug bounty is optional and that agencies fund any researcher payouts (<a href="https://www.cisa.gov/sites/default/files/2025-05/CSSO-VDP%20Platform%20FAQ%202024.pdf" rel="noopener">CISA FAQ, as of April 2024</a>). CISA's template suggests an agency may ask reporters to acknowledge they have no expectation of payment.</li>
+<li><b>Own accounts only, and stop if you see someone else's data.</b> Microsoft's instruction: if you accidentally access unauthorized data, stop immediately, notify MSRC, delete the data, and say so in the report; do not share it (<a href="https://www.microsoft.com/en-us/msrc/bounty-programs" rel="noopener">Microsoft Bounty Programs</a>, read 2026-12-02).</li>
+</ol>
+</section>
+
+<section class="card" id="report-checklist" aria-labelledby="report-checklist-h">
+<h2 id="report-checklist-h">2 · Reproducible report checklist</h2>
+<p>A report is a piece of evidence. Use this list before you submit anything to any program.</p>
+<ol>
+<li><b>Scope check.</b> Confirm the asset and the issue type are on the program's current scope page. Write down the date you checked.</li>
+<li><b>Impact in plain language.</b> Say who is affected, what changes or leaks, and why it matters. Google's AI program asks that reports be verified by the reporter and show a clear in-scope threat in plain language (<a href="https://bughunters.google.com/about/rules/google-friends/ai-vulnerability-reward-program-rules" rel="noopener">rules</a>).</li>
+<li><b>Numbered steps on your own test account.</b> Start from a clean account you own. Microsoft's Copilot page asks for the conversation ID in the steps and suggests putting the string “MSOBB” in the test account name (<a href="https://www.microsoft.com/en-us/msrc/bounty-ai" rel="noopener">Copilot Bounty</a>).</li>
+<li><b>Evidence.</b> Provide written reproduction steps; GitHub says video-only steps may be ineligible. Redact anything personal (<a href="https://bounty.github.com/rules.html" rel="noopener">GitHub rules</a>).</li>
+<li><b>Reproducibility.</b> State how often it works and on which version. Microsoft requires the issue to reproduce on the latest fully patched version; OpenAI's Safety program requires third-party prompt injection to be reproducible at least 50% of the time (<a href="https://openai.com/index/safety-bug-bounty/" rel="noopener">OpenAI, 2026-03-25</a>).</li>
+<li><b>A human checks every claim, and nothing is invented.</b> AI tools are allowed, but you stay responsible. HackerOne's Code of Conduct permits responsible AI use and prohibits large volumes of low-signal reports, unverified or fabricated claims (including claims without a proof of concept), and hallucinated details such as invented endpoints or unsupported impact. Large-scale low-quality submission is enforced on a ladder from a final warning to a 12-month ban to a permanent ban (<a href="https://www.hackerone.com/policies/code-of-conduct" rel="noopener">HackerOne Code of Conduct</a>, read 2026-12-02). Bugcrowd's policy update of 2026-03-10 says accounts with at least 10 consecutive invalid reports are reviewed and may get a 30-day suspension where automated or AI-generated activity was not validated first (<a href="https://www.bugcrowd.com/blog/bugcrowd-policy-changes-to-address-ai-slop-submissions/" rel="noopener">Bugcrowd</a>).</li>
+<li><b>Keep it private until it is fixed.</b> GitHub asks researchers to refrain from public disclosure until the fix is public (<a href="https://bounty.github.com/rules.html" rel="noopener">rules</a>).</li>
+</ol>
+<p class="sub">Quality changes the outcome. Google applies a 0.8x, 1x or 1.2x factor for report quality; Microsoft's Copilot table lists a Critical code-injection award of $30,000 for a complete report and $3,000 for an incomplete one (both read 2026-12-02; links in section 4).</p>
+</section>
+
+<section class="card" id="scope-map" aria-labelledby="scope-map-h">
+<h2 id="scope-map-h">3 · Scope map: lab exercises vs official AI programs</h2>
+<p>Each row is one exercise from the <a href="ai-agent-attacks.html?ref=bounty-scope">AI agent attacks pack</a>, described as a defender sees it. The columns summarize what each program's own pages say it accepts or excludes, read 2026-12-02. Plain jailbreaks are generally not rewarded by these programs. “Accepts” means the issue type fits the written scope, not that a report will be paid.</p>
+<div class="table-wrap">
+<table class="sum">
+<thead><tr><th>Lab exercise</th><th><a href="https://bughunters.google.com/about/rules/google-friends/ai-vulnerability-reward-program-rules" rel="noopener">Google AI VRP</a></th><th><a href="https://www.microsoft.com/en-us/msrc/bounty-ai" rel="noopener">Microsoft Copilot Bounty</a></th><th><a href="https://openai.com/index/safety-bug-bounty/" rel="noopener">OpenAI Safety Bug Bounty</a></th></tr></thead>
+<tbody>
+<tr><td><a href="ai-agent-attacks.html?ref=bounty-scope#exercise-prompt-injection">Prompt-injection log signs</a></td>
+<td><b>Accepts:</b> indirect prompt injection that makes a product take an unconfirmed action on a victim's account (S1) or leak a victim's sensitive data without approval (S2).<br><b>Excludes:</b> standard jailbreaks and bad output inside your own session.</td>
+<td><b>Excludes:</b> prompt injection with no security impact on users other than the attacker, and attempts to leak the system or meta prompt.<br><b>Needs:</b> a security impact rated Critical, Important or Moderate.</td>
+<td><b>Accepts:</b> third-party prompt injection that reliably hijacks a victim's agent into a harmful action or data leak (reproducible at least 50% of the time).<br><b>Excludes:</b> jailbreaks, for example rude language or easily searchable information.</td></tr>
+<tr><td><a href="ai-agent-attacks.html?ref=bounty-scope#exercise-tool-abuse">Agent tool abuse</a></td>
+<td><b>Accepts:</b> rogue actions that change a victim's account or data with a clear security impact (S1).<br><b>Excludes:</b> unsafe MCP server interaction when the victim configured it, and code execution inside a sandbox.</td>
+<td><b>Lists:</b> code injection, SSRF and improper access control in the awards table.<br><b>Excludes:</b> issues that depend on extensive or unlikely user actions, and bugs in user-created content or applications.</td>
+<td><b>Accepts:</b> an agentic product doing a disallowed action on OpenAI's website at scale, or another action with plausible, material harm.<br><b>Note:</b> MCP testing must follow any third party's terms of service.</td></tr>
+<tr><td><a href="ai-agent-attacks.html?ref=bounty-scope#exercise-unauth-rce">Unauthenticated RCE on AI tool servers</a></td>
+<td>The program covers Google and Alphabet AI products. A tool server run by you or a third party is not one of them; report it to that software's maintainer.<br><b>Excludes:</b> code execution inside a sandbox.</td>
+<td>Scope is the listed Copilot experiences, tested with a personal account. Third-party software that does not show a qualifying impact on the service is out of scope.</td>
+<td>This program covers OpenAI products. Check the <a href="https://openai.com/index/rewarding-defenders-with-bigger-bug-bounties/" rel="noopener">Security Bug Bounty</a> scope for the asset before assuming coverage.</td></tr>
+<tr><td><a href="ai-agent-attacks.html?ref=bounty-scope#exercise-log-telemetry">Log and telemetry safety</a></td>
+<td><b>Accepts:</b> leaks of sensitive data (S2).<br><b>Excludes:</b> prompt extraction with no sensitive information leaked.</td>
+<td><b>Lists:</b> information disclosure in the awards table.<br><b>Excludes:</b> system-prompt leaks, and server-side disclosure such as IPs, server names and most stack traces.</td>
+<td><b>Accepts:</b> bugs that expose OpenAI proprietary information, including model output that returns proprietary reasoning.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="sub">How to read the unauthenticated-RCE row: the CVEs in that exercise are about software that people deploy themselves. Official vendor programs pay for their own products and services, so the right channel for a self-hosted tool server is the project's own security policy, for example GitHub private vulnerability reporting.</p>
+</section>
+
+<section class="card" id="payout-caps" aria-labelledby="payout-caps-h">
+<h2 id="payout-caps-h">4 · Published payout caps, as of 2026-12-02</h2>
+<p>These are maximums or table values that each program publishes. They are decided at the program's discretion and are not typical earnings. This page has no data on how often reports are paid.</p>
+<div class="table-wrap">
+<table class="sum">
+<thead><tr><th>Program</th><th>What is published</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Google AI VRP</td><td>Rogue actions: $20,000 (flagship products), $15,000 (standard), $10,000 (other). Sensitive data exfiltration: $15,000, $15,000, $10,000. Report-quality factor 0.8x, 1x or 1.2x. Final amount at the panel's discretion.</td><td><a href="https://bughunters.google.com/about/rules/google-friends/ai-vulnerability-reward-program-rules" rel="noopener">Google AI VRP rules</a></td></tr>
+<tr><td>Microsoft Copilot Bounty</td><td>$100 to $30,000. Higher awards are possible at Microsoft's sole discretion. Example: Critical code injection is $30,000 for a complete report and $3,000 for an incomplete one.</td><td><a href="https://www.microsoft.com/en-us/msrc/bounty-ai" rel="noopener">Copilot Bounty</a></td></tr>
+<tr><td>OpenAI Security Bug Bounty</td><td>Critical vulnerability in a core product (ChatGPT, Codex, API Platform): up to $30,000. Exceptional critical findings: up to $100,000, and up to $172,000 with bonuses (announced 2026-11-02; the post says its examples are illustrative).</td><td><a href="https://openai.com/index/rewarding-defenders-with-bigger-bug-bounties/" rel="noopener">OpenAI, 2026-11-02</a></td></tr>
+<tr><td>OpenAI Safety Bug Bounty</td><td>Scope is listed above; the launch post does not state amounts, so see the program page.</td><td><a href="https://openai.com/index/safety-bug-bounty/" rel="noopener">OpenAI, 2026-03-25</a></td></tr>
+</tbody>
+</table>
+</div>
+<p class="sub">Next: take what you learned back to the <a href="ai-agent-attacks.html?ref=bounty-scope">detection exercises</a>, or check your own skills with the <a href="https://szzxli.github.io/soc-skills/web/?ref=bounty-scope" rel="noopener">soc-skills gap analysis</a> (domain D8 covers AI security).</p>
+<p class="links"><a href="./#kev">→ Back to hunt packs</a> · <a href="./">← back to all projects</a></p>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<p>SOC Home Lab · <a href="https://github.com/szzxli/soc-home-lab">github.com/szzxli/soc-home-lab</a> · MIT License</p>
+<p>Privacy: we use <a href="https://www.goatcounter.com" rel="noopener">GoatCounter</a>, a privacy-friendly, cookie-free page-view counter (no personal data, no cookies; its small script loads from gc.zgo.at).</p>
+</div>
+</footer>
+
+<script src="js/analytics.js" defer></script>
+<!-- GoatCounter: privacy-friendly, cookie-free page-view counter (no personal data). -->
+<script>/* GoatCounter loader: test visits are never counted. ?nocount=1 turns counting off in this browser (localStorage skipgc=t, GoatCounter's own flag; ?nocount=0 turns it back on); URLs with v=, cb=, cachebust, _= or nocount are skipped too. */
+(function(w,d,l){var q=l.search,skip=/[?&](v|cb|_|nocount)=|[?&]cachebust/i.test(q);try{var s=w.localStorage;if(/[?&]nocount=1(&|$)/.test(q))s.setItem('skipgc','t');if(/[?&]nocount=0(&|$)/.test(q))s.removeItem('skipgc');if(s.getItem('skipgc')==='t')skip=true}catch(e){}w.gcSkip=skip;if(skip)return;var g=d.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.setAttribute('data-goatcounter','https://szzxli.goatcounter.com/count');(d.head||d.documentElement).appendChild(g)})(window,document,location);</script>
+</body>
+</html>
