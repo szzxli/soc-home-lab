@@ -92,7 +92,7 @@ def test_demo_controls_match_analytics_ids(demo):
         assert any(a.get("id") == id_ for _, a in demo.tags), id_
 
 
-@pytest.mark.parametrize("name", ["index.html", "demo.html", "ai-agent-attacks.html"])
+@pytest.mark.parametrize("name", ["index.html", "demo.html", "ai-agent-attacks.html", "ai-bug-bounty-scope.html"])
 def test_seo_and_og_meta(name):
     p = load(name)
     props = {a.get("property") for t, a in p.tags if t == "meta"}
@@ -107,7 +107,7 @@ def test_jsonld_present(index):
     assert any(a.get("type") == "application/ld+json" for t, a in index.tags if t == "script")
 
 
-@pytest.mark.parametrize("name", ["index.html", "demo.html", "ai-agent-attacks.html"])
+@pytest.mark.parametrize("name", ["index.html", "demo.html", "ai-agent-attacks.html", "ai-bug-bounty-scope.html"])
 def test_images_have_alt_and_local_refs_resolve(name):
     p = load(name)
     for t, a in p.tags:
@@ -294,7 +294,7 @@ def test_ai_agent_attacks_linked_from_homepage_and_sitemap(index):
     assert 'href="ai-agent-attacks.html#exercise-prompt-injection"' in start
     sitemap = (WEB.parent / "sitemap.xml").read_text(encoding="utf-8")
     assert "https://szzxli.github.io/soc-home-lab/web/ai-agent-attacks.html" in sitemap
-    assert "<lastmod>2026-12-01</lastmod>" in sitemap
+    assert "<lastmod>2026-12-02</lastmod>" in sitemap
 
 
 def test_ai_tiles_are_not_labeled_kev():
@@ -317,3 +317,47 @@ def test_prompt_injection_sample_is_labeled_synthetic():
     assert "ALL DATA SYNTHETIC" in text
     assert "Ignore previous instructions" in text
     assert "quoted training phrase" in text
+
+
+# --- AI bug bounty scope page (2026-12-02): policy view, sourced and dated ---
+
+def test_bounty_scope_page_structure_and_links():
+    html = _text("ai-bug-bounty-scope.html")
+    page = load("ai-bug-bounty-scope.html")
+    ids = {a.get("id") for _, a in page.tags}
+    for anchor in ("basics", "report-checklist", "scope-map", "payout-caps"):
+        assert anchor in ids, anchor
+    prim = [a for t, a in page.tags if t == "a" and "btn-primary" in (a.get("class") or "").split()]
+    assert len(prim) == 1 and prim[0]["href"] == "#scope-map"
+    assert any(a.get("src") == "js/analytics.js" for t, a in page.tags if t == "script")
+    for ex in ("exercise-prompt-injection", "exercise-tool-abuse", "exercise-unauth-rce", "exercise-log-telemetry"):
+        assert f"ai-agent-attacks.html?ref=bounty-scope#{ex}" in html, ex
+    assert "ai-bug-bounty-scope.html" in _text("ai-agent-attacks.html")
+    assert "ai-bug-bounty-scope.html?ref=bounty-scope" in _text("index.html")
+    sitemap = (WEB.parent / "sitemap.xml").read_text(encoding="utf-8")
+    assert "https://szzxli.github.io/soc-home-lab/web/ai-bug-bounty-scope.html" in sitemap
+
+
+def test_bounty_scope_page_every_figure_is_dated_and_sourced():
+    html = _text("ai-bug-bounty-scope.html")
+    assert "2026-12-02" in html and "not legal advice" in html
+    for url in ("https://bughunters.google.com/about/rules/google-friends/ai-vulnerability-reward-program-rules",
+                "https://www.microsoft.com/en-us/msrc/bounty-ai",
+                "https://openai.com/index/safety-bug-bounty/",
+                "https://openai.com/index/rewarding-defenders-with-bigger-bug-bounties/",
+                "https://www.hackerone.com/policies/code-of-conduct",
+                "https://www.bugcrowd.com/blog/bugcrowd-policy-changes-to-address-ai-slop-submissions/",
+                "https://www.cisa.gov/resources-tools/resources/vulnerability-disclosure-policy-template",
+                "https://www.defense.gov/News/Feature-Stories/Story/Article/2082161/who-wants-to-work-with-a-hacker/"):
+        assert f'href="{url}"' in html, url
+    for fig in ("$20,000", "$30,000", "$100,000", "$172,000", "$3,000"):
+        assert fig in html, fig
+    low = html.lower()
+    assert "guarantee" not in low and "jun li" not in low
+    assert "plain jailbreaks are generally not rewarded" in low
+
+
+def test_bounty_scope_page_has_no_attack_steps():
+    low = _text("ai-bug-bounty-scope.html").lower()
+    for bad in ("payload", "exploit code", "proof-of-concept code", "ignore previous instructions", "curl "):
+        assert bad not in low, bad
