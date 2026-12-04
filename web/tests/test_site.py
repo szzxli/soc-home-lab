@@ -92,7 +92,7 @@ def test_demo_controls_match_analytics_ids(demo):
         assert any(a.get("id") == id_ for _, a in demo.tags), id_
 
 
-@pytest.mark.parametrize("name", ["index.html", "demo.html", "ai-agent-attacks.html", "ai-bug-bounty-scope.html"])
+@pytest.mark.parametrize("name", ["index.html", "demo.html", "ai-agent-attacks.html", "ai-bug-bounty-scope.html", "aoc26.html"])
 def test_seo_and_og_meta(name):
     p = load(name)
     props = {a.get("property") for t, a in p.tags if t == "meta"}
