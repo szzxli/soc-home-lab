@@ -155,8 +155,10 @@ textarea {
 @media (max-width: 600px) {
   body { font-size: 15px; }
   .wrap { padding: 0 16px; }
-  .nav .wrap { gap: 12px; height: 52px; }
-  .nav ul { gap: 12px; }
+  .nav { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .nav .wrap { gap: 12px; height: 52px; width: max-content; min-width: 100%; max-width: none; }
+  .nav ul { gap: 12px; flex-shrink: 0; }
+  .nav ul a { white-space: nowrap; }
   .nav ul .opt { display: none; }
   h1 { font-size: 2rem; }
   .lead { font-size: 1.02rem; margin-bottom: 20px; }
