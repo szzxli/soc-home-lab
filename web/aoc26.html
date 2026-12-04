@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advent of Cyber 2026 · Side Practice · SOC Home Lab</title>
+<meta name="description" content="Side practice for the TryHackMe Advent of Cyber 2026 days that already have a defensive lab in this repo. Synthetic data. Not affiliated with TryHackMe.">
+<link rel="canonical" href="https://szzxli.github.io/soc-home-lab/web/aoc26.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="soc-home-lab">
+<meta property="og:title" content="Advent of Cyber 2026 · Side Practice · SOC Home Lab">
+<meta property="og:description" content="Side practice for the TryHackMe Advent of Cyber 2026 days that already have a defensive lab in this repo. Synthetic data. Not affiliated with TryHackMe.">
+<meta property="og:url" content="https://szzxli.github.io/soc-home-lab/web/aoc26.html">
+<meta property="og:image" content="https://opengraph.githubassets.com/1/szzxli/soc-home-lab">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Advent of Cyber 2026 · Side Practice · SOC Home Lab">
+<meta name="twitter:description" content="Side practice for the TryHackMe Advent of Cyber 2026 days that already have a defensive lab in this repo. Synthetic data. Not affiliated with TryHackMe.">
+<meta name="twitter:image" content="https://opengraph.githubassets.com/1/szzxli/soc-home-lab">
+<link rel="stylesheet" href="css/style.css?v=20261204">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main">
+<div class="wrap">
+<a class="brand" href="./?ref=aoc26">soc<span>-home-lab</span></a>
+<ul>
+<li class="opt"><a href="./?ref=aoc26#labs">Labs</a></li>
+<li><a href="./?ref=aoc26#kev">KEV hunts</a></li>
+<li><a href="kev-this-week.html?ref=aoc26">KEV this week</a></li>
+<li><a href="demo.html?ref=aoc26">Demo</a></li>
+<li><a href="sigma.html?ref=aoc26">Sigma</a></li>
+<li><a href="attack-layer.html?ref=aoc26">ATT&CK layer</a></li>
+<li><a href="aoc26.html" aria-current="page">AoC 2026</a></li>
+<li class="opt"><a href="https://github.com/szzxli/soc-home-lab/blob/main/START_HERE.md" data-count="open-start-here">Start here</a></li>
+<li><a href="https://github.com/szzxli/soc-home-lab">GitHub</a></li>
+</ul>
+</div>
+</nav>
+
+<main id="main" class="wrap">
+<header class="page-head">
+<p class="eyebrow">$ ls labs --event aoc26</p>
+<h1>Advent of Cyber 2026 <span class="accent">· side practice</span></h1>
+<p class="lead">TryHackMe runs Advent of Cyber 2026, a free beginner-friendly event. From 1 to 24 December 2026, one new challenge unlocks each day at 4PM GMT. This page lists the days that already have a matching lab in this repo, as side practice on synthetic data for detection and defense.</p>
+<p><b>Not affiliated with TryHackMe.</b></p>
+<p class="sub">Schedule and topic names: <a href="https://tryhackme.com/adventofcyber26" rel="noopener">Advent of Cyber 2026</a> and the <a href="https://tryhackme.com/adventofcyber26/creators" rel="noopener">creators page</a>. Topics below were read from the creators page on 4 December 2026.</p>
+<p class="sub" style="margin:8px 0 0;font-size:14px"><a href="./?ref=aoc26">← back to all projects</a></p>
+</header>
+
+<div class="card">
+<h2>Days with a lab in this repo</h2>
+<p>One row per day. Days without a matching lab in this repo are left off. Do the challenge on TryHackMe, and use the link here for extra practice.</p>
+<div class="table-wrap">
+<table class="sum">
+<thead>
+<tr><th>Day</th><th>Official topic</th><th>Side practice</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>D03</td>
+<td>Phishing Awareness</td>
+<td>The <a href="../03-phishing-analysis-lab/?ref=aoc26">phishing email triage lab</a> is side practice for reading headers, SPF, DKIM, DMARC, and URLs on a synthetic training email.</td>
+</tr>
+<tr>
+<td>D11</td>
+<td>AI Security</td>
+<td>The <a href="ai-agent-attacks.html?ref=aoc26">AI agent attack exercises</a> are side practice for spotting prompt-injection and agent-tool signs in a synthetic log.</td>
+</tr>
+<tr>
+<td>D16</td>
+<td>Log Analysis</td>
+<td>The <a href="sigma.html?ref=aoc26">Sigma hunt playground</a> runs shipped detection rules on synthetic log samples in the browser.</td>
+</tr>
+<tr>
+<td>D22</td>
+<td>AI Security</td>
+<td>The same <a href="ai-agent-attacks.html?ref=aoc26">AI agent attack exercises</a> listed for day 11 are side practice for reading agent-attack signs in a synthetic log.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="card">
+<h2>What you are practicing</h2>
+<p class="notice">Samples in these labs are <b>synthetic</b> training data. The work is detection and defensive review.</p>
+<p>TryHackMe is the event. These pages are extra practice you can do alongside it, on data that ships with this repo.</p>
+<p class="links"><a href="https://tryhackme.com/adventofcyber26" rel="noopener">Open Advent of Cyber 2026</a></p>
+</div>
+</main>
+
+<footer>
+<div class="wrap">
+<p>SOC Home Lab · <a href="https://github.com/szzxli/soc-home-lab">github.com/szzxli/soc-home-lab</a> · MIT License</p>
+<p>Privacy: we use <a href="https://www.goatcounter.com" rel="noopener">GoatCounter</a>, a privacy-friendly, cookie-free page-view counter (no personal data, no cookies; its small script loads from gc.zgo.at).</p>
+</div>
+</footer>
+<script src="js/analytics.js" defer></script>
+<!-- GoatCounter: privacy-friendly, cookie-free page-view counter (no personal data). -->
+<script>/* GoatCounter loader: test visits are never counted. ?nocount=1 turns counting off in this browser (localStorage skipgc=t, GoatCounter's own flag; ?nocount=0 turns it back on); URLs with v=, cb=, cachebust, _= or nocount are skipped too. */
+(function(w,d,l){var q=l.search,skip=/[?&](v|cb|_|nocount)=|[?&]cachebust/i.test(q);try{var s=w.localStorage;if(/[?&]nocount=1(&|$)/.test(q))s.setItem('skipgc','t');if(/[?&]nocount=0(&|$)/.test(q))s.removeItem('skipgc');if(s.getItem('skipgc')==='t')skip=true}catch(e){}w.gcSkip=skip;if(skip)return;var g=d.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.setAttribute('data-goatcounter','https://szzxli.goatcounter.com/count');(d.head||d.documentElement).appendChild(g)})(window,document,location);</script>
+</body>
+</html>

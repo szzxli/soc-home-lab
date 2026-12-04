@@ -80,7 +80,7 @@
       var own = !/^[a-z]+:/i.test(h) || /szzxli\/soc-home-lab|szzxli\.github\.io\/soc-home-lab/i.test(h);
       var m = own && h.match(/(?:^|\/)(0\d-[a-z0-9\-]+)/i);
       if (m) return countEvent('open-lab/' + m[1].toLowerCase());
-      if (/(^|\/)demo\.html$/.test(h)) return countEvent('open-lab/live-demo');
+      if (/(^|\/)demo\.html(?:$|[?#])/.test(h)) return countEvent('open-lab/live-demo');
       if (/github\.com\/szzxli\/soc-home-lab\/?$/.test(h)) return countEvent('open-lab/repo');
       if (/\/archive\/|\.zip$/.test(h)) return countEvent('download-lab');
     }

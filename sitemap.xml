@@ -6,7 +6,7 @@
   </url>
   <url>
     <loc>https://szzxli.github.io/soc-home-lab/web/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://szzxli.github.io/soc-home-lab/web/demo.html</loc>
@@ -31,5 +31,9 @@
   <url>
     <loc>https://szzxli.github.io/soc-home-lab/web/attack-layer.html</loc>
     <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
+    <loc>https://szzxli.github.io/soc-home-lab/web/aoc26.html</loc>
+    <lastmod>2026-12-04</lastmod>
   </url>
 </urlset>
