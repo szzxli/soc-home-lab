@@ -215,3 +215,35 @@ h3.kev-group { font-size: 1rem; color: #fff; margin: 18px 0 10px; }
   .paths, .grid-noisy { grid-template-columns: 1fr; }
   .grid .tile p.pre, .grid .tile p.method { display: block; }
 }
+
+/* 2026-12-07 self-study completion record */
+.record-grid { display: grid; gap: 14px; }
+.record-field label { display: block; font-size: 14px; color: var(--dim); margin: 0 0 6px; }
+.record-field input[type="text"],
+.record-field select {
+  width: 100%;
+  max-width: 100%;
+  background: #05070b;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font: inherit;
+}
+.record-field select { color-scheme: dark; }
+.record-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
+.record-actions .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.record-actions [hidden] { display: none !important; }
+.record-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #05070b;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+#not-covered-list { margin: 8px 0 0; padding-left: 18px; }
+#not-covered-list li { margin: 4px 0; }
+@media (max-width: 600px) {
+  .record-actions .btn { flex: 1 1 100%; justify-content: center; }
+}

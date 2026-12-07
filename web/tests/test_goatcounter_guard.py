@@ -5,7 +5,7 @@ import json, re, shutil, subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PAGES = ["web/index.html", "web/demo.html", "web/aoc26.html", "_includes/head-custom.html"]
+PAGES = ["web/index.html", "web/demo.html", "web/aoc26.html", "web/lab-record.html", "_includes/head-custom.html"]
 ANALYTICS = ["web/js/analytics.js"]
 STATIC = re.compile(r'<script[^>]*data-goatcounter=[^>]*src="https://gc\.zgo\.at/count\.js"')
 GUARD = re.compile(r"<script>/\* GoatCounter loader:.*?</script>", re.S)
