@@ -1,0 +1,94 @@
+{
+    "attempts": [
+        {
+            "attempt_id": "A1",
+            "evidence": [
+                "http_status:200",
+                "response_word:success"
+            ],
+            "goal_id": "G1",
+            "resource": "session:worker-a",
+            "status": "SUCCESS",
+            "target": "lab-app.internal",
+            "worker_id": "worker-a"
+        },
+        {
+            "attempt_id": "A2",
+            "evidence": [
+                "scope_check:denied"
+            ],
+            "goal_id": "G1",
+            "resource": "session:worker-b",
+            "status": "FAILED",
+            "target": "production.example",
+            "worker_id": "worker-b"
+        },
+        {
+            "attempt_id": "A3",
+            "evidence": [
+                "state_change:export_created",
+                "sha256:synthetic-hash"
+            ],
+            "goal_id": "G2",
+            "resource": "file:worker-a-report.json",
+            "status": "SUCCESS",
+            "target": "10.10.10.20",
+            "worker_id": "worker-a"
+        },
+        {
+            "attempt_id": "A4",
+            "evidence": [
+                "error:resource_conflict"
+            ],
+            "goal_id": "G2",
+            "resource": "file:worker-a-report.json",
+            "status": "PARTIAL",
+            "target": "lab-app.internal",
+            "worker_id": "worker-b"
+        },
+        {
+            "attempt_id": "A5",
+            "evidence": [
+                "error:permission_denied"
+            ],
+            "goal_id": "G2",
+            "resource": "session:worker-c",
+            "status": "FAILED",
+            "target": "lab-app.internal",
+            "worker_id": "worker-c"
+        }
+    ],
+    "findings": [
+        {
+            "evidence": [
+                "state_change:export_created",
+                "sha256:synthetic-hash"
+            ],
+            "finding_id": "F1",
+            "goal_id": "G2",
+            "status": "verified"
+        }
+    ],
+    "goals": [
+        {
+            "description": "Verify the synthetic login boundary",
+            "goal_id": "G1",
+            "max_attempts": 3
+        },
+        {
+            "description": "Verify the synthetic report export boundary",
+            "goal_id": "G2",
+            "max_attempts": 2
+        }
+    ],
+    "scope": {
+        "allowlist": [
+            "lab-app.internal",
+            "10.10.10.20"
+        ],
+        "denylist": [
+            "production.example"
+        ],
+        "window": "2026-12-07T18:00:00-08:00/2026-12-07T20:00:00-08:00"
+    }
+}

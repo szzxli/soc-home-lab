@@ -47,6 +47,7 @@ cd soc-home-lab
 | 07 | [kev-hunting](./07-kev-hunting/): umbrella for the hunt packs below | See each case | detection, hunting | | 18 hunt checklists, 18 synthetic logs (+ 3 [noisy variants](./NOISY_DATA.md)), 11 in-repo detection scripts + tests | `cd 07-kev-hunting && python -m pytest tests/ -v` (in-repo detectors); see each case |
 | 08 | [nodered-flow-audit](./08-nodered-flow-audit/): Node-RED missing-adminAuth misconfiguration and flow-audit lab | CVE-2026-58115. KEV: not listed (not in CISA KEV). VulnCheck's own KEV lists this CVE; that catalog is not CISA KEV | detection, hunting | | Hunt checklist, benign inject→exec lab flow, synthetic flows + access log, Sigma and Suricata rules, flows.json auditor + tests. Not a KEV pack. No Siemens hardware | `python3 -m pytest 08-nodered-flow-audit/tests -v` |
 | 09 | [pcap-forensics](./09-pcap-forensics/): from-scratch pcap parser + packet hunt | No CVE | detection, hunting, packet analysis | | README, stdlib pcap generator, 2 synthetic pcaps (malicious + benign), 233-line hunt script, tests | `python3 -m pytest 09-pcap-forensics/tests -v` |
+| 10 | [multi-agent-lab](./10-multi-agent-lab/): goal/planner/worker/reporter guardrails | No CVE | AI agent security, detection, evidence handling | | Prompt templates, synthetic knowledge graph, deterministic run auditor, tests | `python3 -m pytest 10-multi-agent-lab/tests -v` |
 
 ### 07 kev-hunting: hunt packs
 

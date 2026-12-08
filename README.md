@@ -2,7 +2,7 @@
 
 > **👉 New here? Read [START_HERE.md](./START_HERE.md) first.** It explains what this repo is, gives you a path to follow (new to SOC / practicing detection / prepping for interviews), and has one table of every case with its CVE/KEV status, skills, contents, and the command to verify its detection.
 
-Hands-on cybersecurity lab projects: a mini-SOC on AWS, a Python IOC analyzer, a phishing analysis lab, binary triage, agent skills, a VS Code supply-chain defense lab, KEV-driven threat-hunting packs, and a Node-RED misconfiguration flow-audit lab. Built to demonstrate verifiable, practical security skills.
+Hands-on cybersecurity lab projects: a mini-SOC on AWS, a Python IOC analyzer, a phishing analysis lab, binary triage, agent skills, a VS Code supply-chain defense lab, KEV-driven threat-hunting packs, a Node-RED misconfiguration flow-audit lab, a packet-forensics lab, and a multi-agent guardrail lab. Built to demonstrate verifiable, practical security skills.
 
 🔗 **https://github.com/szzxli/soc-home-lab**
 
@@ -100,6 +100,11 @@ ATT&CK Navigator layer: [Open the cited-technique layer](https://szzxli.github.i
 **What it is:** A from-scratch packet parser and hunt script (stdlib Python only, 233 lines), two synthetic pcaps (malicious + benign, generated deterministically), and a pytest suite pinning the exact finding set: SYN scan, long-label DNS queries, scripted-UA HTTP request, regular-interval beacon. Validated TP=6 FP=0 on the synthetic data.
 **Skills:** Packet parsing, protocol decoding, detection engineering, evidence handling (packet numbers as citations).
 
+### 10 — [multi-agent-lab](./10-multi-agent-lab/)
+**Problem:** Parallel agents can leave scope, overwrite each other's work, loop on errors, or call HTTP 200 a successful exploit.
+**What it is:** A synthetic goal/planner/worker/reporter exercise with shared knowledge-graph state, prompt templates, hard scope and approval gates, and a deterministic auditor that flags scope violations, false success, resource collisions, retry-budget breaches, and weak verification.
+**Skills:** Agent governance, evidence handling, false-positive triage, parallel-work coordination, detection engineering.
+
 ## Go deeper (free, complementary)
 
 This kit is small on purpose. For real attack telemetry, bigger datasets and graded challenges:
@@ -127,6 +132,7 @@ This kit is small on purpose. For real attack telemetry, bigger datasets and gra
 | SIEM / log analysis | 01 (CloudTrail, GuardDuty), 02 (log parsing) |
 | Incident response & triage | 01 (triage guide, IR templates), 06 + 07 (IR report templates) |
 | Threat detection / IOCs | 02 (heuristics, AbuseIPDB enrichment), 03 (IOC extraction), 07 (hunt checklists + detection scripts), 08 (Node-RED flow audit), 09 (packet hunt) |
+| AI agent security | 07 (agent-framework traffic hunt), 10 (scope, evidence, collision, and retry guardrails) |
 | Phishing analysis | 03 (full walkthrough + cheatsheet) |
 | Cloud security (AWS) | 01 (VPC, IAM, S3, GuardDuty, SecurityHub) |
 | Scripting / automation (Python) | 02 (CLI tool + tests) |
@@ -136,7 +142,7 @@ This kit is small on purpose. For real attack telemetry, bigger datasets and gra
 ## Cost & cleanup
 
 - Project 01 needs your own AWS account; estimated **$5–15/month** at minimal config. **Run `terraform destroy` when done** — do not leave detectors running unattended.
-- Projects 02–09 are free (local only; 02 can use an optional AbuseIPDB free API key). 08 needs Docker and keeps Node-RED on `127.0.0.1`.
+- Projects 02–10 are free (local only; 02 can use an optional AbuseIPDB free API key). 08 needs Docker and keeps Node-RED on `127.0.0.1`.
 
 ## Privacy
 
