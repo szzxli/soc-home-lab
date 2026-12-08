@@ -92,7 +92,7 @@ def test_demo_controls_match_analytics_ids(demo):
         assert any(a.get("id") == id_ for _, a in demo.tags), id_
 
 
-@pytest.mark.parametrize("name", ["index.html", "demo.html", "ai-agent-attacks.html", "ai-bug-bounty-scope.html", "aoc26.html"])
+@pytest.mark.parametrize("name", ["index.html", "demo.html", "ai-agent-attacks.html", "ai-bug-bounty-scope.html", "aoc26.html", "lab-record.html"])
 def test_seo_and_og_meta(name):
     p = load(name)
     props = {a.get("property") for t, a in p.tags if t == "meta"}
@@ -107,7 +107,7 @@ def test_jsonld_present(index):
     assert any(a.get("type") == "application/ld+json" for t, a in index.tags if t == "script")
 
 
-@pytest.mark.parametrize("name", ["index.html", "demo.html", "ai-agent-attacks.html", "ai-bug-bounty-scope.html"])
+@pytest.mark.parametrize("name", ["index.html", "demo.html", "ai-agent-attacks.html", "ai-bug-bounty-scope.html", "lab-record.html"])
 def test_images_have_alt_and_local_refs_resolve(name):
     p = load(name)
     for t, a in p.tags:

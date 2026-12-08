@@ -1,0 +1,212 @@
+"""Self-study completion record: labs from the manifest, no certificate, name stays local."""
+import json
+import re
+import shutil
+import struct
+import subprocess
+from pathlib import Path
+from urllib.parse import parse_qs, urlparse
+
+import pytest
+
+from test_site import WEB, load
+
+REPO = WEB.parent
+PAGE = "lab-record.html"
+JS = WEB / "js" / "lab-record.js"
+MANIFEST = REPO / "07-kev-hunting" / "kev-manifest.json"
+OG = WEB / "img" / "lab-record-og.png"
+
+FORBIDDEN = (
+    "certified",
+    "certificate of",
+    "profile/add",
+    "certification_name",
+    "licenses & certifications",
+    "licenses and certifications",
+    "answer hash",
+    "sha256",
+    "serial=",
+)
+
+
+def _html():
+    return (WEB / PAGE).read_text(encoding="utf-8")
+
+
+def _js():
+    return JS.read_text(encoding="utf-8")
+
+
+def _manifest():
+    return json.loads(MANIFEST.read_text(encoding="utf-8"))
+
+
+def _png_size(path):
+    data = path.read_bytes()
+    assert data[:8] == b"\x89PNG\r\n\x1a\n"
+    assert data[12:16] == b"IHDR"
+    return struct.unpack(">II", data[16:24])
+
+
+def test_page_says_record_not_certificate_and_names_only_david_lee():
+    html = _html()
+    low = html.lower()
+    assert "not a certificate" in low
+    assert "cannot be verified" in low
+    assert "synthetic" in low
+    assert "detection practice" in low
+    assert "self-attested" in low
+    assert html.count("David Lee") == 2
+    assert 'placeholder="David Lee"' in html
+    assert "Example: David Lee." in html
+    for bad in FORBIDDEN:
+        assert bad not in low, bad
+    assert "David" not in _js()
+    for bad in ("localStorage", "sessionStorage", "sendBeacon", "XMLHttpRequest", "indexedDB", "document.cookie"):
+        assert bad not in _js(), bad
+    assert _js().count("fetch(") == 1
+    assert "../07-kev-hunting/kev-manifest.json" in _js()
+
+
+def test_no_form_and_name_field_is_not_submitted():
+    page = load(PAGE)
+    assert not any(t == "form" for t, _ in page.tags)
+    inputs = [a for t, a in page.tags if t == "input"]
+    assert len(inputs) == 1
+    assert "name" not in inputs[0]
+    assert inputs[0]["id"] == "learner-name"
+    assert inputs[0].get("autocomplete") == "off"
+    share = [a for t, a in page.tags if t == "a" and a.get("id") == "share-linkedin"]
+    assert len(share) == 1 and "href" not in share[0]
+    for t, a in page.tags:
+        href = (a.get("href") or "") + (a.get("action") or "")
+        low = href.lower()
+        assert "profile/add" not in low
+        assert "certification" not in low
+
+
+def test_events_and_inbound_ref():
+    html = _html()
+    for event in ("lab-record/generate", "lab-record/download", "lab-record/copy-text", "lab-record/share-linkedin"):
+        assert html.count(f'data-count="{event}"') == 1, event
+    index = (WEB / "index.html").read_text(encoding="utf-8")
+    assert index.count('href="lab-record.html?ref=lab-cert"') == 2
+    sitemap = (REPO / "sitemap.xml").read_text(encoding="utf-8")
+    assert "https://szzxli.github.io/soc-home-lab/web/lab-record.html" in sitemap
+    assert 'content="https://szzxli.github.io/soc-home-lab/web/img/lab-record-og.png"' in html
+
+
+def test_og_image_is_1200x627_and_name_free():
+    assert _png_size(OG) == (1200, 627)
+    raw = OG.read_bytes()
+    for needle in (b"David", b"certified", b"certificate of", b"serial"):
+        assert needle not in raw
+
+
+def test_every_manifest_pack_has_a_lab_file():
+    manifest = _manifest()
+    assert manifest["packs"] and manifest["intel"]
+    for pack in manifest["packs"]:
+        assert (REPO / pack["file"]).is_file(), pack["id"]
+    for item in manifest["intel"]:
+        assert item["cve"].startswith("CVE-")
+        assert item.get("why")
+
+
+def test_query_guard_and_pack_split():
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node not installed")
+    html = _html()
+    guard = re.search(r'<script id="lab-record-query-guard">(.*?)</script>', html, re.S)
+    assert guard, "query guard script missing"
+    cases = [
+        "",
+        "?lab=plex2shell",
+        "?lab=plex2shell&name=David+Lee",
+        "?name=David%20Lee",
+        "?lab=David%20Lee",
+        "?lab=DavidLee",
+        "?ref=lab-cert&lab=plex2shell",
+        "?ref=other",
+        "?nocount=1&lab=plex2shell",
+        "?v=DavidLee",
+        "?lab=CVE-2026-106931",
+        "?lab=cve-2026-106931",
+        "?lab=../secret",
+        "?cachebust=David",
+        "?cb=2&_=9",
+        "?foo=bar&lab=m365",
+        "?learner=David%20Lee&ref=lab-cert",
+    ]
+    runner = r"""
+const fs = require('fs');
+const vm = require('vm');
+const cases = %s;
+const guardSrc = %s;
+const jsSrc = fs.readFileSync(%s, 'utf8');
+const jsBox = { URLSearchParams, console };
+jsBox.globalThis = jsBox;
+vm.createContext(jsBox);
+vm.runInContext(jsSrc, jsBox);
+const api = jsBox.LabRecord;
+const out = cases.map((search) => {
+  const history = { url: null, replaceState(_a, _b, url) { this.url = url; } };
+  const box = { URLSearchParams, location: { search, pathname: '/soc-home-lab/web/lab-record.html', hash: '' }, history };
+  vm.createContext(box);
+  vm.runInContext(guardSrc, box);
+  const fromGuard = box.history.url == null
+    ? (search.charAt(0) === '?' ? search.slice(1) : search)
+    : (box.history.url.split('?')[1] || '');
+  return {
+    search,
+    guard: fromGuard,
+    js: api.sanitizeSearch(search),
+    publicPage: api.publicPage('plex2shell'),
+    share: api.shareCopy({ id: 'plex2shell', title: 'Plex2Shell (Plex Media Server RCE chain)' }),
+    linkedin: api.linkedInHref('plex2shell'),
+    file: api.fileName('plex2shell'),
+    name: api.cleanName('  David   Lee \n'),
+    longName: api.cleanName('A'.repeat(200)).length,
+    lists: api.packLists(JSON.parse(fs.readFileSync(%s, 'utf8')))
+  };
+});
+console.log(JSON.stringify(out));
+""" % (json.dumps(cases), json.dumps(guard.group(1)), json.dumps(str(JS)), json.dumps(str(MANIFEST)))
+    res = json.loads(subprocess.run([node, "-e", runner], capture_output=True, text=True, check=True).stdout)
+    manifest = _manifest()
+    for row in res:
+        assert row["guard"] == row["js"], row
+        assert "David" not in row["guard"], row
+        assert "name=" not in row["guard"], row
+    by_search = {row["search"]: row for row in res}
+    assert by_search["?lab=plex2shell&name=David+Lee"]["js"] == "lab=plex2shell"
+    assert by_search["?name=David%20Lee"]["js"] == ""
+    assert by_search["?lab=David%20Lee"]["js"] == ""
+    assert by_search["?lab=DavidLee"]["js"] == ""
+    assert by_search["?ref=lab-cert&lab=plex2shell"]["js"] == "lab=plex2shell&ref=lab-cert"
+    assert by_search["?ref=other"]["js"] == ""
+    assert by_search["?v=DavidLee"]["js"] == "v=1"
+    assert by_search["?lab=CVE-2026-106931"]["js"] == "lab=CVE-2026-106931"
+    assert by_search["?cachebust=David"]["js"] == "cachebust=1"
+    assert by_search["?learner=David%20Lee&ref=lab-cert"]["js"] == "ref=lab-cert"
+    sample = res[0]
+    assert sample["name"] == "David Lee"
+    assert sample["longName"] == 80
+    assert sample["file"] == "soc-home-lab-self-study-record-plex2shell.png"
+    assert "David" not in sample["file"]
+    assert sample["publicPage"] == "https://szzxli.github.io/soc-home-lab/web/lab-record.html?lab=plex2shell&ref=lab-cert"
+    assert "David" not in sample["share"] and "not a certificate" in sample["share"].lower()
+    assert "profile/add" not in sample["linkedin"]
+    href = urlparse(sample["linkedin"])
+    assert href.netloc == "www.linkedin.com" and href.path == "/sharing/share-offsite/"
+    shared = parse_qs(href.query)["url"][0]
+    assert shared == sample["publicPage"]
+    assert "David" not in sample["linkedin"]
+    lists = sample["lists"]
+    assert {p["id"] for p in lists["labs"]} == {p["id"] for p in manifest["packs"]}
+    assert {p["id"] for p in lists["unavailable"]} == {p["cve"] for p in manifest["intel"]}
+    assert not ({p["id"] for p in lists["labs"]} & {p["id"] for p in lists["unavailable"]})
+    for item in lists["unavailable"]:
+        assert item["why"]

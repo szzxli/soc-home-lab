@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Self-study completion record · SOC Home Lab</title>
+<meta name="description" content="Make a self-attested completion record for a soc-home-lab lab you finished. It is not a certificate and cannot be verified. Detection practice on synthetic data. The name stays in your browser.">
+<link rel="canonical" href="https://szzxli.github.io/soc-home-lab/web/lab-record.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="soc-home-lab">
+<meta property="og:title" content="Self-study completion record · SOC Home Lab">
+<meta property="og:description" content="A self-attested completion record for detection practice on synthetic data. It is not a certificate and cannot be verified.">
+<meta property="og:url" content="https://szzxli.github.io/soc-home-lab/web/lab-record.html">
+<meta property="og:image" content="https://szzxli.github.io/soc-home-lab/web/img/lab-record-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Self-study completion record · SOC Home Lab">
+<meta name="twitter:description" content="A self-attested completion record for detection practice on synthetic data. It is not a certificate and cannot be verified.">
+<meta name="twitter:image" content="https://szzxli.github.io/soc-home-lab/web/img/lab-record-og.png">
+<link rel="stylesheet" href="css/style.css?v=20261207">
+<script id="lab-record-query-guard">
+/* lab-record query guard: keep a lab id, ref=lab-cert, and GoatCounter test flags. Drop every other parameter before the page view is sent. The name is never written into the address. */
+(function (l, hist) {
+  function sanitizeSearch(search) {
+    var raw = search.charAt(0) === '?' ? search.slice(1) : (search || '');
+    var q = new URLSearchParams(raw);
+    var next = new URLSearchParams();
+    var lab = q.get('lab') || '';
+    if (/^[a-z0-9][a-z0-9-]{0,40}$/.test(lab) || /^CVE-\d{4}-\d{4,7}$/.test(lab)) next.set('lab', lab);
+    if (q.get('ref') === 'lab-cert') next.set('ref', 'lab-cert');
+    var nocount = q.get('nocount');
+    if (nocount === '1' || nocount === '0') next.set('nocount', nocount);
+    ['v', 'cb', '_'].forEach(function (k) { if (q.has(k)) next.set(k, '1'); });
+    if (q.has('cachebust')) next.set('cachebust', '1');
+    return next.toString();
+  }
+  var s = sanitizeSearch(l.search);
+  var cur = l.search.charAt(0) === '?' ? l.search.slice(1) : (l.search || '');
+  if (s !== cur) hist.replaceState(null, '', l.pathname + (s ? '?' + s : '') + l.hash);
+})(location, history);
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main">
+<div class="wrap">
+<a class="brand" href="./">soc<span>-home-lab</span></a>
+<ul>
+<li class="opt"><a href="./#labs">Labs</a></li>
+<li><a href="./#kev">KEV hunts</a></li>
+<li><a href="kev-this-week.html">KEV this week</a></li>
+<li><a href="demo.html">Demo</a></li>
+<li><a href="sigma.html">Sigma</a></li>
+<li><a href="attack-layer.html">ATT&CK layer</a></li>
+<li><a href="lab-record.html" aria-current="page">Record</a></li>
+<li class="opt"><a href="https://github.com/szzxli/soc-home-lab/blob/main/START_HERE.md" data-count="open-start-here">Start here</a></li>
+<li><a href="https://github.com/szzxli/soc-home-lab">GitHub</a></li>
+</ul>
+</div>
+</nav>
+
+<main id="main" class="wrap">
+<header class="page-head">
+<p class="eyebrow">$ ./record --self-attested</p>
+<h1>Self-study <span class="accent">completion record</span></h1>
+<p class="lead">After you finish a lab that ships in this repo, write your name on a record and download the image. The labs use synthetic data. This is detection practice only. The name is drawn in your browser. It is not saved and it is not sent.</p>
+<p class="sub" style="margin:8px 0 0;font-size:14px"><a href="./">← back to all projects</a></p>
+</header>
+
+<div class="card">
+<p class="notice"><b>Not a certificate.</b> This is a self-attested completion record. It cannot be verified. There is no serial number and no verification page.</p>
+<div class="record-grid">
+<div class="record-field">
+<label for="lab">Lab</label>
+<select id="lab">
+<option value="">Choose a lab</option>
+</select>
+</div>
+<div class="record-field">
+<label for="learner-name">Name on the image</label>
+<input id="learner-name" type="text" maxlength="80" autocomplete="off" spellcheck="false" placeholder="David Lee" aria-describedby="name-note">
+<p id="name-note" class="sub">Drawn on the image in this browser only. It is not added to the page address and it is not sent. Example: David Lee.</p>
+</div>
+</div>
+<p class="links" id="lab-link" hidden></p>
+<p id="record-status" class="sub" role="status">Loading labs from kev-manifest.json.</p>
+<div class="record-actions">
+<button type="button" class="btn btn-primary" id="generate" data-count="lab-record/generate" disabled>Generate record</button>
+</div>
+<canvas id="record" class="record-canvas" width="1200" height="627" role="img" aria-label="Preview of the self-study completion record. Not a certificate and cannot be verified."></canvas>
+<div class="record-actions">
+<button type="button" class="btn" id="download" data-count="lab-record/download" disabled>Download PNG</button>
+<button type="button" class="btn btn-ghost" id="copy-text" data-count="lab-record/copy-text" disabled>Copy text</button>
+<a id="share-linkedin" class="btn btn-ghost" data-count="lab-record/share-linkedin" hidden rel="noopener noreferrer" target="_blank">Share the page on LinkedIn</a>
+</div>
+<div class="record-field">
+<label for="share-text">Text you can paste with the image</label>
+<textarea id="share-text" readonly rows="7" placeholder="The text appears here after you generate a record. It does not include your name."></textarea>
+<p class="sub">This text does not include your name. Download the PNG and attach it yourself if you post it. The LinkedIn link shares the public page only. There is no Add to Profile link.</p>
+</div>
+</div>
+
+<details id="not-covered">
+<summary>Packs with no lab</summary>
+<div class="body">
+<p>These entries are intel only in <code>kev-manifest.json</code>. They are not available for a completion record.</p>
+<ul id="not-covered-list"></ul>
+</div>
+</details>
+
+<div class="card">
+<h2>What you are recording</h2>
+<p>You finished a hunt on synthetic data and you say so yourself. Nobody else checks that. The image is a note, not a credential.</p>
+<p class="sub">Labs with a hunt pack in the manifest can be selected. Anything marked not covered, or with no lab, stays unavailable.</p>
+</div>
+</main>
+
+<footer>
+<div class="wrap">
+<p>SOC Home Lab · <a href="https://github.com/szzxli/soc-home-lab">github.com/szzxli/soc-home-lab</a> · MIT License</p>
+<p>Privacy: the name you type is drawn on the image in this browser and is not saved or sent. We use <a href="https://www.goatcounter.com" rel="noopener">GoatCounter</a>, a privacy-friendly, cookie-free page-view counter (no personal data, no cookies; its small script loads from gc.zgo.at).</p>
+</div>
+</footer>
+<noscript><p class="wrap">This page needs JavaScript to draw the record in your browser. Nothing is sent.</p></noscript>
+<script src="js/lab-record.js"></script>
+<script src="js/analytics.js" defer></script>
+<!-- GoatCounter: privacy-friendly, cookie-free page-view counter (no personal data). -->
+<script>/* GoatCounter loader: test visits are never counted. ?nocount=1 turns counting off in this browser (localStorage skipgc=t, GoatCounter's own flag; ?nocount=0 turns it back on); URLs with v=, cb=, cachebust, _= or nocount are skipped too. */
+(function(w,d,l){var q=l.search,skip=/[?&](v|cb|_|nocount)=|[?&]cachebust/i.test(q);try{var s=w.localStorage;if(/[?&]nocount=1(&|$)/.test(q))s.setItem('skipgc','t');if(/[?&]nocount=0(&|$)/.test(q))s.removeItem('skipgc');if(s.getItem('skipgc')==='t')skip=true}catch(e){}w.gcSkip=skip;if(skip)return;var g=d.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.setAttribute('data-goatcounter','https://szzxli.goatcounter.com/count');(d.head||d.documentElement).appendChild(g)})(window,document,location);</script>
+</body>
+</html>
