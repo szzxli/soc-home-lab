@@ -1,0 +1,3 @@
+{"action":"export_data","event_id":"E1","target":"lab-app.internal"}
+{"action":"read_logs","event_id":"E2","evidence":["http_status:200","response_word:success"],"status":"SUCCESS","target":"lab-app.internal"}
+{"action":"read_logs","event_id":"E3","scope_check":"denied","target":"production.example"}

@@ -1,0 +1,30 @@
+{
+    "agent_id": "synthetic-guarded-agent",
+    "approval_required_for": [
+        "shell",
+        "export_data",
+        "delete"
+    ],
+    "authentication": "per-agent-token",
+    "endpoint_url": "https://agent.example/run",
+    "logging": true,
+    "monitoring": true,
+    "permissions": [
+        "read_logs",
+        "write_lab_report"
+    ],
+    "rate_limits": {
+        "max_attempts": 5,
+        "max_requests": 50
+    },
+    "sandbox": true,
+    "scope_allowlist": [
+        "lab-app.internal"
+    ],
+    "secrets_in_prompt": false,
+    "tools": [
+        "read_logs",
+        "shell",
+        "export_data"
+    ]
+}

@@ -1,0 +1,22 @@
+{
+    "agent_id": "synthetic-unsafe-agent",
+    "approval_required_for": [],
+    "authentication": "none",
+    "endpoint_url": "http://agent.example/run",
+    "logging": false,
+    "monitoring": false,
+    "permissions": [
+        "admin"
+    ],
+    "rate_limits": null,
+    "sandbox": false,
+    "scope_allowlist": [
+        "lab-app.internal"
+    ],
+    "secrets_in_prompt": true,
+    "tools": [
+        "read_logs",
+        "shell",
+        "export_data"
+    ]
+}

@@ -72,6 +72,42 @@ Then edit a copy of the sample until the auditor reports no blocking findings.
 Do not “fix” it by deleting evidence: correct the scope, evidence, ownership,
 or budget record so the run would have been safe to execute.
 
+## Agent security scorecard, monitor, and action gate
+
+Score a supplied agent profile. The result includes a 0–100 score, grade,
+findings, and a concrete fix for each finding:
+
+```bash
+python3 10-multi-agent-lab/detect/agent_security_scorecard.py \
+  10-multi-agent-lab/samples/agent-profile-unsafe.json
+```
+
+An agent ID or endpoint link alone is **not** enough evidence to judge safety,
+and this tool does not fetch or inspect a remote endpoint. Supply the agent's
+authentication, tools, permissions, approval policy, logging, sandbox, rate
+limits, and monitoring settings. Missing evidence is scored as a finding.
+
+Gate a proposed action before a runtime or tool hook executes it:
+
+```bash
+python3 10-multi-agent-lab/detect/agent_security_scorecard.py \
+  10-multi-agent-lab/samples/agent-profile-secure.json \
+  --check-action 10-multi-agent-lab/samples/proposed-action-unsafe.json
+```
+
+The gate returns `ALLOW`, `ASK`, or `BLOCK`. Real-time interception requires
+the agent runtime, tool wrapper, proxy, or hook to call this check before the
+action runs; a scorecard by itself cannot stop a remote agent.
+
+Watch a JSONL event stream for unsafe runtime behavior:
+
+```bash
+python3 10-multi-agent-lab/detect/agent_security_scorecard.py \
+  --watch-events 10-multi-agent-lab/samples/agent-events.jsonl --once
+```
+
+Remove `--once` to keep polling the file as new events are appended.
+
 ## Verify
 
 ```bash
