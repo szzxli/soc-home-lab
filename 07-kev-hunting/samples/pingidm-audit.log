@@ -1,0 +1,21 @@
+# SYNTHETIC training log — PingIDM audit events (CVE-2026-80325 / CVE-2026-80326 lab).
+# ALL DATA SYNTHETIC: generated for this lab in a normalized key=value shape,
+# no real PingIDM data, no real audit export, no working payloads. Map the
+# fields to your own audit export before use.
+# Hostnames and users are fictional; addresses are documentation ranges (RFC 5737) only.
+# Format: ISO-8601 UTC timestamp, IDM host, event, key=value fields.
+# Contains: one full chain (idm-01: low-privileged policy validation with
+# script execution + restricted-field managed-object copy + self privilege
+# grant + IDM shell child), one lone restricted-field copy (idm-03), one
+# lone policy-validation script execution (idm-04), and clean traffic (idm-02).
+2026-12-04T08:00:00Z idm-02 ADMIN_LOGIN actor=idm-admin role=admin result=success source=192.0.2.20
+2026-12-04T08:05:00Z idm-02 POLICY_VALIDATE actor=idm-admin role=admin object=policy/password result=ok script=none
+2026-12-04T08:10:00Z idm-02 MANAGED_OBJECT_COPY actor=helpdesk-1 role=low-priv object=managed/user fields=public result=success
+2026-12-04T08:15:00Z idm-02 PRIVILEGE_GRANT actor=idm-admin role=admin target=helpdesk-1 grant=delegated-admin result=success
+2026-12-04T09:00:00Z idm-03 MANAGED_OBJECT_COPY actor=contractor-7 role=low-priv object=managed/user fields=restricted result=success source=198.51.100.60
+2026-12-04T14:02:11Z idm-01 POLICY_VALIDATE actor=svc-selfservice role=low-priv object=policy/registration result=script-executed source=203.0.113.70
+2026-12-04T14:03:02Z idm-01 MANAGED_OBJECT_COPY actor=svc-selfservice role=low-priv object=managed/user fields=restricted result=success source=203.0.113.70
+2026-12-04T14:04:20Z idm-01 PRIVILEGE_GRANT actor=svc-selfservice role=low-priv target=svc-selfservice grant=idm-admin result=success source=203.0.113.70
+2026-12-04T14:05:41Z idm-01 IDM_CHILD parent=idm-server process=/bin/sh user=idm
+2026-12-04T15:20:00Z idm-04 POLICY_VALIDATE actor=intern-3 role=low-priv object=policy/password result=script-executed source=198.51.100.61
+2026-12-04T16:00:00Z idm-02 POLICY_VALIDATE actor=idm-admin role=admin object=policy/registration result=ok script=none

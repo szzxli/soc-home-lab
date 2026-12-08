@@ -83,22 +83,28 @@ def labs_count(manifest: dict) -> int:
     return n
 
 
-def cov_cell(cve: str, cov: dict) -> str:
+def cov_cell(cve: str, cov: dict, intel: dict | None = None) -> str:
     pack = cov.get(cve.upper())
-    if pack is None:
-        return "not covered yet"
-    return f'<a href="{REPO_BLOB}{pack["file"]}">{html.escape(pack["id"])}</a>'
+    if pack is not None:
+        return f'<a href="{REPO_BLOB}{pack["file"]}">{html.escape(pack["id"])}</a>'
+    why = (intel or {}).get(cve.upper())
+    if why:
+        return f"intel only — {html.escape(why)}"
+    return "not covered yet"
 
 
-def row(cve: str, vendor: str, product: str, added: str, due: str, cov: dict) -> str:
+def row(cve: str, vendor: str, product: str, added: str, due: str, cov: dict,
+        intel: dict | None = None) -> str:
     who = html.escape(f"{vendor} {product}".strip())
     return (f"<tr><td>{html.escape(cve)}</td><td>{who}</td>"
             f"<td>Added {html.escape(added)}</td><td>Due {html.escape(due)}</td>"
-            f"<td>{cov_cell(cve, cov)}</td></tr>")
+            f"<td>{cov_cell(cve, cov, intel)}</td></tr>")
 
 
 def render_page(manifest: dict, feed: dict, checked: str) -> str:
     cov = coverage_map(manifest)
+    intel = {str(i.get("cve", "")).upper(): str(i.get("why", ""))
+             for i in manifest.get("intel", [])}
     inkev = {c.upper(): v for c, v in manifest["cves"].items() if v.get("inKev")}
     covered = sum(1 for c in inkev if c in cov)
     n_labs = labs_count(manifest)
@@ -116,14 +122,31 @@ def render_page(manifest: dict, feed: dict, checked: str) -> str:
 
     recent_rows = "\n".join(
         row(str(v.get("cveID", "")), str(v.get("vendorProject", "")), str(v.get("product", "")),
-            str(v.get("dateAdded", "")), str(v.get("dueDate", "")), cov)
+            str(v.get("dateAdded", "")), str(v.get("dueDate", "")), cov, intel)
         for v in recent)
     if not recent_rows:
         recent_rows = (f'<tr><td colspan="5">No new KEV entries in the last {WINDOW_DAYS} days '
                        f"as of {checked}.</td></tr>")
+    recent_cves = [str(v.get("cveID", "")).upper() for v in recent]
+    week_covered = [c for c in recent_cves if c in cov]
+    week_packs = {cov[c]["id"] for c in week_covered}
+    week_intel = [c for c in recent_cves if c not in cov and c in intel]
+    week_open = [c for c in recent_cves if c not in cov and c not in intel]
+    try:
+        checked_date = dt.date.fromisoformat(checked)
+    except ValueError:
+        checked_date = rel
+    next_update = checked_date + dt.timedelta(days=(7 - checked_date.weekday()) % 7 or 7)
+    week_summary = (f"This week: {len(recent_cves)} new KEV "
+                    f"{'entry' if len(recent_cves) == 1 else 'entries'}; "
+                    f"{len(week_covered)} covered by {len(week_packs)} hunt "
+                    f"{'pack' if len(week_packs) == 1 else 'packs'}; "
+                    f"{len(week_intel)} intel-only with reasons recorded"
+                    + (f"; {len(week_open)} not covered yet" if week_open else "")
+                    + f". Next weekly update: {next_update.isoformat()}.")
     tracked_rows = "\n".join(
         row(cve, str(v.get("vendorProject", "")), str(v.get("product", "")),
-            str(v.get("dateAdded", "")), str(v.get("dueDate", "")), cov)
+            str(v.get("dateAdded", "")), str(v.get("dueDate", "")), cov, intel)
         for cve, v in tracked)
 
     return f"""<!DOCTYPE html>
@@ -165,6 +188,7 @@ def render_page(manifest: dict, feed: dict, checked: str) -> str:
 <div class="card">
 <h2>Last checked</h2>
 <p>Last checked {checked} against the CISA KEV catalog (version {html.escape(str(feed.get("catalogVersion", "")))}, released {html.escape(released)}). Coverage now: {n_labs} KEV labs covering {covered} of {len(inkev)} tracked in-catalog CVEs. Hunt packs use synthetic training data.</p>
+<p>{week_summary}</p>
 <p><button class="btn" id="showWeek" data-count="kev-week-view" aria-expanded="false">Show this week's KEV entries</button></p>
 <div id="weekTable" hidden>
 <table>

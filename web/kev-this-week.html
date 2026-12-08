@@ -36,17 +36,18 @@
 
 <div class="card">
 <h2>Last checked</h2>
-<p>Last checked 2026-12-08 against the CISA KEV catalog (version 2026.12.07, released 2026-12-07). Coverage now: 12 KEV labs covering 17 of 24 tracked in-catalog CVEs. Hunt packs use synthetic training data.</p>
+<p>Last checked 2026-12-07 against the CISA KEV catalog (version 2026.12.07, released 2026-12-07). Coverage now: 13 KEV labs covering 19 of 29 tracked in-catalog CVEs. Hunt packs use synthetic training data.</p>
+<p>This week: 5 new KEV entries; 2 covered by 1 hunt pack; 3 intel-only with reasons recorded. Next weekly update: 2026-12-14.</p>
 <p><button class="btn" id="showWeek" data-count="kev-week-view" aria-expanded="false">Show this week's KEV entries</button></p>
 <div id="weekTable" hidden>
 <table>
 <thead><tr><th>CVE</th><th>Vendor / product</th><th>Added</th><th>Due</th><th>Coverage</th></tr></thead>
 <tbody>
-<tr><td>CVE-2026-145693</td><td>Microsoft Exchange Server</td><td>Added 2026-12-07</td><td>Due 2026-12-10</td><td>not covered yet</td></tr>
-<tr><td>CVE-2026-80326</td><td>Ping Identity PingIDM</td><td>Added 2026-12-04</td><td>Due 2026-12-07</td><td>not covered yet</td></tr>
-<tr><td>CVE-2026-80325</td><td>Ping Identity PingIDM</td><td>Added 2026-12-04</td><td>Due 2026-12-07</td><td>not covered yet</td></tr>
-<tr><td>CVE-2026-139934</td><td>Microsoft Azure API Management (APIM)</td><td>Added 2026-12-04</td><td>Due 2026-12-07</td><td>not covered yet</td></tr>
-<tr><td>CVE-2026-87887</td><td>Acronis Acronis Backup</td><td>Added 2026-12-03</td><td>Due 2026-12-17</td><td>not covered yet</td></tr>
+<tr><td>CVE-2026-145693</td><td>Microsoft Exchange Server</td><td>Added 2026-12-07</td><td>Due 2026-12-10</td><td>intel only — Needs an Exchange Server / Outlook on the web mailbox environment; no free local repro</td></tr>
+<tr><td>CVE-2026-80326</td><td>Ping Identity PingIDM</td><td>Added 2026-12-04</td><td>Due 2026-12-07</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-cve-2026-80325.md">pingidm</a></td></tr>
+<tr><td>CVE-2026-80325</td><td>Ping Identity PingIDM</td><td>Added 2026-12-04</td><td>Due 2026-12-07</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-cve-2026-80325.md">pingidm</a></td></tr>
+<tr><td>CVE-2026-139934</td><td>Microsoft Azure API Management (APIM)</td><td>Added 2026-12-04</td><td>Due 2026-12-07</td><td>intel only — Closed Azure cloud service; no local repro environment</td></tr>
+<tr><td>CVE-2026-87887</td><td>Acronis Acronis Backup</td><td>Added 2026-12-03</td><td>Due 2026-12-17</td><td>intel only — Needs a cPanel &amp; WHM or Plesk hosting panel with the Acronis plugin; niche licensed hosting stack</td></tr>
 </tbody>
 </table>
 </div>
@@ -58,14 +59,14 @@
 <table>
 <thead><tr><th>CVE</th><th>Vendor / product</th><th>Added</th><th>Due</th><th>Coverage</th></tr></thead>
 <tbody>
+<tr><td>CVE-2026-145693</td><td>Microsoft Exchange Server</td><td>Added 2026-12-07</td><td>Due 2026-12-10</td><td>intel only — Needs an Exchange Server / Outlook on the web mailbox environment; no free local repro</td></tr>
+<tr><td>CVE-2026-80326</td><td>Ping Identity PingIDM</td><td>Added 2026-12-04</td><td>Due 2026-12-07</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-cve-2026-80325.md">pingidm</a></td></tr>
+<tr><td>CVE-2026-80325</td><td>Ping Identity PingIDM</td><td>Added 2026-12-04</td><td>Due 2026-12-07</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-cve-2026-80325.md">pingidm</a></td></tr>
+<tr><td>CVE-2026-139934</td><td>Microsoft Azure API Management (APIM)</td><td>Added 2026-12-04</td><td>Due 2026-12-07</td><td>intel only — Closed Azure cloud service; no local repro environment</td></tr>
+<tr><td>CVE-2026-87887</td><td>Acronis Acronis Backup</td><td>Added 2026-12-03</td><td>Due 2026-12-17</td><td>intel only — Needs a cPanel &amp; WHM or Plesk hosting panel with the Acronis plugin; niche licensed hosting stack</td></tr>
 <tr><td>CVE-2024-10441</td><td>Synology DiskStation Manager (DSM)</td><td>Added 2026-11-18</td><td>Due 2026-11-21</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-cve-2024-10441.md">synology-dsm</a></td></tr>
 <tr><td>CVE-2026-123039</td><td>Check Point Multiple Products</td><td>Added 2026-11-13</td><td>Due 2026-11-16</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-checkpoint-dynamiccli.md">checkpoint-dynamiccli</a></td></tr>
 <tr><td>CVE-2026-116606</td><td>Barracuda Networks Barracuda Email Security Gateway (ESG)</td><td>Added 2026-11-10</td><td>Due 2026-11-13</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-barracuda-esg.md">barracuda-esg</a></td></tr>
-<tr><td>CVE-2026-111560</td><td>Barracuda Networks Multiple Products</td><td>Added 2026-11-10</td><td>Due 2026-11-13</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-barracuda-esg.md">barracuda-esg</a></td></tr>
-<tr><td>CVE-2026-123158</td><td>OpenBSD OpenSSH</td><td>Added 2026-11-09</td><td>Due 2026-11-12</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-cve-2026-123158.md">openssh-password-bypass</a></td></tr>
-<tr><td>CVE-2026-119977</td><td>WordPress WordPress Core</td><td>Added 2026-11-03</td><td>Due 2026-11-06</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-cve-2026-119977.md">wordpress-upgrade</a></td></tr>
-<tr><td>CVE-2026-109619</td><td>PHP Group PHP</td><td>Added 2026-10-26</td><td>Due 2026-10-29</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-php2shell.md">php2shell</a></td></tr>
-<tr><td>CVE-2026-109618</td><td>PHP Group PHP</td><td>Added 2026-10-26</td><td>Due 2026-10-29</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-php2shell.md">php2shell</a></td></tr>
 </tbody>
 </table>
 </div>

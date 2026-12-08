@@ -2,7 +2,7 @@
   "_comment": "Single source of truth for every CVE / KEV claim in this repo. tools/verify_kev.py checks this file against the official CISA KEV JSON feed, then checks that every pack's generated 'kev-verify' block and every KEV claim on the site and in the READMEs agree with it. Edit this file, then run: python3 tools/verify_kev.py --write",
   "verified": {
     "date": "2026-12-07",
-    "catalogVersion": "2026.12.04"
+    "catalogVersion": "2026.12.07"
   },
   "cves": {
     "CVE-2026-96652": {
@@ -244,6 +244,46 @@
       "vulnerabilityName": "Synology DiskStation Manager (DSM) Improper Encoding or Escaping of Output Vulnerability",
       "dateAdded": "2026-11-18",
       "dueDate": "2026-11-21"
+    },
+    "CVE-2026-80325": {
+      "inKev": true,
+      "vendorProject": "Ping Identity",
+      "product": "PingIDM",
+      "vulnerabilityName": "Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability",
+      "dateAdded": "2026-12-04",
+      "dueDate": "2026-12-07"
+    },
+    "CVE-2026-80326": {
+      "inKev": true,
+      "vendorProject": "Ping Identity",
+      "product": "PingIDM",
+      "vulnerabilityName": "Ping Identity PingIDM Improper Preservation of Permissions Vulnerability",
+      "dateAdded": "2026-12-04",
+      "dueDate": "2026-12-07"
+    },
+    "CVE-2026-145693": {
+      "inKev": true,
+      "vendorProject": "Microsoft",
+      "product": "Exchange Server",
+      "vulnerabilityName": "Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability",
+      "dateAdded": "2026-12-07",
+      "dueDate": "2026-12-10"
+    },
+    "CVE-2026-139934": {
+      "inKev": true,
+      "vendorProject": "Microsoft",
+      "product": "Azure API Management (APIM)",
+      "vulnerabilityName": "Microsoft Azure API Management Incorrect Authorization Vulnerability",
+      "dateAdded": "2026-12-04",
+      "dueDate": "2026-12-07"
+    },
+    "CVE-2026-87887": {
+      "inKev": true,
+      "vendorProject": "Acronis",
+      "product": "Acronis Backup",
+      "vulnerabilityName": "Acronis Acronis Backup Incorrect Authorization Vulnerability",
+      "dateAdded": "2026-12-03",
+      "dueDate": "2026-12-17"
     }
   },
   "packs": [
@@ -441,6 +481,19 @@
       "title": "ARTEX agentic attack framework traffic (no CVE)",
       "file": "07-kev-hunting/hunt-checklist-artex-agentic-attacks.md",
       "cves": []
+    },
+    {
+      "id": "pingidm",
+      "title": "PingIDM policy-validation script execution + managed-object field-control bypass",
+      "file": "07-kev-hunting/hunt-checklist-cve-2026-80325.md",
+      "cves": [
+        "CVE-2026-80325",
+        "CVE-2026-80326"
+      ],
+      "vendorAdvisory": {
+        "label": "PingIDM SECADV202607 (support login required)",
+        "url": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607"
+      }
     }
   ],
   "intel": [
@@ -482,6 +535,33 @@
       "cve": "CVE-2025-61624",
       "label": "Fortinet multiple products path traversal (PEERSTITCH)",
       "why": "No public PoC for either trigger as of 2026-10-17"
+    },
+    {
+      "cve": "CVE-2026-145693",
+      "label": "Exchange Server Outlook on the web cross-site scripting",
+      "why": "Needs an Exchange Server / Outlook on the web mailbox environment; no free local repro",
+      "vendorAdvisory": {
+        "label": "Microsoft MSRC CVE-2026-145693",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693"
+      }
+    },
+    {
+      "cve": "CVE-2026-139934",
+      "label": "Azure API Management incorrect authorization",
+      "why": "Closed Azure cloud service; no local repro environment",
+      "vendorAdvisory": {
+        "label": "Microsoft MSRC CVE-2026-139934",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934"
+      }
+    },
+    {
+      "cve": "CVE-2026-87887",
+      "label": "Acronis Backup incorrect authorization (cPanel & WHM / Plesk)",
+      "why": "Needs a cPanel & WHM or Plesk hosting panel with the Acronis plugin; niche licensed hosting stack",
+      "vendorAdvisory": {
+        "label": "Acronis SEC-12645",
+        "url": "https://security-advisory.acronis.com/advisories/SEC-12645"
+      }
     }
   ]
 }

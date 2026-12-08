@@ -162,10 +162,10 @@ def test_go_deeper_collapsible_links(index):
 
 def test_every_kev_tile_declares_its_kev_status(index):
     tiles = [a for t, a in index.tags if t == "article" and "data-kev" in a]
-    # 13 hunt-pack tiles: 8 in CISA KEV (including OpenSSH CVE-2026-123158), 5 not.
+    # 14 hunt-pack tiles: 9 in CISA KEV (including PingIDM CVE-2026-80325/80326), 5 not.
     # Lab 08 is a separate project tile and does not carry data-kev.
-    assert len(tiles) == 13
-    assert sum(a["data-kev"] == "yes" for a in tiles) == 8
+    assert len(tiles) == 14
+    assert sum(a["data-kev"] == "yes" for a in tiles) == 9
     html = _text("index.html")
     assert "PRA" not in html  # KEV, NVD and BT26-05 name Remote Support only
 

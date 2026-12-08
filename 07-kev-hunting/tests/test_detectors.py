@@ -142,6 +142,19 @@ def test_synology_dsm_detector():
     # restart after an update, admin-created scheduled task
 
 
+def test_pingidm_detector():
+    res = load("pingidm-detect.py").analyze(SAMPLES / "pingidm-audit.log")
+    assert verdicts(res) == {"idm-01": "INCIDENT", "idm-03": "SUSPICIOUS",
+                            "idm-04": "SUSPICIOUS"}
+    assert flagged_lines(res) == {15, 16, 17, 18, 19, 20}
+    kinds = {h[2] for h in res["idm-01"]["hits"]}
+    assert kinds == {"POLICY_SCRIPT_EXEC", "FIELD_CONTROL_BYPASS",
+                     "SELF_PRIVILEGE_GRANT", "IDM_SHELL_CHILD"}
+    assert res["idm-03"]["hits"][0][2] == "FIELD_CONTROL_BYPASS"
+    assert res["idm-04"]["hits"][0][2] == "POLICY_SCRIPT_EXEC"
+    assert "idm-02" not in res  # admin policy validation, public-field copy,
+    # admin granting another user
+
 def test_artex_agentic_detector():
     res = load("artex-agentic-detect.py").analyze(SAMPLES / "artex-proxy.log")
     assert verdicts(res) == {"203.0.113.60": "INCIDENT",
@@ -172,7 +185,7 @@ def test_optimizely_supply_chain_detector():
     # CSP block naming an IOC domain is not contact
 
 
-@pytest.mark.parametrize("name", ["appliance.log", "confluence-access.log", "nextcloud-access.log", "wordpress-upgrade-access.log", "openssh-auth.log", "php2shell-sysmon.log", "barracuda-esg.log", "checkpoint-dynamiccli.log", "optimizely-snippets.log", "synology-dsm.log", "artex-proxy.log"])
+@pytest.mark.parametrize("name", ["appliance.log", "confluence-access.log", "nextcloud-access.log", "wordpress-upgrade-access.log", "openssh-auth.log", "php2shell-sysmon.log", "barracuda-esg.log", "checkpoint-dynamiccli.log", "optimizely-snippets.log", "synology-dsm.log", "artex-proxy.log", "pingidm-audit.log"])
 def test_sample_is_labeled_synthetic_and_uses_doc_ranges(name):
     text = (SAMPLES / name).read_text()
     assert "SYNTHETIC" in text.splitlines()[0].upper()

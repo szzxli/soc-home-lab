@@ -163,7 +163,8 @@
 
 <section id="kev" aria-labelledby="kev-h">
 <h2 id="kev-h">KEV hunt packs</h2>
-<p class="sec-sub">October 2026 CISA KEV and in-the-wild cases. <b>The method for every pack: write your own detection first, then compare with the reference script.</b> <span class="kev-verified">KEV status last verified 2026-12-07 (catalog version 2026.12.04) against the <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">official CISA feed</a>; an automated job re-checks it weekly.</span></p>
+<p class="sec-sub">This week: 5 new KEV entries; 2 covered by 1 hunt pack (PingIDM), 3 intel-only with reasons recorded. Next weekly update: 2026-12-14. <a href="kev-this-week.html">KEV this week</a>.</p>
+<p class="sec-sub">October 2026 CISA KEV and in-the-wild cases. <b>The method for every pack: write your own detection first, then compare with the reference script.</b> <span class="kev-verified">KEV status last verified 2026-12-07 (catalog version 2026.12.07) against the <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">official CISA feed</a>; an automated job re-checks it weekly.</span></p>
 <div class="legend" aria-label="Legend">
 <p><b>Every pack includes</b> a hunt checklist, a synthetic log and a reference detection script (Python).</p>
 <p><span class="tag kev">KEV</span> in the CISA KEV catalog · <span class="tag noisy">noisy</span> also has a noisy log with documented false positives · <span class="tag lvl-i">Intermediate</span> noisy packs · <span class="tag lvl-b">Beginner</span> clean log only</p>
@@ -182,6 +183,7 @@
 <article class="tile" data-cve="CVE-2026-104935" data-kev="yes"><h3><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-cve-2026-104935.md">Ivanti Connect Secure bypass</a></h3><span class="tag kev">KEV</span><span class="tag lvl-b">Beginner</span><span class="pq">Python</span><p class="method">Write your detection first, then compare with the reference script.</p></article>
 <article class="tile" data-cve="CVE-2026-110936" data-kev="yes"><h3><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-cve-2026-110936.md">Siemens DLL sideloading</a></h3><span class="tag kev">KEV</span><span class="tag lvl-b">Beginner</span><span class="pq">Python</span><p class="method">Write your detection first, then compare with the reference script.</p></article>
 <article class="tile" data-cve="CVE-2026-123158" data-kev="yes"><h3><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-cve-2026-123158.md">OpenSSH password authentication bypass</a></h3><span class="tag kev">KEV</span><span class="tag lvl-b">Beginner</span><span class="pq">Python</span><p class="method">Write your detection first, then compare with the reference script.</p></article>
+<article class="tile" data-cve="CVE-2026-80325 CVE-2026-80326" data-kev="yes"><h3><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-cve-2026-80325.md">PingIDM permission flaws</a></h3><span class="tag kev">KEV</span><span class="tag lvl-b">Beginner</span><span class="pq">Python</span><p class="method">Write your detection first, then compare with the reference script.</p></article>
 <article class="tile" data-cve="CVE-2026-85097" data-kev="no"><h3><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-cve-2026-85097.md">Bricksforge WordPress RCE</a></h3><span class="tag">not KEV</span><span class="tag lvl-b">Beginner</span><span class="pq">Python</span><p class="method">Write your detection first, then compare with the reference script.</p></article>
 <article class="tile" data-cve="CVE-2026-25243" data-kev="no"><h3><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-cve-2026-25243.md">Redis RESTORE double-free</a></h3><span class="tag">not KEV</span><span class="tag lvl-b">Beginner</span><span class="pq">Python</span><p class="method">Write your detection first, then compare with the reference script.</p></article>
 <article class="tile" data-cve="CVE-2026-77936 CVE-2026-75128 CVE-2026-77932 CVE-2026-109442 CVE-2026-109437" data-kev="no"><h3><a href="ai-agent-attacks.html#exercise-unauth-rce">Unauthenticated AI agent tools</a></h3><span class="tag">not KEV</span><span class="tag lvl-b">Beginner</span><span class="pq">Python</span><p class="method">Write your detection first, then compare with the reference script.</p></article>
@@ -203,13 +205,14 @@
 <tr><td>Plex2Shell (Plex Media Server)</td><td>CVE-2026-96652 / 96654 / 96655 / 96656 · KEV</td><td></td></tr>
 <tr><td>Ivanti Connect Secure</td><td>CVE-2026-104935 · KEV</td><td></td></tr>
 <tr><td>Siemens Software Center DLL sideloading</td><td>CVE-2026-110936 · KEV</td><td></td></tr>
+<tr><td>PingIDM permission flaws</td><td>CVE-2026-80325 / CVE-2026-80326 · KEV</td><td>synthetic audit log</td></tr>
 <tr><td>Bricksforge (WordPress)</td><td>CVE-2026-85097 · not in KEV</td><td></td></tr>
 <tr><td>Redis RESTORE double-free</td><td>CVE-2026-25243 · not in KEV</td><td></td></tr>
 <tr><td>AI agent tool endpoints without auth</td><td>CVE-2026-77936 / 75128 / 77932 / 109442 / 109437 · not in KEV</td><td></td></tr>
 <tr><td>M365 app-identity persistence (ConnectWise)</td><td>no CVE, not in KEV</td><td></td></tr>
 </table>
 </div>
-<p class="problem">Intel only (all in CISA KEV; no lab, reason recorded): SiteGuard CVE-2026-106931 · PAN-OS CVE-2026-0322 · Microsoft Windows Command Injection Vulnerability (CVE-2026-96951) · Cisco SEG CVE-2026-76519 · Ahsay CVE-2026-105133 / 105134 · Fortinet CVE-2025-61624.</p>
+<p class="problem">Intel only (all in CISA KEV; no lab, reason recorded): SiteGuard CVE-2026-106931 · PAN-OS CVE-2026-0322 · Microsoft Windows Command Injection Vulnerability (CVE-2026-96951) · Cisco SEG CVE-2026-76519 · Ahsay CVE-2026-105133 / 105134 · Fortinet CVE-2025-61624 · Exchange Server CVE-2026-145693 · Azure API Management CVE-2026-139934 · Acronis Backup CVE-2026-87887.</p>
 <p class="links"><a href="https://github.com/szzxli/soc-home-lab/tree/main/07-kev-hunting">→ 07-kev-hunting on GitHub</a></p>
 </div>
 </details>
