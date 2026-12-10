@@ -116,7 +116,7 @@ def cov_cell(cve: str, cov: dict, intel: dict | None = None, record_ids: set[str
         link = f'<a href="{REPO_BLOB}{pack["file"]}">{html.escape(pack["id"])}</a>'
         if record_ids and pack["id"] in record_ids:
             link += (f' <a href="{record_href(pack["id"])}">'
-                     f"Make a self-attested completion record</a>. It is not a certificate.")
+                     f"Make a self-attested completion record</a>. It is not a certificate and cannot be verified.")
         return link
     why = (intel or {}).get(cve.upper())
     if why:
