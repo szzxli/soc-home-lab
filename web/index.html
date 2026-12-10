@@ -12,12 +12,14 @@
 <meta property="og:title" content="SOC Home Lab — Free Hands-On Blue Team, Detection &amp; Threat Hunting Labs">
 <meta property="og:description" content="Free, open-source SOC home lab projects: AWS mini-SOC with CloudTrail and GuardDuty, a CloudTrail IOC analyzer, phishing analysis, ELF triage, and CISA KEV threat-hunting labs.">
 <meta property="og:url" content="https://szzxli.github.io/soc-home-lab/web/">
-<meta property="og:image" content="https://opengraph.githubassets.com/1/szzxli/soc-home-lab">
+<meta property="og:image" content="https://szzxli.github.io/soc-home-lab/web/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SOC Home Lab — Free Hands-On Blue Team, Detection &amp; Threat Hunting Labs">
 <meta name="twitter:description" content="Free, open-source SOC home lab projects: AWS mini-SOC with CloudTrail and GuardDuty, a CloudTrail IOC analyzer, phishing analysis, ELF triage, and CISA KEV threat-hunting labs.">
-<meta name="twitter:image" content="https://opengraph.githubassets.com/1/szzxli/soc-home-lab">
+<meta name="twitter:image" content="https://szzxli.github.io/soc-home-lab/web/img/og.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -28,7 +30,7 @@
   "description": "Open-source hands-on SOC labs with synthetic data: AWS mini-SOC (CloudTrail, GuardDuty, Terraform), CloudTrail IOC analyzer with an in-browser demo, phishing analysis, ELF binary triage, and CISA KEV threat-hunting labs.",
   "operatingSystem": "Any (web browser)",
   "url": "https://szzxli.github.io/soc-home-lab/web/",
-  "image": "https://opengraph.githubassets.com/1/szzxli/soc-home-lab",
+  "image": "https://szzxli.github.io/soc-home-lab/web/img/og.png",
   "isAccessibleForFree": true,
   "offers": {
     "@type": "Offer",
@@ -163,8 +165,8 @@
 
 <section id="kev" aria-labelledby="kev-h">
 <h2 id="kev-h">KEV hunt packs</h2>
-<p class="sec-sub">This week: 5 new KEV entries; 2 covered by 1 hunt pack (PingIDM), 3 intel-only with reasons recorded. Next weekly update: 2026-12-14. <a href="kev-this-week.html">KEV this week</a>.</p>
-<p class="sec-sub">October 2026 CISA KEV and in-the-wild cases. <b>The method for every pack: write your own detection first, then compare with the reference script.</b> <span class="kev-verified">KEV status last verified 2026-12-09 (catalog version 2026.12.08) against the <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">official CISA feed</a>; an automated job re-checks it weekly.</span></p>
+<p class="sec-sub">This week: 11 new KEV entries; 3 covered by 2 hunt packs (PingIDM and Cisco Secure Email Gateway), 8 intel-only with reasons recorded. Next weekly update: 2026-12-14. <a href="kev-this-week.html">KEV this week</a>.</p>
+<p class="sec-sub">October 2026 CISA KEV and in-the-wild cases. <b>The method for every pack: write your own detection first, then compare with the reference script.</b> <span class="kev-verified">KEV status last verified 2026-12-10 (catalog version 2026.12.09) against the <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">official CISA feed</a>; an automated job re-checks it weekly.</span></p>
 <div class="legend" aria-label="Legend">
 <p><b>Every pack includes</b> a hunt checklist, a synthetic log and a reference detection script (Python).</p>
 <p><span class="tag kev">KEV</span> in the CISA KEV catalog · <span class="tag noisy">noisy</span> also has a noisy log with documented false positives · <span class="tag lvl-i">Intermediate</span> noisy packs · <span class="tag lvl-b">Beginner</span> clean log only</p>
@@ -185,6 +187,7 @@
 <article class="tile" data-cve="CVE-2026-110936" data-kev="yes"><h3><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-cve-2026-110936.md">Siemens DLL sideloading</a></h3><span class="tag kev">KEV</span><span class="tag lvl-b">Beginner</span><span class="pq">Python</span><p class="method">Write your detection first, then compare with the reference script.</p></article>
 <article class="tile" data-cve="CVE-2026-123158" data-kev="yes"><h3><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-cve-2026-123158.md">OpenSSH password authentication bypass</a></h3><span class="tag kev">KEV</span><span class="tag lvl-b">Beginner</span><span class="pq">Python</span><p class="method">Write your detection first, then compare with the reference script.</p></article>
 <article class="tile" data-cve="CVE-2026-80325 CVE-2026-80326" data-kev="yes"><h3><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-cve-2026-80325.md">PingIDM permission flaws</a></h3><span class="tag kev">KEV</span><span class="tag lvl-b">Beginner</span><span class="pq">Python</span><p class="method">Write your detection first, then compare with the reference script.</p></article>
+<article class="tile" data-cve="CVE-2026-131530" data-kev="yes"><h3><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-cve-2026-131530.md">Cisco Secure Email Gateway Anti-Spam code injection</a></h3><span class="tag kev">KEV</span><span class="tag lvl-b">Beginner</span><span class="pq">Python</span><p class="method">Write your detection first, then compare with the reference script.</p></article>
 <article class="tile" data-cve="CVE-2026-85097" data-kev="no"><h3><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-cve-2026-85097.md">Bricksforge WordPress RCE</a></h3><span class="tag">not KEV</span><span class="tag lvl-b">Beginner</span><span class="pq">Python</span><p class="method">Write your detection first, then compare with the reference script.</p></article>
 <article class="tile" data-cve="CVE-2026-25243" data-kev="no"><h3><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-cve-2026-25243.md">Redis RESTORE double-free</a></h3><span class="tag">not KEV</span><span class="tag lvl-b">Beginner</span><span class="pq">Python</span><p class="method">Write your detection first, then compare with the reference script.</p></article>
 <article class="tile" data-cve="CVE-2026-77936 CVE-2026-75128 CVE-2026-77932 CVE-2026-109442 CVE-2026-109437" data-kev="no"><h3><a href="ai-agent-attacks.html#exercise-unauth-rce">Unauthenticated AI agent tools</a></h3><span class="tag">not KEV</span><span class="tag lvl-b">Beginner</span><span class="pq">Python</span><p class="method">Write your detection first, then compare with the reference script.</p></article>
@@ -207,16 +210,18 @@
 <tr><td>Ivanti Connect Secure</td><td>CVE-2026-104935 · KEV</td><td></td></tr>
 <tr><td>Siemens Software Center DLL sideloading</td><td>CVE-2026-110936 · KEV</td><td></td></tr>
 <tr><td>PingIDM permission flaws</td><td>CVE-2026-80325 / CVE-2026-80326 · KEV</td><td>synthetic audit log</td></tr>
+<tr><td>Cisco Secure Email Gateway Anti-Spam code injection</td><td>CVE-2026-131530 · KEV</td><td>synthetic system log · Sigma rule</td></tr>
 <tr><td>Bricksforge (WordPress)</td><td>CVE-2026-85097 · not in KEV</td><td></td></tr>
 <tr><td>Redis RESTORE double-free</td><td>CVE-2026-25243 · not in KEV</td><td></td></tr>
 <tr><td>AI agent tool endpoints without auth</td><td>CVE-2026-77936 / 75128 / 77932 / 109442 / 109437 · not in KEV</td><td></td></tr>
 <tr><td>M365 app-identity persistence (ConnectWise)</td><td>no CVE, not in KEV</td><td></td></tr>
 </table>
 </div>
-<p class="problem">Intel only (all in CISA KEV; no lab, reason recorded): SiteGuard CVE-2026-106931 · PAN-OS CVE-2026-0322 · Microsoft Windows Command Injection Vulnerability (CVE-2026-96951) · Cisco SEG CVE-2026-76519 · Ahsay CVE-2026-105133 / 105134 · Fortinet CVE-2025-61624 · Exchange Server CVE-2026-145693 · Azure API Management CVE-2026-139934 · Acronis Backup CVE-2026-87887.</p>
+<p class="problem">Intel only (all in CISA KEV; no lab, reason recorded): SiteGuard CVE-2026-106931 · PAN-OS CVE-2026-0322 · Microsoft Windows Command Injection Vulnerability (CVE-2026-96951) · Cisco SEG path traversal CVE-2026-76519 · Ahsay CVE-2026-105133 / 105134 · Fortinet CVE-2025-61624 · Exchange Server CVE-2026-145693 · Azure API Management CVE-2026-139934 · Acronis Backup CVE-2026-87887 · Linux kernel CVE-2026-52910 · WhatsApp CVE-2026-23871 · F5 BIG-IP APM CVE-2026-145717 · F5 AI Guardrails CVE-2026-144435 · .NET Framework CVE-2026-142748.</p>
 <p class="links"><a href="https://github.com/szzxli/soc-home-lab/tree/main/07-kev-hunting">→ 07-kev-hunting on GitHub</a></p>
 </div>
 </details>
+<p class="sec-note" id="after-you-practice">After you practice, <a href="https://szzxli.github.io/soc-skills/web/?ref=home-lab">check your skill gaps</a> in the sister project soc-skills.</p>
 </section>
 
 <section id="more" aria-labelledby="more-h">

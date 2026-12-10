@@ -15,7 +15,8 @@ import pytest
 WEB = Path(__file__).resolve().parent.parent
 REPO = "https://github.com/szzxli/soc-home-lab"
 LABS = ["01-mini-soc", "02-python-ioc-analyzer", "03-phishing-analysis-lab", "04-rea-triage",
-        "05-soc-skills", "06-ghostaction-supply-chain", "07-kev-hunting", "08-nodered-flow-audit"]
+        "05-soc-skills", "06-ghostaction-supply-chain", "07-kev-hunting", "08-nodered-flow-audit",
+        "09-pcap-forensics", "10-multi-agent-lab"]
 
 
 class Page(HTMLParser):
@@ -162,10 +163,10 @@ def test_go_deeper_collapsible_links(index):
 
 def test_every_kev_tile_declares_its_kev_status(index):
     tiles = [a for t, a in index.tags if t == "article" and "data-kev" in a]
-    # 14 hunt-pack tiles: 9 in CISA KEV (including PingIDM CVE-2026-80325/80326), 5 not.
+    # 15 hunt-pack tiles: 10 in CISA KEV (including PingIDM and Cisco ESA), 5 not.
     # Lab 08 is a separate project tile and does not carry data-kev.
-    assert len(tiles) == 14
-    assert sum(a["data-kev"] == "yes" for a in tiles) == 9
+    assert len(tiles) == 15
+    assert sum(a["data-kev"] == "yes" for a in tiles) == 10
     html = _text("index.html")
     assert "PRA" not in html  # KEV, NVD and BT26-05 name Remote Support only
 
@@ -243,7 +244,8 @@ def test_after_you_finish_exit_is_last(index):
 def test_sister_links_carry_ref_tag(index):
     for h in index.hrefs():
         if "szzxli.github.io/soc-skills" in h:
-            assert "ref=shl" in h, h
+            assert "ref=shl" in h or "ref=home-lab" in h, h
+    assert "https://szzxli.github.io/soc-skills/web/?ref=home-lab" in index.hrefs()
 
 
 # --- AI agent attacks pass (2026-12-01): entry page, honest KEV status, exercise anchors ---
@@ -361,3 +363,70 @@ def test_bounty_scope_page_has_no_attack_steps():
     low = _text("ai-bug-bounty-scope.html").lower()
     for bad in ("payload", "exploit code", "proof-of-concept code", "ignore previous instructions", "curl "):
         assert bad not in low, bad
+
+
+# --- weekly practice pass (2026-12-10): ten labs, site image, KEV status, next step ---
+
+OG = "https://szzxli.github.io/soc-home-lab/web/img/og.png"
+SKILL_GAPS = "https://szzxli.github.io/soc-skills/web/?ref=home-lab"
+
+
+def test_homepage_lists_ten_labs():
+    html = _text("index.html")
+    labs = _section(html, "labs")
+    assert "Ten hands-on projects" in labs
+    assert "Eight hands-on" not in html
+    for num, folder in (("09", "09-pcap-forensics"), ("10", "10-multi-agent-lab")):
+        assert f'<span class="num">{num}</span>' in labs
+        assert folder in labs
+
+
+def test_site_og_image_is_local_1200x627():
+    import struct
+    png = WEB / "img" / "og.png"
+    data = png.read_bytes()
+    assert data[:8] == b"\x89PNG\r\n\x1a\n"
+    assert struct.unpack(">II", data[16:24]) == (1200, 627)
+    for bad in (b"Jun Li", b"Li Jun", b"SZZXLI", b"szzxli"):
+        assert bad not in data
+    for name in ("index.html", "demo.html", "sigma.html", "aoc26.html", "attack-layer.html",
+                 "ai-agent-attacks.html", "ai-bug-bounty-scope.html", "kev-this-week.html"):
+        html = _text(name)
+        assert "opengraph.githubassets.com" not in html
+        assert f'property="og:image" content="{OG}"' in html
+        assert f'name="twitter:image" content="{OG}"' in html
+
+
+def test_kev_week_status_and_intel_reasons():
+    html = _text("kev-this-week.html")
+    assert 'id="week-status"' in html
+    assert "11 new KEV entries" in html
+    assert "3 covered by 2 hunt packs" in html
+    assert "8 intel-only with reasons recorded" in html
+    assert "Next weekly update: 2026-12-14" in html
+    assert "hunt-checklist-cve-2026-131530.md" in html
+    for reason in (
+        "No published email or request indicator",
+        "not an APIM log signature",
+        "review of protection plans and unknown pre/post commands",
+        "CISA publishes no customer log indicator",
+        "no customer server log in the CISA entry",
+        "CISA publishes no request indicator",
+        "no published request indicator in the CISA entry",
+        "does not publish the path",
+    ):
+        assert reason in html, reason
+    assert SKILL_GAPS in html
+
+
+def test_after_you_practice_links_hunt_pages():
+    assert 'id="after-you-practice"' in _text("index.html")
+    assert SKILL_GAPS in _text("index.html")
+    for path in (WEB.parent / "07-kev-hunting").glob("hunt-checklist*.md"):
+        assert SKILL_GAPS in path.read_text(encoding="utf-8"), path.name
+
+
+def test_kev_week_page_does_not_repeat_a_cve_row():
+    import re
+    rows = re.findall(r"<tr><td>(CVE-[0-9]+-[0-9]+)</td>", _text("kev-this-week.html"))
+    assert rows and len(rows) == len(set(rows)), "a CVE appears in both tables"

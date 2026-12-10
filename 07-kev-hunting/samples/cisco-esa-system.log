@@ -1,0 +1,16 @@
+# SYNTHETIC training log — Cisco Secure Email Gateway system_logs (CVE-2026-131530 lab).
+# ALL DATA SYNTHETIC: generated for this lab. No real appliance export, no working payloads,
+# no SMTP header contents. Hostnames are fictional.
+# The three "System Security" sentences are quoted from Cisco advisory
+# cisco-sa-esa-code-inj-8zUTerfW so the detector can practice on the published strings.
+# Format: ISO-8601 UTC timestamp, appliance, message.
+# Contains: one compromise indicator (esa-01), one incomplete scan (esa-03),
+# and a clean appliance (esa-02) whose scan reports no compromise indicator.
+2026-12-09T08:00:00Z esa-02 mail delivery status=sent queue=normal
+2026-12-09T08:05:00Z esa-02 antispam engine=ironport version=3.13.3-118
+2026-12-09T08:10:00Z esa-02 System Security: No compromise indicator was found.
+2026-12-09T09:00:00Z esa-03 antispam engine=ironport version=3.13.3-107_1
+2026-12-09T09:05:00Z esa-03 System Security: Security scan did not complete. Contact TAC for further recommendations.
+2026-12-09T14:02:11Z esa-01 antispam engine=multiscan version=3.13.3-107_1
+2026-12-09T14:03:40Z esa-01 System Security: Suspected compromise indicator was found. Contact TAC for further recommendations.
+2026-12-09T14:10:00Z esa-02 mail delivery status=sent queue=normal

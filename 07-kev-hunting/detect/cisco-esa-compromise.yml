@@ -1,0 +1,27 @@
+title: Cisco Secure Email Gateway suspected compromise indicator
+id: 59ed5e3c-d680-403b-996f-835457a3ecc6
+status: experimental
+description: >
+  Cisco advisory cisco-sa-esa-code-inj-8zUTerfW (CVE-2026-131530) tells
+  customers to review system_logs for "System Security" and to treat
+  "Suspected compromise indicator was found" as compromise detected.
+  This rule matches that published sentence. It does not match the
+  vendor's clean sentence ("No compromise indicator was found") and it
+  does not guess which SMTP header carried the message. A match is the
+  vendor's own compromise line; still preserve the appliance logs before
+  you rebuild a virtual device.
+author: soc-home-lab
+date: 2026/12/10
+references:
+  - https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW
+  - https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-131530
+logsource:
+  product: cisco
+  service: esa
+detection:
+  selection:
+    message|contains: 'System Security: Suspected compromise indicator was found.'
+  condition: selection
+falsepositives:
+  - A training log that quotes the vendor sentence on purpose
+level: high

@@ -9,7 +9,7 @@ Companion: [m365-app-identity-persistence.md](https://github.com/szzxli/soc-skil
 >
 > **Sources:** [CISA KEV catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) · Vendor advisory: [ConnectWise Trust Center advisory (Cloud Backup)](https://www.connectwise.com/company/trust/advisories)
 >
-> **Verified against CISA KEV on 2026-12-09 (catalog version 2026.12.08).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
+> **Verified against CISA KEV on 2026-12-10 (catalog version 2026.12.09).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
 <!-- kev-verify:end -->
 
 ## 0. Incident reality check (facts as of 2026-10-20)
@@ -110,3 +110,7 @@ Companion: [m365-app-identity-persistence.md](https://github.com/szzxli/soc-skil
       vendor is mid-incident
 - [ ] Credential add by an unlisted human → suspicious; match it to
       a change record or treat it as unattributed and remove it
+
+## After you practice
+
+Check your skill gaps in the sister project [soc-skills](https://szzxli.github.io/soc-skills/web/?ref=home-lab).
