@@ -143,7 +143,7 @@ def test_differentiators_visible_in_hero():
     hero = html[html.index('<div class="hero">'):html.index('<section id="labs"')]
     assert "re-verified weekly" in hero and "CISA" in hero
     assert "runs in your browser" in hero.lower()
-    assert 'href="https://szzxli.github.io/soc-skills/web/?ref=shl"' in hero and "gap analysis" in hero
+    assert 'href="https://szzxli.github.io/soc-skills/web/?ref=home-lab"' in hero and "gap analysis" in hero
 
 
 GO_DEEPER = ["https://github.com/redcanaryco/atomic-red-team", "https://bots.splunk.com/",
@@ -237,14 +237,15 @@ def test_after_you_finish_exit_is_last(index):
     after = _section(html, "after")
     assert html.rindex("<section") == html.index('<section id="after"')
     assert "#resume-bullets-copy-ready" in after
-    assert "soc-skills/web/?ref=shl" in after
+    assert "soc-skills/web/?ref=home-lab" in after
     assert "talking points" in after.lower()
 
 
 def test_sister_links_carry_ref_tag(index):
     for h in index.hrefs():
         if "szzxli.github.io/soc-skills" in h:
-            assert "ref=shl" in h or "ref=home-lab" in h, h
+            assert "ref=home-lab" in h, h
+            assert "ref=shl" not in h.replace("ref=home-lab", ""), h
     assert "https://szzxli.github.io/soc-skills/web/?ref=home-lab" in index.hrefs()
 
 
@@ -430,3 +431,23 @@ def test_kev_week_page_does_not_repeat_a_cve_row():
     import re
     rows = re.findall(r"<tr><td>(CVE-[0-9]+-[0-9]+)</td>", _text("kev-this-week.html"))
     assert rows and len(rows) == len(set(rows)), "a CVE appears in both tables"
+
+
+def test_kev_week_tables_scroll_inside_a_wrapper():
+    html = _text("kev-this-week.html")
+    assert html.count('<div class="table-wrap">\n<table class="sum">') == 2
+    css = (WEB / "css" / "style.css").read_text(encoding="utf-8")
+    assert ".table-wrap { overflow-x: auto; }" in css
+
+
+def test_every_soc_skills_link_uses_home_lab_ref():
+    root = WEB.parent
+    bad = []
+    for path in root.rglob("*"):
+        if path.suffix not in {".html", ".md", ".py"} or ".git" in path.parts:
+            continue
+        text = path.read_text(encoding="utf-8")
+        for url in re.findall(r"https://szzxli\.github\.io/soc-skills/web/\?[^\"'\s)>]+", text):
+            if "ref=home-lab" not in url:
+                bad.append(f"{path.relative_to(root)}: {url}")
+    assert not bad, bad
