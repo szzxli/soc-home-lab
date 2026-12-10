@@ -118,7 +118,9 @@ def render_page(manifest: dict, feed: dict, checked: str) -> str:
               if start.isoformat() <= str(v.get("dateAdded", "")) <= rel.isoformat()]
     recent.sort(key=lambda v: (str(v.get("dateAdded", "")), str(v.get("cveID", ""))), reverse=True)
     tracked = sorted(inkev.items(), key=lambda kv: (str(kv[1].get("dateAdded", "")), kv[0]), reverse=True)
-    tracked = tracked[:TRACKED_ROWS]
+    # Entries already shown in this week's table are not repeated below.
+    week_ids = {str(v.get("cveID", "")).upper() for v in recent}
+    tracked = [kv for kv in tracked if kv[0] not in week_ids][:TRACKED_ROWS]
 
     recent_rows = "\n".join(
         row(str(v.get("cveID", "")), str(v.get("vendorProject", "")), str(v.get("product", "")),
@@ -214,8 +216,8 @@ def render_page(manifest: dict, feed: dict, checked: str) -> str:
 </div>
 
 <div class="card">
-<h2>Most recent tracked entries</h2>
-<p>The newest catalog entries this repo tracks, newest first. Coverage links to the shipped hunt checklist; intel-only entries have no pack yet.</p>
+<h2>Earlier tracked entries</h2>
+<p>The next newest catalog entries this repo tracks, before this week, newest first. Coverage links to the shipped hunt checklist; intel-only entries have no pack yet.</p>
 <table>
 <thead><tr><th>CVE</th><th>Vendor / product</th><th>Added</th><th>Due</th><th>Coverage</th></tr></thead>
 <tbody>

@@ -424,3 +424,9 @@ def test_after_you_practice_links_hunt_pages():
     assert SKILL_GAPS in _text("index.html")
     for path in (WEB.parent / "07-kev-hunting").glob("hunt-checklist*.md"):
         assert SKILL_GAPS in path.read_text(encoding="utf-8"), path.name
+
+
+def test_kev_week_page_does_not_repeat_a_cve_row():
+    import re
+    rows = re.findall(r"<tr><td>(CVE-[0-9]+-[0-9]+)</td>", _text("kev-this-week.html"))
+    assert rows and len(rows) == len(set(rows)), "a CVE appears in both tables"
