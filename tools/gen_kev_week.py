@@ -238,7 +238,8 @@ def render_page(manifest: dict, feed: dict, checked: str) -> str:
 <p>Last checked {checked} against the CISA KEV catalog (version {html.escape(str(feed.get("catalogVersion", "")))}, released {html.escape(released)}). Coverage now: {n_labs} KEV labs covering {covered} of {len(inkev)} tracked in-catalog CVEs. Hunt packs use synthetic training data.</p>
 <p><button class="btn" id="showWeek" data-count="kev-week-view" aria-expanded="true">Hide this week's KEV entries</button></p>
 <div id="weekTable">
-<table>
+<div class="table-wrap">
+<table class="sum">
 <thead><tr><th>CVE</th><th>Vendor / product</th><th>Added</th><th>Due</th><th>Coverage</th></tr></thead>
 <tbody>
 {recent_rows}
@@ -246,16 +247,19 @@ def render_page(manifest: dict, feed: dict, checked: str) -> str:
 </table>
 </div>
 </div>
+</div>
 
 <div class="card">
 <h2>Earlier tracked entries</h2>
 <p>The next newest catalog entries this repo tracks, before this week, newest first. Coverage links to the shipped hunt checklist; intel-only entries have no pack yet.</p>
-<table>
+<div class="table-wrap">
+<table class="sum">
 <thead><tr><th>CVE</th><th>Vendor / product</th><th>Added</th><th>Due</th><th>Coverage</th></tr></thead>
 <tbody>
 {tracked_rows}
 </tbody>
 </table>
+</div>
 </div>
 
 <p class="sec-note">After you practice, <a href="https://szzxli.github.io/soc-skills/web/?ref=home-lab">check your skill gaps</a> in the sister project soc-skills.</p>

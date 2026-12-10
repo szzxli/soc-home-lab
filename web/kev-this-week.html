@@ -53,7 +53,8 @@
 <p>Last checked 2026-12-10 against the CISA KEV catalog (version 2026.12.09, released 2026-12-09). Coverage now: 14 KEV labs covering 20 of 35 tracked in-catalog CVEs. Hunt packs use synthetic training data.</p>
 <p><button class="btn" id="showWeek" data-count="kev-week-view" aria-expanded="true">Hide this week's KEV entries</button></p>
 <div id="weekTable">
-<table>
+<div class="table-wrap">
+<table class="sum">
 <thead><tr><th>CVE</th><th>Vendor / product</th><th>Added</th><th>Due</th><th>Coverage</th></tr></thead>
 <tbody>
 <tr><td>CVE-2026-52910</td><td>Linux Kernel</td><td>Added 2026-12-09</td><td>Due 2026-12-12</td><td>intel only — Local kernel race; CISA publishes no customer log indicator</td></tr>
@@ -71,11 +72,13 @@
 </table>
 </div>
 </div>
+</div>
 
 <div class="card">
 <h2>Earlier tracked entries</h2>
 <p>The next newest catalog entries this repo tracks, before this week, newest first. Coverage links to the shipped hunt checklist; intel-only entries have no pack yet.</p>
-<table>
+<div class="table-wrap">
+<table class="sum">
 <thead><tr><th>CVE</th><th>Vendor / product</th><th>Added</th><th>Due</th><th>Coverage</th></tr></thead>
 <tbody>
 <tr><td>CVE-2024-10441</td><td>Synology DiskStation Manager (DSM)</td><td>Added 2026-11-18</td><td>Due 2026-11-21</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-cve-2024-10441.md">synology-dsm</a> <a href="lab-record.html?lab=synology-dsm&ref=lab-cert">Make a self-attested completion record</a>. It is not a certificate.</td></tr>
@@ -88,6 +91,7 @@
 <tr><td>CVE-2026-109618</td><td>PHP Group PHP</td><td>Added 2026-10-26</td><td>Due 2026-10-29</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-php2shell.md">php2shell</a> <a href="lab-record.html?lab=php2shell&ref=lab-cert">Make a self-attested completion record</a>. It is not a certificate.</td></tr>
 </tbody>
 </table>
+</div>
 </div>
 
 <p class="sec-note">After you practice, <a href="https://szzxli.github.io/soc-skills/web/?ref=home-lab">check your skill gaps</a> in the sister project soc-skills.</p>

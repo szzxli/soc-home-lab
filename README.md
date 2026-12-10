@@ -44,7 +44,7 @@ ATT&CK Navigator layer: [Open the cited-technique layer](https://szzxli.github.i
 
 **What this is / isn't:** beginner-to-intermediate SOC practice on synthetic data (clean samples plus [noisy variants](./NOISY_DATA.md) with honest TP/FP numbers). It isn't proof of job readiness and isn't real SOC volume.
 
-**What's different here:** KEV-driven, with every CVE / KEV claim re-verified weekly against the official CISA feed ([`tools/verify_kev.py`](./tools/verify_kev.py), [workflow](./.github/workflows/kev-verify.yml)) · the demo [runs in your browser](https://szzxli.github.io/soc-home-lab/web/demo.html?ref=gh-shl) · pairs with the [soc-skills gap analysis](https://szzxli.github.io/soc-skills/web/?ref=gh-shl).
+**What's different here:** KEV-driven, with every CVE / KEV claim re-verified weekly against the official CISA feed ([`tools/verify_kev.py`](./tools/verify_kev.py), [workflow](./.github/workflows/kev-verify.yml)) · the demo [runs in your browser](https://szzxli.github.io/soc-home-lab/web/demo.html?ref=gh-shl) · pairs with the [soc-skills gap analysis](https://szzxli.github.io/soc-skills/web/?ref=home-lab).
 
 ## Projects
 
