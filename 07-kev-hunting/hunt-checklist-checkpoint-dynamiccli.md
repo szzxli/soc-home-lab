@@ -166,3 +166,5 @@ share the socket flaw.
 ## After you practice
 
 Check your skill gaps in the sister project [soc-skills](https://szzxli.github.io/soc-skills/web/?ref=home-lab).
+
+Make a [self-attested completion record](https://szzxli.github.io/soc-home-lab/web/lab-record.html?lab=checkpoint-dynamiccli&ref=lab-cert). It is not a certificate and cannot be verified.

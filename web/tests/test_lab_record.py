@@ -210,3 +210,82 @@ console.log(JSON.stringify(out));
     assert not ({p["id"] for p in lists["labs"]} & {p["id"] for p in lists["unavailable"]})
     for item in lists["unavailable"]:
         assert item["why"]
+
+
+def _enabled_pack_ids(manifest):
+    """Same gate lab-record.js uses before a pack can be selected."""
+    ids = set()
+    for pack in manifest["packs"]:
+        pid = pack.get("id") or ""
+        if re.fullmatch(r"[a-z0-9][a-z0-9-]{0,40}", pid) and pack.get("title"):
+            ids.add(pid)
+    return ids
+
+
+def _kev_record_ids(manifest):
+    """Enabled packs under 07-kev-hunting that cover a CVE marked inKev."""
+    inkev = {c.upper() for c, v in manifest["cves"].items() if v.get("inKev")}
+    ids = set()
+    for pack in manifest["packs"]:
+        path = pack.get("file") or ""
+        if not path.startswith("07-kev-hunting/"):
+            continue
+        if not (REPO / path).is_file():
+            continue
+        if any(c.upper() in inkev for c in pack.get("cves") or []):
+            ids.add(pack["id"])
+    return ids
+
+
+def _lab_record_urls(*texts):
+    found = []
+    for text in texts:
+        found += re.findall(r'href="([^"]*lab-record\.html[^"]*)"', text)
+        found += re.findall(r'\]\(([^)]*lab-record\.html[^)]*)\)', text)
+    return found
+
+
+def test_every_lab_record_link_names_an_enabled_pack():
+    manifest = _manifest()
+    enabled = _enabled_pack_ids(manifest)
+    kev_ids = _kev_record_ids(manifest)
+    assert "cisco-esa" in kev_ids
+    assert kev_ids <= enabled
+    intel_ids = {item["cve"] for item in manifest["intel"]}
+    non_kev = enabled - kev_ids
+    assert non_kev  # bricksforge and the other non-KEV packs stay enabled, but unlinked
+    texts = []
+    for path in (WEB.glob("*.html")):
+        texts.append(path.read_text(encoding="utf-8"))
+    for path in (REPO / "07-kev-hunting").glob("hunt-checklist*.md"):
+        texts.append(path.read_text(encoding="utf-8"))
+    texts.append((REPO / "08-nodered-flow-audit" / "hunt-checklist.md").read_text(encoding="utf-8"))
+    urls = _lab_record_urls(*texts)
+    named = []
+    for url in urls:
+        query = parse_qs(urlparse(url).query)
+        if "lab" not in query:
+            assert url.endswith("lab-record.html?ref=lab-cert") or url.endswith("lab-record.html"), url
+            continue
+        lab = query["lab"][0]
+        assert lab in enabled, lab
+        assert lab in kev_ids, lab
+        assert lab not in intel_ids
+        assert lab not in non_kev
+        assert f"lab-record.html?lab={lab}&ref=lab-cert" in url
+        named.append(lab)
+    index = (WEB / "index.html").read_text(encoding="utf-8")
+    assert index.count('href="lab-record.html?ref=lab-cert"') == 2
+    assert set(named) == kev_ids
+    for pack in manifest["packs"]:
+        path = REPO / pack["file"]
+        body = path.read_text(encoding="utf-8")
+        needle = f"lab-record.html?lab={pack['id']}&ref=lab-cert"
+        if pack["id"] in kev_ids:
+            assert needle in body, pack["id"]
+            assert "self-attested completion record" in body
+            assert "not a certificate" in body
+        else:
+            assert "lab-record.html" not in body, pack["id"]
+    aoc = (WEB / "aoc26.html").read_text(encoding="utf-8")
+    assert "lab-record.html" not in aoc

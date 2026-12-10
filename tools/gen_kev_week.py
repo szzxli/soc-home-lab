@@ -83,10 +83,41 @@ def labs_count(manifest: dict) -> int:
     return n
 
 
-def cov_cell(cve: str, cov: dict, intel: dict | None = None) -> str:
+def kev_record_ids(manifest: dict) -> set[str]:
+    """Pack ids lab-record can record that are also CISA KEV hunt packs.
+
+    lab-record enables every manifest pack with a valid id and a title.
+    A record link is only offered for packs under 07-kev-hunting that cover
+    at least one CVE the manifest marks inKev. Intel-only entries and
+    non-KEV packs stay out.
+    """
+    inkev = {c.upper() for c, v in manifest.get("cves", {}).items() if v.get("inKev")}
+    ids = set()
+    for pack in manifest.get("packs", []):
+        pid = str(pack.get("id") or "")
+        title = str(pack.get("title") or "")
+        path = str(pack.get("file") or "")
+        if not pid or not title or not path.startswith("07-kev-hunting/"):
+            continue
+        if not (ROOT / path).is_file():
+            continue
+        if any(str(c).upper() in inkev for c in pack.get("cves") or []):
+            ids.add(pid)
+    return ids
+
+
+def record_href(pack_id: str) -> str:
+    return f"lab-record.html?lab={html.escape(pack_id)}&ref=lab-cert"
+
+
+def cov_cell(cve: str, cov: dict, intel: dict | None = None, record_ids: set[str] | None = None) -> str:
     pack = cov.get(cve.upper())
     if pack is not None:
-        return f'<a href="{REPO_BLOB}{pack["file"]}">{html.escape(pack["id"])}</a>'
+        link = f'<a href="{REPO_BLOB}{pack["file"]}">{html.escape(pack["id"])}</a>'
+        if record_ids and pack["id"] in record_ids:
+            link += (f' <a href="{record_href(pack["id"])}">'
+                     f"Make a self-attested completion record</a>. It is not a certificate.")
+        return link
     why = (intel or {}).get(cve.upper())
     if why:
         return f"intel only — {html.escape(why)}"
@@ -94,15 +125,16 @@ def cov_cell(cve: str, cov: dict, intel: dict | None = None) -> str:
 
 
 def row(cve: str, vendor: str, product: str, added: str, due: str, cov: dict,
-        intel: dict | None = None) -> str:
+        intel: dict | None = None, record_ids: set[str] | None = None) -> str:
     who = html.escape(f"{vendor} {product}".strip())
     return (f"<tr><td>{html.escape(cve)}</td><td>{who}</td>"
             f"<td>Added {html.escape(added)}</td><td>Due {html.escape(due)}</td>"
-            f"<td>{cov_cell(cve, cov, intel)}</td></tr>")
+            f"<td>{cov_cell(cve, cov, intel, record_ids)}</td></tr>")
 
 
 def render_page(manifest: dict, feed: dict, checked: str) -> str:
     cov = coverage_map(manifest)
+    record_ids = kev_record_ids(manifest)
     intel = {str(i.get("cve", "")).upper(): str(i.get("why", ""))
              for i in manifest.get("intel", [])}
     inkev = {c.upper(): v for c, v in manifest["cves"].items() if v.get("inKev")}
@@ -124,7 +156,7 @@ def render_page(manifest: dict, feed: dict, checked: str) -> str:
 
     recent_rows = "\n".join(
         row(str(v.get("cveID", "")), str(v.get("vendorProject", "")), str(v.get("product", "")),
-            str(v.get("dateAdded", "")), str(v.get("dueDate", "")), cov, intel)
+            str(v.get("dateAdded", "")), str(v.get("dueDate", "")), cov, intel, record_ids)
         for v in recent)
     if not recent_rows:
         recent_rows = (f'<tr><td colspan="5">No new KEV entries in the last {WINDOW_DAYS} days '
@@ -148,7 +180,7 @@ def render_page(manifest: dict, feed: dict, checked: str) -> str:
                     + f". Next weekly update: {next_update.isoformat()}.")
     tracked_rows = "\n".join(
         row(cve, str(v.get("vendorProject", "")), str(v.get("product", "")),
-            str(v.get("dateAdded", "")), str(v.get("dueDate", "")), cov, intel)
+            str(v.get("dateAdded", "")), str(v.get("dueDate", "")), cov, intel, record_ids)
         for cve, v in tracked)
 
     return f"""<!DOCTYPE html>
