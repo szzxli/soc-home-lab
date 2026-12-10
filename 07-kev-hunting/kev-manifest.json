@@ -1,8 +1,8 @@
 {
   "_comment": "Single source of truth for every CVE / KEV claim in this repo. tools/verify_kev.py checks this file against the official CISA KEV JSON feed, then checks that every pack's generated 'kev-verify' block and every KEV claim on the site and in the READMEs agree with it. Edit this file, then run: python3 tools/verify_kev.py --write",
   "verified": {
-    "date": "2026-12-09",
-    "catalogVersion": "2026.12.08"
+    "date": "2026-12-10",
+    "catalogVersion": "2026.12.09"
   },
   "cves": {
     "CVE-2026-96652": {
@@ -284,6 +284,54 @@
       "vulnerabilityName": "Acronis Acronis Backup Incorrect Authorization Vulnerability",
       "dateAdded": "2026-12-03",
       "dueDate": "2026-12-17"
+    },
+    "CVE-2026-131530": {
+      "inKev": true,
+      "vendorProject": "Cisco",
+      "product": "Secure Email Gateway",
+      "vulnerabilityName": "Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerability",
+      "dateAdded": "2026-12-09",
+      "dueDate": "2026-12-12"
+    },
+    "CVE-2026-52910": {
+      "inKev": true,
+      "vendorProject": "Linux",
+      "product": "Kernel",
+      "vulnerabilityName": "Linux Kernel BPF Reuseport Race Condition Vulnerability",
+      "dateAdded": "2026-12-09",
+      "dueDate": "2026-12-12"
+    },
+    "CVE-2026-23871": {
+      "inKev": true,
+      "vendorProject": "Meta Platforms",
+      "product": "WhatsApp",
+      "vulnerabilityName": "Meta Platforms WhatsApp Improper Input Validation Vulnerability",
+      "dateAdded": "2026-12-09",
+      "dueDate": "2026-12-23"
+    },
+    "CVE-2026-145717": {
+      "inKev": true,
+      "vendorProject": "F5",
+      "product": "BIG-IP APM",
+      "vulnerabilityName": "F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection') Vulnerability",
+      "dateAdded": "2026-12-09",
+      "dueDate": "2026-12-12"
+    },
+    "CVE-2026-144435": {
+      "inKev": true,
+      "vendorProject": "F5",
+      "product": "AI Guardrails and Red Team",
+      "vulnerabilityName": "F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability",
+      "dateAdded": "2026-12-09",
+      "dueDate": "2026-12-23"
+    },
+    "CVE-2026-142748": {
+      "inKev": true,
+      "vendorProject": "Microsoft",
+      "product": ".NET Framework",
+      "vulnerabilityName": "Microsoft .NET Framework Code Injection Vulnerability",
+      "dateAdded": "2026-12-09",
+      "dueDate": "2026-12-12"
     }
   },
   "packs": [
@@ -494,6 +542,18 @@
         "label": "PingIDM SECADV202607 (support login required)",
         "url": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607"
       }
+    },
+    {
+      "id": "cisco-esa",
+      "title": "Cisco Secure Email Gateway Anti-Spam code injection",
+      "file": "07-kev-hunting/hunt-checklist-cve-2026-131530.md",
+      "cves": [
+        "CVE-2026-131530"
+      ],
+      "vendorAdvisory": {
+        "label": "Cisco cisco-sa-esa-code-inj-8zUTerfW",
+        "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW"
+      }
     }
   ],
   "intel": [
@@ -539,7 +599,7 @@
     {
       "cve": "CVE-2026-145693",
       "label": "Exchange Server Outlook on the web cross-site scripting",
-      "why": "Needs an Exchange Server / Outlook on the web mailbox environment; no free local repro",
+      "why": "No published email or request indicator; vendor action is the Outlook on the web Content-Security-Policy mitigation",
       "vendorAdvisory": {
         "label": "Microsoft MSRC CVE-2026-145693",
         "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693"
@@ -548,7 +608,7 @@
     {
       "cve": "CVE-2026-139934",
       "label": "Azure API Management incorrect authorization",
-      "why": "Closed Azure cloud service; no local repro environment",
+      "why": "Cloud-side issue: CISA's customer action is secret rotation and a check of systems those secrets reach, not an APIM log signature",
       "vendorAdvisory": {
         "label": "Microsoft MSRC CVE-2026-139934",
         "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934"
@@ -557,10 +617,55 @@
     {
       "cve": "CVE-2026-87887",
       "label": "Acronis Backup incorrect authorization (cPanel & WHM / Plesk)",
-      "why": "Needs a cPanel & WHM or Plesk hosting panel with the Acronis plugin; niche licensed hosting stack",
+      "why": "Vendor advisory publishes no request or log line; the customer check is a review of protection plans and unknown pre/post commands",
       "vendorAdvisory": {
         "label": "Acronis SEC-12645",
         "url": "https://security-advisory.acronis.com/advisories/SEC-12645"
+      }
+    },
+    {
+      "cve": "CVE-2026-52910",
+      "label": "Linux kernel BPF reuseport race",
+      "why": "Local kernel race; CISA publishes no customer log indicator",
+      "vendorAdvisory": {
+        "label": "Linux kernel commit 08264d5bba0b",
+        "url": "https://git.kernel.org/stable/c/08264d5bba0bdd3a79bc2984fee09286aba0c4eb"
+      }
+    },
+    {
+      "cve": "CVE-2026-23871",
+      "label": "WhatsApp crafted ad-reply IP disclosure",
+      "why": "Client-side IP disclosure when a crafted ad-reply renders; no customer server log in the CISA entry",
+      "vendorAdvisory": {
+        "label": "WhatsApp security advisories 2026",
+        "url": "https://www.whatsapp.com/security/advisories/2026"
+      }
+    },
+    {
+      "cve": "CVE-2026-145717",
+      "label": "F5 BIG-IP APM eval injection",
+      "why": "Needs BIG-IP APM with a VDI profile; CISA publishes no request indicator",
+      "vendorAdvisory": {
+        "label": "F5 K000163963",
+        "url": "https://my.f5.com/manage/s/article/K000163963"
+      }
+    },
+    {
+      "cve": "CVE-2026-144435",
+      "label": "F5 AI Guardrails SSRF",
+      "why": "SSRF only with a non-default setting and an admin login; no published request indicator in the CISA entry",
+      "vendorAdvisory": {
+        "label": "F5 K000163962",
+        "url": "https://my.f5.com/manage/s/article/K000163962"
+      }
+    },
+    {
+      "cve": "CVE-2026-142748",
+      "label": ".NET Framework ASP.NET code injection",
+      "why": "CISA describes a crafted HTTP path but does not publish the path",
+      "vendorAdvisory": {
+        "label": "Microsoft MSRC CVE-2026-142748",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
       }
     }
   ]

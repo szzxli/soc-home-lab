@@ -16,6 +16,9 @@ def _html():
 def test_lists_only_matching_days_and_affiliation():
     html = _html()
     assert "Not affiliated with TryHackMe." in html
+    assert "After 24 December 2026" in html
+    assert "archive" in html
+    assert 'href="kev-this-week.html?ref=aoc26"' in html
     assert "4PM GMT" in html
     assert "1 to 24 December 2026" in html
     assert "synthetic" in html.lower()

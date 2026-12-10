@@ -44,7 +44,7 @@ cd soc-home-lab
 | 04 | [rea-triage](./04-rea-triage/): one-command ELF triage | No CVE | binary triage, detection | | Tool, synthetic demo ELF + generator, tests | `cd 04-rea-triage && pip install -r requirements.txt && python -m pytest tests/ -v` |
 | 05 | [soc-skills](./05-soc-skills/): 8 agent skills for the Tier-1 loop | No CVE | triage, IR, detection, phishing, binary triage, cloud | | 8 `SKILL.md` files | |
 | 06 | [ghostaction-supply-chain](./06-ghostaction-supply-chain/): GhostAction-style malicious VS Code workspace tasks + cron persistence | No CVE | supply chain, hunting, IR | | Inert training samples (`tasks.json`, `font-cache.js`), hunt checklist, 4 exercises, IR report template | Static review only: read `06-ghostaction-supply-chain/samples/` (don't run them outside a disposable VM) |
-| 07 | [kev-hunting](./07-kev-hunting/): umbrella for the hunt packs below | See each case | detection, hunting | | 19 hunt checklists, 19 synthetic logs (+ 3 [noisy variants](./NOISY_DATA.md)), 12 in-repo detection scripts + tests | `cd 07-kev-hunting && python -m pytest tests/ -v` (in-repo detectors); see each case |
+| 07 | [kev-hunting](./07-kev-hunting/): umbrella for the hunt packs below | See each case | detection, hunting | | 20 hunt checklists, 21 synthetic logs (+ 3 [noisy variants](./NOISY_DATA.md)), 13 in-repo detection scripts + tests | `cd 07-kev-hunting && python -m pytest tests/ -v` (in-repo detectors); see each case |
 | 08 | [nodered-flow-audit](./08-nodered-flow-audit/): Node-RED missing-adminAuth misconfiguration and flow-audit lab | CVE-2026-58115. KEV: not listed (not in CISA KEV). VulnCheck's own KEV lists this CVE; that catalog is not CISA KEV | detection, hunting | | Hunt checklist, benign inject→exec lab flow, synthetic flows + access log, Sigma and Suricata rules, flows.json auditor + tests. Not a KEV pack. No Siemens hardware | `python3 -m pytest 08-nodered-flow-audit/tests -v` |
 | 09 | [pcap-forensics](./09-pcap-forensics/): from-scratch pcap parser + packet hunt | No CVE | detection, hunting, packet analysis | | README, stdlib pcap generator, 2 synthetic pcaps (malicious + benign), 233-line hunt script, tests | `python3 -m pytest 09-pcap-forensics/tests -v` |
 | 10 | [multi-agent-lab](./10-multi-agent-lab/): goal/planner/worker/reporter guardrails | No CVE | AI agent security, detection, evidence handling | | Prompt templates, synthetic knowledge graph, deterministic run auditor, tests | `python3 -m pytest 10-multi-agent-lab/tests -v` |
@@ -68,6 +68,7 @@ cd soc-home-lab
 | [BeyondTrust Remote Support (RS) auth bypass (ARMORY CASTLE)](./07-kev-hunting/hunt-checklist.md) | CVE-2026-102764. **KEV: listed** (added 2026-10-16, due 2026-10-19) | detection, hunting, IR | | Hunt checklist + exercises in the [07 README](./07-kev-hunting/README.md), [synthetic appliance log](./07-kev-hunting/samples/appliance.log), [incident-report template](./07-kev-hunting/incident-report-template.md), reference detection in this repo ([`detect/`](./07-kev-hunting/detect/cve-2026-102764-detect.py)), [lab card](https://github.com/szzxli/soc-skills/blob/main/labs/cve-2026-102764-beyondtrust-auth-bypass.md) (soc-skills) | `python3 07-kev-hunting/detect/cve-2026-102764-detect.py 07-kev-hunting/samples/appliance.log` |
 | [Synology DSM system plugin daemon RCE](./07-kev-hunting/hunt-checklist-cve-2024-10441.md) | CVE-2024-10441. **KEV: listed** (added 2026-11-18, due 2026-11-21; forensic triage Yes, known ransomware campaign use: Known) | detection, hunting, IR | | Hunt checklist, [synthetic DSM audit log](./07-kev-hunting/samples/synology-dsm.log), reference detection in this repo ([`detect/`](./07-kev-hunting/detect/synology-dsm-detect.py)), [lab card](https://github.com/szzxli/soc-skills/blob/main/labs/cve-2024-10441-synology-dsm-rce.md) (soc-skills) | `python3 07-kev-hunting/detect/synology-dsm-detect.py 07-kev-hunting/samples/synology-dsm.log` |
 | [PingIDM policy-validation script execution + managed-object field-control bypass](./07-kev-hunting/hunt-checklist-cve-2026-80325.md) | CVE-2026-80325 / CVE-2026-80326. **KEV: listed** (added 2026-12-04, due 2026-12-07; forensic triage Yes) | detection, hunting, IR | | Hunt checklist, [synthetic PingIDM audit log](./07-kev-hunting/samples/pingidm-audit.log), reference detection in this repo ([`detect/`](./07-kev-hunting/detect/pingidm-detect.py)) | `python3 07-kev-hunting/detect/pingidm-detect.py 07-kev-hunting/samples/pingidm-audit.log` |
+| [Cisco Secure Email Gateway Anti-Spam code injection](./07-kev-hunting/hunt-checklist-cve-2026-131530.md) | CVE-2026-131530. **KEV: listed** (added 2026-12-09, due 2026-12-12; forensic triage Yes) | detection, hunting, IR | | Hunt checklist, [synthetic system_logs](./07-kev-hunting/samples/cisco-esa-system.log), reference detection in this repo ([`detect/`](./07-kev-hunting/detect/cisco-esa-detect.py)), Sigma rule | `python3 07-kev-hunting/detect/cisco-esa-detect.py 07-kev-hunting/samples/cisco-esa-system.log` |
 | [ARTEX agentic attack framework traffic](./07-kev-hunting/hunt-checklist-artex-agentic-attacks.md) | No CVE, not KEV (framework, not a vulnerability) | detection, hunting | | Hunt checklist, [synthetic proxy log](./07-kev-hunting/samples/artex-proxy.log), reference detection in this repo ([`detect/`](./07-kev-hunting/detect/artex-agentic-detect.py)), [lab card](https://github.com/szzxli/soc-skills/blob/main/labs/artex-agentic-attacks.md) (soc-skills) | `python3 07-kev-hunting/detect/artex-agentic-detect.py 07-kev-hunting/samples/artex-proxy.log` |
 
 ### 08 nodered-flow-audit (not a KEV pack)
@@ -87,21 +88,26 @@ cd soc-home-lab
 | Ahsay AhsayCBS improper authentication | CVE-2026-105133. KEV: listed | Niche backup product |
 | Ahsay AhsayCBS command injection | CVE-2026-105134. KEV: listed | Niche backup product |
 | Fortinet multiple-products path traversal (PEERSTITCH) | CVE-2025-61624. KEV: listed | No public PoC for either trigger as of 2026-10-17 |
-| Microsoft Exchange Server Outlook on the web cross-site scripting | CVE-2026-145693. **KEV: listed** (added 2026-12-07, due 2026-12-10) | Needs an Exchange Server / Outlook on the web mailbox environment; no free local repro |
-| Microsoft Azure API Management incorrect authorization | CVE-2026-139934. **KEV: listed** (added 2026-12-04, due 2026-12-07) | Closed Azure cloud service; no local repro environment |
-| Acronis Backup incorrect authorization (cPanel & WHM / Plesk) | CVE-2026-87887. **KEV: listed** (added 2026-12-03, due 2026-12-17) | Needs a cPanel & WHM or Plesk hosting panel with the Acronis plugin; niche licensed hosting stack |
+| Microsoft Exchange Server Outlook on the web cross-site scripting | CVE-2026-145693. **KEV: listed** (added 2026-12-07, due 2026-12-10) | No published email or request indicator; vendor action is the Outlook on the web Content-Security-Policy mitigation |
+| Microsoft Azure API Management incorrect authorization | CVE-2026-139934. **KEV: listed** (added 2026-12-04, due 2026-12-07) | Cloud-side issue: CISA's customer action is secret rotation and a check of systems those secrets reach, not an APIM log signature |
+| Acronis Backup incorrect authorization (cPanel & WHM / Plesk) | CVE-2026-87887. **KEV: listed** (added 2026-12-03, due 2026-12-17) | Vendor advisory publishes no request or log line; the customer check is a review of protection plans and unknown pre/post commands |
+| Linux kernel BPF reuseport race | CVE-2026-52910. **KEV: listed** (added 2026-12-09, due 2026-12-12) | Local kernel race; CISA publishes no customer log indicator |
+| WhatsApp crafted ad-reply IP disclosure | CVE-2026-23871. **KEV: listed** (added 2026-12-09, due 2026-12-23) | Client-side IP disclosure when a crafted ad-reply renders; no customer server log in the CISA entry |
+| F5 BIG-IP APM eval injection | CVE-2026-145717. **KEV: listed** (added 2026-12-09, due 2026-12-12) | Needs BIG-IP APM with a VDI profile; CISA publishes no request indicator |
+| F5 AI Guardrails SSRF | CVE-2026-144435. **KEV: listed** (added 2026-12-09, due 2026-12-23) | SSRF only with a non-default setting and an admin login; no published request indicator in the CISA entry |
+| .NET Framework ASP.NET code injection | CVE-2026-142748. **KEV: listed** (added 2026-12-09, due 2026-12-12) | CISA describes a crafted HTTP path but does not publish the path |
 
 **KEV accuracy:** every CVE, vendor / product name, KEV date added, federal
 due date and "in KEV / not in KEV" label above was checked against the official
 [CISA KEV JSON feed](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json):
-last verified 2026-12-09 (catalog version 2026.12.08). Each hunt checklist
+last verified 2026-12-10 (catalog version 2026.12.09). Each hunt checklist
 starts with its KEV status, a Sources line (CISA KEV, NVD, vendor advisory where
 cited) and that date. [`tools/verify_kev.py`](./tools/verify_kev.py) re-checks
 all of it, weekly and on every pull request, and opens an issue if anything
 drifts. It never edits the repo itself.
 
-**Totals:** 33 indexed entries = 7 published projects (01–06 and 08) + 16 hunt packs
-indexed above in 07 + 10 intel-only notes.
+**Totals:** 39 indexed entries = 7 published projects (01–06 and 08) + 17 hunt packs
+indexed above in 07 + 15 intel-only notes.
 08 is a misconfiguration lab, not one of the KEV hunt packs.
 
 ## Case details (dates, sources, log type, prerequisites)

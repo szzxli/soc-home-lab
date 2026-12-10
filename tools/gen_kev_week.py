@@ -157,6 +157,19 @@ def render_page(manifest: dict, feed: dict, checked: str) -> str:
 <title>KEV This Week · SOC Home Lab</title>
 <meta name="description" content="CISA KEV entries added this week, each tied to a shipped SOC Home Lab hunt pack or marked not covered yet.">
 <link rel="canonical" href="https://szzxli.github.io/soc-home-lab/web/kev-this-week.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="soc-home-lab">
+<meta property="og:title" content="KEV This Week · SOC Home Lab">
+<meta property="og:description" content="CISA KEV entries added this week, each tied to a shipped SOC Home Lab hunt pack or marked intel-only with a reason.">
+<meta property="og:url" content="https://szzxli.github.io/soc-home-lab/web/kev-this-week.html">
+<meta property="og:image" content="https://szzxli.github.io/soc-home-lab/web/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KEV This Week · SOC Home Lab">
+<meta name="twitter:description" content="CISA KEV entries added this week, each tied to a shipped SOC Home Lab hunt pack or marked intel-only with a reason.">
+<meta name="twitter:image" content="https://szzxli.github.io/soc-home-lab/web/img/og.png">
 <link rel="stylesheet" href="css/style.css?v=20261029">
 </head>
 <body>
@@ -182,15 +195,15 @@ def render_page(manifest: dict, feed: dict, checked: str) -> str:
 <p class="eyebrow">$ ./verify_kev.py --weekly</p>
 <h1>KEV this week <span class="accent">· coverage</span></h1>
 <p class="lead">What CISA added to the Known Exploited Vulnerabilities catalog this week, and which of those entries already have a hunt pack in this repo. Entries without a pack say so plainly.</p>
+<p id="week-status">{week_summary}</p>
 <p class="sub" style="margin:8px 0 0;font-size:14px"><a href="./">← back to all projects</a></p>
 </header>
 
 <div class="card">
 <h2>Last checked</h2>
 <p>Last checked {checked} against the CISA KEV catalog (version {html.escape(str(feed.get("catalogVersion", "")))}, released {html.escape(released)}). Coverage now: {n_labs} KEV labs covering {covered} of {len(inkev)} tracked in-catalog CVEs. Hunt packs use synthetic training data.</p>
-<p>{week_summary}</p>
-<p><button class="btn" id="showWeek" data-count="kev-week-view" aria-expanded="false">Show this week's KEV entries</button></p>
-<div id="weekTable" hidden>
+<p><button class="btn" id="showWeek" data-count="kev-week-view" aria-expanded="true">Hide this week's KEV entries</button></p>
+<div id="weekTable">
 <table>
 <thead><tr><th>CVE</th><th>Vendor / product</th><th>Added</th><th>Due</th><th>Coverage</th></tr></thead>
 <tbody>
@@ -210,6 +223,8 @@ def render_page(manifest: dict, feed: dict, checked: str) -> str:
 </tbody>
 </table>
 </div>
+
+<p class="sec-note">After you practice, <a href="https://szzxli.github.io/soc-skills/web/?ref=home-lab">check your skill gaps</a> in the sister project soc-skills.</p>
 
 <div class="card">
 <h2>Sources</h2>

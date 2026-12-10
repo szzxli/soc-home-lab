@@ -8,7 +8,7 @@ Work top to bottom. Check the box when done, note what you found.
 >
 > **Sources:** [CISA KEV catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
 >
-> **Verified against CISA KEV on 2026-12-09 (catalog version 2026.12.08).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
+> **Verified against CISA KEV on 2026-12-10 (catalog version 2026.12.09).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
 <!-- kev-verify:end -->
 Detection and forensic triage only — do not attempt to reproduce the attack.
 
@@ -156,3 +156,7 @@ Not confirmed, so not used as indicators: how write access to the
 Optimizely projects was gained; $7,350 as a receipts figure (not in the
 primary sources); an SRI mismatch as a confirmed indicator; how many card
 numbers or cookies were taken before the code came down.
+
+## After you practice
+
+Check your skill gaps in the sister project [soc-skills](https://szzxli.github.io/soc-skills/web/?ref=home-lab).

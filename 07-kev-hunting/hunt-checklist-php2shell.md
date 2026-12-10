@@ -10,7 +10,7 @@ Detection and forensic triage only — do not attempt to reproduce the flaw or r
 >
 > **Sources:** CISA KEV: [109618](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-109618) · [109619](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-109619) · NVD: [109618](https://nvd.nist.gov/vuln/detail/CVE-2026-109618) · [109619](https://nvd.nist.gov/vuln/detail/CVE-2026-109619) · Vendor advisory: [PHP security advisories GHSA-w8hw-w9fx-j79w / GHSA-6wmf-4rv5-p3rp](https://github.com/php/php-src/security/advisories/GHSA-w8hw-w9fx-j79w)
 >
-> **Verified against CISA KEV on 2026-12-09 (catalog version 2026.12.08).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
+> **Verified against CISA KEV on 2026-12-10 (catalog version 2026.12.09).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
 <!-- kev-verify:end -->
 
 ## 1. Am I even in scope?
@@ -155,3 +155,7 @@ correlation). They were checked structurally only; there is no Wazuh manager
 in this lab, so validate them on a manager before relying on them (see the
 file header for the assumptions, including the stock Sysmon decoder fields
 and the `negate` / `if_matched_group` points to confirm).
+
+## After you practice
+
+Check your skill gaps in the sister project [soc-skills](https://szzxli.github.io/soc-skills/web/?ref=home-lab).

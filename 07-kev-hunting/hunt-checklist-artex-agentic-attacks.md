@@ -8,7 +8,7 @@ Work top to bottom. Check the box when done, note what you found.
 >
 > **Sources:** [CISA KEV catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
 >
-> **Verified against CISA KEV on 2026-12-09 (catalog version 2026.12.08).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
+> **Verified against CISA KEV on 2026-12-10 (catalog version 2026.12.09).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
 <!-- kev-verify:end -->
 Detection and hunting only — do not deploy the framework, do not scan
 for exposed consoles, and do not attempt to reproduce any attack.
@@ -115,3 +115,7 @@ was not imported — this pack uses only the four named markers above, so
 no address, domain, hash or URL from that feed appears here; any other
 framework in that collection (Cairn, PentAGI, HexStrike, and the rest) —
 out of scope for this pack, which covers ARTEX and AntiFox only.
+
+## After you practice
+
+Check your skill gaps in the sister project [soc-skills](https://szzxli.github.io/soc-skills/web/?ref=home-lab).
