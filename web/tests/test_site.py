@@ -440,6 +440,33 @@ def test_kev_week_tables_scroll_inside_a_wrapper():
     assert ".table-wrap { overflow-x: auto; }" in css
 
 
+SOC_SKILL_FOLDERS = [
+    "alert-triage",
+    "incident-report",
+    "cloudtrail-ioc",
+    "phishing-analysis",
+    "binary-triage",
+    "detection-engineering",
+    "yaral-detection",
+    "sigma-rule-pack",
+    "intent-drift-ledger",
+]
+
+
+def test_soc_agent_skill_pack_counts_nine_skills():
+    # Tier-1 is the analyst loop all nine skills cover, not a subset of six.
+    folders = sorted(p.name for p in (WEB.parent / "05-soc-skills" / "skills").iterdir() if p.is_dir())
+    assert folders == sorted(SOC_SKILL_FOLDERS)
+    block = _tile_block(_text("index.html"), "SOC agent skill pack")
+    assert (
+        "Nine Tier-1 agent skills (triage, incident report, CloudTrail, phishing, "
+        "binary triage, detection engineering, YARA-L, Sigma rules, intent-drift ledger) "
+        "to copy into an agent."
+    ) in block
+    for page in WEB.glob("*.html"):
+        assert "Six Tier-1" not in page.read_text(encoding="utf-8"), page.name
+
+
 def test_every_soc_skills_link_uses_home_lab_ref():
     root = WEB.parent
     bad = []
