@@ -44,7 +44,7 @@
 <p class="eyebrow">$ ./verify_kev.py --weekly</p>
 <h1>KEV this week <span class="accent">· coverage</span></h1>
 <p class="lead">What CISA added to the Known Exploited Vulnerabilities catalog this week, and which of those entries already have a hunt pack in this repo. Entries without a pack say so plainly.</p>
-<p id="week-status">This week: 11 new KEV entries; 3 covered by 2 hunt packs; 8 intel-only with reasons recorded. Next weekly update: 2026-12-14.</p>
+<p id="week-status">This week: 14 new KEV entries; 3 covered by 2 hunt packs; 7 intel-only with reasons recorded; 4 not covered yet. Next weekly update: 2026-12-14.</p>
 <p class="sub" style="margin:8px 0 0;font-size:14px"><a href="./">← back to all projects</a></p>
 </header>
 
@@ -57,6 +57,10 @@
 <table class="sum">
 <thead><tr><th>CVE</th><th>Vendor / product</th><th>Added</th><th>Due</th><th>Coverage</th></tr></thead>
 <tbody>
+<tr><td>CVE-2026-147577</td><td>Fortinet FortiAnalyzer and FortiManager</td><td>Added 2026-12-10</td><td>Due 2026-12-13</td><td>not covered yet</td></tr>
+<tr><td>CVE-2026-136858</td><td>JetBrains TeamCity</td><td>Added 2026-12-10</td><td>Due 2026-12-13</td><td>not covered yet</td></tr>
+<tr><td>CVE-2026-105519</td><td>Microsoft Windows</td><td>Added 2026-12-10</td><td>Due 2026-12-13</td><td>not covered yet</td></tr>
+<tr><td>CVE-2026-0342</td><td>Palo Alto Networks PAN-OS</td><td>Added 2026-12-10</td><td>Due 2026-12-24</td><td>not covered yet</td></tr>
 <tr><td>CVE-2026-52910</td><td>Linux Kernel</td><td>Added 2026-12-09</td><td>Due 2026-12-12</td><td>intel only — Local kernel race; CISA publishes no customer log indicator</td></tr>
 <tr><td>CVE-2026-23871</td><td>Meta Platforms WhatsApp</td><td>Added 2026-12-09</td><td>Due 2026-12-23</td><td>intel only — Client-side IP disclosure when a crafted ad-reply renders; no customer server log in the CISA entry</td></tr>
 <tr><td>CVE-2026-145717</td><td>F5 BIG-IP APM</td><td>Added 2026-12-09</td><td>Due 2026-12-12</td><td>intel only — Needs BIG-IP APM with a VDI profile; CISA publishes no request indicator</td></tr>
@@ -67,7 +71,6 @@
 <tr><td>CVE-2026-80326</td><td>Ping Identity PingIDM</td><td>Added 2026-12-04</td><td>Due 2026-12-07</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-cve-2026-80325.md">pingidm</a> <a href="lab-record.html?lab=pingidm&ref=lab-cert">Make a self-attested completion record</a>. It is not a certificate and cannot be verified.</td></tr>
 <tr><td>CVE-2026-80325</td><td>Ping Identity PingIDM</td><td>Added 2026-12-04</td><td>Due 2026-12-07</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-cve-2026-80325.md">pingidm</a> <a href="lab-record.html?lab=pingidm&ref=lab-cert">Make a self-attested completion record</a>. It is not a certificate and cannot be verified.</td></tr>
 <tr><td>CVE-2026-139934</td><td>Microsoft Azure API Management (APIM)</td><td>Added 2026-12-04</td><td>Due 2026-12-07</td><td>intel only — Cloud-side issue: CISA&#x27;s customer action is secret rotation and a check of systems those secrets reach, not an APIM log signature</td></tr>
-<tr><td>CVE-2026-87887</td><td>Acronis Acronis Backup</td><td>Added 2026-12-03</td><td>Due 2026-12-17</td><td>intel only — Vendor advisory publishes no request or log line; the customer check is a review of protection plans and unknown pre/post commands</td></tr>
 </tbody>
 </table>
 </div>
@@ -81,6 +84,7 @@
 <table class="sum">
 <thead><tr><th>CVE</th><th>Vendor / product</th><th>Added</th><th>Due</th><th>Coverage</th></tr></thead>
 <tbody>
+<tr><td>CVE-2026-87887</td><td>Acronis Acronis Backup</td><td>Added 2026-12-03</td><td>Due 2026-12-17</td><td>intel only — Vendor advisory publishes no request or log line; the customer check is a review of protection plans and unknown pre/post commands</td></tr>
 <tr><td>CVE-2024-10441</td><td>Synology DiskStation Manager (DSM)</td><td>Added 2026-11-18</td><td>Due 2026-11-21</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-cve-2024-10441.md">synology-dsm</a> <a href="lab-record.html?lab=synology-dsm&ref=lab-cert">Make a self-attested completion record</a>. It is not a certificate and cannot be verified.</td></tr>
 <tr><td>CVE-2026-123039</td><td>Check Point Multiple Products</td><td>Added 2026-11-13</td><td>Due 2026-11-16</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-checkpoint-dynamiccli.md">checkpoint-dynamiccli</a> <a href="lab-record.html?lab=checkpoint-dynamiccli&ref=lab-cert">Make a self-attested completion record</a>. It is not a certificate and cannot be verified.</td></tr>
 <tr><td>CVE-2026-116606</td><td>Barracuda Networks Barracuda Email Security Gateway (ESG)</td><td>Added 2026-11-10</td><td>Due 2026-11-13</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-barracuda-esg.md">barracuda-esg</a> <a href="lab-record.html?lab=barracuda-esg&ref=lab-cert">Make a self-attested completion record</a>. It is not a certificate and cannot be verified.</td></tr>
@@ -88,7 +92,6 @@
 <tr><td>CVE-2026-123158</td><td>OpenBSD OpenSSH</td><td>Added 2026-11-09</td><td>Due 2026-11-12</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-cve-2026-123158.md">openssh-password-bypass</a> <a href="lab-record.html?lab=openssh-password-bypass&ref=lab-cert">Make a self-attested completion record</a>. It is not a certificate and cannot be verified.</td></tr>
 <tr><td>CVE-2026-119977</td><td>WordPress WordPress Core</td><td>Added 2026-11-03</td><td>Due 2026-11-06</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-cve-2026-119977.md">wordpress-upgrade</a> <a href="lab-record.html?lab=wordpress-upgrade&ref=lab-cert">Make a self-attested completion record</a>. It is not a certificate and cannot be verified.</td></tr>
 <tr><td>CVE-2026-109619</td><td>PHP Group PHP</td><td>Added 2026-10-26</td><td>Due 2026-10-29</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-php2shell.md">php2shell</a> <a href="lab-record.html?lab=php2shell&ref=lab-cert">Make a self-attested completion record</a>. It is not a certificate and cannot be verified.</td></tr>
-<tr><td>CVE-2026-109618</td><td>PHP Group PHP</td><td>Added 2026-10-26</td><td>Due 2026-10-29</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-php2shell.md">php2shell</a> <a href="lab-record.html?lab=php2shell&ref=lab-cert">Make a self-attested completion record</a>. It is not a certificate and cannot be verified.</td></tr>
 </tbody>
 </table>
 </div>
