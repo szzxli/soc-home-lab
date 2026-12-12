@@ -250,6 +250,13 @@ enough of the attack chain to hunt on.
   Wazuh rules, structurally checked only — no Wazuh manager in this lab) +
   `hunt-checklist-php2shell.md` + `samples/php2shell-sysmon.log`.
 
+**December 2026 hunt checklists (checklist-only packs):**
+- [CVE-2026-140097 — Vite dev-server code execution](hunt-checklist-cve-2026-140097.md)
+- [IIS, December 2026 — three flaws, one patch push](hunt-checklist-iis-december-2026.md)
+- [CVE-2026-0342 — PAN-OS SAML signature verification](hunt-checklist-cve-2026-0342.md)
+- [CVE-2026-136858 — TeamCity build-agent impersonation](hunt-checklist-cve-2026-136858.md)
+- [CVE-2026-147577 — FortiAnalyzer / FortiManager auth](hunt-checklist-cve-2026-147577.md)
+
 The in-repo detectors above ship with their samples; three of them (BeyondTrust, Atlassian, Nextcloud) also ship a **noisy** sample variant in [`samples/noisy/`](./samples/noisy/)
 (thousands of lines, benign look-alikes, missing fields). Expected TP/FP numbers
 are in [NOISY_DATA.md](../NOISY_DATA.md).
