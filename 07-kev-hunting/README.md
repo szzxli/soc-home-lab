@@ -250,6 +250,19 @@ enough of the attack chain to hunt on.
   Wazuh rules, structurally checked only — no Wazuh manager in this lab) +
   `hunt-checklist-php2shell.md` + `samples/php2shell-sysmon.log`.
 
+- **Mitel MISA-2026-0015** — MiCollab / MiVoice Business AWV upload
+  exploitation (no CVE assigned for the December flaws; actively
+  exploited, hardening script only). Lupovis sensor reporting
+  (2026-12-14): a second crew gets code execution through the AWV
+  conference upload (`vcs_conf_schedule`, command in the file name;
+  `upload_new_docs` with a `../slides/` traversal), then turns the
+  appliance into a path to Active Directory. Reference detector:
+  `detect/mitel-awv-upload-detect.py` +
+  `hunt-checklist-mitel-misa-2026-0015.md` +
+  `samples/mitel-awv-access.log`. The November five-flaw set
+  (MISA-2026-0012) is tracked intel-only below; the same hunts
+  cover its upload surface.
+
 **December 2026 hunt checklists (checklist-only packs):**
 - [CVE-2026-140097 — Vite dev-server code execution](hunt-checklist-cve-2026-140097.md)
 - [IIS, December 2026 — three flaws, one patch push](hunt-checklist-iis-december-2026.md)
@@ -317,6 +330,15 @@ are in [NOISY_DATA.md](../NOISY_DATA.md).
   [IIS December 2026 checklist](hunt-checklist-iis-december-2026.md)
   (behavior hunting, since CISA describes a crafted HTTP path but
   does not publish it).
+- **CVE-2026-133275 / CVE-2026-133303 / CVE-2026-133311 /
+  CVE-2026-133323 / CVE-2026-133324** — Mitel MiCollab November
+  five-flaw set (MISA-2026-0012: unrestricted upload, XML injection,
+  weak authentication, OS command injection, not failing securely;
+  added to KEV 2026-11-25). No separate lab: vendor patch available
+  (KB000129195), and the
+  [MISA-2026-0015 checklist](hunt-checklist-mitel-misa-2026-0015.md)
+  plus `detect/mitel-awv-upload-detect.py` hunt the shared AWV
+  upload surface.
 
 KEV fields for the intel-only entries, checked against the official feed:
 
@@ -337,6 +359,11 @@ Verified against CISA KEV on 2026-12-15 (catalog version 2026.12.11).
 | CVE-2026-52910 | Linux · Kernel · Linux Kernel BPF Reuseport Race Condition Vulnerability | 2026-12-09 | 2026-12-12 | Local kernel race; CISA publishes no customer log indicator | [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-52910) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-52910) · [Linux kernel commit 08264d5bba0b](https://git.kernel.org/stable/c/08264d5bba0bdd3a79bc2984fee09286aba0c4eb) |
 | CVE-2026-23871 | Meta Platforms · WhatsApp · Meta Platforms WhatsApp Improper Input Validation Vulnerability | 2026-12-09 | 2026-12-23 | Client-side IP disclosure when a crafted ad-reply renders; no customer server log in the CISA entry | [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-23871) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-23871) · [WhatsApp security advisories 2026](https://www.whatsapp.com/security/advisories/2026) |
 | CVE-2026-144435 | F5 · AI Guardrails and Red Team · F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability | 2026-12-09 | 2026-12-23 | SSRF only with a non-default setting and an admin login; no published request indicator in the CISA entry | [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-144435) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-144435) · [F5 K000163962](https://my.f5.com/manage/s/article/K000163962) |
+| CVE-2026-133275 | Mitel · MiCollab · Mitel MiCollab Unrestricted Upload of File with Dangerous Type Vulnerability | 2026-11-25 | 2026-11-28 | November 2026 five-flaw set (MISA-2026-0012); vendor patch available (KB000129195). No separate lab: the MISA-2026-0015 checklist's AWV hunts and the mitel-awv-upload detector cover the shared upload surface. | [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-133275) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-133275) |
+| CVE-2026-133303 | Mitel · MiCollab · Mitel MiCollab XML Injection Vulnerability | 2026-11-25 | 2026-11-28 | November 2026 five-flaw set (MISA-2026-0012); vendor patch available (KB000129195). No separate lab: the MISA-2026-0015 checklist's AWV hunts and the mitel-awv-upload detector cover the shared upload surface. | [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-133303) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-133303) |
+| CVE-2026-133311 | Mitel · MiCollab · Mitel MiCollab Weak Authentication Vulnerability | 2026-11-25 | 2026-12-09 | November 2026 five-flaw set (MISA-2026-0012); vendor patch available (KB000129195). No separate lab: the MISA-2026-0015 checklist's AWV hunts and the mitel-awv-upload detector cover the shared upload surface. | [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-133311) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-133311) |
+| CVE-2026-133323 | Mitel · MiCollab · Mitel MiCollab OS Command Injection Vulnerability | 2026-11-25 | 2026-11-28 | November 2026 five-flaw set (MISA-2026-0012); vendor patch available (KB000129195). No separate lab: the MISA-2026-0015 checklist's AWV hunts and the mitel-awv-upload detector cover the shared upload surface. | [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-133323) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-133323) |
+| CVE-2026-133324 | Mitel · MiCollab · Mitel MiCollab Not Failing Securely Vulnerability | 2026-11-25 | 2026-11-28 | November 2026 five-flaw set (MISA-2026-0012); vendor patch available (KB000129195). No separate lab: the MISA-2026-0015 checklist's AWV hunts and the mitel-awv-upload detector cover the shared upload surface. | [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-133324) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-133324) |
 <!-- kev-verify-intel:end -->
 
 **What it is:** A threat-hunting lab built around the KEV-to-action pipeline: take a
