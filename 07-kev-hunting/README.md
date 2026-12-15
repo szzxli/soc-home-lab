@@ -263,6 +263,16 @@ enough of the attack chain to hunt on.
   (MISA-2026-0012) is tracked intel-only below; the same hunts
   cover its upload surface.
 
+- **CVE-2026-151937** — DrayTek DrayOS DNS response stack overflow
+  (CWE-121, CVSS 10.0 VulDB / 9.3 CVSS 4.0). A crafted DNS response
+  with source port 53 sent to the WAN interface executes code in the
+  DrayOS guest on Vigor2962/2962P, 3910 and 3912/3912S up to
+  firmware 4.4.6.3; fixed in 4.4.6.4. Public exploit and root-cause
+  analysis since 2026-11-30; **not in KEV**, no in-the-wild
+  exploitation reported as of 2026-12-15. Reference detector:
+  `detect/cve-2026-151937-detect.py` +
+  `hunt-checklist-cve-2026-151937.md` + `samples/draytek-dns.log`.
+
 **December 2026 hunt checklists (checklist-only packs):**
 - [CVE-2026-140097 — Vite dev-server code execution](hunt-checklist-cve-2026-140097.md)
 - [IIS, December 2026 — three flaws, one patch push](hunt-checklist-iis-december-2026.md)
@@ -277,6 +287,7 @@ enough of the attack chain to hunt on.
 - [CVE-2026-141170 — Magnolia CMS template injection](hunt-checklist-cve-2026-141170.md)
 - [Mailbird Next 4.38.2 installer tampering](hunt-checklist-mailbird-installer-tampering.md)
 - [Mitel MISA-2026-0015 — MiCollab / MiVoice Business](hunt-checklist-mitel-misa-2026-0015.md)
+- [CVE-2026-151937 — DrayTek DrayOS DNS response overflow](hunt-checklist-cve-2026-151937.md)
 
 The in-repo detectors above ship with their samples; three of them (BeyondTrust, Atlassian, Nextcloud) also ship a **noisy** sample variant in [`samples/noisy/`](./samples/noisy/)
 (thousands of lines, benign look-alikes, missing fields). Expected TP/FP numbers
