@@ -1,0 +1,24 @@
+# Synthetic Mitel MiCollab AWV access log (all addresses are RFC 5737
+# documentation ranges). Benign voice-admin traffic, a second-crew style
+# upload -> shell fetch chain, a fuzzer, a version prober, the allowlisted
+# scanner, and two malformed lines.
+192.0.2.10 - - [13/Dec/2026:01:58:02 +0000] "GET /awc/ HTTP/1.1" 200 4312 "-" "Mozilla/5.0"
+192.0.2.10 - - [13/Dec/2026:01:58:20 +0000] "POST /awcuser/cgi-bin/vcs_signin HTTP/1.1" 302 512 "https://micollab.example/awc/" "Mozilla/5.0"
+192.0.2.10 - - [13/Dec/2026:01:59:11 +0000] "GET /awc/slides/agenda.png HTTP/1.1" 200 90210 "https://micollab.example/awc/" "Mozilla/5.0"
+203.0.113.66 - - [13/Dec/2026:02:00:41 +0000] "GET /ucs/micollab/version.json HTTP/1.1" 200 88 "-" "curl/8.0"
+203.0.113.66 - - [13/Dec/2026:02:01:03 +0000] "POST /awcuser/cgi-bin/upload_new_docs HTTP/1.1" 200 341 "-" "curl/8.0"
+203.0.113.66 - - [13/Dec/2026:02:01:05 +0000] "GET /awc/slides/p13917719787.php HTTP/1.1" 200 27 "-" "curl/8.0"
+203.0.113.66 - - [13/Dec/2026:08:44:10 +0000] "POST /awcuser/cgi-bin/vcs_conf_schedule HTTP/1.1" 200 341 "-" "curl/8.0"
+203.0.113.66 - - [13/Dec/2026:08:44:12 +0000] "GET /awc/slides/w1.php?c=id;hostname%20-d HTTP/1.1" 200 64 "-" "curl/8.0"
+198.51.100.23 - - [10/Dec/2026:18:25:31 +0000] "GET /awcuser/cgi-bin/vcs?xml=withXsl&xsl=/vcs/vcs_home.xsl&probe=sleep%207 HTTP/1.1" 200 1204 "-" "Mozilla/5.0"
+198.51.100.23 - - [10/Dec/2026:18:27:02 +0000] "POST /npm/dwr/call/plaincall/RecordingUtils.installRecordingFile.dwr HTTP/1.1" 200 96 "-" "Mozilla/5.0"
+198.51.100.23 - - [10/Dec/2026:18:28:10 +0000] "GET /awcuser/cgi-bin/vcs_admin HTTP/1.1" 401 210 "-" "Mozilla/5.0"
+198.51.100.23 - - [10/Dec/2026:18:28:14 +0000] "GET /awcuser/cgi-bin/vcs_admin HTTP/1.1" 401 210 "-" "Mozilla/5.0"
+198.51.100.23 - - [10/Dec/2026:18:28:18 +0000] "GET /awcuser/cgi-bin/vcs_admin HTTP/1.1" 401 210 "-" "Mozilla/5.0"
+198.51.100.23 - - [10/Dec/2026:18:28:22 +0000] "GET /awcuser/cgi-bin/vcs_admin HTTP/1.1" 401 210 "-" "Mozilla/5.0"
+198.51.100.23 - - [10/Dec/2026:18:28:26 +0000] "GET /awcuser/cgi-bin/vcs_admin HTTP/1.1" 401 210 "-" "Mozilla/5.0"
+203.0.113.200 - - [13/Dec/2026:03:09:00 +0000] "GET /ucs/micollab/version.json HTTP/1.1" 200 88 "-" "curl/8.0"
+10.0.5.8 - - [13/Dec/2026:04:00:00 +0000] "GET /ucs/micollab/version.json HTTP/1.1" 200 88 "-" "ApprovedScanner/1.0"
+10.0.5.8 - - [13/Dec/2026:04:00:05 +0000] "POST /awcuser/cgi-bin/vcs_conf_schedule HTTP/1.1" 200 341 "-" "ApprovedScanner/1.0"
+203.0.113.66 - - [13/Dec/2026:08:45:00 +0000] "-" 400 0 "-" "-"
+truncated line without a request

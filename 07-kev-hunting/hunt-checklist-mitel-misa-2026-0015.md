@@ -21,12 +21,38 @@ Detection and exposure review only — no exploit steps in this lab.
 >   not merge this with November's five Mitel flaws; it is a
 >   separate issue.
 > - Vendor hardening guidance: KB000129466 (rev 2.0,
->   2026-12-10). November patch reference: KB000129195.
-> - A second actor reported by Lupovis via secondary
->   reporting (**UNVERIFIED**).
+>   2026-12-10 — the revised hardening script). November
+>   five-flaw patch: MISA-2026-0012 / KB000129195 (CVE-2026-133275,
+>   CVE-2026-133303, CVE-2026-133311, CVE-2026-133323,
+>   CVE-2026-133324) — still required, tracked intel-only in
+>   the manifest; this checklist's AWV hunts cover both
+>   advisories' surfaces.
+> - Lupovis sensor reporting (read directly 2026-12-15): a
+>   **second crew**, separate from the November actor, runs
+>   code through the AWV conference upload — multipart POST
+>   to `/awcuser/cgi-bin/vcs_conf_schedule` with a shell
+>   command hidden in the uploaded file's name, and PHP
+>   uploads through `/awcuser/cgi-bin/upload_new_docs` with
+>   a `../slides/` traversal and an `edial_vcs.login`
+>   session cookie instead of a login. Timeline: toolkit
+>   obtained 2026-11-27, upload probe 2026-12-04, timed
+>   filename-injection check 2026-12-08, web-shell attempts
+>   2026-12-13 02:01 and 08:44 UTC (the second over plain
+>   HTTP port 80). The November actor's server
+>   (204.76.203.204) fetched `/ucs/micollab/version.json`
+>   on 2026-12-13. A third operator fuzzed AWV on
+>   2026-12-10 (sleep probes, `vcs_admin` cookie guessing,
+>   NuPoint `RecordingUtils.installRecordingFile`
+>   injection). Actor and toolkit details are Lupovis's
+>   sensor observations; Mitel's advisory does not
+>   describe the attacks.
 >
-> **Sources:** Mitel advisory MISA-2026-0015 via THN (read
-> directly) and a second read of the advisory; KB000129466
+> **Sources:** Mitel advisory MISA-2026-0015 and KB000129466;
+> [Lupovis, MiCollab AWV: from a conference upload to the
+> domain controller](https://www.lupovis.io/blog/mitel-micollab-awv-exploitation-active-directory)
+> (published 2026-12-14);
+> [THN, Mitel Issues Revised MiCollab Hardening
+> Script](https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html)
 
 ## 1. Am I even in scope?
 - [ ] MiCollab or MiVoice Business (SVI) appliances? Record
@@ -37,40 +63,107 @@ Detection and exposure review only — no exploit steps in this lab.
       is the scope question that matters.
 
 ## 2. Harden first (there is no patch)
-- [ ] Apply KB000129466 hardening in full; record each step
-      with a date. Treat the KB as the remediation of record
-      until a fix ships.
+- [ ] Apply the revised KB000129466 hardening script in
+      full; record each step with a date. Treat the KB as
+      the remediation of record until a fix ships.
+- [ ] Apply the November five-flaw patch (MISA-2026-0012,
+      KB000129195) as well — the hardening script does not
+      replace it, and the upload surface overlaps.
 - [ ] AWV ports 80/443 unreachable from untrusted networks:
       firewall or ACL them to admin jump hosts only. Verify
       from outside the voice VLAN, not from the config alone.
+      Closing 443 alone is not enough — the 2026-12-13
+      web-shell attempt came over plain HTTP port 80.
 - [ ] If AWV must stay reachable: put it behind the VPN and
       set a calendar date to revisit when Mitel ships a fix.
+- [ ] Reset the domain passwords of every user listed in
+      MiCollab if passcodes could match domain passwords,
+      and rotate the directory service account MiCollab
+      uses. Turn on Kerberos pre-authentication for any
+      AS-REP-roastable account.
+- [ ] Confirm the MiCollab server cannot reach backup
+      servers; review backup-server access logs for the
+      exposure window.
 
-## 3. Hunt the window (upload-path artifacts)
-Reported hunt set from the advisory coverage:
+## 3. Hunt the window
+Run the reference detector first:
+`detect/mitel-awv-upload-detect.py` against the AWV access
+log (sample: `samples/mitel-awv-access.log`). Then work the
+lists below. A standard access log does not carry multipart
+file names — the filename-carried command needs WAF or
+full-request capture to see directly.
 
-- [ ] New or unexpected files under
-      `/home/e-smith/awc/slides/` — the AWV upload path.
-- [ ] Chisel (tunneling tool) binaries or processes on the
-      appliance.
-- [ ] `/tmp/r2.sh` or similar fresh scripts in `/tmp`.
-- [ ] Appliance-initiated connections to domain controllers:
-      Kerberos requests with pre-authentication disabled
-      patterns from the appliance's address — a phone system
-      has no business spraying Kerberos at a DC.
+Web logs:
+- [ ] POSTs to `/awcuser/cgi-bin/vcs_conf_schedule` or
+      `/awcuser/cgi-bin/upload_new_docs` from outside the
+      voice-admin network, especially with an
+      `edial_vcs.login` cookie and no preceding login.
+- [ ] GETs for script files under `/awc/slides/` (`.php`,
+      `.sh`, `.out`) — and under the November actor's
+      pictures folder — shortly after an upload POST.
+- [ ] GETs of `/ucs/micollab/version.json` from addresses
+      with no business reason to ask (recon step).
+- [ ] Injection probes against AWV CGIs: `sleep` timing
+      values, `$(`, `${PWD`, backticks, `../` in parameters;
+      bursts of `vcs_admin` requests (cookie guessing);
+      NuPoint `RecordingUtils.installRecordingFile` calls.
+- [ ] Log gaps: cleared or missing web/error/admin log
+      spans around unexpected POSTs count as a finding —
+      the November actor filtered its shell requests out
+      of the logs.
+
+On the appliance:
+- [ ] New `.php`, `.sh`, `.log`, `.out` or `.txt` files
+      under `/home/e-smith/awc/slides/` in the last 60 days,
+      including `zl/chroot.log` and `bind12.out`.
+- [ ] Stage-two and recon artifacts: `/tmp/r2.sh`,
+      `/tmp/r2.log`, `/tmp/rc`, `/tmp/ru_*`, `/tmp/h`
+      (impacket unpacked at `/tmp/h/tmpimp/`), `/tmp/chisel`,
+      `/tmp/asrep_*`, `/tmp/users_*`, `/tmp/dc_*`.
+- [ ] A chisel process, or an iptables INPUT rule accepting
+      port 445 from the internal network.
+- [ ] `psql` or `ldapsearch` runs on the appliance, reads
+      of `/etc/masldap/` or the e-smith configuration
+      database outside change windows.
 - [ ] New local accounts, changed admin passwords, or
       configuration exports outside change windows.
 
+On the domain controllers and network:
+- [ ] Kerberos AS requests without pre-authentication
+      (event 4768, pre-authentication type 0) from the
+      appliance's address — AS-REP roasting; a phone
+      system has no business spraying Kerberos at a DC.
+- [ ] Bursts of LDAP simple binds or failed logons (4625,
+      4771) from the appliance, roughly one per MiCollab
+      user — passcodes tried as domain passwords.
+- [ ] Netlogon events tied to Zerologon (5805, 5827–5829)
+      and unexpected machine-account password changes
+      (4742).
+- [ ] Outbound connections from the appliance to unfamiliar
+      addresses: long-lived 443 sessions (chisel), HTTP
+      POSTs with large bodies to odd ports, and any SMB,
+      RPC or LDAP traffic starting at the appliance toward
+      a DC or backup server.
+
 ## 4. Blast radius
-- [ ] A voice appliance compromise reaches call metadata,
-      voicemail, and — via the Kerberos pattern above — a
-      path toward domain credentials. Any §3 hit escalates
-      to the identity team, not just the voice team.
+- [ ] The appliance is a credential store, not just a phone
+      system: the second crew reads the local LDAP root
+      password, the e-smith configuration database and the
+      MiCollab PostgreSQL databases, then tries every
+      MiCollab passcode as a domain password and AS-REP
+      roasts every user name. Its kit carries Zerologon,
+      coercion tools, EternalBlue, PwnKit, a chisel tunnel
+      and Veeam `.vbk` backup readers — the endgame is
+      domain takeover and backup theft. Any §3 hit
+      escalates to the identity team, not just the voice
+      team.
 - [ ] Rotate appliance admin credentials and any SIP/trunk
       secrets if §3 hits; review DC logs for the appliance's
       source address across the full window.
 
 ## Correlation
+- [ ] Upload POST (or injection probe) + shell fetch from
+      the same source → incident (detector verdict INCIDENT)
 - [ ] AWV reachable + any §3 artifact → incident
 - [ ] AWV restricted + KB applied and dated + clean hunt →
       document and close, with a revisit date for the fix

@@ -194,7 +194,23 @@ def test_optimizely_supply_chain_detector():
     # CSP block naming an IOC domain is not contact
 
 
-@pytest.mark.parametrize("name", ["appliance.log", "confluence-access.log", "nextcloud-access.log", "wordpress-upgrade-access.log", "openssh-auth.log", "php2shell-sysmon.log", "barracuda-esg.log", "checkpoint-dynamiccli.log", "optimizely-snippets.log", "synology-dsm.log", "artex-proxy.log", "pingidm-audit.log", "cisco-esa-system.log"])
+def test_mitel_awv_upload_detector():
+    stats = {}
+    res = load("mitel-awv-upload-detect.py").analyze(SAMPLES / "mitel-awv-access.log", stats)
+    assert verdicts(res) == {"203.0.113.66": "INCIDENT",
+                             "198.51.100.23": "SUSPICIOUS",
+                             "203.0.113.200": "RECON"}
+    assert flagged_lines(res) == {8, 9, 10, 11, 12, 13, 14, 19, 20}
+    kinds = {h[2] for h in res["203.0.113.66"]["hits"]}
+    assert kinds == {"VERSION_PROBE", "UPLOAD_POST", "SHELL_FETCH"}
+    kinds_f = {h[2] for h in res["198.51.100.23"]["hits"]}
+    assert kinds_f == {"INJECTION_PROBE", "NUPOINT_INJECT", "ADMIN_COOKIE_GUESS"}
+    assert "192.0.2.10" not in res  # benign admin browsing, sign-in, slide image
+    assert "10.0.5.8" not in res  # allowlisted scanner
+    assert stats == {"lines": 20, "skipped_malformed": 2}
+
+
+@pytest.mark.parametrize("name", ["appliance.log", "confluence-access.log", "nextcloud-access.log", "wordpress-upgrade-access.log", "openssh-auth.log", "php2shell-sysmon.log", "barracuda-esg.log", "checkpoint-dynamiccli.log", "optimizely-snippets.log", "synology-dsm.log", "artex-proxy.log", "pingidm-audit.log", "cisco-esa-system.log", "mitel-awv-access.log"])
 def test_sample_is_labeled_synthetic_and_uses_doc_ranges(name):
     text = (SAMPLES / name).read_text()
     assert "SYNTHETIC" in text.splitlines()[0].upper()
