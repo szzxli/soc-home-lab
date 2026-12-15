@@ -210,7 +210,22 @@ def test_mitel_awv_upload_detector():
     assert stats == {"lines": 20, "skipped_malformed": 2}
 
 
-@pytest.mark.parametrize("name", ["appliance.log", "confluence-access.log", "nextcloud-access.log", "wordpress-upgrade-access.log", "openssh-auth.log", "php2shell-sysmon.log", "barracuda-esg.log", "checkpoint-dynamiccli.log", "optimizely-snippets.log", "synology-dsm.log", "artex-proxy.log", "pingidm-audit.log", "cisco-esa-system.log", "mitel-awv-access.log"])
+def test_draytek_dns_detector():
+    stats = {}
+    res = load("cve-2026-151937-detect.py").analyze(SAMPLES / "draytek-dns.log", stats)
+    assert verdicts(res) == {"198.51.100.99": "INCIDENT",
+                             "192.0.2.53": "SUSPICIOUS",
+                             "198.51.100.53": "SUSPICIOUS"}
+    assert flagged_lines(res) == {9, 10, 12, 14}
+    kinds = {h[2] for h in res["198.51.100.99"]["hits"]}
+    assert kinds == {"UNEXPECTED_RESOLVER", "UNSOLICITED_RESPONSE",
+                     "OVERSIZED_RESPONSE"}
+    assert res["192.0.2.53"]["hits"][0][2] == "PORT_MISMATCH"
+    assert res["198.51.100.53"]["hits"][0][2] == "OVERSIZED_RESPONSE"
+    assert stats == {"lines": 12, "skipped_malformed": 1}
+
+
+@pytest.mark.parametrize("name", ["appliance.log", "confluence-access.log", "nextcloud-access.log", "wordpress-upgrade-access.log", "openssh-auth.log", "php2shell-sysmon.log", "barracuda-esg.log", "checkpoint-dynamiccli.log", "optimizely-snippets.log", "synology-dsm.log", "artex-proxy.log", "pingidm-audit.log", "cisco-esa-system.log", "mitel-awv-access.log", "draytek-dns.log"])
 def test_sample_is_labeled_synthetic_and_uses_doc_ranges(name):
     text = (SAMPLES / name).read_text()
     assert "SYNTHETIC" in text.splitlines()[0].upper()

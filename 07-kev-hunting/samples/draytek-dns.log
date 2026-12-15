@@ -1,0 +1,16 @@
+# Synthetic DNS transaction log for CVE-2026-151937 (RFC 5737 addresses).
+# Router WAN 203.0.113.10; configured resolvers 192.0.2.53, 198.51.100.53.
+# Benign matched traffic, a spoofed-response burst, a port mismatch, an
+# oversized matched response, one malformed line, one off-target response.
+2026-12-15T09:00:00Z 203.0.113.10 53111 192.0.2.53 53 udp Q example.com A 0
+2026-12-15T09:00:01Z 192.0.2.53 53 203.0.113.10 53111 udp R example.com A 180
+2026-12-15T09:00:10Z 203.0.113.10 54002 198.51.100.53 53 udp Q update.example A 0
+2026-12-15T09:00:11Z 198.51.100.53 53 203.0.113.10 54002 udp R update.example A 240
+2026-12-15T09:00:15Z 198.51.100.99 53 203.0.113.10 9999 udp R payload.example CNAME 2400
+2026-12-15T09:00:20Z 198.51.100.99 53 203.0.113.10 53111 udp R example.com A 900
+2026-12-15T09:01:00Z 203.0.113.10 55000 192.0.2.53 53 udp Q mail.example MX 0
+2026-12-15T09:01:05Z 192.0.2.53 53 203.0.113.10 12345 udp R mail.example MX 300
+2026-12-15T09:02:20Z 203.0.113.10 55100 198.51.100.53 53 udp Q big.example TXT 0
+2026-12-15T09:02:21Z 198.51.100.53 53 203.0.113.10 55100 udp R big.example TXT 2600
+2026-12-15T09:03:00Z truncated dns line
+2026-12-15T09:03:10Z 192.0.2.53 53 203.0.113.77 53111 udp R example.com A 180
