@@ -473,6 +473,12 @@
       "dateAdded": "2026-11-25",
       "dueDate": "2026-11-28",
       "knownRansomwareCampaignUse": "Unknown"
+    },
+    "CVE-2026-151937": {
+      "inKev": false,
+      "vendorProject": "DrayTek",
+      "product": "Vigor2962 / Vigor2962P / Vigor3910 / Vigor3912 / Vigor3912S (DrayOS)",
+      "note": "Stack-based buffer overflow in the DrayOS DNS response handler (CNAME RDATA decoder); crafted DNS response to the WAN interface with source port 53 executes code without authentication. Fixed in firmware 4.4.6.4. Public exploit and root-cause analysis published 2026-11-30; no in-the-wild exploitation reported as of 2026-12-15."
     }
   },
   "packs": [
@@ -809,6 +815,28 @@
         "CVE-2026-120171",
         "CVE-2026-120164"
       ]
+    },
+    {
+      "id": "draytek-151937",
+      "title": "CVE-2026-151937 \u2014 DrayTek DrayOS DNS response overflow",
+      "file": "07-kev-hunting/hunt-checklist-cve-2026-151937.md",
+      "cves": [
+        "CVE-2026-151937"
+      ],
+      "vendorAdvisory": {
+        "label": "DrayTek firmware 4.4.6.4 (Vigor2962)",
+        "url": "https://fw.draytek.com.tw/Vigor2962/Firmware/v4.4.6.4/Vigor2962_v4.4.6.4.zip"
+      },
+      "lab": {
+        "title": "DrayTek DNS Response Overflow \u2014 CVE-2026-151937",
+        "summary": "Hunt spoofed DNS responses aimed at a DrayTek router WAN interface: unexpected resolvers, unsolicited and port-mismatched responses, oversized CNAME-bearing answers, then correlate with router crash and configuration evidence.",
+        "tasks": [
+          "Inventory Vigor2962/3910/3912-series routers and firmware; flag anything at or below 4.4.6.3",
+          "Run the DNS detector over WAN DNS logs with the configured resolver set",
+          "Review router syslog for crashes and diff the configuration against a known-good backup",
+          "Upgrade to firmware 4.4.6.4 following the staged upgrade path and verify the reported version"
+        ]
+      }
     }
   ],
   "intel": [
