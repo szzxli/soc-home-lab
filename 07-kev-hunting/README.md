@@ -272,6 +272,10 @@ enough of the attack chain to hunt on.
   exploitation reported as of 2026-12-15. Reference detector:
   `detect/cve-2026-151937-detect.py` +
   `hunt-checklist-cve-2026-151937.md` + `samples/draytek-dns.log`.
+  Zeek users: `detect/zeek-dns-to-transactions.py` converts
+  `dns.log` (+ `conn.log` for sizes) into the detector's format
+  (samples: `samples/draytek-zeek-dns.log`,
+  `samples/draytek-zeek-conn.log`).
 
 **December 2026 hunt checklists (checklist-only packs):**
 - [CVE-2026-140097 — Vite dev-server code execution](hunt-checklist-cve-2026-140097.md)
