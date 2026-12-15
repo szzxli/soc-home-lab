@@ -225,7 +225,30 @@ def test_draytek_dns_detector():
     assert stats == {"lines": 12, "skipped_malformed": 1}
 
 
-@pytest.mark.parametrize("name", ["appliance.log", "confluence-access.log", "nextcloud-access.log", "wordpress-upgrade-access.log", "openssh-auth.log", "php2shell-sysmon.log", "barracuda-esg.log", "checkpoint-dynamiccli.log", "optimizely-snippets.log", "synology-dsm.log", "artex-proxy.log", "pingidm-audit.log", "cisco-esa-system.log", "mitel-awv-access.log", "draytek-dns.log"])
+def test_zeek_dns_converter_feeds_draytek_detector(tmp_path):
+    conv = load("zeek-dns-to-transactions.py")
+    lines = conv.convert(SAMPLES / "draytek-zeek-dns.log",
+                         SAMPLES / "draytek-zeek-conn.log")
+    assert len(lines) == 11
+    # unsolicited responses emit a single R line, no invented query
+    assert lines[4].endswith("R payload.example CNAME 2428")
+    assert lines[5].endswith("R example.com A 928")
+    tx = tmp_path / "tx.log"
+    tx.write_text("\n".join(lines) + "\n")
+    res = load("cve-2026-151937-detect.py").analyze(tx)
+    assert verdicts(res) == {"198.51.100.99": "INCIDENT",
+                             "198.51.100.53": "SUSPICIOUS"}
+    kinds = {h[2] for h in res["198.51.100.99"]["hits"]}
+    assert kinds == {"UNEXPECTED_RESOLVER", "UNSOLICITED_RESPONSE",
+                     "OVERSIZED_RESPONSE"}
+    # without conn.log, sizes are 0: spoofing still fires, oversized cannot
+    bare = conv.convert(SAMPLES / "draytek-zeek-dns.log")
+    tx.write_text("\n".join(bare) + "\n")
+    res = load("cve-2026-151937-detect.py").analyze(tx)
+    assert verdicts(res) == {"198.51.100.99": "INCIDENT"}
+
+
+@pytest.mark.parametrize("name", ["appliance.log", "confluence-access.log", "nextcloud-access.log", "wordpress-upgrade-access.log", "openssh-auth.log", "php2shell-sysmon.log", "barracuda-esg.log", "checkpoint-dynamiccli.log", "optimizely-snippets.log", "synology-dsm.log", "artex-proxy.log", "pingidm-audit.log", "cisco-esa-system.log", "mitel-awv-access.log", "draytek-dns.log", "draytek-zeek-dns.log", "draytek-zeek-conn.log"])
 def test_sample_is_labeled_synthetic_and_uses_doc_ranges(name):
     text = (SAMPLES / name).read_text()
     assert "SYNTHETIC" in text.splitlines()[0].upper()

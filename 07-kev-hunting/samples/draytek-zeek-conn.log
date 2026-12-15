@@ -1,0 +1,17 @@
+# Synthetic Zeek conn.log companion for draytek-zeek-dns.log (RFC 5737).
+# Byte counts feed the converter's resp_bytes: the unsolicited CNAME
+# response is 2428 wire bytes, the matched TXT response 2628.
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	conn
+#open	2026-12-15-09-00-00
+#fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	proto	service	duration	orig_bytes	resp_bytes	conn_state	local_orig	local_resp	missed_bytes	history	orig_pkts	orig_ip_bytes	resp_pkts	resp_ip_bytes	tunnel_parents
+#types	time	string	addr	port	addr	port	enum	string	interval	count	count	string	bool	bool	count	string	count	count	count	count	set[string]
+1797325200.000000	Csynth001	203.0.113.10	53111	192.0.2.53	53	udp	dns	0.021000	60	180	SF	T	F	0	Dd	1	88	1	208	-
+1797325210.000000	Csynth002	203.0.113.10	54002	198.51.100.53	53	udp	dns	0.018000	64	240	SF	T	F	0	Dd	1	92	1	268	-
+1797325215.000000	Csynth003	198.51.100.99	53	203.0.113.10	9999	udp	dns	0.000000	2400	0	S0	F	T	0	D	1	2428	0	0	-
+1797325220.000000	Csynth004	198.51.100.99	53	203.0.113.10	53111	udp	dns	0.000000	900	0	S0	F	T	0	D	1	928	0	0	-
+1797325340.000000	Csynth006	203.0.113.10	55100	198.51.100.53	53	udp	dns	0.030000	64	2600	SF	T	F	0	Dd	1	92	2	2628	-
+#close	2026-12-15-09-05-00

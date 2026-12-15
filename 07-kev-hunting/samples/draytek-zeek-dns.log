@@ -1,0 +1,21 @@
+# Synthetic Zeek dns.log for CVE-2026-151937 (RFC 5737 addresses).
+# Router WAN 203.0.113.10; configured resolvers 192.0.2.53, 198.51.100.53.
+# Two benign transactions, two unsolicited responses from 198.51.100.99
+# (orig port 53: Zeek saw the response first), one unanswered query,
+# one oversized matched response, one off-target client transaction.
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	dns
+#open	2026-12-15-09-00-00
+#fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	proto	trans_id	rtt	query	qclass	qclass_name	qtype	qtype_name	rcode	rcode_name	AA	TC	RD	RA	Z	answers	TTLs	rejected
+#types	time	string	addr	port	addr	port	enum	count	interval	string	count	string	count	string	count	string	bool	bool	bool	bool	count	vector[string]	vector[interval]	bool
+1797325200.000000	Csynth001	203.0.113.10	53111	192.0.2.53	53	udp	1001	0.021000	example.com	1	C_INTERNET	1	A	0	NOERROR	F	F	T	T	0	192.0.2.80	300.000000	F
+1797325210.000000	Csynth002	203.0.113.10	54002	198.51.100.53	53	udp	1002	0.018000	update.example	1	C_INTERNET	1	A	0	NOERROR	F	F	T	T	0	198.51.100.80	300.000000	F
+1797325215.000000	Csynth003	198.51.100.99	53	203.0.113.10	9999	udp	1003	-	payload.example	1	C_INTERNET	5	CNAME	0	NOERROR	F	F	T	T	0	payload.example	60.000000	F
+1797325220.000000	Csynth004	198.51.100.99	53	203.0.113.10	53111	udp	1004	-	example.com	1	C_INTERNET	1	A	0	NOERROR	F	F	T	T	0	198.51.100.66	60.000000	F
+1797325260.000000	Csynth005	203.0.113.10	55000	192.0.2.53	53	udp	1005	-	mail.example	1	C_INTERNET	15	MX	-	-	-	-	T	-	0	-	-	F
+1797325340.000000	Csynth006	203.0.113.10	55100	198.51.100.53	53	udp	1006	0.030000	big.example	1	C_INTERNET	16	TXT	0	NOERROR	F	F	T	T	0	big.example	60.000000	F
+1797325390.000000	Csynth007	192.0.2.77	53111	192.0.2.53	53	udp	1007	0.015000	example.com	1	C_INTERNET	1	A	0	NOERROR	F	F	T	T	0	192.0.2.80	300.000000	F
+#close	2026-12-15-09-05-00
