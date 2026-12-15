@@ -256,6 +256,14 @@ enough of the attack chain to hunt on.
 - [CVE-2026-0342 — PAN-OS SAML signature verification](hunt-checklist-cve-2026-0342.md)
 - [CVE-2026-136858 — TeamCity build-agent impersonation](hunt-checklist-cve-2026-136858.md)
 - [CVE-2026-147577 — FortiAnalyzer / FortiManager auth](hunt-checklist-cve-2026-147577.md)
+- [CVE-2026-145693 — Exchange Server OWA cross-site scripting](hunt-checklist-cve-2026-145693.md)
+- [CVE-2026-145717 — F5 BIG-IP APM eval injection](hunt-checklist-cve-2026-145717.md)
+- [CVE-2026-125690 — TeamViewer client RCE chain](hunt-checklist-cve-2026-125690.md)
+- [SAP December 2026 Patch Day — two CVSS 10.0](hunt-checklist-sap-december-2026.md)
+- [Incus container-escape cluster](hunt-checklist-incus-container-escape.md)
+- [CVE-2026-141170 — Magnolia CMS template injection](hunt-checklist-cve-2026-141170.md)
+- [Mailbird Next 4.38.2 installer tampering](hunt-checklist-mailbird-installer-tampering.md)
+- [Mitel MISA-2026-0015 — MiCollab / MiVoice Business](hunt-checklist-mitel-misa-2026-0015.md)
 
 The in-repo detectors above ship with their samples; three of them (BeyondTrust, Atlassian, Nextcloud) also ship a **noisy** sample variant in [`samples/noisy/`](./samples/noisy/)
 (thousands of lines, benign look-alikes, missing fields). Expected TP/FP numbers
@@ -280,9 +288,10 @@ are in [NOISY_DATA.md](../NOISY_DATA.md).
   2026-10-17.
 
 - **CVE-2026-145693** — Microsoft Exchange Server Outlook on the web
-  cross-site scripting (CWE-79). No lab (no published email or request
-  indicator; vendor action is the Outlook on the web Content-Security-Policy
-  mitigation).
+  cross-site scripting (CWE-79). Checklist pack since 2026-12-14:
+  [hunt-checklist-cve-2026-145693.md](hunt-checklist-cve-2026-145693.md)
+  (mitigation-state verification per server; no request indicator
+  exists, so the lab is EM Service / Health Checker discipline).
 - **CVE-2026-139934** — Microsoft Azure API Management incorrect
   authorization (CWE-863). No lab (cloud-side issue: CISA's customer
   action is secret rotation and a check of systems those secrets reach,
@@ -296,13 +305,18 @@ are in [NOISY_DATA.md](../NOISY_DATA.md).
 - **CVE-2026-23871** — WhatsApp improper input validation. No lab
   (client-side IP disclosure when a crafted ad-reply renders; no customer
   server log in the CISA entry).
-- **CVE-2026-145717** — F5 BIG-IP APM eval injection. No lab (needs APM
-  with a VDI profile; CISA publishes no request indicator).
+- **CVE-2026-145717** — F5 BIG-IP APM eval injection. Checklist pack
+  since 2026-12-14:
+  [hunt-checklist-cve-2026-145717.md](hunt-checklist-cve-2026-145717.md)
+  (two-condition APM+VDI inventory plus appliance integrity; CISA
+  publishes no request indicator).
 - **CVE-2026-144435** — F5 AI Guardrails SSRF. No lab (only with a
   non-default setting and an admin login; no published request indicator
   in the CISA entry).
-- **CVE-2026-142748** — .NET Framework code injection. No lab (CISA
-  describes a crafted HTTP path but does not publish the path).
+- **CVE-2026-142748** — .NET Framework code injection. Covered by the
+  [IIS December 2026 checklist](hunt-checklist-iis-december-2026.md)
+  (behavior hunting, since CISA describes a crafted HTTP path but
+  does not publish it).
 
 KEV fields for the intel-only entries, checked against the official feed:
 
