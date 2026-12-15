@@ -140,8 +140,8 @@
     "CVE-2026-110447": {
       "inKev": true,
       "vendorProject": "Collabora",
-      "product": "Collabora Online – Built-in CODE Server",
-      "vulnerabilityName": "Collabora Online – Built-in CODE Server OS Command Injection Vulnerability",
+      "product": "Collabora Online \u2013 Built-in CODE Server",
+      "vulnerabilityName": "Collabora Online \u2013 Built-in CODE Server OS Command Injection Vulnerability",
       "dateAdded": "2026-10-23",
       "dueDate": "2026-10-26"
     },
@@ -428,6 +428,51 @@
       "vendorProject": "SAP",
       "product": "SAP Kyma",
       "note": "CVSS 10.0, December 2026 Patch Day; not in CISA KEV"
+    },
+    "CVE-2026-133275": {
+      "inKev": true,
+      "vendorProject": "Mitel",
+      "product": "MiCollab",
+      "vulnerabilityName": "Mitel MiCollab Unrestricted Upload of File with Dangerous Type Vulnerability",
+      "dateAdded": "2026-11-25",
+      "dueDate": "2026-11-28",
+      "knownRansomwareCampaignUse": "Unknown"
+    },
+    "CVE-2026-133303": {
+      "inKev": true,
+      "vendorProject": "Mitel",
+      "product": "MiCollab",
+      "vulnerabilityName": "Mitel MiCollab XML Injection Vulnerability",
+      "dateAdded": "2026-11-25",
+      "dueDate": "2026-11-28",
+      "knownRansomwareCampaignUse": "Unknown"
+    },
+    "CVE-2026-133311": {
+      "inKev": true,
+      "vendorProject": "Mitel",
+      "product": "MiCollab",
+      "vulnerabilityName": "Mitel MiCollab Weak Authentication Vulnerability",
+      "dateAdded": "2026-11-25",
+      "dueDate": "2026-12-09",
+      "knownRansomwareCampaignUse": "Unknown"
+    },
+    "CVE-2026-133323": {
+      "inKev": true,
+      "vendorProject": "Mitel",
+      "product": "MiCollab",
+      "vulnerabilityName": "Mitel MiCollab OS Command Injection Vulnerability",
+      "dateAdded": "2026-11-25",
+      "dueDate": "2026-11-28",
+      "knownRansomwareCampaignUse": "Unknown"
+    },
+    "CVE-2026-133324": {
+      "inKev": true,
+      "vendorProject": "Mitel",
+      "product": "MiCollab",
+      "vulnerabilityName": "Mitel MiCollab Not Failing Securely Vulnerability",
+      "dateAdded": "2026-11-25",
+      "dueDate": "2026-11-28",
+      "knownRansomwareCampaignUse": "Unknown"
     }
   },
   "packs": [
@@ -599,7 +644,7 @@
         "CVE-2026-123039"
       ],
       "vendorAdvisory": {
-        "label": "Check Point security advisory — active exploitation of PHP2Shell and local privilege escalation",
+        "label": "Check Point security advisory \u2014 active exploitation of PHP2Shell and local privilege escalation",
         "url": "https://blog.checkpoint.com/security/security-advisory-active-exploitation-of-php2shell-and-local-privilege-escalation/"
       }
     },
@@ -850,6 +895,26 @@
         "label": "F5 K000163962",
         "url": "https://my.f5.com/manage/s/article/K000163962"
       }
+    },
+    {
+      "cve": "CVE-2026-133275",
+      "why": "November 2026 five-flaw set (MISA-2026-0012); vendor patch available (KB000129195). No separate lab: the MISA-2026-0015 checklist's AWV hunts and the mitel-awv-upload detector cover the shared upload surface."
+    },
+    {
+      "cve": "CVE-2026-133303",
+      "why": "November 2026 five-flaw set (MISA-2026-0012); vendor patch available (KB000129195). No separate lab: the MISA-2026-0015 checklist's AWV hunts and the mitel-awv-upload detector cover the shared upload surface."
+    },
+    {
+      "cve": "CVE-2026-133311",
+      "why": "November 2026 five-flaw set (MISA-2026-0012); vendor patch available (KB000129195). No separate lab: the MISA-2026-0015 checklist's AWV hunts and the mitel-awv-upload detector cover the shared upload surface."
+    },
+    {
+      "cve": "CVE-2026-133323",
+      "why": "November 2026 five-flaw set (MISA-2026-0012); vendor patch available (KB000129195). No separate lab: the MISA-2026-0015 checklist's AWV hunts and the mitel-awv-upload detector cover the shared upload surface."
+    },
+    {
+      "cve": "CVE-2026-133324",
+      "why": "November 2026 five-flaw set (MISA-2026-0012); vendor patch available (KB000129195). No separate lab: the MISA-2026-0015 checklist's AWV hunts and the mitel-awv-upload detector cover the shared upload surface."
     }
   ]
 }
