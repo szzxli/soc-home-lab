@@ -1,4 +1,4 @@
-# Hunt checklist — Agent tool-execution endpoints without authentication (CVE-2026-77936 / 75128 / 77932 / 109442 / 109437)
+# Hunt checklist — Agent tool-execution endpoints without authentication (CVE-2026-77936 / 75128 / 77932 / 109442 / 109437 / 150649)
 
 Work top to bottom. Check the box when done, note what you found.
 Companion: [agent-tool-unauth-rce.md](https://github.com/szzxli/soc-skills/blob/main/labs/agent-tool-unauth-rce.md)
@@ -99,6 +99,27 @@ Companion: [agent-tool-unauth-rce.md](https://github.com/szzxli/soc-skills/blob/
       list.
 - [ ] Check persistence on the host: new files, cron/systemd units,
       modified startup scripts owned by the agent's user.
+
+## 5b. Letta default database superuser (CVE-2026-150649) — added 2026-12-14
+
+NVD record via search excerpt: Letta's compose setup publishes
+PostgreSQL port 5432 with a `letta`/`letta` superuser
+(CWE-1392); superuser plus `COPY ... FROM PROGRAM` is host
+command execution. Not in CISA KEV; no confirmed exploitation
+(secondary reporting). Fix status is **UNVERIFIED**: one
+secondary account says the project is EOL with no further
+updates, another implies a fixed release exists — check the
+project's own releases before citing either.
+
+- [ ] Any Letta compose stack with 5432 bound beyond localhost?
+      Rebind to loopback or a private network today.
+- [ ] Drop or rename the default superuser; the app account
+      must not be able to run `COPY FROM PROGRAM`.
+- [ ] Rotate every secret the stack could reach (model API
+      keys, tool credentials) if 5432 was ever network-visible.
+- [ ] EOL decision: if the project confirms end-of-life,
+      schedule migration off it; an unpatched agent stack with
+      tool access is the exposure this whole checklist is about.
 
 ## Correlation
 - [ ] Endpoint + no-auth + payload markers → incident (isolate,
