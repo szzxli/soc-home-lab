@@ -44,19 +44,21 @@
 <p class="eyebrow">$ ./verify_kev.py --weekly</p>
 <h1>KEV this week <span class="accent">· coverage</span></h1>
 <p class="lead">What CISA added to the Known Exploited Vulnerabilities catalog this week, and which of those entries already have a hunt pack in this repo. Entries without a pack say so plainly.</p>
-<p id="week-status">This week: 11 new KEV entries; 8 covered by 7 hunt packs; 3 intel-only with reasons recorded. Next weekly update: 2026-12-21.</p>
+<p id="week-status">This week: 13 new KEV entries; 10 covered by 9 hunt packs; 3 intel-only with reasons recorded. Next weekly update: 2026-12-21.</p>
 <p class="sub" style="margin:8px 0 0;font-size:14px"><a href="./">← back to all projects</a></p>
 </header>
 
 <div class="card">
 <h2>Last checked</h2>
-<p>Last checked 2026-12-15 against the CISA KEV catalog (version 2026.12.15, released 2026-12-15). Coverage now: 21 KEV labs covering 29 of 46 tracked in-catalog CVEs. Hunt packs use synthetic training data.</p>
+<p>Last checked 2026-12-16 against the CISA KEV catalog (version 2026.12.15, released 2026-12-15). Coverage now: 23 KEV labs covering 31 of 48 tracked in-catalog CVEs. Hunt packs use synthetic training data.</p>
 <p><button class="btn" id="showWeek" data-count="kev-week-view" aria-expanded="true">Hide this week's KEV entries</button></p>
 <div id="weekTable">
 <div class="table-wrap">
 <table class="sum">
 <thead><tr><th>CVE</th><th>Vendor / product</th><th>Added</th><th>Due</th><th>Coverage</th></tr></thead>
 <tbody>
+<tr><td>CVE-2026-142119</td><td>ONLYOFFICE Workspace</td><td>Added 2026-12-15</td><td>Due 2026-12-18</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-cve-2026-142119.md">onlyoffice-142119</a> <a href="lab-record.html?lab=onlyoffice-142119&ref=lab-cert">Make a self-attested completion record</a>. It is not a certificate and cannot be verified.</td></tr>
+<tr><td>CVE-2026-123903</td><td>Broadcom VMware vCenter Server</td><td>Added 2026-12-15</td><td>Due 2026-12-18</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-cve-2026-123903.md">vcenter-123903</a> <a href="lab-record.html?lab=vcenter-123903&ref=lab-cert">Make a self-attested completion record</a>. It is not a certificate and cannot be verified.</td></tr>
 <tr><td>CVE-2026-140097</td><td>Vite Vite</td><td>Added 2026-12-11</td><td>Due 2026-12-14</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-cve-2026-140097.md">vite-140097</a> <a href="lab-record.html?lab=vite-140097&ref=lab-cert">Make a self-attested completion record</a>. It is not a certificate and cannot be verified.</td></tr>
 <tr><td>CVE-2026-147577</td><td>Fortinet FortiAnalyzer and FortiManager</td><td>Added 2026-12-10</td><td>Due 2026-12-13</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-cve-2026-147577.md">fortinet-147577</a> <a href="lab-record.html?lab=fortinet-147577&ref=lab-cert">Make a self-attested completion record</a>. It is not a certificate and cannot be verified.</td></tr>
 <tr><td>CVE-2026-136858</td><td>JetBrains TeamCity</td><td>Added 2026-12-10</td><td>Due 2026-12-13</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-cve-2026-136858.md">teamcity-136858</a> <a href="lab-record.html?lab=teamcity-136858&ref=lab-cert">Make a self-attested completion record</a>. It is not a certificate and cannot be verified.</td></tr>
