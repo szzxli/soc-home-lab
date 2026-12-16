@@ -2,7 +2,7 @@
   "_comment": "Single source of truth for every CVE / KEV claim in this repo. tools/verify_kev.py checks this file against the official CISA KEV JSON feed, then checks that every pack's generated 'kev-verify' block and every KEV claim on the site and in the READMEs agree with it. Edit this file, then run: python3 tools/verify_kev.py --write",
   "verified": {
     "date": "2026-12-15",
-    "catalogVersion": "2026.12.11"
+    "catalogVersion": "2026.12.15"
   },
   "cves": {
     "CVE-2026-96652": {
@@ -140,8 +140,8 @@
     "CVE-2026-110447": {
       "inKev": true,
       "vendorProject": "Collabora",
-      "product": "Collabora Online \u2013 Built-in CODE Server",
-      "vulnerabilityName": "Collabora Online \u2013 Built-in CODE Server OS Command Injection Vulnerability",
+      "product": "Collabora Online – Built-in CODE Server",
+      "vulnerabilityName": "Collabora Online – Built-in CODE Server OS Command Injection Vulnerability",
       "dateAdded": "2026-10-23",
       "dueDate": "2026-10-26"
     },
@@ -479,6 +479,136 @@
       "vendorProject": "DrayTek",
       "product": "Vigor2962 / Vigor2962P / Vigor3910 / Vigor3912 / Vigor3912S (DrayOS)",
       "note": "Stack-based buffer overflow in the DrayOS DNS response handler (CNAME RDATA decoder); crafted DNS response to the WAN interface with source port 53 executes code without authentication. Fixed in firmware 4.4.6.4. Public exploit and root-cause analysis published 2026-11-30; no in-the-wild exploitation reported as of 2026-12-15."
+    },
+    "CVE-2026-123903": {
+      "inKev": true,
+      "vendorProject": "Broadcom",
+      "product": "VMware vCenter Server",
+      "vulnerabilityName": "Broadcom VMware vCenter Server Improper Authentication Vulnerability",
+      "dateAdded": "2026-12-15",
+      "dueDate": "2026-12-18"
+    },
+    "CVE-2026-142119": {
+      "inKev": true,
+      "vendorProject": "ONLYOFFICE",
+      "product": "Workspace",
+      "vulnerabilityName": "ONLYOFFICE Workspace Insufficient Verification of Data Authenticity Vulnerability",
+      "dateAdded": "2026-12-15",
+      "dueDate": "2026-12-18"
+    },
+    "CVE-2026-141110": {
+      "inKev": false,
+      "vendorProject": "Citrix",
+      "product": "NetScaler SVM",
+      "note": "Authentication bypass in the NetScaler SVM management interface (CWE-287, CVSS v4.0 9.4); an unauthenticated attacker with management-IP access reaches restricted resources. Fixed in 14.1-73.64 and 13.1-64.43 (CTX697390). Exploitation reported 2026-12-15 by Defused Cyber."
+    },
+    "CVE-2026-127507": {
+      "inKev": false,
+      "vendorProject": "Oracle",
+      "product": "Database Server (XML Database)",
+      "note": "Unauthenticated flaw over HTTPS (CVSS 3.1 9.8) in the December 2026 CSPU (cspudec2026); fixed by the CSPU patches."
+    },
+    "CVE-2026-127448": {
+      "inKev": false,
+      "vendorProject": "Oracle",
+      "product": "Internet Directory (OID LDAP Server)",
+      "note": "Unauthenticated flaw over LDAP (CVSS 3.1 9.8) in the December 2026 CSPU; fixed by the CSPU patches."
+    },
+    "CVE-2026-127451": {
+      "inKev": false,
+      "vendorProject": "Oracle",
+      "product": "Internet Directory (OID LDAP Server)",
+      "note": "Unauthenticated flaw over LDAP (CVSS 3.1 9.8) in the December 2026 CSPU; fixed by the CSPU patches."
+    },
+    "CVE-2026-127454": {
+      "inKev": false,
+      "vendorProject": "Oracle",
+      "product": "Internet Directory (OID LDAP Server)",
+      "note": "Unauthenticated flaw over LDAP (CVSS 3.1 9.8) in the December 2026 CSPU; fixed by the CSPU patches."
+    },
+    "CVE-2026-127463": {
+      "inKev": false,
+      "vendorProject": "Oracle",
+      "product": "Internet Directory (OID LDAP Server)",
+      "note": "Unauthenticated flaw over LDAP (CVSS 3.1 9.8) in the December 2026 CSPU; fixed by the CSPU patches."
+    },
+    "CVE-2026-127438": {
+      "inKev": false,
+      "vendorProject": "Oracle",
+      "product": "Managed File Transfer",
+      "note": "Unauthenticated flaw over SOAP (CVSS 3.1 9.8) in the December 2026 CSPU; fixed by the CSPU patches."
+    },
+    "CVE-2026-127468": {
+      "inKev": false,
+      "vendorProject": "Oracle",
+      "product": "Forms",
+      "note": "Unauthenticated flaw over HTTP (CVSS 3.1 9.8) in the December 2026 CSPU; fixed by the CSPU patches."
+    },
+    "CVE-2026-78662": {
+      "inKev": false,
+      "vendorProject": "Oracle",
+      "product": "Communications Unified Assurance",
+      "note": "Flaw over SSH scoring CVSS 3.1 10.0, the highest in the December 2026 CSPU; fixed by the CSPU patches."
+    },
+    "CVE-2026-127506": {
+      "inKev": false,
+      "vendorProject": "Oracle",
+      "product": "Database Server (Oracle Text)",
+      "note": "CVSS 3.1 9.9; exploitation requires a Create Session account over Oracle Net. December 2026 CSPU; fixed by the CSPU patches."
+    },
+    "CVE-2026-142560": {
+      "inKev": false,
+      "vendorProject": "Xen Project",
+      "product": "Xen",
+      "note": "XSA-540: grant table v2 status-frame use-after-free on x86 (Xen 4.11 and newer); a guest keeps access to freed status pages. Mitigation: disable grant v2 (gnttab=max-ver:1). Fixed by the XSA-540 patches."
+    },
+    "CVE-2026-142562": {
+      "inKev": false,
+      "vendorProject": "Xen Project",
+      "product": "Xen",
+      "note": "XSA-541: Arm grant unmap keeps released pages mapped (Xen 4.3 and newer); privilege escalation, host DoS and information leaks possible. No known mitigation. Fixed by the XSA-541 patches."
+    },
+    "CVE-2026-119786": {
+      "inKev": false,
+      "vendorProject": "Xen Project",
+      "product": "Xen",
+      "note": "XSA-537: incorrect IOMMU flushing on x86 (Xen 4.12 and newer); HVM/PVH guests with assigned PCI devices retain access to unassigned memory. No known mitigation. Fixed by the XSA-537 patches."
+    },
+    "CVE-2026-119787": {
+      "inKev": false,
+      "vendorProject": "Xen Project",
+      "product": "Xen",
+      "note": "XSA-538: NPT use-after-free from GFN truncation on AMD/Hygon x86; HVM/PVH guests only. No known mitigation. Fixed by the XSA-538 patches."
+    },
+    "CVE-2026-119788": {
+      "inKev": false,
+      "vendorProject": "Xen Project",
+      "product": "Xen",
+      "note": "XSA-539: libxl out-of-bounds write via VM Generation ID updates (Xen 4.5 and newer, x86 HVM with ms_vm_genid generate); a guest kernel writes into dom0 memory. No mitigation. Fixed by the XSA-539 patches."
+    },
+    "CVE-2026-142569": {
+      "inKev": false,
+      "vendorProject": "Xen Project",
+      "product": "Xen",
+      "note": "XSA-552: race between update and replacement of a vCPU time area (Xen 4.18 and newer, x86 multi-vCPU guests); may crash Xen, escalation not ruled out. No known mitigation. Fixed by the XSA-552 patches."
+    },
+    "CVE-2026-119784": {
+      "inKev": false,
+      "vendorProject": "Xen Project",
+      "product": "Xen",
+      "note": "XSA-536: dom0less Xenstore entries written with wrong permissions (Arm, Xen 4.17 and newer); dom0less domains can rewrite their own entries. No mitigation. Fixed by the XSA-536 patches."
+    },
+    "CVE-2026-142561": {
+      "inKev": false,
+      "vendorProject": "Xen Project",
+      "product": "Xen",
+      "note": "XSA-534: XPTI protection incomplete on Intel hosts with RAM above 5 TiB; 64-bit PV guests may infer host memory. Mitigation: no 64-bit PV guests or PV shim only. Fixed by the XSA-534 patches."
+    },
+    "CVE-2026-119785": {
+      "inKev": false,
+      "vendorProject": "Xen Project",
+      "product": "Xen",
+      "note": "XSA-533: undefined behavior in xen-9pfsd can break stubdom live update (Xen 4.21 and newer, C xenstore stubdom only). Mitigation: skip stubdom live update. Fixed by the XSA-533 patches."
     }
   },
   "packs": [
@@ -650,7 +780,7 @@
         "CVE-2026-123039"
       ],
       "vendorAdvisory": {
-        "label": "Check Point security advisory \u2014 active exploitation of PHP2Shell and local privilege escalation",
+        "label": "Check Point security advisory — active exploitation of PHP2Shell and local privilege escalation",
         "url": "https://blog.checkpoint.com/security/security-advisory-active-exploitation-of-php2shell-and-local-privilege-escalation/"
       }
     },
@@ -818,7 +948,7 @@
     },
     {
       "id": "draytek-151937",
-      "title": "CVE-2026-151937 \u2014 DrayTek DrayOS DNS response overflow",
+      "title": "CVE-2026-151937 — DrayTek DrayOS DNS response overflow",
       "file": "07-kev-hunting/hunt-checklist-cve-2026-151937.md",
       "cves": [
         "CVE-2026-151937"
@@ -828,13 +958,139 @@
         "url": "https://fw.draytek.com.tw/Vigor2962/Firmware/v4.4.6.4/Vigor2962_v4.4.6.4.zip"
       },
       "lab": {
-        "title": "DrayTek DNS Response Overflow \u2014 CVE-2026-151937",
+        "title": "DrayTek DNS Response Overflow — CVE-2026-151937",
         "summary": "Hunt spoofed DNS responses aimed at a DrayTek router WAN interface: unexpected resolvers, unsolicited and port-mismatched responses, oversized CNAME-bearing answers, then correlate with router crash and configuration evidence.",
         "tasks": [
           "Inventory Vigor2962/3910/3912-series routers and firmware; flag anything at or below 4.4.6.3",
           "Run the DNS detector over WAN DNS logs with the configured resolver set",
           "Review router syslog for crashes and diff the configuration against a known-good backup",
           "Upgrade to firmware 4.4.6.4 following the staged upgrade path and verify the reported version"
+        ]
+      }
+    },
+    {
+      "id": "vcenter-123903",
+      "title": "CVE-2026-123903 (VMware vCenter Server vmdir authentication bypass)",
+      "file": "07-kev-hunting/hunt-checklist-cve-2026-123903.md",
+      "cves": [
+        "CVE-2026-123903"
+      ],
+      "vendorAdvisory": {
+        "label": "Broadcom VMSA-2026-0011",
+        "url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/security-advisories/0/39626"
+      },
+      "lab": {
+        "title": "VMware vCenter vmdir Auth Bypass — CVE-2026-123903",
+        "summary": "Hunt a vCenter directory-service authentication bypass: management reachability, build verification against the Broadcom matrix, then a directory hunt for attacker-created admin accounts and SSO anomalies.",
+        "tasks": [
+          "Inventory vCenter versions/builds and management-interface reachability",
+          "Upgrade to the fixed builds (9.1.2 / 9.0.2.0300 / 8.0 U3m / VCF 5.2.5) and verify",
+          "Hunt SSO directory changes: new admin accounts, privileged operations, logons without IdP events",
+          "Review snapshot, clone and console activity for the exposure window"
+        ]
+      }
+    },
+    {
+      "id": "onlyoffice-142119",
+      "title": "CVE-2026-142119 (ONLYOFFICE Workspace ViewState RCE)",
+      "file": "07-kev-hunting/hunt-checklist-cve-2026-142119.md",
+      "cves": [
+        "CVE-2026-142119"
+      ],
+      "vendorAdvisory": {
+        "label": "ONLYOFFICE Workspace 12.9 release post",
+        "url": "https://www.onlyoffice.com/blog/2026/11/onlyoffice-workspace-12-9"
+      },
+      "lab": {
+        "title": "ONLYOFFICE ViewState RCE — CVE-2026-142119",
+        "summary": "Hunt an unauthenticated ViewState RCE in Linux/Mono ONLYOFFICE Workspace: version inventory, ViewState-shaped POSTs to the auth page, and service-account process evidence.",
+        "tasks": [
+          "Inventory Workspace instances; flag Linux/Mono at 12.8.0 or earlier",
+          "Upgrade to 12.9.0 and confirm the per-installation ViewState key",
+          "Hunt /Auth.aspx ViewState POSTs and service-account child processes",
+          "Review portal users, documents access and persistence"
+        ]
+      }
+    },
+    {
+      "id": "netscaler-141110",
+      "title": "CVE-2026-141110 (Citrix NetScaler SVM authentication bypass)",
+      "file": "07-kev-hunting/hunt-checklist-cve-2026-141110.md",
+      "cves": [
+        "CVE-2026-141110"
+      ],
+      "vendorAdvisory": {
+        "label": "Citrix CTX697390",
+        "url": "https://support.citrix.com/external/article/CTX697390/ctx697390-citrix-netscaler-adc-citrix-n.html"
+      },
+      "lab": {
+        "title": "NetScaler SVM Auth Bypass — CVE-2026-141110",
+        "summary": "Hunt a NetScaler SVM management authentication bypass under reported exploitation: reachability evidence, configuration-export hunts, new accounts and listeners, rotating-source activity.",
+        "tasks": [
+          "Inventory SVM builds and management-IP reachability with evidence",
+          "Upgrade SVM to 14.1-73.64 / 13.1-64.43 and close the full bulletin",
+          "Hunt config exports, new accounts/listeners and appliance egress",
+          "Rotate credentials and certificates if configuration theft is possible"
+        ]
+      }
+    },
+    {
+      "id": "oracle-december-2026",
+      "title": "Oracle December 2026 CSPU (unauthenticated 9.8 cluster)",
+      "file": "07-kev-hunting/hunt-checklist-oracle-december-2026.md",
+      "cves": [
+        "CVE-2026-127507",
+        "CVE-2026-127448",
+        "CVE-2026-127451",
+        "CVE-2026-127454",
+        "CVE-2026-127463",
+        "CVE-2026-127438",
+        "CVE-2026-127468",
+        "CVE-2026-78662",
+        "CVE-2026-127506"
+      ],
+      "vendorAdvisory": {
+        "label": "Oracle CSPU advisory, December 2026",
+        "url": "https://www.oracle.com/security-alerts/cspudec2026.html"
+      },
+      "lab": {
+        "title": "Oracle December 2026 CSPU — Unauthenticated 9.8 Cluster",
+        "summary": "Work Oracle's December 2026 CSPU by exposure: inventory Database, OID, MFT, Forms and Unified Assurance, map protocol reachability, patch, then hunt per surface.",
+        "tasks": [
+          "Inventory Oracle products and release updates against the CSPU ranges",
+          "Map HTTPS/XML DB, LDAP, SOAP, HTTP and SSH reachability per system",
+          "Apply the December CSPU patches and verify release levels",
+          "Hunt directory, grant, transfer and session anomalies per surface"
+        ]
+      }
+    },
+    {
+      "id": "xen-december-2026",
+      "title": "Xen December 2026 advisory batch (guest-to-host memory flaws)",
+      "file": "07-kev-hunting/hunt-checklist-xen-december-2026.md",
+      "cves": [
+        "CVE-2026-142560",
+        "CVE-2026-142562",
+        "CVE-2026-119786",
+        "CVE-2026-119787",
+        "CVE-2026-119788",
+        "CVE-2026-142569",
+        "CVE-2026-119784",
+        "CVE-2026-142561",
+        "CVE-2026-119785"
+      ],
+      "vendorAdvisory": {
+        "label": "Xen Security Advisories index",
+        "url": "https://xenbits.xen.org/xsa/"
+      },
+      "lab": {
+        "title": "Xen December 2026 Batch — Guest-to-Host Memory Flaws",
+        "summary": "Match nine Xen advisories to your hosts by architecture and guest preconditions, apply patches and the mitigations that exist, then hunt effects with an honest telemetry boundary.",
+        "tasks": [
+          "Inventory Xen hosts by version, architecture, RAM and guest shapes",
+          "Match each advisory's preconditions per host",
+          "Apply XSA patches or distributor updates and reboot; apply grant-v2 and PV mitigations meanwhile",
+          "Hunt host crashes, libxl errors and cross-tenant disclosure effects"
         ]
       }
     }
