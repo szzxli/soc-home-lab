@@ -1,8 +1,8 @@
 {
   "_comment": "Single source of truth for every CVE / KEV claim in this repo. tools/verify_kev.py checks this file against the official CISA KEV JSON feed, then checks that every pack's generated 'kev-verify' block and every KEV claim on the site and in the READMEs agree with it. Edit this file, then run: python3 tools/verify_kev.py --write",
   "verified": {
-    "date": "2026-12-15",
-    "catalogVersion": "2026.12.15"
+    "date": "2026-12-16",
+    "catalogVersion": "2026.12.16"
   },
   "cves": {
     "CVE-2026-96652": {
@@ -394,10 +394,13 @@
       "note": "server-side template injection; EUVD/VulnCheck list it as exploited (unverified); not in CISA KEV"
     },
     "CVE-2026-145705": {
-      "inKev": false,
+      "inKev": true,
       "vendorProject": "Microsoft",
-      "product": "HTTP.sys",
-      "note": "IIS2Bleed; honeypot probing reported, successful exploitation not confirmed; not in CISA KEV"
+      "product": "Windows",
+      "vulnerabilityName": "Microsoft Windows Out-of-bounds Read Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19",
+      "note": "IIS2Bleed; HTTP.sys out-of-bounds read; added to CISA KEV 2026-12-16"
     },
     "CVE-2026-150313": {
       "inKev": false,

@@ -6,11 +6,11 @@ Work top to bottom. Check the box when done, note what you found.
 > **CISA KEV status**
 > - **CVE-2026-105519** · Microsoft Windows · **in CISA KEV** ("Microsoft Windows Improper Resolution of Path Equivalence Vulnerability") · added 2026-12-10 · federal due 2026-12-13
 > - **CVE-2026-142748** · Microsoft .NET Framework · **in CISA KEV** ("Microsoft .NET Framework Code Injection Vulnerability") · added 2026-12-09 · federal due 2026-12-12
-> - **CVE-2026-145705** · Microsoft HTTP.sys · **not in CISA KEV** (IIS2Bleed; honeypot probing reported, successful exploitation not confirmed; not in CISA KEV)
+> - **CVE-2026-145705** · Microsoft Windows · **in CISA KEV** ("Microsoft Windows Out-of-bounds Read Vulnerability") · added 2026-12-16 · federal due 2026-12-19
 >
 > **Sources:** CISA KEV: [105519](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-105519) · [142748](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-142748) · [145705](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-145705) · NVD: [105519](https://nvd.nist.gov/vuln/detail/CVE-2026-105519) · [142748](https://nvd.nist.gov/vuln/detail/CVE-2026-142748) · [145705](https://nvd.nist.gov/vuln/detail/CVE-2026-145705)
 >
-> **Verified against CISA KEV on 2026-12-15 (catalog version 2026.12.15).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
+> **Verified against CISA KEV on 2026-12-16 (catalog version 2026.12.16).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
 <!-- kev-verify:end -->
 Detection and exposure review only — no exploit steps in this lab.
 
@@ -24,9 +24,10 @@ per flaw.
 > - **CVE-2026-142748** · Microsoft .NET Framework · **in CISA KEV** ·
 >   added 2026-12-09, federal due 2026-12-12 (catalog version
 >   2026.12.11, verified 2026-12-15).
-> - **CVE-2026-145705** (IIS2Bleed) · HTTP.sys · **not in KEV** as of
->   2026-12-11; honeypot probing reported, successful exploitation
->   not confirmed (**UNVERIFIED**, secondary reporting).
+> - **CVE-2026-145705** (IIS2Bleed) · HTTP.sys · **in CISA KEV** ·
+>   added 2026-12-16, federal due 2026-12-19 (catalog version
+>   2026.12.16). Earlier honeypot-probing reports did not confirm
+>   successful exploitation (**UNVERIFIED**, secondary reporting).
 >
 >
 > Details beyond the KEV listings are secondary reporting and
