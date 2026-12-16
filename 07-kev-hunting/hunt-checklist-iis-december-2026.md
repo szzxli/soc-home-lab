@@ -24,9 +24,14 @@ per flaw.
 > - **CVE-2026-142748** · Microsoft .NET Framework · **in CISA KEV** ·
 >   added 2026-12-09, federal due 2026-12-12 (catalog version
 >   2026.12.11, verified 2026-12-15).
-> - **CVE-2026-145705** (IIS2Bleed) · HTTP.sys · **in CISA KEV** ·
->   added 2026-12-16, federal due 2026-12-19 (catalog version
->   2026.12.16). Earlier honeypot-probing reports did not confirm
+> - **CVE-2026-145705** (IIS2Bleed) · Microsoft Windows · **in CISA KEV**
+>   ("Microsoft Windows Out-of-bounds Read Vulnerability") ·
+>   added 2026-12-16 · federal due 2026-12-19 (catalog version
+>   2026.12.16). CISA: an out-of-bounds read in HTTP.sys lets an
+>   unauthenticated remote attacker disclose sensitive memory
+>   with crafted HTTP requests. CISA does not publish the
+>   request. Forensic triage No. Known ransomware campaign use
+>   Unknown. Earlier honeypot-probing reports did not confirm
 >   successful exploitation (**UNVERIFIED**, secondary reporting).
 >
 >

@@ -612,6 +612,180 @@
       "vendorProject": "Xen Project",
       "product": "Xen",
       "note": "XSA-533: undefined behavior in xen-9pfsd can break stubdom live update (Xen 4.21 and newer, C xenstore stubdom only). Mitigation: skip stubdom live update. Fixed by the XSA-533 patches."
+    },
+    "CVE-2026-86934": {
+      "inKev": true,
+      "vendorProject": "Claris",
+      "product": "FileMaker Server",
+      "vulnerabilityName": "Claris FileMaker Server Authorization Bypass Through User-Controlled Key Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19"
+    },
+    "CVE-2026-58073": {
+      "inKev": true,
+      "vendorProject": "Veeam",
+      "product": "Service Provider Console",
+      "vulnerabilityName": "Veeam Service Provider Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19"
+    },
+    "CVE-2026-58072": {
+      "inKev": true,
+      "vendorProject": "Veeam",
+      "product": "Service Provider Console",
+      "vulnerabilityName": "Veeam Service Provider Console Path Traversal Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19"
+    },
+    "CVE-2026-41225": {
+      "inKev": true,
+      "vendorProject": "F5",
+      "product": "BIG-IP",
+      "vulnerabilityName": "F5 BIG-IP Incorrect Use of Privileged APIs Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19"
+    },
+    "CVE-2026-142383": {
+      "inKev": true,
+      "vendorProject": "Fortinet",
+      "product": "FortiWeb",
+      "vulnerabilityName": "Fortinet FortiWeb Path Traversal Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19"
+    },
+    "CVE-2026-131524": {
+      "inKev": true,
+      "vendorProject": "Cisco",
+      "product": "Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software",
+      "vulnerabilityName": "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software Heap-based Buffer Overflow Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19"
+    },
+    "CVE-2026-120017": {
+      "inKev": true,
+      "vendorProject": "SAP",
+      "product": "NetWeaver AS ABAP and ABAP Platform",
+      "vulnerabilityName": "SAP NetWeaver AS ABAP and ABAP Platform Improper Verification of Cryptographic Signature Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19"
+    },
+    "CVE-2025-54249": {
+      "inKev": true,
+      "vendorProject": "Adobe",
+      "product": "Experience Manager",
+      "vulnerabilityName": "Adobe Experience Manager Server-Side Request Forgery Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-30"
+    },
+    "CVE-2025-46337": {
+      "inKev": true,
+      "vendorProject": "ADOdb",
+      "product": "ADOdb",
+      "vulnerabilityName": "ADOdb SQL Injection Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19"
+    },
+    "CVE-2025-4576": {
+      "inKev": true,
+      "vendorProject": "Liferay",
+      "product": "Portal and DXP",
+      "vulnerabilityName": "Liferay Portal and DXP Cross-Site Scripting Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19"
+    },
+    "CVE-2025-4388": {
+      "inKev": true,
+      "vendorProject": "Liferay",
+      "product": "Portal and DXP",
+      "vulnerabilityName": "Liferay Portal and DXP Cross-Site Scripting Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19"
+    },
+    "CVE-2025-4123": {
+      "inKev": true,
+      "vendorProject": "Grafana",
+      "product": "Grafana",
+      "vulnerabilityName": "Grafana Cross-Site Scripting and Open Redirect Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-30"
+    },
+    "CVE-2025-29927": {
+      "inKev": true,
+      "vendorProject": "Vercel",
+      "product": "Next.js",
+      "vulnerabilityName": "Vercel Next.js Improper Authorization Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19"
+    },
+    "CVE-2024-38474": {
+      "inKev": true,
+      "vendorProject": "Apache",
+      "product": "HTTP Server",
+      "vulnerabilityName": "Apache HTTP Server Improper Encoding or Escaping of Output Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19"
+    },
+    "CVE-2024-37152": {
+      "inKev": true,
+      "vendorProject": "Argo Project",
+      "product": "Argo CD",
+      "vulnerabilityName": "Argo Project Argo CD Improper Authentication Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19"
+    },
+    "CVE-2024-3157": {
+      "inKev": true,
+      "vendorProject": "Google",
+      "product": "Chromium",
+      "vulnerabilityName": "Google Chromium Out-of-Bounds Write Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-30"
+    },
+    "CVE-2024-25608": {
+      "inKev": true,
+      "vendorProject": "Liferay",
+      "product": "Portal and DXP",
+      "vulnerabilityName": "Liferay Portal and DXP Open Redirect Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-30"
+    },
+    "CVE-2023-45648": {
+      "inKev": true,
+      "vendorProject": "Apache",
+      "product": "Tomcat",
+      "vulnerabilityName": "Apache Tomcat Improper Input Validation Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19"
+    },
+    "CVE-2022-32793": {
+      "inKev": true,
+      "vendorProject": "Apple",
+      "product": "Multiple Products",
+      "vulnerabilityName": "Apple Multiple Products Out-of-Bounds Write Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19"
+    },
+    "CVE-2022-26771": {
+      "inKev": true,
+      "vendorProject": "Apple",
+      "product": "Multiple Products",
+      "vulnerabilityName": "Apple Multiple Products Out-of-Bounds Write Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19"
+    },
+    "CVE-2022-0342": {
+      "inKev": true,
+      "vendorProject": "Zyxel",
+      "product": "Multiple Firewalls",
+      "vulnerabilityName": "Zyxel Multiple Firewalls Improper Authentication Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19"
+    },
+    "CVE-2025-3580": {
+      "inKev": false,
+      "vendorProject": "Grafana",
+      "product": "Grafana",
+      "note": "fixed in the same Grafana security release post as CVE-2025-4123; not a CISA KEV entry"
     }
   },
   "packs": [
@@ -1094,6 +1268,384 @@
           "Match each advisory's preconditions per host",
           "Apply XSA patches or distributor updates and reboot; apply grant-v2 and PV mitigations meanwhile",
           "Hunt host crashes, libxl errors and cross-tenant disclosure effects"
+        ]
+      }
+    },
+    {
+      "id": "nextjs-29927",
+      "title": "CVE-2025-29927 (Next.js middleware authorization bypass)",
+      "file": "07-kev-hunting/hunt-checklist-cve-2025-29927.md",
+      "cves": [
+        "CVE-2025-29927"
+      ],
+      "vendorAdvisory": {
+        "label": "Vercel GHSA-f82v-jwr5-mffw",
+        "url": "https://github.com/vercel/next.js/security/advisories/GHSA-f82v-jwr5-mffw"
+      },
+      "lab": {
+        "title": "Next.js middleware authorization bypass — CVE-2025-29927",
+        "summary": "Inventory self-hosted Next.js apps that enforce authorization in middleware, patch or deny the external x-middleware-subrequest header, then hunt that header on protected routes.",
+        "tasks": [
+          "Record Next.js versions and which apps enforce auth in middleware",
+          "Upgrade to the patched release for that line, or deny the external header on 11.x",
+          "Hunt external x-middleware-subrequest requests that reach a protected path",
+          "If any hit, rotate session secrets and review data access for the window"
+        ]
+      }
+    },
+    {
+      "id": "veeam-vspc",
+      "title": "CVE-2026-58072 and CVE-2026-58073 (Veeam Service Provider Console)",
+      "file": "07-kev-hunting/hunt-checklist-cve-2026-58072.md",
+      "cves": [
+        "CVE-2026-58072",
+        "CVE-2026-58073"
+      ],
+      "vendorAdvisory": {
+        "label": "Veeam KB4893",
+        "url": "https://www.veeam.com/kb4893"
+      },
+      "lab": {
+        "title": "Veeam Service Provider Console — CVE-2026-58072 / CVE-2026-58073",
+        "summary": "Find version 9 Console builds at or before 9.2.1.33875, upgrade to 9.3.0.35057 or later, and hunt unexpected agent authentication and files on the management server.",
+        "tasks": [
+          "Inventory Console builds and who can reach the management interface",
+          "Upgrade to 9.3.0.35057 or later",
+          "Hunt unexpected agent logons, credential use, and new files or processes",
+          "Rotate agent credentials if the unpatched window cannot be cleared"
+        ]
+      }
+    },
+    {
+      "id": "f5-41225",
+      "title": "CVE-2026-41225 (F5 BIG-IP iControl REST)",
+      "file": "07-kev-hunting/hunt-checklist-cve-2026-41225.md",
+      "cves": [
+        "CVE-2026-41225"
+      ],
+      "vendorAdvisory": {
+        "label": "F5 K000160916",
+        "url": "https://my.f5.com/manage/s/article/K000160916"
+      },
+      "lab": {
+        "title": "F5 BIG-IP iControl REST — CVE-2026-41225",
+        "summary": "Compare BIG-IP versions to the NVD ranges, apply the fix named in K000160916, and hunt Manager-role configuration changes that run commands.",
+        "tasks": [
+          "Inventory BIG-IP versions and Manager-role accounts",
+          "Read K000160916 and apply the fixed build it names",
+          "Hunt iControl REST changes outside change windows and unexpected processes",
+          "Rebuild from a known-good UCS if startup files changed"
+        ]
+      }
+    },
+    {
+      "id": "fortiweb-142383",
+      "title": "CVE-2026-142383 (FortiWeb GUI path traversal)",
+      "file": "07-kev-hunting/hunt-checklist-cve-2026-142383.md",
+      "cves": [
+        "CVE-2026-142383"
+      ],
+      "vendorAdvisory": {
+        "label": "FortiGuard FG-IR-26-280",
+        "url": "https://www.fortiguard.com/psirt/FG-IR-26-280"
+      },
+      "lab": {
+        "title": "FortiWeb GUI path traversal — CVE-2026-142383",
+        "summary": "Match FortiWeb builds to FG-IR-26-280, upgrade the branch, and hunt administrator requests that have no interactive login.",
+        "tasks": [
+          "Inventory FortiWeb versions and GUI reachability",
+          "Upgrade to the fixed release for that branch",
+          "Hunt admin actions without a matching login and unexplained policy changes",
+          "Rotate credentials and restore policy if admin actions cannot be explained"
+        ]
+      }
+    },
+    {
+      "id": "cisco-asa-131524",
+      "title": "CVE-2026-131524 (Cisco Secure Firewall ASA and FTD VPN web server)",
+      "file": "07-kev-hunting/hunt-checklist-cve-2026-131524.md",
+      "cves": [
+        "CVE-2026-131524"
+      ],
+      "vendorAdvisory": {
+        "label": "Cisco cisco-sa-asaftd-vpn-rce-r4rHZ4QV",
+        "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV"
+      },
+      "lab": {
+        "title": "Cisco ASA/FTD VPN web server — CVE-2026-131524",
+        "summary": "Find ASA and FTD devices with IKEv2 client services or SSL VPN, upgrade to the Software Checker fixed release, and hunt VPN web server crashes and unexplained config changes.",
+        "tasks": [
+          "Inventory releases and the two vulnerable VPN configurations",
+          "Upgrade to the first fixed release Cisco Software Checker returns",
+          "Hunt crashes, unexpected root processes, and policy changes",
+          "Rebuild if persistence after a crash cannot be ruled out"
+        ]
+      }
+    },
+    {
+      "id": "sap-nw-120017",
+      "title": "CVE-2026-120017 (SAP NetWeaver AS ABAP signature verification)",
+      "file": "07-kev-hunting/hunt-checklist-cve-2026-120017.md",
+      "cves": [
+        "CVE-2026-120017"
+      ],
+      "vendorAdvisory": {
+        "label": "SAP Note 3849308",
+        "url": "https://me.sap.com/notes/3849308"
+      },
+      "lab": {
+        "title": "SAP NetWeaver AS ABAP signature verification — CVE-2026-120017",
+        "summary": "Match SAP_BASIS releases to the NVD list, apply Note 3849308, and hunt privileged logons the identity provider cannot explain.",
+        "tasks": [
+          "Inventory SAP_BASIS releases and assertion endpoints",
+          "Apply the correction in Note 3849308",
+          "Hunt privileged logons with no matching IdP event",
+          "Review connected systems if a privileged session is unexplained"
+        ]
+      }
+    },
+    {
+      "id": "aem-54249",
+      "title": "CVE-2025-54249 (Adobe Experience Manager SSRF)",
+      "file": "07-kev-hunting/hunt-checklist-cve-2025-54249.md",
+      "cves": [
+        "CVE-2025-54249"
+      ],
+      "vendorAdvisory": {
+        "label": "Adobe APSB25-90",
+        "url": "https://helpx.adobe.com/security/products/experience-manager/apsb25-90.html"
+      },
+      "lab": {
+        "title": "Adobe Experience Manager SSRF — CVE-2025-54249",
+        "summary": "Inventory AEM versions against the NVD ranges, apply the build APSB25-90 names, and hunt low-privilege sessions followed by unexpected server-side connections.",
+        "tasks": [
+          "Inventory author, publish, dispatcher, cloud, and LTS versions",
+          "Apply the fix named in APSB25-90",
+          "Hunt AEM host connections to internal targets after low-privilege sessions",
+          "Rotate credentials the host could read if those connections are unexplained"
+        ]
+      }
+    },
+    {
+      "id": "adodb-46337",
+      "title": "CVE-2025-46337 (ADOdb PostgreSQL pg_insert_id SQL injection)",
+      "file": "07-kev-hunting/hunt-checklist-cve-2025-46337.md",
+      "cves": [
+        "CVE-2025-46337"
+      ],
+      "vendorAdvisory": {
+        "label": "ADOdb GHSA-8x27-jwjr-8545",
+        "url": "https://github.com/ADOdb/ADOdb/security/advisories/GHSA-8x27-jwjr-8545"
+      },
+      "lab": {
+        "title": "ADOdb pg_insert_id SQL injection — CVE-2025-46337",
+        "summary": "Find ADOdb copies at 5.22.8 or earlier that call pg_insert_id against PostgreSQL, upgrade to 5.22.9, and hunt unexpected SQL from the application role.",
+        "tasks": [
+          "Inventory ADOdb versions, drivers, and pg_insert_id call sites",
+          "Upgrade to 5.22.9 or later and restart PHP workers",
+          "Hunt database statements and errors on that code path",
+          "Rotate the database role password if unexpected SQL ran"
+        ]
+      }
+    },
+    {
+      "id": "liferay-portal",
+      "title": "CVE-2025-4576, CVE-2025-4388, and CVE-2024-25608 (Liferay Portal and DXP)",
+      "file": "07-kev-hunting/hunt-checklist-cve-2025-4576.md",
+      "cves": [
+        "CVE-2025-4576",
+        "CVE-2025-4388",
+        "CVE-2024-25608"
+      ],
+      "vendorAdvisory": {
+        "label": "Liferay CVE-2025-4576",
+        "url": "https://liferay.dev/portal/security/known-vulnerabilities/-/asset_publisher/jekt/content/CVE-2025-4576"
+      },
+      "lab": {
+        "title": "Liferay Portal and DXP — XSS and open redirect",
+        "summary": "Match Portal and DXP versions to the three Liferay pages, upgrade to a fix the page names, and hunt blog captions, Marketplace App Manager input, and external redirect parameters.",
+        "tasks": [
+          "Inventory Portal and DXP versions and the blogs and marketplace components",
+          "Upgrade to a fixed version the matching Liferay page names",
+          "Hunt reflected input and external redirect parameters",
+          "Expire sessions for users who loaded a hostile response"
+        ]
+      }
+    },
+    {
+      "id": "grafana-4123",
+      "title": "CVE-2025-4123 (Grafana open redirect and XSS)",
+      "file": "07-kev-hunting/hunt-checklist-cve-2025-4123.md",
+      "cves": [
+        "CVE-2025-4123"
+      ],
+      "vendorAdvisory": {
+        "label": "Grafana advisory CVE-2025-4123",
+        "url": "https://grafana.com/security/security-advisories/cve-2025-4123/"
+      },
+      "lab": {
+        "title": "Grafana open redirect and XSS — CVE-2025-4123",
+        "summary": "Match Grafana builds to the advisory's fixed lines, note anonymous access and Image Renderer, and hunt off-site redirects and renderer egress.",
+        "tasks": [
+          "Inventory Grafana versions, anonymous access, CSP, and Image Renderer",
+          "Upgrade to a fixed version from the advisory",
+          "Hunt off-site redirects and unexpected renderer connections",
+          "Revoke sessions and API keys if a user session was hijacked"
+        ]
+      }
+    },
+    {
+      "id": "httpd-38474",
+      "title": "CVE-2024-38474 (Apache HTTP Server mod_rewrite)",
+      "file": "07-kev-hunting/hunt-checklist-cve-2024-38474.md",
+      "cves": [
+        "CVE-2024-38474"
+      ],
+      "vendorAdvisory": {
+        "label": "Apache HTTP Server 2.4 vulnerabilities",
+        "url": "https://httpd.apache.org/security/vulnerabilities_24.html"
+      },
+      "lab": {
+        "title": "Apache HTTP Server mod_rewrite — CVE-2024-38474",
+        "summary": "Find httpd 2.4.0 through 2.4.59 with mod_rewrite substitutions, upgrade to 2.4.60 or later, and review any UnsafeAllow3F flag.",
+        "tasks": [
+          "Inventory httpd versions and RewriteRules that substitute backreferences",
+          "Upgrade to 2.4.60 or later",
+          "Remove UnsafeAllow3F unless the substitution is constrained and documented",
+          "Hunt unexpected script execution or CGI source disclosure on those vhosts"
+        ]
+      }
+    },
+    {
+      "id": "argocd-37152",
+      "title": "CVE-2024-37152 (Argo CD unauthenticated settings)",
+      "file": "07-kev-hunting/hunt-checklist-cve-2024-37152.md",
+      "cves": [
+        "CVE-2024-37152"
+      ],
+      "vendorAdvisory": {
+        "label": "Argo CD GHSA-87p9-x75h-p4j2",
+        "url": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-87p9-x75h-p4j2"
+      },
+      "lab": {
+        "title": "Argo CD unauthenticated settings — CVE-2024-37152",
+        "summary": "Find Argo CD servers in the affected 2.9, 2.10, and 2.11 ranges, upgrade, and hunt unauthenticated reads of /api/v1/settings from the internet.",
+        "tasks": [
+          "Inventory Argo CD versions and API reachability",
+          "Upgrade to v2.9.17, v2.10.12, v2.11.3, or a later fixed release",
+          "Hunt unauthenticated GET /api/v1/settings from unexpected sources",
+          "Review new tokens if those reads are followed by an unexplained login"
+        ]
+      }
+    },
+    {
+      "id": "chromium-3157",
+      "title": "CVE-2024-3157 (Chromium compositing out-of-bounds write)",
+      "file": "07-kev-hunting/hunt-checklist-cve-2024-3157.md",
+      "cves": [
+        "CVE-2024-3157"
+      ],
+      "vendorAdvisory": {
+        "label": "Chrome stable channel update, 2024-04-10",
+        "url": "https://chromereleases.googleblog.com/2024/04/stable-channel-update-for-desktop_10.html"
+      },
+      "lab": {
+        "title": "Chromium compositing sandbox escape — CVE-2024-3157",
+        "summary": "Inventory Chrome builds before 123.0.6312.122 and other Chromium browsers, update them, and review hosts for a GPU-process crash followed by an unexpected process.",
+        "tasks": [
+          "Inventory Chrome, Edge, Opera, and other Chromium versions",
+          "Update Chrome to 123.0.6312.122 or later and confirm other vendors separately",
+          "Hunt GPU-process crashes followed by an unexpected process",
+          "Reimage a host that shows persistence after the browser"
+        ]
+      }
+    },
+    {
+      "id": "tomcat-45648",
+      "title": "CVE-2023-45648 (Apache Tomcat HTTP trailer parsing)",
+      "file": "07-kev-hunting/hunt-checklist-cve-2023-45648.md",
+      "cves": [
+        "CVE-2023-45648"
+      ],
+      "vendorAdvisory": {
+        "label": "Apache Tomcat security-9",
+        "url": "https://tomcat.apache.org/security-9.html"
+      },
+      "lab": {
+        "title": "Apache Tomcat trailer parsing — CVE-2023-45648",
+        "summary": "Find Tomcat 9, 10.1, and 11 builds in the affected ranges behind a reverse proxy, upgrade, and compare proxy and Tomcat request counts.",
+        "tasks": [
+          "Inventory Tomcat versions and the proxy in front of each",
+          "Upgrade to 9.0.81, 10.1.14, or 11.0.0-M12 or later on that line",
+          "Compare proxy and access-log request counts",
+          "Review application actions the proxy did not log"
+        ]
+      }
+    },
+    {
+      "id": "apple-gpu-2022",
+      "title": "CVE-2022-32793 and CVE-2022-26771 (Apple GPU Drivers and IOSurfaceAccelerator)",
+      "file": "07-kev-hunting/hunt-checklist-cve-2022-32793.md",
+      "cves": [
+        "CVE-2022-32793",
+        "CVE-2022-26771"
+      ],
+      "vendorAdvisory": {
+        "label": "Apple macOS Monterey 12.5",
+        "url": "https://support.apple.com/en-us/HT213345"
+      },
+      "lab": {
+        "title": "Apple GPU and IOSurfaceAccelerator — CVE-2022-32793 / CVE-2022-26771",
+        "summary": "Compare Apple OS versions to the security-content releases CISA links, update devices still below those releases, and review untrusted apps where forensic triage is required.",
+        "tasks": [
+          "Inventory iPhone, iPad, Mac, Apple TV, and Apple Watch OS versions",
+          "Update devices below the security-content release for each CVE",
+          "Review apps outside the MDM catalog on devices that needed CVE-2022-26771",
+          "Erase a device that shows persistence you cannot explain"
+        ]
+      }
+    },
+    {
+      "id": "zyxel-0342",
+      "title": "CVE-2022-0342 (Zyxel firewall CGI authentication bypass)",
+      "file": "07-kev-hunting/hunt-checklist-cve-2022-0342.md",
+      "cves": [
+        "CVE-2022-0342"
+      ],
+      "vendorAdvisory": {
+        "label": "Zyxel authentication-bypass advisory",
+        "url": "https://www.zyxel.com/support/Zyxel-security-advisory-for-authentication-bypass-vulnerability-of-firewalls.shtml"
+      },
+      "lab": {
+        "title": "Zyxel firewall authentication bypass — CVE-2022-0342",
+        "summary": "Match USG, ZyWALL, USG FLEX, ATP, VPN, and NSG firmware to Zyxel's 2022 table, install the patch build, and hunt admin sessions from outside the admin list.",
+        "tasks": [
+          "Inventory models, firmware, and WAN administration exposure",
+          "Install the patch build for that series",
+          "Hunt admin logons and policy changes you cannot place",
+          "Rotate admin and VPN credentials if the config changed"
+        ]
+      }
+    },
+    {
+      "id": "filemaker-86934",
+      "title": "CVE-2026-86934 (Claris FileMaker Server XML web publishing)",
+      "file": "07-kev-hunting/hunt-checklist-cve-2026-86934.md",
+      "cves": [
+        "CVE-2026-86934"
+      ],
+      "vendorAdvisory": {
+        "label": "Claris answer 000049217",
+        "url": "https://support.claris.com/s/answerview?anum=000049217&language=en_US"
+      },
+      "lab": {
+        "title": "FileMaker Server XML web publishing — CVE-2026-86934",
+        "summary": "Find FileMaker Server versions before 26.0.3, upgrade, and hunt XML web publishing responses while that feature is set to disabled.",
+        "tasks": [
+          "Inventory FileMaker Server versions and the XML publishing setting",
+          "Upgrade to 26.0.3 or a later build Claris answer 000049217 names",
+          "Hunt XML publishing responses while the feature is disabled",
+          "Review hosted databases if those responses returned data"
         ]
       }
     }
