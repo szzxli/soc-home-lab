@@ -169,3 +169,7 @@ On the domain controllers and network:
       document and close, with a revisit date for the fix
 - [ ] AWV reachable, hunt clean → exposure remains; the
       hardening, not the hunt, is what closes it
+
+## After you practice
+
+Check your skill gaps in the sister project [soc-skills](https://szzxli.github.io/soc-skills/web/?ref=home-lab).

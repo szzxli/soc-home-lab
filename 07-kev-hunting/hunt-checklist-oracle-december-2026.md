@@ -150,3 +150,7 @@ Cross-cutting:
 - [ ] CSPU applied and verified + clean hunt → document
       and close; unsupported versions stay open until
       isolated or migrated
+
+## After you practice
+
+Check your skill gaps in the sister project [soc-skills](https://szzxli.github.io/soc-skills/web/?ref=home-lab).

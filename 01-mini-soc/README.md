@@ -16,7 +16,7 @@ detect → triage → contain loop the way an employer expects to see it.
 ## 15-minute quickstart
 
 > Requires: your **own** AWS account (never an employer's), Terraform ≥ 1.5,
-> AWS CLI credentials, and the [Stratus Red Team](https://stratus-red-team.cloud/getting-started/)
+> AWS CLI credentials, and the [Stratus Red Team](https://stratus-red-team.cloud/user-guide/getting-started/)
 > binary. All commands run from this directory.
 
 ```bash

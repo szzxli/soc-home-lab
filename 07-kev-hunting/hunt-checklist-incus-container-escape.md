@@ -77,3 +77,7 @@ header forgery, CA trust bypass, revocation failure.
       document and close
 - [ ] LTS host with restricted clients and no verified fix →
       exposure stays open; keep the restrictions from §2
+
+## After you practice
+
+Check your skill gaps in the sister project [soc-skills](https://szzxli.github.io/soc-skills/web/?ref=home-lab).
