@@ -8,7 +8,7 @@ Work top to bottom. Check the box when done, note what you found.
 >
 > **Sources:** [CISA KEV catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
 >
-> **Verified against CISA KEV on 2026-12-15 (catalog version 2026.12.11).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
+> **Verified against CISA KEV on 2026-12-15 (catalog version 2026.12.15).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
 <!-- kev-verify:end -->
 Detection and exposure review only — no exploit steps in this lab.
 
@@ -23,6 +23,10 @@ Detection and exposure review only — no exploit steps in this lab.
 >   notice — copy it from there, not from secondary posts).
 >   Payload analysis (Mythic RAT) is secondary reporting —
 >   **UNVERIFIED**.
+> - Update (2026-12-15): the vendor notice now recommends a
+>   clean Windows reinstall from trusted installation media
+>   for affected computers, alongside the 4.39.1 detection
+>   and removal (vendor notice read directly).
 >
 > **Sources:** Mailbird vendor notice (read directly)
 >
@@ -68,6 +72,10 @@ Detection and exposure review only — no exploit steps in this lab.
       endpoint, rotate mailbox credentials and revoke refresh
       tokens from a clean device — even if 4.39.1 reports a
       clean removal. Removal is not proof nothing was taken.
+- [ ] If the tampered hash ran: follow the vendor's current
+      guidance and reinstall Windows cleanly from trusted
+      media. In-place removal plus a clean 4.39.1 result does
+      not meet the vendor's bar for an affected machine.
 - [ ] If the hash is the genuine build and §3 is clean,
       document that reasoning per endpoint instead of
       rotating blindly.

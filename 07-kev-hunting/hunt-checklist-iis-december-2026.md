@@ -10,7 +10,7 @@ Work top to bottom. Check the box when done, note what you found.
 >
 > **Sources:** CISA KEV: [105519](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-105519) · [142748](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-142748) · [145705](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-145705) · NVD: [105519](https://nvd.nist.gov/vuln/detail/CVE-2026-105519) · [142748](https://nvd.nist.gov/vuln/detail/CVE-2026-142748) · [145705](https://nvd.nist.gov/vuln/detail/CVE-2026-145705)
 >
-> **Verified against CISA KEV on 2026-12-15 (catalog version 2026.12.11).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
+> **Verified against CISA KEV on 2026-12-15 (catalog version 2026.12.15).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
 <!-- kev-verify:end -->
 Detection and exposure review only — no exploit steps in this lab.
 
@@ -119,6 +119,40 @@ directly) and Microsoft TI analysis via secondary reporting
       `vbc.exe` execution from the IIS worker identity; alert on
       any compiler spawn under `w3wp`.
 
+## 3c. NemesIIS Autohunt — the victim becomes the scanner
+
+Update of 2026-12-15: BleepingComputer (2026-12-15) reported ESET's
+finding of self-spreading malware that automates exploitation of
+CVE-2026-142748: it pulls country IP ranges from the legitimate
+Ipdeny service, picks a random /16, scans ports 80/443 with 512
+threads, fingerprints IIS/ASP.NET, exploits, delivers a loader,
+retrieves a next stage and reports infection to C2. ESET (via The
+Register) observed a few dozen worm instances plus 91 web shells
+across 48 vulnerable servers, with a Monero miner in some cases,
+and assesses the campaign as wider than its telemetry. Country-list
+size conflicts between reports (74 vs 108) — **UNVERIFIED**.
+
+- [ ] Outbound scanning *from* your servers: sustained 80/443
+      connection attempts across a /16, preceded by fetches of
+      Ipdeny country ranges. A web server scanning the internet
+      is the worm's signature even when the exploit request
+      itself was missed.
+- [ ] Worm indicators attributed to ESET's X thread (reproduced
+      consistently by secondary sources; the thread was not read
+      directly — **UNVERIFIED** against the primary): processes
+      `sihosts.exe` (SHA-1 DC7354F29D4C16DD1311F0FE6CCA734D297C321B)
+      and `iis.exe` (SHA-1 9F958B7BC46E3F8CBF64A56523D261524F4F1D6E);
+      payload hosts `i.jiancai008[.]com`, `i.zhzy999[.]net`,
+      `x.trustx[.]cc` (infection reporting to `/iispost.php`);
+      working files `ip.txt`, `check.txt`.
+- [ ] Loader follow-on: the worm's next stage varies per victim
+      (miner observed; other payloads possible). Hunt persistence
+      and miners under the worker identity, not only web shells.
+- [ ] Do not attribute the broader wave's ransomware or
+      machineKey theft to the worm itself — §3b covers that wave;
+      this section covers the self-spreading variant. Both hunts
+      run: a server can carry either.
+
 ## 4. machineKey decision (per server)
 - [ ] If a server met the CVE-2026-145705 preconditions while
       exposed, or §3 shows config-read behavior, treat the
@@ -133,5 +167,7 @@ directly) and Microsoft TI analysis via secondary reporting
       web-root file → incident (isolate, image, rotate keys)
 - [ ] Short-name / Range probing alone → hostile recon; patch and
       keep logging
+- [ ] Server scanning /16 ranges on 80/443 or worm IOC hit →
+      incident; the server is both victim and propagator
 - [ ] Exposed, unpatched during the window, no logs → assume
       hostile until cleared
