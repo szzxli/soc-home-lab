@@ -172,3 +172,9 @@ size conflicts between reports (74 vs 108) — **UNVERIFIED**.
       incident; the server is both victim and propagator
 - [ ] Exposed, unpatched during the window, no logs → assume
       hostile until cleared
+
+## After you practice
+
+Check your skill gaps in the sister project [soc-skills](https://szzxli.github.io/soc-skills/web/?ref=home-lab).
+
+Make a [self-attested completion record](https://szzxli.github.io/soc-home-lab/web/lab-record.html?lab=iis-december-2026&ref=lab-cert). It is not a certificate and cannot be verified.

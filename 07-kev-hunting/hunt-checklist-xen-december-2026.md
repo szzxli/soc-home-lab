@@ -155,3 +155,7 @@ close this pack; the hunt only finds the noisy cases.
 - [ ] Host crash pattern + guest correlation → incident
 - [ ] Patched and rebooted + preconditions inventoried
       + clean effects hunt → document and close
+
+## After you practice
+
+Check your skill gaps in the sister project [soc-skills](https://szzxli.github.io/soc-skills/web/?ref=home-lab).
