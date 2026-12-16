@@ -80,6 +80,8 @@ h2 { font-size: 1.6rem; margin: 0 0 6px; color: #fff; letter-spacing: -0.01em; }
 .tile .num { font-family: var(--mono); color: var(--green); font-size: 13px; }
 .tile h3 { font-size: 1.05rem; margin: 4px 0 6px; color: #fff; }
 .tile h3 a { color: inherit; text-decoration: none; }
+/* Long unbroken product names (e.g. IOSurfaceAccelerator) must wrap inside narrow mobile tiles. */
+.tile h3 a { overflow-wrap: anywhere; }
 .tile h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }
 .tile p { margin: 0; font-size: 14px; color: var(--dim); }
 .tile .extra { position: relative; z-index: 1; display: inline-block; margin-top: 8px; font-size: 14px; }
