@@ -87,3 +87,7 @@ Detection and exposure review only — no exploit steps in this lab.
       keep the endpoint under watch
 - [ ] Genuine hash verified + 4.39.1 installed → document and
       close
+
+## After you practice
+
+Check your skill gaps in the sister project [soc-skills](https://szzxli.github.io/soc-skills/web/?ref=home-lab).

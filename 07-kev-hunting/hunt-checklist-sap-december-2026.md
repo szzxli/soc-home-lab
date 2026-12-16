@@ -77,3 +77,7 @@ Detection and exposure review only — no exploit steps in this lab.
       document and close
 - [ ] Note state unknown → treat as unpatched; SAP landscapes
       fail on inventory, not on patch availability
+
+## After you practice
+
+Check your skill gaps in the sister project [soc-skills](https://szzxli.github.io/soc-skills/web/?ref=home-lab).

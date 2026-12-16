@@ -19,7 +19,7 @@
 ## Global prerequisites
 
 - The lab from `terraform/` is applied (`terraform apply` succeeded).
-- [Stratus Red Team](https://stratus-red-team.cloud/getting-started/) installed:
+- [Stratus Red Team](https://stratus-red-team.cloud/user-guide/getting-started/) installed:
   `stratus version` works.
 - AWS CLI credentials for the lab account with enough permission to let
   Stratus provision its prerequisites (the techniques below create an S3

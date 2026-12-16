@@ -399,7 +399,8 @@
       "product": "Windows",
       "vulnerabilityName": "Microsoft Windows Out-of-bounds Read Vulnerability",
       "dateAdded": "2026-12-16",
-      "dueDate": "2026-12-19"
+      "dueDate": "2026-12-19",
+      "note": "IIS2Bleed; HTTP.sys out-of-bounds read; added to CISA KEV 2026-12-16"
     },
     "CVE-2026-150313": {
       "inKev": false,
