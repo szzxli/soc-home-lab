@@ -140,8 +140,8 @@
     "CVE-2026-110447": {
       "inKev": true,
       "vendorProject": "Collabora",
-      "product": "Collabora Online – Built-in CODE Server",
-      "vulnerabilityName": "Collabora Online – Built-in CODE Server OS Command Injection Vulnerability",
+      "product": "Collabora Online \u2013 Built-in CODE Server",
+      "vulnerabilityName": "Collabora Online \u2013 Built-in CODE Server OS Command Injection Vulnerability",
       "dateAdded": "2026-10-23",
       "dueDate": "2026-10-26"
     },
@@ -786,6 +786,45 @@
       "vendorProject": "Grafana",
       "product": "Grafana",
       "note": "fixed in the same Grafana security release post as CVE-2025-4123; not a CISA KEV entry"
+    },
+    "CVE-2026-131525": {
+      "inKev": false,
+      "vendorProject": "Cisco",
+      "product": "Secure Firewall ASA and FTD Software (SSL VPN)",
+      "note": "Remote access SSL VPN authentication bypass: a rejected password can leave a stale authentication handle that an unauthenticated attacker reuses to connect with no authentication (CVSS 3.1 7.4, CSCww34305). Fixed by the December 2026 combined releases (ASA 9.20.4.54 / 9.22.3.50 / 9.24.10.3; FTD hot fixes 7.4.12-HZ-3 / 7.6.10-ES-1 / 10.1.1-F-2 / 10.1.1-E-1). Cisco lists no workaround."
+    },
+    "CVE-2026-131526": {
+      "inKev": false,
+      "vendorProject": "Cisco",
+      "product": "Secure Firewall ASA and FTD Software (SSL VPN)",
+      "note": "Remote access SSL VPN login cancellation denial of service via predictable authentication-request fields (CVSS 3.1 5.3, CSCwu42507). Fixed by the December 2026 combined releases listed under CVE-2026-131525. Cisco lists no workaround."
+    },
+    "CVE-2026-131527": {
+      "inKev": false,
+      "vendorProject": "Cisco",
+      "product": "Secure Firewall ASA and FTD Software (SSL VPN)",
+      "note": "Remote SSL VPN login hijack: incorrect generation and validation of the login request lets an unauthenticated attacker reference a staged authentication handle and connect with no password (CVSS 3.1 6.8, CSCwu42507). Fixed by the December 2026 combined releases listed under CVE-2026-131525. Cisco lists no workaround."
+    },
+    "CVE-2026-131529": {
+      "inKev": false,
+      "vendorProject": "Cisco",
+      "product": "Secure Firewall ASA and FTD Software (SSL VPN)",
+      "note": "Invalid VPN username match: insufficient string comparison lets an unauthenticated attacker hijack a pending VPN session of another user with crafted HTTP traffic (CVSS 3.1 5.3, CSCwx84192). Fixed by the December 2026 combined releases listed under CVE-2026-131525. Cisco lists no workaround."
+    },
+    "CVE-2026-151084": {
+      "inKev": false,
+      "vendorProject": "GitLab",
+      "product": "GitLab CE/EE (bundled ExifTool)",
+      "note": "Eval injection (CWE-95) in Image::ExifTool 13.20 before 13.68: Perl code from a crafted JSON object in image metadata is evaluated when copying tags. In GitLab, any authenticated user who can upload a JPEG/TIFF image can run commands as the git user via Workhorse metadata stripping (GitLab rates Critical; no CVSS in the vendor release). Fixed in GitLab 19.6.4 / 19.5.11 / 19.4.13 with ExifTool 13.68; self-compiled installs must also run ExifTool 13.68 or later."
+    },
+    "CVE-2026-123890": {
+      "inKev": true,
+      "vendorProject": "Broadcom",
+      "product": "VMware vCenter",
+      "vulnerabilityName": "VMWare vCenter Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "dateAdded": "2026-11-20",
+      "dueDate": "2026-11-23",
+      "note": "Earlier vmdir flaw reached over DCE/RPC on TCP 2012 (SRP verifier session-key disclosure); exploited as a zero-day before the 2026-11-19 fix. Tracked here because the CVE-2026-123903 hunt covers both vmdir paths; on 9.0/9.1 the build fixing this flaw does not fix CVE-2026-123903."
     }
   },
   "packs": [
@@ -957,7 +996,7 @@
         "CVE-2026-123039"
       ],
       "vendorAdvisory": {
-        "label": "Check Point security advisory — active exploitation of PHP2Shell and local privilege escalation",
+        "label": "Check Point security advisory \u2014 active exploitation of PHP2Shell and local privilege escalation",
         "url": "https://blog.checkpoint.com/security/security-advisory-active-exploitation-of-php2shell-and-local-privilege-escalation/"
       }
     },
@@ -1125,7 +1164,7 @@
     },
     {
       "id": "draytek-151937",
-      "title": "CVE-2026-151937 — DrayTek DrayOS DNS response overflow",
+      "title": "CVE-2026-151937 \u2014 DrayTek DrayOS DNS response overflow",
       "file": "07-kev-hunting/hunt-checklist-cve-2026-151937.md",
       "cves": [
         "CVE-2026-151937"
@@ -1135,7 +1174,7 @@
         "url": "https://fw.draytek.com.tw/Vigor2962/Firmware/v4.4.6.4/Vigor2962_v4.4.6.4.zip"
       },
       "lab": {
-        "title": "DrayTek DNS Response Overflow — CVE-2026-151937",
+        "title": "DrayTek DNS Response Overflow \u2014 CVE-2026-151937",
         "summary": "Hunt spoofed DNS responses aimed at a DrayTek router WAN interface: unexpected resolvers, unsolicited and port-mismatched responses, oversized CNAME-bearing answers, then correlate with router crash and configuration evidence.",
         "tasks": [
           "Inventory Vigor2962/3910/3912-series routers and firmware; flag anything at or below 4.4.6.3",
@@ -1150,14 +1189,15 @@
       "title": "CVE-2026-123903 (VMware vCenter Server vmdir authentication bypass)",
       "file": "07-kev-hunting/hunt-checklist-cve-2026-123903.md",
       "cves": [
-        "CVE-2026-123903"
+        "CVE-2026-123903",
+        "CVE-2026-123890"
       ],
       "vendorAdvisory": {
         "label": "Broadcom VMSA-2026-0011",
         "url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/security-advisories/0/39626"
       },
       "lab": {
-        "title": "VMware vCenter vmdir Auth Bypass — CVE-2026-123903",
+        "title": "VMware vCenter vmdir Auth Bypass \u2014 CVE-2026-123903",
         "summary": "Hunt a vCenter directory-service authentication bypass: management reachability, build verification against the Broadcom matrix, then a directory hunt for attacker-created admin accounts and SSO anomalies.",
         "tasks": [
           "Inventory vCenter versions/builds and management-interface reachability",
@@ -1179,7 +1219,7 @@
         "url": "https://www.onlyoffice.com/blog/2026/11/onlyoffice-workspace-12-9"
       },
       "lab": {
-        "title": "ONLYOFFICE ViewState RCE — CVE-2026-142119",
+        "title": "ONLYOFFICE ViewState RCE \u2014 CVE-2026-142119",
         "summary": "Hunt an unauthenticated ViewState RCE in Linux/Mono ONLYOFFICE Workspace: version inventory, ViewState-shaped POSTs to the auth page, and service-account process evidence.",
         "tasks": [
           "Inventory Workspace instances; flag Linux/Mono at 12.8.0 or earlier",
@@ -1201,7 +1241,7 @@
         "url": "https://support.citrix.com/external/article/CTX697390/ctx697390-citrix-netscaler-adc-citrix-n.html"
       },
       "lab": {
-        "title": "NetScaler SVM Auth Bypass — CVE-2026-141110",
+        "title": "NetScaler SVM Auth Bypass \u2014 CVE-2026-141110",
         "summary": "Hunt a NetScaler SVM management authentication bypass under reported exploitation: reachability evidence, configuration-export hunts, new accounts and listeners, rotating-source activity.",
         "tasks": [
           "Inventory SVM builds and management-IP reachability with evidence",
@@ -1231,7 +1271,7 @@
         "url": "https://www.oracle.com/security-alerts/cspudec2026.html"
       },
       "lab": {
-        "title": "Oracle December 2026 CSPU — Unauthenticated 9.8 Cluster",
+        "title": "Oracle December 2026 CSPU \u2014 Unauthenticated 9.8 Cluster",
         "summary": "Work Oracle's December 2026 CSPU by exposure: inventory Database, OID, MFT, Forms and Unified Assurance, map protocol reachability, patch, then hunt per surface.",
         "tasks": [
           "Inventory Oracle products and release updates against the CSPU ranges",
@@ -1261,7 +1301,7 @@
         "url": "https://xenbits.xen.org/xsa/"
       },
       "lab": {
-        "title": "Xen December 2026 Batch — Guest-to-Host Memory Flaws",
+        "title": "Xen December 2026 Batch \u2014 Guest-to-Host Memory Flaws",
         "summary": "Match nine Xen advisories to your hosts by architecture and guest preconditions, apply patches and the mitigations that exist, then hunt effects with an honest telemetry boundary.",
         "tasks": [
           "Inventory Xen hosts by version, architecture, RAM and guest shapes",
@@ -1283,7 +1323,7 @@
         "url": "https://github.com/vercel/next.js/security/advisories/GHSA-f82v-jwr5-mffw"
       },
       "lab": {
-        "title": "Next.js middleware authorization bypass — CVE-2025-29927",
+        "title": "Next.js middleware authorization bypass \u2014 CVE-2025-29927",
         "summary": "Inventory self-hosted Next.js apps that enforce authorization in middleware, patch or deny the external x-middleware-subrequest header, then hunt that header on protected routes.",
         "tasks": [
           "Record Next.js versions and which apps enforce auth in middleware",
@@ -1306,7 +1346,7 @@
         "url": "https://www.veeam.com/kb4893"
       },
       "lab": {
-        "title": "Veeam Service Provider Console — CVE-2026-58072 / CVE-2026-58073",
+        "title": "Veeam Service Provider Console \u2014 CVE-2026-58072 / CVE-2026-58073",
         "summary": "Find version 9 Console builds at or before 9.2.1.33875, upgrade to 9.3.0.35057 or later, and hunt unexpected agent authentication and files on the management server.",
         "tasks": [
           "Inventory Console builds and who can reach the management interface",
@@ -1328,7 +1368,7 @@
         "url": "https://my.f5.com/manage/s/article/K000160916"
       },
       "lab": {
-        "title": "F5 BIG-IP iControl REST — CVE-2026-41225",
+        "title": "F5 BIG-IP iControl REST \u2014 CVE-2026-41225",
         "summary": "Compare BIG-IP versions to the NVD ranges, apply the fix named in K000160916, and hunt Manager-role configuration changes that run commands.",
         "tasks": [
           "Inventory BIG-IP versions and Manager-role accounts",
@@ -1350,7 +1390,7 @@
         "url": "https://www.fortiguard.com/psirt/FG-IR-26-280"
       },
       "lab": {
-        "title": "FortiWeb GUI path traversal — CVE-2026-142383",
+        "title": "FortiWeb GUI path traversal \u2014 CVE-2026-142383",
         "summary": "Match FortiWeb builds to FG-IR-26-280, upgrade the branch, and hunt administrator requests that have no interactive login.",
         "tasks": [
           "Inventory FortiWeb versions and GUI reachability",
@@ -1362,23 +1402,28 @@
     },
     {
       "id": "cisco-asa-131524",
-      "title": "CVE-2026-131524 (Cisco Secure Firewall ASA and FTD VPN web server)",
+      "title": "CVE-2026-131524 + SSL VPN companions (Cisco Secure Firewall ASA and FTD)",
       "file": "07-kev-hunting/hunt-checklist-cve-2026-131524.md",
       "cves": [
-        "CVE-2026-131524"
+        "CVE-2026-131524",
+        "CVE-2026-131525",
+        "CVE-2026-131526",
+        "CVE-2026-131527",
+        "CVE-2026-131529"
       ],
       "vendorAdvisory": {
         "label": "Cisco cisco-sa-asaftd-vpn-rce-r4rHZ4QV",
         "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV"
       },
       "lab": {
-        "title": "Cisco ASA/FTD VPN web server — CVE-2026-131524",
-        "summary": "Find ASA and FTD devices with IKEv2 client services or SSL VPN, upgrade to the Software Checker fixed release, and hunt VPN web server crashes and unexplained config changes.",
+        "title": "Cisco ASA/FTD VPN \u2014 CVE-2026-131524 + SSL VPN companions",
+        "summary": "Find ASA and FTD devices with IKEv2 client services or SSL VPN, upgrade to the December combined fixed release (the September hardening build fixes only the RCE), then hunt both the VPN web server crash/root path and SSL VPN sessions that no successful authentication explains.",
         "tasks": [
-          "Inventory releases and the two vulnerable VPN configurations",
-          "Upgrade to the first fixed release Cisco Software Checker returns",
-          "Hunt crashes, unexpected root processes, and policy changes",
-          "Rebuild if persistence after a crash cannot be ruled out"
+          "Inventory releases and the vulnerable VPN configurations (IKEv2 client services, SSL VPN)",
+          "Upgrade to the December combined fixed release for the train and reload; verify with Software Checker",
+          "Hunt VPN web server crashes, unexpected root processes, and policy changes",
+          "Hunt SSL VPN sessions with no matching successful authentication, cancelled MFA challenges, and hijacked pending logins",
+          "Rebuild and rotate credentials if persistence or an unexplained session cannot be ruled out"
         ]
       }
     },
@@ -1394,7 +1439,7 @@
         "url": "https://me.sap.com/notes/3849308"
       },
       "lab": {
-        "title": "SAP NetWeaver AS ABAP signature verification — CVE-2026-120017",
+        "title": "SAP NetWeaver AS ABAP signature verification \u2014 CVE-2026-120017",
         "summary": "Match SAP_BASIS releases to the NVD list, apply Note 3849308, and hunt privileged logons the identity provider cannot explain.",
         "tasks": [
           "Inventory SAP_BASIS releases and assertion endpoints",
@@ -1416,7 +1461,7 @@
         "url": "https://helpx.adobe.com/security/products/experience-manager/apsb25-90.html"
       },
       "lab": {
-        "title": "Adobe Experience Manager SSRF — CVE-2025-54249",
+        "title": "Adobe Experience Manager SSRF \u2014 CVE-2025-54249",
         "summary": "Inventory AEM versions against the NVD ranges, apply the build APSB25-90 names, and hunt low-privilege sessions followed by unexpected server-side connections.",
         "tasks": [
           "Inventory author, publish, dispatcher, cloud, and LTS versions",
@@ -1438,7 +1483,7 @@
         "url": "https://github.com/ADOdb/ADOdb/security/advisories/GHSA-8x27-jwjr-8545"
       },
       "lab": {
-        "title": "ADOdb pg_insert_id SQL injection — CVE-2025-46337",
+        "title": "ADOdb pg_insert_id SQL injection \u2014 CVE-2025-46337",
         "summary": "Find ADOdb copies at 5.22.8 or earlier that call pg_insert_id against PostgreSQL, upgrade to 5.22.9, and hunt unexpected SQL from the application role.",
         "tasks": [
           "Inventory ADOdb versions, drivers, and pg_insert_id call sites",
@@ -1462,7 +1507,7 @@
         "url": "https://liferay.dev/portal/security/known-vulnerabilities/-/asset_publisher/jekt/content/CVE-2025-4576"
       },
       "lab": {
-        "title": "Liferay Portal and DXP — XSS and open redirect",
+        "title": "Liferay Portal and DXP \u2014 XSS and open redirect",
         "summary": "Match Portal and DXP versions to the three Liferay pages, upgrade to a fix the page names, and hunt blog captions, Marketplace App Manager input, and external redirect parameters.",
         "tasks": [
           "Inventory Portal and DXP versions and the blogs and marketplace components",
@@ -1484,7 +1529,7 @@
         "url": "https://grafana.com/security/security-advisories/cve-2025-4123/"
       },
       "lab": {
-        "title": "Grafana open redirect and XSS — CVE-2025-4123",
+        "title": "Grafana open redirect and XSS \u2014 CVE-2025-4123",
         "summary": "Match Grafana builds to the advisory's fixed lines, note anonymous access and Image Renderer, and hunt off-site redirects and renderer egress.",
         "tasks": [
           "Inventory Grafana versions, anonymous access, CSP, and Image Renderer",
@@ -1506,7 +1551,7 @@
         "url": "https://httpd.apache.org/security/vulnerabilities_24.html"
       },
       "lab": {
-        "title": "Apache HTTP Server mod_rewrite — CVE-2024-38474",
+        "title": "Apache HTTP Server mod_rewrite \u2014 CVE-2024-38474",
         "summary": "Find httpd 2.4.0 through 2.4.59 with mod_rewrite substitutions, upgrade to 2.4.60 or later, and review any UnsafeAllow3F flag.",
         "tasks": [
           "Inventory httpd versions and RewriteRules that substitute backreferences",
@@ -1528,7 +1573,7 @@
         "url": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-87p9-x75h-p4j2"
       },
       "lab": {
-        "title": "Argo CD unauthenticated settings — CVE-2024-37152",
+        "title": "Argo CD unauthenticated settings \u2014 CVE-2024-37152",
         "summary": "Find Argo CD servers in the affected 2.9, 2.10, and 2.11 ranges, upgrade, and hunt unauthenticated reads of /api/v1/settings from the internet.",
         "tasks": [
           "Inventory Argo CD versions and API reachability",
@@ -1550,7 +1595,7 @@
         "url": "https://chromereleases.googleblog.com/2024/04/stable-channel-update-for-desktop_10.html"
       },
       "lab": {
-        "title": "Chromium compositing sandbox escape — CVE-2024-3157",
+        "title": "Chromium compositing sandbox escape \u2014 CVE-2024-3157",
         "summary": "Inventory Chrome builds before 123.0.6312.122 and other Chromium browsers, update them, and review hosts for a GPU-process crash followed by an unexpected process.",
         "tasks": [
           "Inventory Chrome, Edge, Opera, and other Chromium versions",
@@ -1572,7 +1617,7 @@
         "url": "https://tomcat.apache.org/security-9.html"
       },
       "lab": {
-        "title": "Apache Tomcat trailer parsing — CVE-2023-45648",
+        "title": "Apache Tomcat trailer parsing \u2014 CVE-2023-45648",
         "summary": "Find Tomcat 9, 10.1, and 11 builds in the affected ranges behind a reverse proxy, upgrade, and compare proxy and Tomcat request counts.",
         "tasks": [
           "Inventory Tomcat versions and the proxy in front of each",
@@ -1595,7 +1640,7 @@
         "url": "https://support.apple.com/en-us/HT213345"
       },
       "lab": {
-        "title": "Apple GPU and IOSurfaceAccelerator — CVE-2022-32793 / CVE-2022-26771",
+        "title": "Apple GPU and IOSurfaceAccelerator \u2014 CVE-2022-32793 / CVE-2022-26771",
         "summary": "Compare Apple OS versions to the security-content releases CISA links, update devices still below those releases, and review untrusted apps where forensic triage is required.",
         "tasks": [
           "Inventory iPhone, iPad, Mac, Apple TV, and Apple Watch OS versions",
@@ -1617,7 +1662,7 @@
         "url": "https://www.zyxel.com/support/Zyxel-security-advisory-for-authentication-bypass-vulnerability-of-firewalls.shtml"
       },
       "lab": {
-        "title": "Zyxel firewall authentication bypass — CVE-2022-0342",
+        "title": "Zyxel firewall authentication bypass \u2014 CVE-2022-0342",
         "summary": "Match USG, ZyWALL, USG FLEX, ATP, VPN, and NSG firmware to Zyxel's 2022 table, install the patch build, and hunt admin sessions from outside the admin list.",
         "tasks": [
           "Inventory models, firmware, and WAN administration exposure",
@@ -1639,13 +1684,57 @@
         "url": "https://support.claris.com/s/answerview?anum=000049217&language=en_US"
       },
       "lab": {
-        "title": "FileMaker Server XML web publishing — CVE-2026-86934",
+        "title": "FileMaker Server XML web publishing \u2014 CVE-2026-86934",
         "summary": "Find FileMaker Server versions before 26.0.3, upgrade, and hunt XML web publishing responses while that feature is set to disabled.",
         "tasks": [
           "Inventory FileMaker Server versions and the XML publishing setting",
           "Upgrade to 26.0.3 or a later build Claris answer 000049217 names",
           "Hunt XML publishing responses while the feature is disabled",
           "Review hosted databases if those responses returned data"
+        ]
+      }
+    },
+    {
+      "id": "gitlab-151084",
+      "title": "CVE-2026-151084 (GitLab ExifTool image-upload code execution)",
+      "file": "07-kev-hunting/hunt-checklist-cve-2026-151084.md",
+      "cves": [
+        "CVE-2026-151084"
+      ],
+      "vendorAdvisory": {
+        "label": "GitLab Critical Patch Release 19.6.4 / 19.5.11 / 19.4.13",
+        "url": "https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-4-released/"
+      },
+      "lab": {
+        "title": "GitLab ExifTool Upload RCE \u2014 CVE-2026-151084",
+        "summary": "Inventory self-managed GitLab CE/EE from 18.7.0, upgrade to the fixed patch release and confirm bundled ExifTool 13.68, then hunt the Workhorse log for failed ExifTool strips \u2014 treating every hit as possible code execution, because a clean log does not clear the window.",
+        "tasks": [
+          "Inventory self-managed GitLab versions, sign-up policy, and who can upload images",
+          "Upgrade to 19.6.4 / 19.5.11 / 19.4.13; self-compiled installs confirm ExifTool 13.68 or later",
+          "Hunt Workhorse logs for ExifTool strip failures with Perl errors, then rank image uploads by stripped-size loss",
+          "Correlate hits with git-user processes, repository and pipeline changes",
+          "If code execution cannot be ruled out, treat the instance as compromised and rotate secrets, CI variables, runner and access tokens"
+        ]
+      }
+    },
+    {
+      "id": "deutz-serdia",
+      "title": "DEUTZ SerDia updater supply-chain attack (Dec 2026, no CVE)",
+      "file": "07-kev-hunting/hunt-checklist-deutz-serdia-supply-chain.md",
+      "cves": [],
+      "vendorAdvisory": {
+        "label": "Microsoft Threat Intelligence \u2014 agentic offensive framework supply-chain attack",
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+      },
+      "lab": {
+        "title": "DEUTZ SerDia Updater Supply-Chain Attack",
+        "summary": "Find endpoints running the DEUTZ SerDia diagnostic updater, disable the compromised update route, hunt Startup-folder script persistence and credential collection, then rotate every secret those endpoints could read \u2014 payload removal alone does not invalidate stolen material.",
+        "tasks": [
+          "Inventory SerDia / DeutzUpdateTool endpoints and update-channel reachability",
+          "Block or disable the updater until the vendor publishes verified recovery guidance",
+          "Hunt Startup and Group Policy script persistence, zz9911 staging, and collector POSTs",
+          "Preserve updater, payloads, process timeline, and network records before remediation",
+          "Rotate credentials and revoke sessions from a clean device; rebuild confirmed compromised endpoints"
         ]
       }
     }
