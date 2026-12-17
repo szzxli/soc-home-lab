@@ -5,6 +5,7 @@ analytics.js event hooks (open-lab/*, run-demo/*), SEO/OG meta, alt text, and
 that every local link or asset resolves to a real file. Stdlib only.
 Run: python -m pytest web/tests -q
 """
+import json
 import re
 from html.parser import HTMLParser
 from pathlib import Path
@@ -163,10 +164,19 @@ def test_go_deeper_collapsible_links(index):
 
 def test_every_kev_tile_declares_its_kev_status(index):
     tiles = [a for t, a in index.tags if t == "article" and "data-kev" in a]
-    # 15 hunt-pack tiles: 10 in CISA KEV (including PingIDM and Cisco ESA), 5 not.
+    # Every hunt-pack tile declares KEV status truthfully against the
+    # manifest: data-kev="yes" only when every named CVE is in KEV,
+    # data-kev="no" only when none is (or the pack has no CVE).
     # Lab 08 is a separate project tile and does not carry data-kev.
-    assert len(tiles) == 15
-    assert sum(a["data-kev"] == "yes" for a in tiles) == 10
+    assert tiles
+    manifest = json.loads((WEB.parent / "07-kev-hunting" / "kev-manifest.json").read_text(encoding="utf-8"))
+    for a in tiles:
+        cves = a.get("data-cve", "").split()
+        in_kev = [manifest["cves"][c]["inKev"] for c in cves]
+        if a["data-kev"] == "yes":
+            assert cves and all(in_kev), a
+        else:
+            assert not any(in_kev), a
     html = _text("index.html")
     assert "PRA" not in html  # KEV, NVD and BT26-05 name Remote Support only
 
@@ -401,22 +411,11 @@ def test_site_og_image_is_local_1200x627():
 def test_kev_week_status_and_intel_reasons():
     html = _text("kev-this-week.html")
     assert 'id="week-status"' in html
-    assert "11 new KEV entries" in html
-    assert "3 covered by 2 hunt packs" in html
-    assert "8 intel-only with reasons recorded" in html
-    assert "Next weekly update: 2026-12-14" in html
-    assert "hunt-checklist-cve-2026-131530.md" in html
-    for reason in (
-        "No published email or request indicator",
-        "not an APIM log signature",
-        "review of protection plans and unknown pre/post commands",
-        "CISA publishes no customer log indicator",
-        "no customer server log in the CISA entry",
-        "CISA publishes no request indicator",
-        "no published request indicator in the CISA entry",
-        "does not publish the path",
-    ):
-        assert reason in html, reason
+    assert "29 new KEV entries" in html
+    assert "29 covered by 24 hunt packs" in html
+    assert "0 intel-only with reasons recorded" in html
+    assert "Next weekly update: 2026-12-21" in html
+    assert "hunt-checklist-cve-2026-131524.md" in html
     assert SKILL_GAPS in html
 
 

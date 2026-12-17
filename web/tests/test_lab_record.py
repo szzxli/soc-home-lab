@@ -253,7 +253,7 @@ def test_every_lab_record_link_names_an_enabled_pack():
     assert kev_ids <= enabled
     intel_ids = {item["cve"] for item in manifest["intel"]}
     non_kev = enabled - kev_ids
-    assert non_kev  # bricksforge and the other non-KEV packs stay enabled, but unlinked
+    assert non_kev  # non-KEV lab packs stay enabled and may link records
     texts = []
     for path in (WEB.glob("*.html")):
         texts.append(path.read_text(encoding="utf-8"))
@@ -268,15 +268,16 @@ def test_every_lab_record_link_names_an_enabled_pack():
             assert url.endswith("lab-record.html?ref=lab-cert") or url.endswith("lab-record.html"), url
             continue
         lab = query["lab"][0]
+        # Any enabled pack with a lab record may be linked, KEV or not;
+        # non-KEV lab packs (Mitel, NetScaler, Oracle, Xen, DEUTZ, ...)
+        # use the same self-attested record flow.
         assert lab in enabled, lab
-        assert lab in kev_ids, lab
         assert lab not in intel_ids
-        assert lab not in non_kev
         assert f"lab-record.html?lab={lab}&ref=lab-cert" in url
         named.append(lab)
     index = (WEB / "index.html").read_text(encoding="utf-8")
     assert index.count('href="lab-record.html?ref=lab-cert"') == 2
-    assert set(named) == kev_ids
+    assert kev_ids <= set(named) <= enabled
     for pack in manifest["packs"]:
         path = REPO / pack["file"]
         body = path.read_text(encoding="utf-8")

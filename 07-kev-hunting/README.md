@@ -301,7 +301,7 @@ enough of the attack chain to hunt on.
 - [CVE-2026-58072 / CVE-2026-58073 — Veeam Service Provider Console](hunt-checklist-cve-2026-58072.md)
 - [CVE-2026-41225 — F5 BIG-IP iControl REST](hunt-checklist-cve-2026-41225.md)
 - [CVE-2026-142383 — FortiWeb GUI path traversal](hunt-checklist-cve-2026-142383.md)
-- [CVE-2026-131524 — Cisco Secure Firewall ASA and FTD VPN web server](hunt-checklist-cve-2026-131524.md)
+- [CVE-2026-131524 + SSL VPN companions — Cisco Secure Firewall ASA and FTD](hunt-checklist-cve-2026-131524.md)
 - [CVE-2026-120017 — SAP NetWeaver AS ABAP signature verification](hunt-checklist-cve-2026-120017.md)
 - [CVE-2025-54249 — Adobe Experience Manager SSRF](hunt-checklist-cve-2025-54249.md)
 - [CVE-2025-46337 — ADOdb PostgreSQL SQL injection](hunt-checklist-cve-2025-46337.md)
@@ -314,6 +314,8 @@ enough of the attack chain to hunt on.
 - [CVE-2022-32793 / CVE-2022-26771 — Apple GPU Drivers and IOSurfaceAccelerator](hunt-checklist-cve-2022-32793.md)
 - [CVE-2022-0342 — Zyxel firewall authentication bypass](hunt-checklist-cve-2022-0342.md)
 - [CVE-2026-86934 — Claris FileMaker Server XML web publishing](hunt-checklist-cve-2026-86934.md)
+- [CVE-2026-151084 — GitLab ExifTool image-upload code execution](hunt-checklist-cve-2026-151084.md)
+- [DEUTZ SerDia updater supply-chain attack (no CVE)](hunt-checklist-deutz-serdia-supply-chain.md)
 
 The in-repo detectors above ship with their samples; three of them (BeyondTrust, Atlassian, Nextcloud) also ship a **noisy** sample variant in [`samples/noisy/`](./samples/noisy/)
 (thousands of lines, benign look-alikes, missing fields). Expected TP/FP numbers
