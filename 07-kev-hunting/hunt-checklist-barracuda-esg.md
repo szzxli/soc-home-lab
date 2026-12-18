@@ -1,4 +1,4 @@
-# Hunt checklist — Barracuda ESG (CVE-2026-116606 / CVE-2026-111560)
+# Hunt checklist — Barracuda ESG (CVE-2026-116606 / CVE-2026-111560 / CVE-2026-151754)
 
 Work top to bottom. Check the box when done, note what you found.
 Detection and forensic triage only — do not attempt to reproduce the flaw or run exploit code.
@@ -7,10 +7,11 @@ Detection and forensic triage only — do not attempt to reproduce the flaw or r
 > **CISA KEV status**
 > - **CVE-2026-116606** · Barracuda Networks Barracuda Email Security Gateway (ESG) · **in CISA KEV** ("Barracuda Networks Email Security Gateway (ESG) Authentication Bypass Using an Alternate Path or Channel Vulnerability") · added 2026-11-10 · federal due 2026-11-13
 > - **CVE-2026-111560** · Barracuda Networks Multiple Products · **in CISA KEV** ("Barracuda Networks Multiple Products OS Command Injection Vulnerability") · added 2026-11-10 · federal due 2026-11-13
+> - **CVE-2026-151754** · Barracuda Networks Email Security Gateway (ESG) · **in CISA KEV** ("Barracuda Email Security Gateway OS Command Injection Vulnerability") · added 2026-12-17 · federal due 2026-12-20
 >
-> **Sources:** CISA KEV: [116606](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-116606) · [111560](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-111560) · NVD: [116606](https://nvd.nist.gov/vuln/detail/CVE-2026-116606) · [111560](https://nvd.nist.gov/vuln/detail/CVE-2026-111560) · Vendor advisory: [Barracuda security advisory (pre-authentication authorization bypass / command injection)](https://trust.barracuda.com/security/pre-authentication-authorization-bypass-command-injection)
+> **Sources:** CISA KEV: [116606](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-116606) · [111560](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-111560) · [151754](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-151754) · NVD: [116606](https://nvd.nist.gov/vuln/detail/CVE-2026-116606) · [111560](https://nvd.nist.gov/vuln/detail/CVE-2026-111560) · [151754](https://nvd.nist.gov/vuln/detail/CVE-2026-151754) · Vendor advisory: [Barracuda security advisory (pre-authentication authorization bypass / command injection)](https://trust.barracuda.com/security/pre-authentication-authorization-bypass-command-injection)
 >
-> **Verified against CISA KEV on 2026-12-16 (catalog version 2026.12.16).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
+> **Verified against CISA KEV on 2026-12-17 (catalog version 2026.12.17).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
 <!-- kev-verify:end -->
 
 ## 1. Am I even in scope?
@@ -34,6 +35,21 @@ Detection and forensic triage only — do not attempt to reproduce the flaw or r
 - [ ] Barracuda confirmed exploitation on 9 Nov 2026 for "a small number of
       organizations". That is the whole public victim count — do not upgrade
       it to a number.
+- [ ] **CVE-2026-151754** (separate flaw, December 2026): in CISA KEV,
+      added 2026-12-17, federal due 2026-12-20, forensic triage Yes,
+      ransomware use Unknown. An unauthenticated OS command injection
+      (CWE-78, CWE-306): a web-interface component that does not enforce
+      authentication handles data from the appliance's own log files
+      without proper safeguards — crafted content placed into the logs,
+      then triggered through that component, executes arbitrary commands.
+      Barracuda confirmed exploitation on a limited number of appliances:
+      root access, persistent malicious files, removed log entries.
+- [ ] Patch trap: the November patches for CVE-2026-116606 /
+      CVE-2026-111560 do **not** remediate CVE-2026-151754 (vendor
+      statement). The December fix is patch **BNSF-40690**; appliances
+      on firmware **9.1.x or earlier must move to 9.4.0.033** to receive
+      it. Confirm BNSF-40690 is applied per appliance — automatic
+      patching deploys it only where enabled.
 - [ ] Already on a fixed build → still do §5 if the appliance ran unpatched
       while internet-exposed. Patching does not roll back a restored
       malicious config.
@@ -56,6 +72,13 @@ Detection and forensic triage only — do not attempt to reproduce the flaw or r
 - [ ] Do not rely on patch or build IDs from third-party write-ups. Confirm
       the fixed build from the Barracuda advisory linked above; IDs
       circulating elsewhere are unverified and are not repeated here.
+- [ ] CVE-2026-151754 chain (separate from the import chain): the
+      attacker needs network access to the ESG web interface, places
+      crafted content into the appliance's logs, then triggers the
+      unauthenticated log-handling component to execute commands as
+      root. No valid credentials are required. Appliances whose web
+      interfaces are not internet-accessible are less exposed to this
+      path (vendor statement) — internal reachability still counts.
 
 ## 3. The signals (detection)
 - [ ] Appliance log: configuration-import events with **no authentication**
@@ -70,6 +93,14 @@ Detection and forensic triage only — do not attempt to reproduce the flaw or r
 - [ ] Log source: the appliance's own admin / system log. If your appliance
       does not log config imports with an authentication field, that is a
       logging gap — fix the logging before you call the hunt clean.
+- [ ] CVE-2026-151754 signals (vendor-listed compromise signs):
+      unexpected files on the appliance, unexpected scheduled tasks,
+      and unexplained gaps in appliance logs. Log gaps are doubly
+      meaningful here: the flaw's input channel is the log files
+      themselves, and the observed exploitation removed log entries.
+- [ ] Web-interface access from untrusted networks in the window,
+      especially requests touching log-viewing or log-handling
+      functions without authentication.
 
 ## 4. Correlate
 - [ ] Same appliance, within 60 minutes: UNAUTH_CONFIG_IMPORT + any other
@@ -98,6 +129,13 @@ the patch.
       a known-good backup, rotate credentials that lived on or passed
       through the appliance, then bring the fixed build online. Patching
       alone does not remove an imported malicious config.
+- [ ] CVE-2026-151754 triage: applying BNSF-40690 prevents further
+      exploitation but does not remove files or configuration changes
+      an attacker already made (vendor statement). Check for the §3
+      compromise signs; Barracuda is contacting customers whose
+      appliances show signs of compromise — an appliance with signs
+      goes to Barracuda Support, not back into service on patch state
+      alone.
 - [ ] CISA: patch immediately, internet-facing systems first.
 
 ## 6. Hardening while you patch
@@ -107,6 +145,12 @@ the patch.
       so the config-import function is not internet-reachable at all.
 - [ ] Keep configuration backups versioned and read-only where possible, so
       a restored backup can be compared instead of trusted.
+- [ ] CVE-2026-151754 hardening: restrict the ESG web interface to
+      trusted networks with network access controls (vendor
+      recommendation), enable automatic patching, and verify every
+      appliance shows the latest firmware with BNSF-40690 applied.
+      Appliances multiple versions behind may need more than one
+      update pass.
 
 ## Correlation
 - [ ] UNAUTH_CONFIG_IMPORT + TZ_SHELL_META / ROOT_CMD_FROM_CONFIG on one
@@ -138,6 +182,9 @@ timezone values are inert strings, not working payloads.
 | CVE-2026-111560: OS command injection in the timezone field, chained with CVE-2026-116606; CWE-78; CVSS 4.0 8.6 / 3.1 7.2; ESG up to and including 9.4.0.27, plus ADC / WAF / WSG / BMA / WCC | [Barracuda advisory](https://trust.barracuda.com/security/pre-authentication-authorization-bypass-command-injection) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-111560) |
 | Exploitation confirmed by Barracuda on 9 Nov 2026 for "a small number of organizations" | [Barracuda advisory](https://trust.barracuda.com/security/pre-authentication-authorization-bypass-command-injection) |
 | Mandiant is the CNA; MNDT-2026-0041 covers CVE-2026-111560, MNDT-2026-0042 covers CVE-2026-116606 | [CISA KEV notes](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json) |
+
+| CVE-2026-151754: unauthenticated OS command injection via web-interface log handling (CWE-78, CWE-306); exploitation confirmed on a limited number of appliances (root, persistent files, removed log entries); patch BNSF-40690; firmware 9.1.x or earlier must move to 9.4.0.033; November patches do not remediate it; patch does not remove attacker files or config changes | [Barracuda advisory CVE-2026-151754](https://trust.barracuda.com/security/cve-2026-151754) |
+| CVE-2026-151754 in CISA KEV: added 2026-12-17; federal due 2026-12-20; `forensicTriage` Yes; `knownRansomwareCampaignUse` Unknown | [CISA KEV JSON](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json) |
 
 Not confirmed, so not used as indicators: any vendor IOC (IP, hash, domain,
 log line) for this chain — none is published in the primary sources; any

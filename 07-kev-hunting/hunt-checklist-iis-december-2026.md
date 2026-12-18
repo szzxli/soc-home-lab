@@ -10,7 +10,7 @@ Work top to bottom. Check the box when done, note what you found.
 >
 > **Sources:** CISA KEV: [105519](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-105519) · [142748](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-142748) · [145705](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-145705) · NVD: [105519](https://nvd.nist.gov/vuln/detail/CVE-2026-105519) · [142748](https://nvd.nist.gov/vuln/detail/CVE-2026-142748) · [145705](https://nvd.nist.gov/vuln/detail/CVE-2026-145705)
 >
-> **Verified against CISA KEV on 2026-12-16 (catalog version 2026.12.16).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
+> **Verified against CISA KEV on 2026-12-17 (catalog version 2026.12.17).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
 <!-- kev-verify:end -->
 Detection and exposure review only — no exploit steps in this lab.
 
@@ -31,8 +31,13 @@ per flaw.
 >   unauthenticated remote attacker disclose sensitive memory
 >   with crafted HTTP requests. CISA does not publish the
 >   request. Forensic triage No. Known ransomware campaign use
->   Unknown. Earlier honeypot-probing reports did not confirm
->   successful exploitation (**UNVERIFIED**, secondary reporting).
+>   Unknown. Exploitation is now confirmed by the vendor:
+>   MSRC revision 1.1 (2026-12-16) states Microsoft has
+>   reliable evidence of exploitation of this vulnerability
+>   (read directly). The MSRC FAQ describes the impact as
+>   disclosure of heap memory from a privileged process on
+>   the server; which memory contents attackers obtained in
+>   specific cases remains **UNVERIFIED** beyond that.
 >
 >
 > Details beyond the KEV listings are secondary reporting and
@@ -88,7 +93,9 @@ per flaw.
 - [ ] Scale context (**UNVERIFIED**): secondary reporting counted
       3,247 servers impacted by CVE-2026-142748 as of 2026-12-10,
       and 61 probing attempts against CVE-2026-145705 honeypots.
-      Probing is not exploitation; do not report it as such.
+      Probing counts predate the vendor's exploitation
+      confirmation; hunt for successful disclosure behavior,
+      not only probes.
 
 ## 3b. Assume compromise — ARTEX post-exploitation and ransomware
 
@@ -160,10 +167,15 @@ size conflicts between reports (74 vs 108) — **UNVERIFIED**.
       run: a server can carry either.
 
 ## 4. machineKey decision (per server)
-- [ ] If a server met the CVE-2026-145705 preconditions while
-      exposed, or §3 shows config-read behavior, treat the
-      ASP.NET machineKey as exposed: rotate it and expect session
-      invalidation.
+- [ ] Exploitation of CVE-2026-145705 is vendor-confirmed
+      (MSRC revision 1.1, 2026-12-16), so the rotation bar
+      drops: if a server was internet-exposed and unpatched
+      during the window — preconditions met or not — treat
+      the ASP.NET machineKey as exposed unless §3 logs
+      affirmatively clear it: rotate it and expect session
+      invalidation. Heap disclosure from a privileged
+      process can include key material; do not wait for
+      proof that your key specifically was read.
 - [ ] If preconditions were absent and logs are clean, document
       that reasoning instead of rotating blindly — and keep the
       evidence.
