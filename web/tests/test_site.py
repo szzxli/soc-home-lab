@@ -411,8 +411,8 @@ def test_site_og_image_is_local_1200x627():
 def test_kev_week_status_and_intel_reasons():
     html = _text("kev-this-week.html")
     assert 'id="week-status"' in html
-    assert "29 new KEV entries" in html
-    assert "29 covered by 24 hunt packs" in html
+    assert "37 new KEV entries" in html
+    assert "37 covered by 25 hunt packs" in html
     assert "0 intel-only with reasons recorded" in html
     assert "Next weekly update: 2026-12-21" in html
     assert "hunt-checklist-cve-2026-131524.md" in html
