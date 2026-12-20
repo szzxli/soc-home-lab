@@ -96,18 +96,21 @@ cd soc-home-lab
 | F5 BIG-IP APM eval injection | CVE-2026-145717. **KEV: listed** (added 2026-12-09, due 2026-12-12) | Needs BIG-IP APM with a VDI profile; CISA publishes no request indicator |
 | F5 AI Guardrails SSRF | CVE-2026-144435. **KEV: listed** (added 2026-12-09, due 2026-12-23) | SSRF only with a non-default setting and an admin login; no published request indicator in the CISA entry |
 | .NET Framework ASP.NET code injection | CVE-2026-142748. **KEV: listed** (added 2026-12-09, due 2026-12-12) | CISA describes a crafted HTTP path but does not publish the path |
+| Linux kernel TCP duplicate-SYN race | CVE-2026-98432. KEV: not listed (not in CISA KEV) | Kernel-version audit only: no log signature distinguishes exploitation; Project Zero (2026-12-18) shows the race is reachable over one ordinary TCP connection without Multipath TCP, so disabling MPTCP is not a mitigation |
+| AWS DJL model-package source compilation RCE | CVE-2026-155221. KEV: not listed (not in CISA KEV) | ML model-loading surface: the lab value is a model-package provenance audit, recorded as intel until a detector exists |
+| AWS DJL remote URL loading SSRF | CVE-2026-155222. KEV: not listed (not in CISA KEV) | Same DJL bulletin as CVE-2026-155221; covered by the same model-package provenance audit, no separate lab |
 
 **KEV accuracy:** every CVE, vendor / product name, KEV date added, federal
 due date and "in KEV / not in KEV" label above was checked against the official
 [CISA KEV JSON feed](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json):
-last verified 2026-12-18 (catalog version 2026.12.18). Each hunt checklist
+last verified 2026-12-19 (catalog version 2026.12.18). Each hunt checklist
 starts with its KEV status, a Sources line (CISA KEV, NVD, vendor advisory where
 cited) and that date. [`tools/verify_kev.py`](./tools/verify_kev.py) re-checks
 all of it, weekly and on every pull request, and opens an issue if anything
 drifts. It never edits the repo itself.
 
-**Totals:** 39 indexed entries = 7 published projects (01–06 and 08) + 17 hunt packs
-indexed above in 07 + 15 intel-only notes.
+**Totals:** 42 indexed entries = 7 published projects (01–06 and 08) + 17 hunt packs
+indexed above in 07 + 18 intel-only notes.
 08 is a misconfiguration lab, not one of the KEV hunt packs.
 
 ## Case details (dates, sources, log type, prerequisites)
