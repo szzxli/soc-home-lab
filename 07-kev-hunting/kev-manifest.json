@@ -2907,7 +2907,7 @@
    "why": "ML model-loading surface: the lab value is a model-package provenance audit (bundled .java sources, JDK vs JRE, egress), recorded as intel until a detector exists.",
    "vendorAdvisory": {
     "label": "AWS Security Bulletin 2026-233 (DJL)",
-    "url": "https://aws.amazon.com/security/security-bulletins/AWS-2026-233/"
+    "url": "https://aws.amazon.com/security/security-bulletins/2026-233-aws/"
    }
   },
   {
@@ -2916,7 +2916,7 @@
    "why": "Same DJL bulletin as CVE-2026-155221; covered by the same model-package provenance audit, no separate lab.",
    "vendorAdvisory": {
     "label": "AWS Security Bulletin 2026-233 (DJL)",
-    "url": "https://aws.amazon.com/security/security-bulletins/AWS-2026-233/"
+    "url": "https://aws.amazon.com/security/security-bulletins/2026-233-aws/"
    }
   }
  ]
