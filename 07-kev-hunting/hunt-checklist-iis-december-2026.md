@@ -10,7 +10,7 @@ Work top to bottom. Check the box when done, note what you found.
 >
 > **Sources:** CISA KEV: [105519](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-105519) · [142748](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-142748) · [145705](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-145705) · NVD: [105519](https://nvd.nist.gov/vuln/detail/CVE-2026-105519) · [142748](https://nvd.nist.gov/vuln/detail/CVE-2026-142748) · [145705](https://nvd.nist.gov/vuln/detail/CVE-2026-145705)
 >
-> **Verified against CISA KEV on 2026-12-18 (catalog version 2026.12.18).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
+> **Verified against CISA KEV on 2026-12-19 (catalog version 2026.12.18).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
 <!-- kev-verify:end -->
 Detection and exposure review only — no exploit steps in this lab.
 

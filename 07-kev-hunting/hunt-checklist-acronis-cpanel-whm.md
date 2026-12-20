@@ -1,4 +1,4 @@
-# Hunt checklist — Acronis Backup cPanel & WHM plugin local privilege escalation (CVE-2026-152070 / CVE-2026-152079)
+# Hunt checklist — Acronis Backup cPanel & WHM plugin privilege escalation, HF5 + HF6 (9 CVEs)
 
 Work top to bottom. Check the box when done, note what you found.
 
@@ -6,10 +6,17 @@ Work top to bottom. Check the box when done, note what you found.
 > **CISA KEV status**
 > - **CVE-2026-152070** · Acronis Acronis Backup · **in CISA KEV** ("Acronis Backup Improper Authorization Vulnerability") · added 2026-12-18 · federal due 2027-01-01
 > - **CVE-2026-152079** · Acronis Acronis Backup · **in CISA KEV** ("Acronis Backup OS Command Injection Vulnerability") · added 2026-12-18 · federal due 2027-01-01
+> - **CVE-2026-152074** · Acronis Acronis Backup · **not in CISA KEV** (Symlink local privilege escalation; Acronis CVSS 3.0 8.8 High, advisory SEC-12738 (2026-12-17). Affected: Acronis Backup plugin for cPanel & WHM (Linux) before build 1.9.3.1039; fixed by update UPD-2612-a721-d5bc (1.9.3 HF5). Companion flaw in the same HF5 set as the KEV-listed CVE-2026-152070 / CVE-2026-152079; Acronis detected exploitation of SEC-12765 / SEC-12778 in limited targeted attacks. Not in CISA KEV.)
+> - **CVE-2026-152078** · Acronis Acronis Backup · **not in CISA KEV** (Symlink arbitrary file modification; Acronis CVSS 3.0 8.8 High, advisory SEC-12785 (2026-12-17). Affected: Acronis Backup plugin for cPanel & WHM (Linux) before build 1.9.3.1039; fixed by update UPD-2612-a721-d5bc (1.9.3 HF5). Companion flaw in the same HF5 set as the KEV-listed CVE-2026-152070 / CVE-2026-152079; Acronis detected exploitation of SEC-12765 / SEC-12778 in limited targeted attacks. Not in CISA KEV.)
+> - **CVE-2026-152072** · Acronis Acronis Backup · **not in CISA KEV** (Insecure folder permissions information disclosure; Acronis CVSS 3.0 8.8 High, advisory SEC-12787 (2026-12-17). Affected: Acronis Backup plugin for cPanel & WHM (Linux) before build 1.9.3.1039; fixed by update UPD-2612-a721-d5bc (1.9.3 HF5). Companion flaw in the same HF5 set as the KEV-listed CVE-2026-152070 / CVE-2026-152079; Acronis detected exploitation of SEC-12765 / SEC-12778 in limited targeted attacks. Not in CISA KEV.)
+> - **CVE-2026-152075** · Acronis Acronis Backup · **not in CISA KEV** (Improper authorization in operation results; Acronis CVSS 3.0 6.5 Medium, advisory SEC-12783 (2026-12-17). Affected: Acronis Backup plugin for cPanel & WHM (Linux) before build 1.9.3.1039; fixed by update UPD-2612-a721-d5bc (1.9.3 HF5). Companion flaw in the same HF5 set as the KEV-listed CVE-2026-152070 / CVE-2026-152079; Acronis detected exploitation of SEC-12765 / SEC-12778 in limited targeted attacks. Not in CISA KEV.)
+> - **CVE-2026-152080** · Acronis Acronis Backup · **not in CISA KEV** (OS command injection (CWE-78); Acronis CVSS 3.0 8.8 High, advisory SEC-12777 (2026-12-17, updated 2026-12-18). Affected: cPanel & WHM plugin before build 1.9.3.1040 and Plesk extension before 1.8.13.666. Fixed by update UPD-2612-c862-3fbe (1.9.3 HF6, 2026-12-18); Acronis reports no signs of active exploitation of the HF6-listed flaws. Not in CISA KEV.)
+> - **CVE-2026-155513** · Acronis Acronis Backup · **not in CISA KEV** (Missing authorization (CWE-862); Acronis CVSS 3.0 8.8 High, advisory SEC-12799 (2026-12-18). Affected: cPanel & WHM plugin before build 1.9.3.1040. Fixed by update UPD-2612-c862-3fbe (1.9.3 HF6, 2026-12-18); Acronis reports no signs of active exploitation of the HF6-listed flaws. Not in CISA KEV.)
+> - **CVE-2026-155514** · Acronis Acronis Backup · **not in CISA KEV** (TOCTOU local information disclosure, advisory SEC-12800 (2026-12-18). Acronis rates it low severity; a numeric CVSS score was not confirmed in the primary sources read (secondary reporting says 3.3 — UNVERIFIED). Affected: cPanel & WHM plugin before build 1.9.3.1040. Fixed by update UPD-2612-c862-3fbe (1.9.3 HF6, 2026-12-18); Acronis reports no signs of active exploitation of the HF6-listed flaws. Not in CISA KEV.)
 >
-> **Sources:** CISA KEV: [152070](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-152070) · [152079](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-152079) · NVD: [152070](https://nvd.nist.gov/vuln/detail/CVE-2026-152070) · [152079](https://nvd.nist.gov/vuln/detail/CVE-2026-152079) · Vendor advisory: [Acronis SEC-12765 (CVE-2026-152070)](https://security-advisory.acronis.com/advisories/SEC-12765)
+> **Sources:** CISA KEV: [152070](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-152070) · [152079](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-152079) · [152074](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-152074) · [152078](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-152078) · [152072](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-152072) · [152075](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-152075) · [152080](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-152080) · [155513](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-155513) · [155514](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-155514) · NVD: [152070](https://nvd.nist.gov/vuln/detail/CVE-2026-152070) · [152079](https://nvd.nist.gov/vuln/detail/CVE-2026-152079) · [152074](https://nvd.nist.gov/vuln/detail/CVE-2026-152074) · [152078](https://nvd.nist.gov/vuln/detail/CVE-2026-152078) · [152072](https://nvd.nist.gov/vuln/detail/CVE-2026-152072) · [152075](https://nvd.nist.gov/vuln/detail/CVE-2026-152075) · [152080](https://nvd.nist.gov/vuln/detail/CVE-2026-152080) · [155513](https://nvd.nist.gov/vuln/detail/CVE-2026-155513) · [155514](https://nvd.nist.gov/vuln/detail/CVE-2026-155514) · Vendor advisory: [Acronis SEC-12765 (CVE-2026-152070)](https://security-advisory.acronis.com/advisories/SEC-12765)
 >
-> **Verified against CISA KEV on 2026-12-18 (catalog version 2026.12.18).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
+> **Verified against CISA KEV on 2026-12-19 (catalog version 2026.12.18).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
 <!-- kev-verify:end -->
 
 Detection and exposure review only — no exploit steps in this lab.
@@ -34,12 +41,32 @@ Detection and exposure review only — no exploit steps in this lab.
 >   **local**: the attacker needs a foothold account on
 >   the hosting server first — on shared hosting, every
 >   tenant account is that foothold.
-> - **Affected:** Acronis Backup plugin for cPanel & WHM
->   (Linux) **before build 1.9.3.1039**. **Fixed:**
->   update **UPD-2612-a721-d5bc**, plugin version
->   **1.9.3 HF5** (published 2026-12-15). The advisories
->   name no separate fixed build number beyond the
->   1.9.3.1039 floor.
+> - **HF5 companions (same fix set, not in CISA KEV):**
+>   CVE-2026-152074 (symlink local privilege escalation,
+>   8.8, SEC-12738), CVE-2026-152078 (symlink arbitrary
+>   file modification, 8.8, SEC-12785), CVE-2026-152072
+>   (insecure folder permissions information disclosure,
+>   8.8, SEC-12787), CVE-2026-152075 (improper
+>   authorization in operation results, 6.5, SEC-12783).
+>   Acronis detected exploitation of SEC-12765 /
+>   SEC-12778 in limited targeted attacks.
+> - **HF6 (2026-12-18, not in CISA KEV):**
+>   CVE-2026-152080 (OS command injection, CWE-78, 8.8,
+>   SEC-12777; also Plesk extension before 1.8.13.666),
+>   CVE-2026-155513 (missing authorization, CWE-862,
+>   8.8, SEC-12799), CVE-2026-155514 (TOCTOU local
+>   information disclosure, low severity per Acronis,
+>   SEC-12800; numeric CVSS not confirmed in primary
+>   sources read). Acronis reports no signs of active
+>   exploitation of the HF6-listed flaws.
+> - **Affected:** Acronis Backup plugin for cPanel
+>   & WHM (Linux) **before build 1.9.3.1040** (HF5 flaws
+>   before 1.9.3.1039). **Fixed:** update
+>   **UPD-2612-c862-3fbe**, plugin version **1.9.3 HF6**
+>   (2026-12-18), which supersedes HF5
+>   (UPD-2612-a721-d5bc). Hosts on 1.9.4: Acronis
+>   directs a downgrade to 1.9.3 HF6 until a fixed
+>   1.9.4 build is ready.
 > - This is the same plugin line as the earlier
 >   intel-only entry CVE-2026-87887 (incorrect
 >   authorization, SEC-12645): the vendor advisories
@@ -48,7 +75,7 @@ Detection and exposure review only — no exploit steps in this lab.
 >   itself — account activity, escalation outcomes, and
 >   backup-plan integrity — not from a vendor indicator.
 >
-> **Sources:** [Acronis SEC-12765](https://security-advisory.acronis.com/advisories/SEC-12765) · [Acronis SEC-12778](https://security-advisory.acronis.com/advisories/SEC-12778) · [NVD CVE-2026-152070](https://nvd.nist.gov/vuln/detail/CVE-2026-152070) · [NVD CVE-2026-152079](https://nvd.nist.gov/vuln/detail/CVE-2026-152079)
+> **Sources:** [Acronis SEC-12765](https://security-advisory.acronis.com/advisories/SEC-12765) · [Acronis SEC-12778](https://security-advisory.acronis.com/advisories/SEC-12778) · [Acronis SEC-12777](https://security-advisory.acronis.com/advisories/SEC-12777) · [Acronis SEC-12799](https://security-advisory.acronis.com/advisories/SEC-12799) · [Acronis SEC-12800](https://security-advisory.acronis.com/advisories/SEC-12800) · [Acronis HF6 update UPD-2612-c862-3fbe](https://security-advisory.acronis.com/updates/UPD-2612-c862-3fbe) · [NVD CVE-2026-152070](https://nvd.nist.gov/vuln/detail/CVE-2026-152070) · [NVD CVE-2026-152079](https://nvd.nist.gov/vuln/detail/CVE-2026-152079)
 
 ## 1. Am I even in scope?
 - [ ] Inventory every cPanel & WHM host with the Acronis
@@ -65,9 +92,11 @@ Detection and exposure review only — no exploit steps in this lab.
       reachable surface for both flaws.
 
 ## 2. Patch
-- [ ] Update the plugin to **1.9.3 HF5** (build
-      **1.9.3.1039 or later**) via update
-      UPD-2612-a721-d5bc on every in-scope host. Record
+- [ ] Update the plugin to **1.9.3 HF6** (build
+      **1.9.3.1040 or later**) via update
+      UPD-2612-c862-3fbe on every in-scope host. Hosts
+      on 1.9.4 downgrade to 1.9.3 HF6 per Acronis
+      guidance until a fixed 1.9.4 build ships. Record
       build and date; verify the running build, not just
       the update job's success message.
 - [ ] Cannot update immediately → restrict shell access
@@ -103,6 +132,16 @@ Account and escalation evidence:
       in `/root/.ssh/`, modified system binaries or
       plugin files, and processes running as root with
       tenant-writable working directories.
+- [ ] Symlink tampering in backup paths (the HF5
+      CVE-2026-152074 / CVE-2026-152078 paths): backup
+      destinations or plugin working directories
+      replaced by symlinks, and files written outside
+      their intended locations during backup jobs.
+- [ ] Acronis's own post-update checks: unexpected
+      protection-plan changes, unknown pre/post
+      commands in Backup Options, and — if compromise
+      is suspected — replace the API client
+      credentials rather than only patching.
 
 Host integrity:
 - [ ] Plugin files modified outside the update channel,
@@ -160,7 +199,7 @@ Host integrity:
   evidence.
 
 ## Sources
-- [Acronis SEC-12765](https://security-advisory.acronis.com/advisories/SEC-12765) · [Acronis SEC-12778](https://security-advisory.acronis.com/advisories/SEC-12778) · [NVD CVE-2026-152070](https://nvd.nist.gov/vuln/detail/CVE-2026-152070) · [NVD CVE-2026-152079](https://nvd.nist.gov/vuln/detail/CVE-2026-152079)
+- [Acronis SEC-12765](https://security-advisory.acronis.com/advisories/SEC-12765) · [Acronis SEC-12778](https://security-advisory.acronis.com/advisories/SEC-12778) · [Acronis SEC-12777](https://security-advisory.acronis.com/advisories/SEC-12777) · [Acronis SEC-12799](https://security-advisory.acronis.com/advisories/SEC-12799) · [Acronis SEC-12800](https://security-advisory.acronis.com/advisories/SEC-12800) · [Acronis HF5 update UPD-2612-a721-d5bc](https://security-advisory.acronis.com/updates/UPD-2612-a721-d5bc) · [Acronis HF6 update UPD-2612-c862-3fbe](https://security-advisory.acronis.com/updates/UPD-2612-c862-3fbe) · [NVD CVE-2026-152070](https://nvd.nist.gov/vuln/detail/CVE-2026-152070) · [NVD CVE-2026-152079](https://nvd.nist.gov/vuln/detail/CVE-2026-152079)
 
 ## After you practice
 
