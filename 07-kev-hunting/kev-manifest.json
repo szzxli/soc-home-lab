@@ -1,7 +1,7 @@
 {
  "_comment": "Single source of truth for every CVE / KEV claim in this repo. tools/verify_kev.py checks this file against the official CISA KEV JSON feed, then checks that every pack's generated 'kev-verify' block and every KEV claim on the site and in the READMEs agree with it. Edit this file, then run: python3 tools/verify_kev.py --write",
  "verified": {
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "catalogVersion": "2026.12.18"
  },
  "cves": {
@@ -1094,6 +1094,396 @@
    "dateAdded": "2026-12-18",
    "dueDate": "2027-01-01",
    "note": "Acronis Backup plugin for cPanel & WHM (Linux) OS command injection (CWE-78) → local privilege escalation; Acronis CVSS 3.0 8.8 High (AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H). Affected before build 1.9.3.1039; update UPD-2612-a721-d5bc (1.9.3 HF5, 2026-12-15), advisory SEC-12778 (2026-12-17). Forensic triage No; ransomware use Unknown."
+  },
+  "CVE-2026-152654": {
+   "inKev": false,
+   "vendorProject": "SonicWall",
+   "product": "SMA1000",
+   "note": "SMA 1000 management console REST API authentication bypass (CWE-288); CVSS v3 9.8. An unauthenticated attacker reaching the management interface can read appliance configuration and change security-relevant settings; where SSH is reachable, may take over the underlying OS. Affected: SMA1000 6210/7210/8200v on 12.4.3-03670 (platform-hotfix) and older 12.4.x. Fixed: 12.4.3-04052 (platform-hotfix) and higher (SNWLID-2026-0024, 2026-12-17). SonicWall is aware of suspected exploitation attempts; exploitation affecting customer systems remains unconfirmed. SMA 100 Series and firewall SSL-VPN are not affected. Not in CISA KEV."
+  },
+  "CVE-2026-138442": {
+   "inKev": false,
+   "vendorProject": "ServiceNow",
+   "product": "AI Platform",
+   "note": "Unauthenticated script sandbox escape (CWE-470) leading to arbitrary code execution on the instance; CVSS 4.0 9.3. ServiceNow detected limited exploitation prior to remediation and notified affected customers directly (CNA record published 2026-12-17); hosted instances were updated by ServiceNow, partners and self-hosted instances must apply the fix. Fixed builds: Yokohama Patch 13 Hot Fix 5a; Zurich Patch 10 Hot Fix 4b, Patch 12, 12a, 13; Australia Patch 5, 5a, 6, 7, 8; Brazil Patch 1, Patch 2; earlier builds affected. Not in CISA KEV."
+  },
+  "CVE-2026-129922": {
+   "inKev": false,
+   "vendorProject": "ServiceNow",
+   "product": "AI Platform",
+   "note": "Unauthenticated cross-site scripting; CVSS 4.0 8.7. Same December 2026 ServiceNow AI Platform advisory set as CVE-2026-138442; ServiceNow reports no malicious exploitation of this flaw. Fixed in the same per-line patch points as CVE-2026-138442. Not in CISA KEV."
+  },
+  "CVE-2026-133518": {
+   "inKev": false,
+   "vendorProject": "ServiceNow",
+   "product": "AI Platform",
+   "note": "Improper authentication / access control; CVSS 4.0 6.9. Same December 2026 ServiceNow AI Platform advisory set as CVE-2026-138442; ServiceNow reports no malicious exploitation of this flaw. Fixed in the same per-line patch points as CVE-2026-138442. Not in CISA KEV."
+  },
+  "CVE-2026-149556": {
+   "inKev": false,
+   "vendorProject": "Broadcom",
+   "product": "VMware ESX",
+   "note": "SVGA device heap out-of-bounds write enabling a guest-to-host escape; CVSSv3 9.3. Needs guest-local administrator rights and 3D graphics enabled. Affects ESX, Workstation, and Fusion. Fixed in VMSA-2026-0012.1 (issued 2026-12-17, updated 2026-12-18): ESX 9.1.2.0-25946735 / 9.0.2.0200-25953133 / ESXi80U3m-25926933 / VCF 5.2.5; Workstation and Fusion 26H2; Remote Console 13.1.2; vCenter Server 9.1.2.0100 / 9.0.2.0400 / 8.0 U3n. Broadcom reports no exploitation and lists no workarounds. Not in CISA KEV."
+  },
+  "CVE-2026-149557": {
+   "inKev": false,
+   "vendorProject": "Broadcom",
+   "product": "VMware Workstation",
+   "note": "9PFS shared-folders heap overflow enabling a guest-to-host escape; CVSSv3 9.3. Needs guest-local administrator rights; 9PFS shared folders are off by default. Affects Workstation and Fusion. Fixed in VMSA-2026-0012.1 (issued 2026-12-17, updated 2026-12-18): ESX 9.1.2.0-25946735 / 9.0.2.0200-25953133 / ESXi80U3m-25926933 / VCF 5.2.5; Workstation and Fusion 26H2; Remote Console 13.1.2; vCenter Server 9.1.2.0100 / 9.0.2.0400 / 8.0 U3n. Broadcom reports no exploitation and lists no workarounds. Not in CISA KEV."
+  },
+  "CVE-2026-149558": {
+   "inKev": false,
+   "vendorProject": "Broadcom",
+   "product": "VMware Workstation",
+   "note": "VMXNET3 out-of-bounds write enabling a guest-to-host escape; CVSSv3 9.3. Needs guest-local administrator rights; non-VMXNET3 adapters unaffected. Affects Workstation and Fusion. Fixed in VMSA-2026-0012.1 (issued 2026-12-17, updated 2026-12-18): ESX 9.1.2.0-25946735 / 9.0.2.0200-25953133 / ESXi80U3m-25926933 / VCF 5.2.5; Workstation and Fusion 26H2; Remote Console 13.1.2; vCenter Server 9.1.2.0100 / 9.0.2.0400 / 8.0 U3n. Broadcom reports no exploitation and lists no workarounds. Not in CISA KEV."
+  },
+  "CVE-2026-149568": {
+   "inKev": false,
+   "vendorProject": "Broadcom",
+   "product": "VMware Workstation",
+   "note": "Crafted link leads to host code execution; CVSSv3 8.8. Affects Workstation, Fusion, and Remote Console. Fixed in VMSA-2026-0012.1 (issued 2026-12-17, updated 2026-12-18): ESX 9.1.2.0-25946735 / 9.0.2.0200-25953133 / ESXi80U3m-25926933 / VCF 5.2.5; Workstation and Fusion 26H2; Remote Console 13.1.2; vCenter Server 9.1.2.0100 / 9.0.2.0400 / 8.0 U3n. Broadcom reports no exploitation and lists no workarounds. Not in CISA KEV."
+  },
+  "CVE-2026-149559": {
+   "inKev": false,
+   "vendorProject": "Broadcom",
+   "product": "VMware Workstation",
+   "note": "HGFS reparse flaw; CVSSv3 8.1. Affects Workstation for Windows. Fixed in VMSA-2026-0012.1 (issued 2026-12-17, updated 2026-12-18): ESX 9.1.2.0-25946735 / 9.0.2.0200-25953133 / ESXi80U3m-25926933 / VCF 5.2.5; Workstation and Fusion 26H2; Remote Console 13.1.2; vCenter Server 9.1.2.0100 / 9.0.2.0400 / 8.0 U3n. Broadcom reports no exploitation and lists no workarounds. Not in CISA KEV."
+  },
+  "CVE-2026-149560": {
+   "inKev": false,
+   "vendorProject": "Broadcom",
+   "product": "VMware Workstation",
+   "note": "Authorization Service local privilege escalation to SYSTEM; CVSSv3 7.8. Affects Workstation for Windows. Fixed in VMSA-2026-0012.1 (issued 2026-12-17, updated 2026-12-18): ESX 9.1.2.0-25946735 / 9.0.2.0200-25953133 / ESXi80U3m-25926933 / VCF 5.2.5; Workstation and Fusion 26H2; Remote Console 13.1.2; vCenter Server 9.1.2.0100 / 9.0.2.0400 / 8.0 U3n. Broadcom reports no exploitation and lists no workarounds. Not in CISA KEV."
+  },
+  "CVE-2026-149561": {
+   "inKev": false,
+   "vendorProject": "Broadcom",
+   "product": "VMware Workstation",
+   "note": "Authorization Service local privilege escalation to SYSTEM; CVSSv3 7.8. Affects Workstation for Windows. Fixed in VMSA-2026-0012.1 (issued 2026-12-17, updated 2026-12-18): ESX 9.1.2.0-25946735 / 9.0.2.0200-25953133 / ESXi80U3m-25926933 / VCF 5.2.5; Workstation and Fusion 26H2; Remote Console 13.1.2; vCenter Server 9.1.2.0100 / 9.0.2.0400 / 8.0 U3n. Broadcom reports no exploitation and lists no workarounds. Not in CISA KEV."
+  },
+  "CVE-2026-149562": {
+   "inKev": false,
+   "vendorProject": "Broadcom",
+   "product": "VMware ESX",
+   "note": "VMX log path traversal; CVSSv3 7.3. Fixed in VMSA-2026-0012.1 (issued 2026-12-17, updated 2026-12-18): ESX 9.1.2.0-25946735 / 9.0.2.0200-25953133 / ESXi80U3m-25926933 / VCF 5.2.5; Workstation and Fusion 26H2; Remote Console 13.1.2; vCenter Server 9.1.2.0100 / 9.0.2.0400 / 8.0 U3n. Broadcom reports no exploitation and lists no workarounds. Not in CISA KEV."
+  },
+  "CVE-2026-149563": {
+   "inKev": false,
+   "vendorProject": "Broadcom",
+   "product": "VMware Workstation",
+   "note": "9PFS NULL dereference denial of service; CVSSv3 6.0. Fixed in VMSA-2026-0012.1 (issued 2026-12-17, updated 2026-12-18): ESX 9.1.2.0-25946735 / 9.0.2.0200-25953133 / ESXi80U3m-25926933 / VCF 5.2.5; Workstation and Fusion 26H2; Remote Console 13.1.2; vCenter Server 9.1.2.0100 / 9.0.2.0400 / 8.0 U3n. Broadcom reports no exploitation and lists no workarounds. Not in CISA KEV."
+  },
+  "CVE-2026-149564": {
+   "inKev": false,
+   "vendorProject": "Broadcom",
+   "product": "VMware Workstation",
+   "note": "hcmon out-of-bounds read; CVSSv3 4.4. Fixed in VMSA-2026-0012.1 (issued 2026-12-17, updated 2026-12-18): ESX 9.1.2.0-25946735 / 9.0.2.0200-25953133 / ESXi80U3m-25926933 / VCF 5.2.5; Workstation and Fusion 26H2; Remote Console 13.1.2; vCenter Server 9.1.2.0100 / 9.0.2.0400 / 8.0 U3n. Broadcom reports no exploitation and lists no workarounds. Not in CISA KEV."
+  },
+  "CVE-2026-149565": {
+   "inKev": false,
+   "vendorProject": "Broadcom",
+   "product": "VMware vCenter Server",
+   "note": "SMB file-based backup command injection; CVSSv3 8.8. Needs write access to the file-based backup repository. Fixed in VMSA-2026-0012.1 (issued 2026-12-17, updated 2026-12-18): ESX 9.1.2.0-25946735 / 9.0.2.0200-25953133 / ESXi80U3m-25926933 / VCF 5.2.5; Workstation and Fusion 26H2; Remote Console 13.1.2; vCenter Server 9.1.2.0100 / 9.0.2.0400 / 8.0 U3n. Broadcom reports no exploitation and lists no workarounds. Not in CISA KEV."
+  },
+  "CVE-2026-149566": {
+   "inKev": false,
+   "vendorProject": "Broadcom",
+   "product": "VMware vCenter Server",
+   "note": "sendmail authenticated command injection; CVSSv3 7.2. Needs an administrator account. Fixed in VMSA-2026-0012.1 (issued 2026-12-17, updated 2026-12-18): ESX 9.1.2.0-25946735 / 9.0.2.0200-25953133 / ESXi80U3m-25926933 / VCF 5.2.5; Workstation and Fusion 26H2; Remote Console 13.1.2; vCenter Server 9.1.2.0100 / 9.0.2.0400 / 8.0 U3n. Broadcom reports no exploitation and lists no workarounds. Not in CISA KEV."
+  },
+  "CVE-2026-149567": {
+   "inKev": false,
+   "vendorProject": "Broadcom",
+   "product": "VMware vCenter Server",
+   "note": "API Gateway unauthenticated SSRF; CVSSv3 7.2. Fixed in VMSA-2026-0012.1 (issued 2026-12-17, updated 2026-12-18): ESX 9.1.2.0-25946735 / 9.0.2.0200-25953133 / ESXi80U3m-25926933 / VCF 5.2.5; Workstation and Fusion 26H2; Remote Console 13.1.2; vCenter Server 9.1.2.0100 / 9.0.2.0400 / 8.0 U3n. Broadcom reports no exploitation and lists no workarounds. Not in CISA KEV."
+  },
+  "CVE-2026-153054": {
+   "inKev": false,
+   "vendorProject": "Canonical",
+   "product": "LXD",
+   "note": "Critical 9.9. Client-supplied names, paths, and file types in backup imports, migrations, and refreshes (including snapshot, volume, and pool name traversal, symbolic links, races, and nested Btrfs subvolumes) allow restricted project users to read and write arbitrary host files as root, or read, overwrite, or delete other…. Fixed in LXD 6.10.4 LTS (2026-12-18, 6/candidate snap channel first); Critical/High backports to 4.0.18, 5.0.14, and 5.21.12 were listed TBA, remaining Moderate/Low in later updates. Canonical reports no exploitation. Not in CISA KEV."
+  },
+  "CVE-2026-153033": {
+   "inKev": false,
+   "vendorProject": "Canonical",
+   "product": "LXD",
+   "note": "Critical 9.9. The rsync receiver for instance migration and conversion runs as root with --devices and does not scan received trees, allowing a migration source, including a restricted project user with can_create_instances, to plant device nodes in a new instance’s root filesystem and read or write host block devices from an…. Fixed in LXD 6.10.4 LTS (2026-12-18, 6/candidate snap channel first); Critical/High backports to 4.0.18, 5.0.14, and 5.21.12 were listed TBA, remaining Moderate/Low in later updates. Canonical reports no exploitation. Not in CISA KEV."
+  },
+  "CVE-2026-127165": {
+   "inKev": false,
+   "vendorProject": "Canonical",
+   "product": "LXD",
+   "note": "High 8.8. Unvalidated compression command arguments in backup and image compression allow users with backup creation permission to inject arguments into tools such as zstd, exhausting host CPU and memory or, on hosts without AppArmor confinement, writing arbitrary files as root, leading to command execution. Fixed in LXD 6.10.4 LTS (2026-12-18, 6/candidate snap channel first); Critical/High backports to 4.0.18, 5.0.14, and 5.21.12 were listed TBA, remaining Moderate/Low in later updates. Canonical reports no exploitation. Not in CISA KEV."
+  },
+  "CVE-2026-153031": {
+   "inKev": false,
+   "vendorProject": "Canonical",
+   "product": "LXD",
+   "note": "High 7.2. A spoofed volatile.attached_volumes instance configuration value allows users with can_edit and can_manage_snapshots on an instance to irreversibly delete any custom volume snapshot in the project, without volume snapshot permissions, by deleting an instance snapshot with disk-volumes=all-exclusive. Fixed in LXD 6.10.4 LTS (2026-12-18, 6/candidate snap channel first); Critical/High backports to 4.0.18, 5.0.14, and 5.21.12 were listed TBA, remaining Moderate/Low in later updates. Canonical reports no exploitation. Not in CISA KEV."
+  },
+  "CVE-2026-153056": {
+   "inKev": false,
+   "vendorProject": "Canonical",
+   "product": "LXD",
+   "note": "Critical 9.9. Skipped project restriction checks in instance updates, renames, moves, and profile updates, and in unix, USB, and hotplug devices, VM state, storage buckets, and dependent volumes allow restricted project users to set disallowed configuration (such as raw.lxc, leading to host root), attach disallowed host devices,…. Fixed in LXD 6.10.4 LTS (2026-12-18, 6/candidate snap channel first); Critical/High backports to 4.0.18, 5.0.14, and 5.21.12 were listed TBA, remaining Moderate/Low in later updates. Canonical reports no exploitation. Not in CISA KEV."
+  },
+  "CVE-2026-153051": {
+   "inKev": false,
+   "vendorProject": "Canonical",
+   "product": "LXD",
+   "note": "Critical 9.9. Flaws in disk device, VM disk, and ID map handling allow restricted project users to read and write host files or block devices or map a container to host UID 0, gaining host root; some flaws are also reachable by local host users, and isolated ID maps could overlap across projects. Fixed in LXD 6.10.4 LTS (2026-12-18, 6/candidate snap channel first); Critical/High backports to 4.0.18, 5.0.14, and 5.21.12 were listed TBA, remaining Moderate/Low in later updates. Canonical reports no exploitation. Not in CISA KEV."
+  },
+  "CVE-2026-127164": {
+   "inKev": false,
+   "vendorProject": "Canonical",
+   "product": "LXD",
+   "note": "Critical 9.9. Profile updates propagate to instances in other projects without those projects’ restriction checks, allowing users with can_edit on a profile in an unrestricted project (such as default) to apply settings like security.privileged=true or raw.lxc to instances in a restricted project and gain host root. Fixed in LXD 6.10.4 LTS (2026-12-18, 6/candidate snap channel first); Critical/High backports to 4.0.18, 5.0.14, and 5.21.12 were listed TBA, remaining Moderate/Low in later updates. Canonical reports no exploitation. Not in CISA KEV."
+  },
+  "CVE-2026-153048": {
+   "inKev": false,
+   "vendorProject": "Canonical",
+   "product": "LXD",
+   "note": "High 8.8. Root helpers and system call interception that trust instance- or user-controlled paths, process names, or process IDs allow local users confined through lxd-user (daemon.user.group) to gain host root, container root (with interception enabled) to read host memory, bypass host directory permissions, or signal host…. Fixed in LXD 6.10.4 LTS (2026-12-18, 6/candidate snap channel first); Critical/High backports to 4.0.18, 5.0.14, and 5.21.12 were listed TBA, remaining Moderate/Low in later updates. Canonical reports no exploitation. Not in CISA KEV."
+  },
+  "CVE-2026-153053": {
+   "inKev": false,
+   "vendorProject": "Canonical",
+   "product": "LXD",
+   "note": "Critical 9.9. Flaws in TLS (including PKI mode), OIDC, OpenFGA, and scriptlet authorizer handling allow restricted TLS clients to escape their restriction (through wrong-project authorization, CA-issued certificates, or the default project), obtain cluster join tokens and operation secrets, or reach other projects’ volumes…. Fixed in LXD 6.10.4 LTS (2026-12-18, 6/candidate snap channel first); Critical/High backports to 4.0.18, 5.0.14, and 5.21.12 were listed TBA, remaining Moderate/Low in later updates. Canonical reports no exploitation. Not in CISA KEV."
+  },
+  "CVE-2026-153040": {
+   "inKev": false,
+   "vendorProject": "Canonical",
+   "product": "LXD",
+   "note": "High 8.3. Incomplete Sec-Fetch-Site header filtering allows a malicious web page, opened in a browser holding an administrator’s trusted TLS client certificate (as used for the web UI), to send API requests with administrator access, such as running commands as host root or adding the attacker’s certificate to the trust store. Fixed in LXD 6.10.4 LTS (2026-12-18, 6/candidate snap channel first); Critical/High backports to 4.0.18, 5.0.14, and 5.21.12 were listed TBA, remaining Moderate/Low in later updates. Canonical reports no exploitation. Not in CISA KEV."
+  },
+  "CVE-2026-153038": {
+   "inKev": false,
+   "vendorProject": "Canonical",
+   "product": "LXD",
+   "note": "High 8.8. Unenforced CRL ThisUpdate and NextUpdate times allow a revoked CA-signed client certificate missing from an expired CRL to authenticate as an administrator when core.trust_ca_certificates is enabled. Fixed in LXD 6.10.4 LTS (2026-12-18, 6/candidate snap channel first); Critical/High backports to 4.0.18, 5.0.14, and 5.21.12 were listed TBA, remaining Moderate/Low in later updates. Canonical reports no exploitation. Not in CISA KEV."
+  },
+  "CVE-2026-135364": {
+   "inKev": false,
+   "vendorProject": "Canonical",
+   "product": "LXD",
+   "note": "High 8.3. lxc remote add skips a trust token’s certificate fingerprint whenever the TLS connection succeeds under the client’s CA roots, allowing an attacker controlling an endpoint with a CA-valid certificate to capture the token and register their own client certificate on the real server. Fixed in LXD 6.10.4 LTS (2026-12-18, 6/candidate snap channel first); Critical/High backports to 4.0.18, 5.0.14, and 5.21.12 were listed TBA, remaining Moderate/Low in later updates. Canonical reports no exploitation. Not in CISA KEV."
+  },
+  "CVE-2026-153050": {
+   "inKev": false,
+   "vendorProject": "Canonical",
+   "product": "LXD",
+   "note": "Critical 9.9. Insufficient NIC validation (routed NIC vrf and routes, SR-IOV selection, default-project managed networks, crafted parent names, proxy devices, and recovery after a daemon restart) allows restricted project users to attach to disallowed host interfaces, take over host or other projects’ IP addresses, signal host…. Fixed in LXD 6.10.4 LTS (2026-12-18, 6/candidate snap channel first); Critical/High backports to 4.0.18, 5.0.14, and 5.21.12 were listed TBA, remaining Moderate/Low in later updates. Canonical reports no exploitation. Not in CISA KEV."
+  },
+  "CVE-2026-153047": {
+   "inKev": false,
+   "vendorProject": "Canonical",
+   "product": "LXD",
+   "note": "Critical 9.9. Insufficient checks on OVN addresses, routes, NAT entries, and peerings allow restricted project users to use external addresses outside restricted.networks.subnets, intercept other projects’ or uplink traffic, announce arbitrary BGP prefixes, claim other instances’ DNS names or addresses, peer with disallowed…. Fixed in LXD 6.10.4 LTS (2026-12-18, 6/candidate snap channel first); Critical/High backports to 4.0.18, 5.0.14, and 5.21.12 were listed TBA, remaining Moderate/Low in later updates. Canonical reports no exploitation. Not in CISA KEV."
+  },
+  "CVE-2026-153034": {
+   "inKev": false,
+   "vendorProject": "Canonical",
+   "product": "LXD",
+   "note": "Critical 9.9. An unvalidated bridged NIC host_name, re-executed through sh -c when the xtables firewall driver removes rules, allows project operators to run arbitrary commands as host root when an instance with security.ipv6_filtering=true stops or its NIC is removed. Fixed in LXD 6.10.4 LTS (2026-12-18, 6/candidate snap channel first); Critical/High backports to 4.0.18, 5.0.14, and 5.21.12 were listed TBA, remaining Moderate/Low in later updates. Canonical reports no exploitation. Not in CISA KEV."
+  },
+  "CVE-2026-153039": {
+   "inKev": false,
+   "vendorProject": "Canonical",
+   "product": "LXD",
+   "note": "High 8.1. Due to an incomplete earlier fix, LLDP frames (and STP frames, when STP is enabled) carrying a neighbor’s MAC address bypass security.mac_filtering, allowing an instance on a shared bridge to poison the forwarding table and intercept or deny the neighbor’s inbound traffic. Fixed in LXD 6.10.4 LTS (2026-12-18, 6/candidate snap channel first); Critical/High backports to 4.0.18, 5.0.14, and 5.21.12 were listed TBA, remaining Moderate/Low in later updates. Canonical reports no exploitation. Not in CISA KEV."
+  },
+  "CVE-2026-153043": {
+   "inKev": false,
+   "vendorProject": "Canonical",
+   "product": "LXD",
+   "note": "Moderate 6.5. Double-tagged frames, bridge update and daemon restart windows, and gaps in security.ipv6_filtering allow instances on managed bridges to bypass ACL drop rules and spoof IPv6 neighbor discovery, router solicitation, and DHCPv6 packets, while default-project instances could strip ACLs from NICs in projects whose…. Fixed in LXD 6.10.4 LTS (2026-12-18, 6/candidate snap channel first); Critical/High backports to 4.0.18, 5.0.14, and 5.21.12 were listed TBA, remaining Moderate/Low in later updates. Canonical reports no exploitation. Not in CISA KEV."
+  },
+  "CVE-2026-153041": {
+   "inKev": false,
+   "vendorProject": "Canonical",
+   "product": "LXD",
+   "note": "Moderate 5.4. Gaps in OVN ACL enforcement (NIC default action, spoofed source addresses, peers that add networks later, CIDRs with host bits set, emptied address sets, and DHCP ports) let traffic bypass drop rules, and allow restricted project users to prevent administrators from editing or assigning ACLs. Fixed in LXD 6.10.4 LTS (2026-12-18, 6/candidate snap channel first); Critical/High backports to 4.0.18, 5.0.14, and 5.21.12 were listed TBA, remaining Moderate/Low in later updates. Canonical reports no exploitation. Not in CISA KEV."
+  },
+  "CVE-2026-135371": {
+   "inKev": false,
+   "vendorProject": "Canonical",
+   "product": "LXD",
+   "note": "High 8.3. lxd-convert approves a server certificate fingerprint and then reconnects without pinning it before sending a trust token, allowing an on-path attacker to switch certificates, capture the token, and enroll their own client certificate on the real server. Fixed in LXD 6.10.4 LTS (2026-12-18, 6/candidate snap channel first); Critical/High backports to 4.0.18, 5.0.14, and 5.21.12 were listed TBA, remaining Moderate/Low in later updates. Canonical reports no exploitation. Not in CISA KEV."
+  },
+  "CVE-2026-135366": {
+   "inKev": false,
+   "vendorProject": "Canonical",
+   "product": "LXD",
+   "note": "High 7.1. Unescaped image aliases in the lxc PowerShell completion script allow a malicious public image remote to run arbitrary PowerShell commands as the local user when two crafted aliases are completed in PSReadLine’s non-default Complete mode. Fixed in LXD 6.10.4 LTS (2026-12-18, 6/candidate snap channel first); Critical/High backports to 4.0.18, 5.0.14, and 5.21.12 were listed TBA, remaining Moderate/Low in later updates. Canonical reports no exploitation. Not in CISA KEV."
+  },
+  "CVE-2026-135362": {
+   "inKev": false,
+   "vendorProject": "Canonical",
+   "product": "LXD",
+   "note": "High 7.1. Unescaped image aliases in the lxc Fish completion script allow a malicious public image remote to run arbitrary commands as the local user when the user completes an alias and requests completion again. Fixed in LXD 6.10.4 LTS (2026-12-18, 6/candidate snap channel first); Critical/High backports to 4.0.18, 5.0.14, and 5.21.12 were listed TBA, remaining Moderate/Low in later updates. Canonical reports no exploitation. Not in CISA KEV."
+  },
+  "CVE-2026-135370": {
+   "inKev": false,
+   "vendorProject": "Canonical",
+   "product": "LXD",
+   "note": "Moderate 6.8. The LXD Go client trusts a pinned TLSServerCert in addition to system CAs rather than exclusively, allowing an attacker with a system-trusted certificate for the server name to impersonate the remote and read or modify all traffic. Fixed in LXD 6.10.4 LTS (2026-12-18, 6/candidate snap channel first); Critical/High backports to 4.0.18, 5.0.14, and 5.21.12 were listed TBA, remaining Moderate/Low in later updates. Canonical reports no exploitation. Not in CISA KEV."
+  },
+  "CVE-2026-135357": {
+   "inKev": false,
+   "vendorProject": "Canonical",
+   "product": "LXD",
+   "note": "Moderate 4.3. Push-mode migration of instances, snapshots, and custom volumes is not blocked for restricted projects, allowing clients to make the daemon open TLS websocket connections to arbitrary hosts, ports, and paths, and use the operation errors as a reachability oracle for internal services. Fixed in LXD 6.10.4 LTS (2026-12-18, 6/candidate snap channel first); Critical/High backports to 4.0.18, 5.0.14, and 5.21.12 were listed TBA, remaining Moderate/Low in later updates. Canonical reports no exploitation. Not in CISA KEV."
+  },
+  "CVE-2026-153057": {
+   "inKev": false,
+   "vendorProject": "Canonical",
+   "product": "LXD",
+   "note": "High 7.7. Unbounded processing, poor scaling, and locks shared across projects allow restricted project users (and in some cases instances, malicious image servers, or lxd-user users) to exhaust host memory, CPU, or disk, stall the cluster database, hang daemon startup, block other projects’ operations, or break resources in…. Fixed in LXD 6.10.4 LTS (2026-12-18, 6/candidate snap channel first); Critical/High backports to 4.0.18, 5.0.14, and 5.21.12 were listed TBA, remaining Moderate/Low in later updates. Canonical reports no exploitation. Not in CISA KEV."
+  },
+  "CVE-2026-153055": {
+   "inKev": false,
+   "vendorProject": "Canonical",
+   "product": "LXD",
+   "note": "High 7.7. Several requests and instance configurations allow restricted project users to crash the LXD daemon, in some cases on every start until the configuration is removed from the database, leaving running instances unmanageable. Fixed in LXD 6.10.4 LTS (2026-12-18, 6/candidate snap channel first); Critical/High backports to 4.0.18, 5.0.14, and 5.21.12 were listed TBA, remaining Moderate/Low in later updates. Canonical reports no exploitation. Not in CISA KEV."
+  },
+  "CVE-2026-153049": {
+   "inKev": false,
+   "vendorProject": "Canonical",
+   "product": "LXD",
+   "note": "High 7.7. Unenforced project limits (limits.disk, limits.memory, limits.cpu, limits.processes, and per-pool disk limits) in failed updates, VM hotplug, volume resize and import, uploads, and host-side work for guests allow restricted project users to exceed their allowance, up to exhausting the host or a storage pool. Fixed in LXD 6.10.4 LTS (2026-12-18, 6/candidate snap channel first); Critical/High backports to 4.0.18, 5.0.14, and 5.21.12 were listed TBA, remaining Moderate/Low in later updates. Canonical reports no exploitation. Not in CISA KEV."
+  },
+  "CVE-2026-153052": {
+   "inKev": false,
+   "vendorProject": "Canonical",
+   "product": "LXD",
+   "note": "High 7.5. Unbounded pre-authentication processing of client certificates, tokens, and OIDC callbacks allows unauthenticated clients with network access to the API to consume excessive server CPU, memory, or disk. Fixed in LXD 6.10.4 LTS (2026-12-18, 6/candidate snap channel first); Critical/High backports to 4.0.18, 5.0.14, and 5.21.12 were listed TBA, remaining Moderate/Low in later updates. Canonical reports no exploitation. Not in CISA KEV."
+  },
+  "CVE-2026-153036": {
+   "inKev": false,
+   "vendorProject": "Canonical",
+   "product": "LXD",
+   "note": "Moderate 6.8. The host-root lxd forksyscall setxattr helper blocks indefinitely on FIFOs when security.syscalls.intercept.setxattr=true, allowing a container to leak unbounded host-root processes, goroutines, and file descriptors, which can also hang instance stop and storage operations. Fixed in LXD 6.10.4 LTS (2026-12-18, 6/candidate snap channel first); Critical/High backports to 4.0.18, 5.0.14, and 5.21.12 were listed TBA, remaining Moderate/Low in later updates. Canonical reports no exploitation. Not in CISA KEV."
+  },
+  "CVE-2026-153037": {
+   "inKev": false,
+   "vendorProject": "Canonical",
+   "product": "LXD",
+   "note": "Moderate 6.4. With security.syscalls.intercept.sched_setscheduler=true, the interception helper resolves container-supplied PIDs in the host PID namespace instead of the container’s, allowing root with CAP_SYS_NICE in an unprivileged container to change the scheduling policy and priority of host processes, degrading host…. Fixed in LXD 6.10.4 LTS (2026-12-18, 6/candidate snap channel first); Critical/High backports to 4.0.18, 5.0.14, and 5.21.12 were listed TBA, remaining Moderate/Low in later updates. Canonical reports no exploitation. Not in CISA KEV."
+  },
+  "CVE-2026-153030": {
+   "inKev": false,
+   "vendorProject": "Canonical",
+   "product": "LXD",
+   "note": "Moderate 6.0. Reopening caller file descriptors without a type check in finit_module interception (linux.kernel_modules.load=ondemand) allows a container with CAP_SYS_MODULE to block daemon workers indefinitely with a FIFO, degrading LXD availability. Fixed in LXD 6.10.4 LTS (2026-12-18, 6/candidate snap channel first); Critical/High backports to 4.0.18, 5.0.14, and 5.21.12 were listed TBA, remaining Moderate/Low in later updates. Canonical reports no exploitation. Not in CISA KEV."
+  },
+  "CVE-2026-153035": {
+   "inKev": false,
+   "vendorProject": "Canonical",
+   "product": "LXD",
+   "note": "Moderate 5.7. An 8 MiB memory leak in idmapped mount probing on every container start on a fresh root filesystem eventually stops the daemon from forking, so VM starts fail until it is restarted; with mount interception and shifting enabled, a container could potentially trigger this itself. Fixed in LXD 6.10.4 LTS (2026-12-18, 6/candidate snap channel first); Critical/High backports to 4.0.18, 5.0.14, and 5.21.12 were listed TBA, remaining Moderate/Low in later updates. Canonical reports no exploitation. Not in CISA KEV."
+  },
+  "CVE-2026-143945": {
+   "inKev": false,
+   "vendorProject": "Node.js",
+   "product": "Node.js",
+   "note": "Use-after-free (CWE-416) in the V8 14.6 iterative JSON parser: deeply nested malformed JSON throws SyntaxError but corrupts memory, so try/catch does not protect the process; CNA CVSS 3.0 9.8. Affected: Node 26 through 26.15.0 and 27 alpha through 27.0.0-alpha.0.3.0. Fixed: 26.15.1 and 27.0.0-alpha.0.4.0 (2026-12-17). A working RCE exploit against an official 26.15.0 binary was reported to the project and reproduced by the Node.js security team under narrow conditions (endpoint echoes parsed JSON in the response, exact target binary, no HTTP reverse proxy in between). Node 24 and 22 are not affected; no in-the-wild exploitation reported. Not in CISA KEV."
+  },
+  "CVE-2026-127227": {
+   "inKev": false,
+   "vendorProject": "Red Hat",
+   "product": "Keycloak",
+   "note": "Identity-brokering flow records broker-login completion without binding which user completed it (CWE-841): an attacker holding an account at a trusted IdP can log in as any local user, including realm administrators, without the victim's password or MFA; CVSS v3.1 9.6 (Red Hat CNA). Disclosed 2026-12-15 with a public PoC published 2026-12-16; no in-the-wild exploitation reported as of 2026-12-18. Fixed: Keycloak 26.8.3; Red Hat build of Keycloak 26.4.19 / 26.6.10; RHSSO 7.6.15. No workaround. Not in CISA KEV."
+  },
+  "CVE-2026-150534": {
+   "inKev": false,
+   "vendorProject": "Apache",
+   "product": "Traffic Server",
+   "note": "Experimental stek_share plugin copies a peer-supplied length into a fixed 48-byte key buffer, overflowing memory; CVSS v3.1 8.8. Reachable by an authenticated Raft peer. Fixed in Apache Traffic Server 9.2.17 and 10.2.2 (2026-12-18); 10.1.x users move to 10.2.2. The release fixes 39 CVEs in total; this pack registers the five Important ones. No exploitation reported on the vendor page. Not in CISA KEV."
+  },
+  "CVE-2026-150536": {
+   "inKev": false,
+   "vendorProject": "Apache",
+   "product": "Traffic Server",
+   "note": "Header names colliding with a well-known header's FNV-1a hash and length are treated as that header, enabling request smuggling; CVSS v3.1 9.3. Fixed in Apache Traffic Server 9.2.17 and 10.2.2 (2026-12-18); 10.1.x users move to 10.2.2. The release fixes 39 CVEs in total; this pack registers the five Important ones. No exploitation reported on the vendor page. Not in CISA KEV."
+  },
+  "CVE-2026-150543": {
+   "inKev": false,
+   "vendorProject": "Apache",
+   "product": "Traffic Server",
+   "note": "Remap ACLs fail open when the PLUGIN subject has no verified client address, skipping IP-based remap rules and exposing protected resources; CVSS v3.1 10.0. Affected 10.2.0–10.2.1. Fixed in Apache Traffic Server 9.2.17 and 10.2.2 (2026-12-18); 10.1.x users move to 10.2.2. The release fixes 39 CVEs in total; this pack registers the five Important ones. No exploitation reported on the vendor page. Not in CISA KEV."
+  },
+  "CVE-2026-150577": {
+   "inKev": false,
+   "vendorProject": "Apache",
+   "product": "Traffic Server",
+   "note": "Duplicated Transfer-Encoding: chunked header lines are treated as bodyless, so the body is parsed as further requests on the same connection (request smuggling); CVSS v3.1 10.0. Affected 9.2.15–9.2.16, 10.1.4–10.1.5, 10.2.0–10.2.1. Fixed in Apache Traffic Server 9.2.17 and 10.2.2 (2026-12-18); 10.1.x users move to 10.2.2. The release fixes 39 CVEs in total; this pack registers the five Important ones. No exploitation reported on the vendor page. Not in CISA KEV."
+  },
+  "CVE-2026-150582": {
+   "inKev": false,
+   "vendorProject": "Apache",
+   "product": "Traffic Server",
+   "note": "ip_allow method ACLs can be bypassed with case variants, nonstandard methods, and non-method tokens; CVSS v3.1 8.6. Fixed in Apache Traffic Server 9.2.17 and 10.2.2 (2026-12-18); 10.1.x users move to 10.2.2. The release fixes 39 CVEs in total; this pack registers the five Important ones. No exploitation reported on the vendor page. Not in CISA KEV."
+  },
+  "CVE-2026-152074": {
+   "inKev": false,
+   "vendorProject": "Acronis",
+   "product": "Acronis Backup",
+   "note": "Symlink local privilege escalation; Acronis CVSS 3.0 8.8 High, advisory SEC-12738 (2026-12-17). Affected: Acronis Backup plugin for cPanel & WHM (Linux) before build 1.9.3.1039; fixed by update UPD-2612-a721-d5bc (1.9.3 HF5). Companion flaw in the same HF5 set as the KEV-listed CVE-2026-152070 / CVE-2026-152079; Acronis detected exploitation of SEC-12765 / SEC-12778 in limited targeted attacks. Not in CISA KEV."
+  },
+  "CVE-2026-152078": {
+   "inKev": false,
+   "vendorProject": "Acronis",
+   "product": "Acronis Backup",
+   "note": "Symlink arbitrary file modification; Acronis CVSS 3.0 8.8 High, advisory SEC-12785 (2026-12-17). Affected: Acronis Backup plugin for cPanel & WHM (Linux) before build 1.9.3.1039; fixed by update UPD-2612-a721-d5bc (1.9.3 HF5). Companion flaw in the same HF5 set as the KEV-listed CVE-2026-152070 / CVE-2026-152079; Acronis detected exploitation of SEC-12765 / SEC-12778 in limited targeted attacks. Not in CISA KEV."
+  },
+  "CVE-2026-152072": {
+   "inKev": false,
+   "vendorProject": "Acronis",
+   "product": "Acronis Backup",
+   "note": "Insecure folder permissions information disclosure; Acronis CVSS 3.0 8.8 High, advisory SEC-12787 (2026-12-17). Affected: Acronis Backup plugin for cPanel & WHM (Linux) before build 1.9.3.1039; fixed by update UPD-2612-a721-d5bc (1.9.3 HF5). Companion flaw in the same HF5 set as the KEV-listed CVE-2026-152070 / CVE-2026-152079; Acronis detected exploitation of SEC-12765 / SEC-12778 in limited targeted attacks. Not in CISA KEV."
+  },
+  "CVE-2026-152075": {
+   "inKev": false,
+   "vendorProject": "Acronis",
+   "product": "Acronis Backup",
+   "note": "Improper authorization in operation results; Acronis CVSS 3.0 6.5 Medium, advisory SEC-12783 (2026-12-17). Affected: Acronis Backup plugin for cPanel & WHM (Linux) before build 1.9.3.1039; fixed by update UPD-2612-a721-d5bc (1.9.3 HF5). Companion flaw in the same HF5 set as the KEV-listed CVE-2026-152070 / CVE-2026-152079; Acronis detected exploitation of SEC-12765 / SEC-12778 in limited targeted attacks. Not in CISA KEV."
+  },
+  "CVE-2026-152080": {
+   "inKev": false,
+   "vendorProject": "Acronis",
+   "product": "Acronis Backup",
+   "note": "OS command injection (CWE-78); Acronis CVSS 3.0 8.8 High, advisory SEC-12777 (2026-12-17, updated 2026-12-18). Affected: cPanel & WHM plugin before build 1.9.3.1040 and Plesk extension before 1.8.13.666. Fixed by update UPD-2612-c862-3fbe (1.9.3 HF6, 2026-12-18); Acronis reports no signs of active exploitation of the HF6-listed flaws. Not in CISA KEV."
+  },
+  "CVE-2026-155513": {
+   "inKev": false,
+   "vendorProject": "Acronis",
+   "product": "Acronis Backup",
+   "note": "Missing authorization (CWE-862); Acronis CVSS 3.0 8.8 High, advisory SEC-12799 (2026-12-18). Affected: cPanel & WHM plugin before build 1.9.3.1040. Fixed by update UPD-2612-c862-3fbe (1.9.3 HF6, 2026-12-18); Acronis reports no signs of active exploitation of the HF6-listed flaws. Not in CISA KEV."
+  },
+  "CVE-2026-155514": {
+   "inKev": false,
+   "vendorProject": "Acronis",
+   "product": "Acronis Backup",
+   "note": "TOCTOU local information disclosure, advisory SEC-12800 (2026-12-18). Acronis rates it low severity; a numeric CVSS score was not confirmed in the primary sources read (secondary reporting says 3.3 — UNVERIFIED). Affected: cPanel & WHM plugin before build 1.9.3.1040. Fixed by update UPD-2612-c862-3fbe (1.9.3 HF6, 2026-12-18); Acronis reports no signs of active exploitation of the HF6-listed flaws. Not in CISA KEV."
+  },
+  "CVE-2026-98432": {
+   "inKev": false,
+   "vendorProject": "Linux",
+   "product": "Linux kernel",
+   "note": "TCP duplicate-SYN race: the same connection can be processed concurrently on two hardware queues. Project Zero (2026-12-18) showed the race is reachable over one ordinary TCP connection via RSS plus IP fragmentation, without Multipath TCP, demonstrated on a kernel modified to widen the race window; practical exploitability was not assessed. CNA CVSS 3.1 9.8; fixed in stable kernels including 5.10.272, 5.15.223, 6.1.190, 6.6.159. Disabling MPTCP is not a mitigation; only a patched kernel closes it. Not in CISA KEV."
+  },
+  "CVE-2026-155221": {
+   "inKev": false,
+   "vendorProject": "Amazon",
+   "product": "DJL",
+   "note": "DJL model packages bundling Java sources get them compiled and run in the loading process; CNA CVSS 3.1 9.8. Affected before 0.37.0; 0.37.0 disables bundled-source compilation by default (AWS bulletin 2026-233, 2026-12-18). Mitigations: trusted packages only, strip unauthored .java files from classes/, run on a JRE instead of a JDK, IMDSv2, egress restriction. Not in CISA KEV."
+  },
+  "CVE-2026-155222": {
+   "inKev": false,
+   "vendorProject": "Amazon",
+   "product": "DJL",
+   "note": "DJL remote URL loading SSRF including instance metadata, direct or via redirect, leaking reachability, error text, and response digest; CNA CVSS 3.1 5.8. Same AWS bulletin 2026-233 (2026-12-18) as CVE-2026-155221; fixed in 0.37.0. Not in CISA KEV."
   }
  },
  "packs": [
@@ -2166,11 +2556,18 @@
   },
   {
    "id": "acronis-cpanel-whm",
-   "title": "Acronis Backup cPanel & WHM plugin local privilege escalation (CVE-2026-152070 / CVE-2026-152079)",
+   "title": "Acronis Backup cPanel & WHM plugin privilege escalation, HF5 + HF6 (9 CVEs)",
    "file": "07-kev-hunting/hunt-checklist-acronis-cpanel-whm.md",
    "cves": [
     "CVE-2026-152070",
-    "CVE-2026-152079"
+    "CVE-2026-152079",
+    "CVE-2026-152074",
+    "CVE-2026-152078",
+    "CVE-2026-152072",
+    "CVE-2026-152075",
+    "CVE-2026-152080",
+    "CVE-2026-155513",
+    "CVE-2026-155514"
    ],
    "vendorAdvisory": {
     "label": "Acronis SEC-12765 (CVE-2026-152070)",
@@ -2178,12 +2575,214 @@
    },
    "lab": {
     "title": "Acronis cPanel & WHM Plugin — Local Privilege Escalation Hunt",
-    "summary": "Inventory Acronis Backup plugin builds on cPanel & WHM hosts, update to 1.9.3 HF5 (build 1.9.3.1039 or later), then hunt for cPanel-account activity that reached root through log collection or command injection.",
+    "summary": "Inventory Acronis Backup plugin builds on cPanel & WHM hosts, update to 1.9.3 HF6 (build 1.9.3.1040 or later), then hunt for cPanel-account activity that reached root through log collection, command injection, or symlink paths.",
     "tasks": [
      "Inventory the Acronis Backup plugin build on every cPanel & WHM host",
-     "Update to 1.9.3 HF5 (build 1.9.3.1039 or later) via UPD-2612-a721-d5bc",
-     "Hunt cPanel and system logs for log-collection abuse and root escalation from tenant accounts",
-     "Review backup plans and pre/post commands for unknown entries"
+     "Update to 1.9.3 HF6 (build 1.9.3.1040 or later) via UPD-2612-c862-3fbe",
+     "Hunt cPanel and system logs for log-collection abuse, symlink tampering, and root escalation from tenant accounts",
+     "Review backup plans, pre/post commands, and API client credentials"
+    ]
+   }
+  },
+  {
+   "id": "sonicwall-sma1000-152654",
+   "title": "SonicWall SMA 1000 management API authentication bypass (CVE-2026-152654)",
+   "file": "07-kev-hunting/hunt-checklist-sonicwall-sma1000-152654.md",
+   "cves": [
+    "CVE-2026-152654"
+   ],
+   "vendorAdvisory": {
+    "label": "SonicWall PSIRT SNWLID-2026-0024",
+    "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024"
+   },
+   "lab": {
+    "title": "SonicWall SMA 1000 — Management API Bypass Hunt",
+    "summary": "Find every SMA 1000 management interface, patch to 12.4.3-04052, fence TCP 8443 and 22 upstream, then hunt the appliance for config reads, SSH changes, and unknown keys.",
+    "tasks": [
+     "Inventory SMA 1000 appliances and management-interface reachability",
+     "Patch to 12.4.3-04052 (platform-hotfix) or higher",
+     "Restrict TCP 8443 and 22 to trusted admin networks upstream",
+     "Hunt for the six vendor compromise indicators"
+    ]
+   }
+  },
+  {
+   "id": "servicenow-138442",
+   "title": "ServiceNow AI Platform sandbox escape with limited exploitation (CVE-2026-138442)",
+   "file": "07-kev-hunting/hunt-checklist-servicenow-138442.md",
+   "cves": [
+    "CVE-2026-138442",
+    "CVE-2026-129922",
+    "CVE-2026-133518"
+   ],
+   "vendorAdvisory": {
+    "label": "ServiceNow CVE-2026-138442 (CNA record; KB3241765)",
+    "url": "https://www.cve.org/CVERecord?id=CVE-2026-138442"
+   },
+   "lab": {
+    "title": "ServiceNow AI Platform — Sandbox Escape Exposure Review",
+    "summary": "Confirm every ServiceNow instance sits at or past its line's fixed patch point, then review instance logs and accounts for the limited-exploitation window.",
+    "tasks": [
+     "Inventory ServiceNow instances by release line and patch level",
+     "Apply the per-line fixed patch points (self-hosted and partner instances)",
+     "Review instance logs, admin accounts, and script activity for the exposure window",
+     "Confirm hosted instances show the ServiceNow-applied update"
+    ]
+   }
+  },
+  {
+   "id": "vmware-vmsa-2026-0012",
+   "title": "VMware VMSA-2026-0012.1 guest-to-host escapes and vCenter flaws (13 CVEs)",
+   "file": "07-kev-hunting/hunt-checklist-vmware-vmsa-2026-0012.md",
+   "cves": [
+    "CVE-2026-149556",
+    "CVE-2026-149557",
+    "CVE-2026-149558",
+    "CVE-2026-149568",
+    "CVE-2026-149559",
+    "CVE-2026-149560",
+    "CVE-2026-149561",
+    "CVE-2026-149562",
+    "CVE-2026-149563",
+    "CVE-2026-149564",
+    "CVE-2026-149565",
+    "CVE-2026-149566",
+    "CVE-2026-149567"
+   ],
+   "vendorAdvisory": {
+    "label": "Broadcom VMSA-2026-0012.1",
+    "url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937"
+   },
+   "lab": {
+    "title": "VMware VMSA-2026-0012 — Escape Surface Audit",
+    "summary": "Audit ESX, Workstation, Fusion, Remote Console, and vCenter against the VMSA-2026-0012.1 fixed builds, then close the guest-side preconditions (3D graphics, shared folders, VMXNET3) where patching lags.",
+    "tasks": [
+     "Inventory ESX, Workstation, Fusion, Remote Console, and vCenter builds",
+     "Patch to the VMSA-2026-0012.1 fixed builds",
+     "Audit guest preconditions: 3D graphics, 9PFS shared folders, VMXNET3 adapters, guest admin rights",
+     "Review vCenter backup repositories and API Gateway exposure"
+    ]
+   }
+  },
+  {
+   "id": "lxd-december-2026",
+   "title": "LXD December 2026 confinement-escape batch (31 CVEs, nine Critical)",
+   "file": "07-kev-hunting/hunt-checklist-lxd-december-2026.md",
+   "cves": [
+    "CVE-2026-153054",
+    "CVE-2026-153033",
+    "CVE-2026-127165",
+    "CVE-2026-153031",
+    "CVE-2026-153056",
+    "CVE-2026-153051",
+    "CVE-2026-127164",
+    "CVE-2026-153048",
+    "CVE-2026-153053",
+    "CVE-2026-153040",
+    "CVE-2026-153038",
+    "CVE-2026-135364",
+    "CVE-2026-153050",
+    "CVE-2026-153047",
+    "CVE-2026-153034",
+    "CVE-2026-153039",
+    "CVE-2026-153043",
+    "CVE-2026-153041",
+    "CVE-2026-135371",
+    "CVE-2026-135366",
+    "CVE-2026-135362",
+    "CVE-2026-135370",
+    "CVE-2026-135357",
+    "CVE-2026-153057",
+    "CVE-2026-153055",
+    "CVE-2026-153049",
+    "CVE-2026-153052",
+    "CVE-2026-153036",
+    "CVE-2026-153037",
+    "CVE-2026-153030",
+    "CVE-2026-153035"
+   ],
+   "vendorAdvisory": {
+    "label": "Canonical LXD security advisory (2026-12-18)",
+    "url": "https://discourse.ubuntu.com/t/security-advisory-fixes-available-for-multiple-vulnerabilities-affecting-lxd/93377"
+   },
+   "lab": {
+    "title": "LXD — Restricted-Project Confinement Audit",
+    "summary": "Update LXD to 6.10.4, then audit restricted projects for the escape surface: raw.lxc, host devices, cross-project storage, profile propagation, and trust-store certificates.",
+    "tasks": [
+     "Inventory LXD versions, clusters, and restricted projects",
+     "Update to LXD 6.10.4 LTS (or the listed LTS backports when available)",
+     "Audit restricted projects for raw.lxc, host devices, and cross-project storage",
+     "Review trust-store certificates, cluster join tokens, and profile propagation"
+    ]
+   }
+  },
+  {
+   "id": "nodejs-143945",
+   "title": "Node.js 26 JSON parser use-after-free with reproduced RCE (CVE-2026-143945)",
+   "file": "07-kev-hunting/hunt-checklist-nodejs-143945.md",
+   "cves": [
+    "CVE-2026-143945"
+   ],
+   "vendorAdvisory": {
+    "label": "Node.js December 2026 JSON parse vulnerability",
+    "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability"
+   },
+   "lab": {
+    "title": "Node.js 26 — JSON Parser Crash and RCE Hunt",
+    "summary": "Find Node 26 services that parse untrusted JSON, move them to 26.15.1, and hunt crash logs for the malformed-JSON pattern.",
+    "tasks": [
+     "Inventory Node 26 and 27-alpha runtimes and JSON-parsing endpoints",
+     "Update to Node 26.15.1 (or 27.0.0-alpha.0.4.0)",
+     "Hunt process crash logs for malformed-JSON SyntaxError patterns",
+     "Check which endpoints echo parsed JSON in responses"
+    ]
+   }
+  },
+  {
+   "id": "keycloak-127227",
+   "title": "Keycloak identity-brokering authentication bypass (CVE-2026-127227)",
+   "file": "07-kev-hunting/hunt-checklist-keycloak-127227.md",
+   "cves": [
+    "CVE-2026-127227"
+   ],
+   "vendorAdvisory": {
+    "label": "Red Hat CVE-2026-127227",
+    "url": "https://access.redhat.com/security/cve/cve-2026-127227"
+   },
+   "lab": {
+    "title": "Keycloak — Broker-Login Bypass Hunt",
+    "summary": "Update Keycloak to 26.8.3, then audit brokered-login history for sessions that landed on the wrong local user.",
+    "tasks": [
+     "Inventory Keycloak realms using identity brokering",
+     "Update to Keycloak 26.8.3 (or the Red Hat fixed builds)",
+     "Audit brokered logins for user mismatches and admin sessions",
+     "Review realm admin assignments made during the exposure window"
+    ]
+   }
+  },
+  {
+   "id": "trafficserver-december-2026",
+   "title": "Apache Traffic Server December 2026 Important flaws (5 of 39 CVEs)",
+   "file": "07-kev-hunting/hunt-checklist-trafficserver-december-2026.md",
+   "cves": [
+    "CVE-2026-150534",
+    "CVE-2026-150536",
+    "CVE-2026-150543",
+    "CVE-2026-150577",
+    "CVE-2026-150582"
+   ],
+   "vendorAdvisory": {
+    "label": "Apache Traffic Server security advisories, December 2026",
+    "url": "https://trafficserver.apache.org/security-2026-12.html"
+   },
+   "lab": {
+    "title": "Apache Traffic Server — Smuggling and ACL-Bypass Hunt",
+    "summary": "Update Traffic Server to 9.2.17 or 10.2.2, then hunt proxy logs for smuggling shapes and ACL-bypass traffic.",
+    "tasks": [
+     "Inventory Traffic Server versions and enabled plugins (stek_share, remap ACLs, ip_allow)",
+     "Update to 9.2.17 or 10.2.2",
+     "Hunt access logs for duplicated Transfer-Encoding and method-case anomalies",
+     "Verify remap and ip_allow ACLs deny what they should after the update"
     ]
    }
   }
@@ -2292,6 +2891,33 @@
   {
    "cve": "CVE-2026-133324",
    "why": "November 2026 five-flaw set (MISA-2026-0012); vendor patch available (KB000129195). No separate lab: the MISA-2026-0015 checklist's AWV hunts and the mitel-awv-upload detector cover the shared upload surface."
+  },
+  {
+   "cve": "CVE-2026-98432",
+   "label": "Linux kernel TCP duplicate-SYN race (RSS + fragmentation trigger)",
+   "why": "Kernel-version audit only: no log signature distinguishes exploitation, so the control is a patched-kernel inventory. Project Zero (2026-12-18) shows the race is reachable over one ordinary TCP connection without Multipath TCP, so disabling MPTCP is not a mitigation.",
+   "vendorAdvisory": {
+    "label": "Project Zero: Linux IP concurrency (2026-12-18)",
+    "url": "https://projectzero.google/2026/12/linux-ip-concurrency.html"
+   }
+  },
+  {
+   "cve": "CVE-2026-155221",
+   "label": "AWS DJL model-package source compilation RCE",
+   "why": "ML model-loading surface: the lab value is a model-package provenance audit (bundled .java sources, JDK vs JRE, egress), recorded as intel until a detector exists.",
+   "vendorAdvisory": {
+    "label": "AWS Security Bulletin 2026-233 (DJL)",
+    "url": "https://aws.amazon.com/security/security-bulletins/AWS-2026-233/"
+   }
+  },
+  {
+   "cve": "CVE-2026-155222",
+   "label": "AWS DJL remote URL loading SSRF",
+   "why": "Same DJL bulletin as CVE-2026-155221; covered by the same model-package provenance audit, no separate lab.",
+   "vendorAdvisory": {
+    "label": "AWS Security Bulletin 2026-233 (DJL)",
+    "url": "https://aws.amazon.com/security/security-bulletins/AWS-2026-233/"
+   }
   }
  ]
 }
