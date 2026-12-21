@@ -48,6 +48,7 @@ cd soc-home-lab
 | 08 | [nodered-flow-audit](./08-nodered-flow-audit/): Node-RED missing-adminAuth misconfiguration and flow-audit lab | CVE-2026-58115. KEV: not listed (not in CISA KEV). VulnCheck's own KEV lists this CVE; that catalog is not CISA KEV | detection, hunting | | Hunt checklist, benign inject→exec lab flow, synthetic flows + access log, Sigma and Suricata rules, flows.json auditor + tests. Not a KEV pack. No Siemens hardware | `python3 -m pytest 08-nodered-flow-audit/tests -v` |
 | 09 | [pcap-forensics](./09-pcap-forensics/): from-scratch pcap parser + packet hunt | No CVE | detection, hunting, packet analysis | | README, stdlib pcap generator, 2 synthetic pcaps (malicious + benign), 233-line hunt script, tests | `python3 -m pytest 09-pcap-forensics/tests -v` |
 | 10 | [multi-agent-lab](./10-multi-agent-lab/): goal/planner/worker/reporter guardrails | No CVE | AI agent security, detection, evidence handling | | Prompt templates, synthetic knowledge graph, deterministic run auditor, tests | `python3 -m pytest 10-multi-agent-lab/tests -v` |
+| 11 | [mcp-config-scan](./11-mcp-config-scan/): MCP server config pre-adoption audit | No CVE | supply chain, detection, AI agent security | | 6 synthetic configs, stdlib structural auditor + tests, two-scanner adoption flow, hunt checklist | `python3 -m pytest 11-mcp-config-scan/tests -v` |
 
 ### 07 kev-hunting: hunt packs
 
@@ -109,9 +110,10 @@ cited) and that date. [`tools/verify_kev.py`](./tools/verify_kev.py) re-checks
 all of it, weekly and on every pull request, and opens an issue if anything
 drifts. It never edits the repo itself.
 
-**Totals:** 42 indexed entries = 7 published projects (01–06 and 08) + 17 hunt packs
+**Totals:** 43 indexed entries = 8 published projects (01–06, 08 and 11) + 17 hunt packs
 indexed above in 07 + 18 intel-only notes.
-08 is a misconfiguration lab, not one of the KEV hunt packs.
+08 is a misconfiguration lab, not one of the KEV hunt packs. 11 is a
+configuration-audit lab, likewise not a KEV pack.
 
 ## Case details (dates, sources, log type, prerequisites)
 

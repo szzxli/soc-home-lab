@@ -2,7 +2,7 @@
 
 > **👉 New here? Read [START_HERE.md](./START_HERE.md) first.** It explains what this repo is, gives you a path to follow (new to SOC / practicing detection / prepping for interviews), and has one table of every case with its CVE/KEV status, skills, contents, and the command to verify its detection.
 
-Hands-on cybersecurity lab projects: a mini-SOC on AWS, a Python IOC analyzer, a phishing analysis lab, binary triage, agent skills, a VS Code supply-chain defense lab, KEV-driven threat-hunting packs, a Node-RED misconfiguration flow-audit lab, a packet-forensics lab, and a multi-agent guardrail lab. Built to demonstrate verifiable, practical security skills.
+Hands-on cybersecurity lab projects: a mini-SOC on AWS, a Python IOC analyzer, a phishing analysis lab, binary triage, agent skills, a VS Code supply-chain defense lab, KEV-driven threat-hunting packs, a Node-RED misconfiguration flow-audit lab, a packet-forensics lab, a multi-agent guardrail lab, and an MCP configuration scan lab. Built to demonstrate verifiable, practical security skills.
 
 🔗 **https://github.com/szzxli/soc-home-lab**
 
@@ -104,6 +104,11 @@ ATT&CK Navigator layer: [Open the cited-technique layer](https://szzxli.github.i
 **Problem:** Parallel agents can leave scope, overwrite each other's work, loop on errors, or call HTTP 200 a successful exploit.
 **What it is:** A synthetic goal/planner/worker/reporter exercise with shared knowledge-graph state, prompt templates, hard scope and approval gates, and a deterministic auditor that flags scope violations, false success, resource collisions, retry-budget breaches, and weak verification.
 **Skills:** Agent governance, evidence handling, false-positive triage, parallel-work coordination, detection engineering.
+
+### 11 — [mcp-config-scan](./11-mcp-config-scan/)
+**Problem:** An MCP client config is executable trust: launcher entries (`npx`, `uvx`) run third-party code at every start, and a remote endpoint bound to `0.0.0.0` without auth hands its tools to the network. Floating versions, moving tags, and install-hook droppers turn a routine server adoption into a supply-chain incident.
+**What it is:** A pre-adoption audit lab: six synthetic configs (unpinned launcher, `@latest` tag, args-first key order, unauthenticated wildcard bind, inert install-hook placeholder, pinned-clean baseline), a stdlib structural auditor with tests, a two-scanner adoption flow (skill text first, MCP config second, BLOCK stops, WARN goes to human review), and a measured blind-spot table — the reference MCP scanner passes the `@latest` and args-first samples, which is why the manual checklist exists.
+**Skills:** Supply-chain review, configuration auditing, detection engineering, scanner-coverage analysis.
 
 ## Go deeper (free, complementary)
 
