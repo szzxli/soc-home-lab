@@ -10,7 +10,7 @@ Work top to bottom. Check the box when done, note what you found.
 >
 > **Sources:** CISA KEV: [105519](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-105519) · [142748](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-142748) · [145705](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-145705) · NVD: [105519](https://nvd.nist.gov/vuln/detail/CVE-2026-105519) · [142748](https://nvd.nist.gov/vuln/detail/CVE-2026-142748) · [145705](https://nvd.nist.gov/vuln/detail/CVE-2026-145705)
 >
-> **Verified against CISA KEV on 2026-12-19 (catalog version 2026.12.18).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
+> **Verified against CISA KEV on 2026-12-20 (catalog version 2026.12.18).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
 <!-- kev-verify:end -->
 Detection and exposure review only — no exploit steps in this lab.
 
@@ -131,6 +131,30 @@ directly) and Microsoft TI analysis via secondary reporting
 - [ ] Hardening: AppLocker/WDAC rules blocking `MSBuild.exe` and
       `vbc.exe` execution from the IIS worker identity; alert on
       any compiler spawn under `w3wp`.
+
+## 3c-i. Confirmed victim — Trend Micro partner portal (2026-12-15)
+
+Trend Micro confirmed (Japanese notice 2026-12-15, updated 2026-12-17;
+English statement 2026-12-16) that NemesIIS exploitation reached one of
+its own IIS servers serving Japan, exposing partner-portal data: names,
+company names, email addresses, usernames, and portal login passwords.
+All affected passwords were reset; no misuse was confirmed at notice
+time. How the passwords were stored and how many partners were affected
+remain **UNVERIFIED** (not stated in the notice). Trend Micro says it
+reviewed more than 50,000 group assets for the disclosed attack methods
+and still had one server reached — use this case to test your own
+assumption that "we patched almost everything":
+
+- [ ] If you run a partner/customer portal on IIS, treat the portal
+      credential store as reachable from the web tier: audit what the
+      worker identity can read, and whether portal passwords are
+      reusable anywhere else.
+- [ ] Any portal whose passwords were exposed needs a forced reset
+      plus reuse checks on other services, not only a portal reset.
+- [ ] Inventory coverage honestly: list IIS servers *not* yet patched
+      or not yet verified, including forgotten resource servers —
+      the Trend Micro server was a Japan resource server, not the
+      main portal host.
 
 ## 3c. NemesIIS Autohunt — the victim becomes the scanner
 

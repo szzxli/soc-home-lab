@@ -16,7 +16,7 @@ Work top to bottom. Check the box when done, note what you found.
 >
 > **Sources:** CISA KEV: [127507](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-127507) · [127448](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-127448) · [127451](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-127451) · [127454](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-127454) · [127463](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-127463) · [127438](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-127438) · [127468](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-127468) · [78662](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-78662) · [127506](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-127506) · NVD: [127507](https://nvd.nist.gov/vuln/detail/CVE-2026-127507) · [127448](https://nvd.nist.gov/vuln/detail/CVE-2026-127448) · [127451](https://nvd.nist.gov/vuln/detail/CVE-2026-127451) · [127454](https://nvd.nist.gov/vuln/detail/CVE-2026-127454) · [127463](https://nvd.nist.gov/vuln/detail/CVE-2026-127463) · [127438](https://nvd.nist.gov/vuln/detail/CVE-2026-127438) · [127468](https://nvd.nist.gov/vuln/detail/CVE-2026-127468) · [78662](https://nvd.nist.gov/vuln/detail/CVE-2026-78662) · [127506](https://nvd.nist.gov/vuln/detail/CVE-2026-127506) · Vendor advisory: [Oracle CSPU advisory, December 2026](https://www.oracle.com/security-alerts/cspudec2026.html)
 >
-> **Verified against CISA KEV on 2026-12-19 (catalog version 2026.12.18).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
+> **Verified against CISA KEV on 2026-12-20 (catalog version 2026.12.18).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
 <!-- kev-verify:end -->
 
 Detection and exposure review only — no exploit steps in this lab.
@@ -67,7 +67,7 @@ Detection and exposure review only — no exploit steps in this lab.
 >   versions get no fix and should be treated as
 >   exposed.
 >
-> **Sources:** [Oracle CSPU advisory, December 2026](https://www.oracle.com/security-alerts/cspudec2026.html);
+> **Sources:** [Oracle CSPU advisory, December 2026](https://www.oracle.com/security-alerts/cspudec2026.html) · [Datadog Security Labs: Oracle24Shell (2026-12-18)](https://securitylabs.datadoghq.com/articles/oracle24shell-pre-authentication-rce-oracle-database/);
 > [Tenable CSPU summary](https://www.tenable.com/blog/oracle-december-2026-critical-security-patch-update-addresses-281-cves)
 
 ## 1. Am I even in scope?
@@ -130,6 +130,40 @@ Cross-cutting:
       listener and audit-log gaps around the window;
       outbound connections from database and directory
       hosts.
+
+### CVE-2026-127507 (Oracle24Shell) — reproduction-backed hunt
+Datadog Security Labs (2026-12-18) independently
+reproduced pre-authentication command execution as the
+`oracle` OS user on a default Oracle Database Free
+23.26.3 install; a third-party exploit appeared the day
+after the 2026-12-15 patch and scanning probes followed
+within about ten hours, with no in-the-wild exploitation
+observed as of 2026-12-17. Database login and audit
+records will **not** show attempts — the vulnerable code
+runs before authentication. Hunt the host and listener
+instead:
+- [ ] Alert log: any `ORA-07445: exception encountered:
+      core dump [qmh_error()+256] [SIGSEGV]` — every
+      attempt crashes a worker; a burst of these with
+      `found dead shared server` lines within minutes
+      indicates a campaign.
+- [ ] Listener log: connect data with
+      `PRESENTATION=HTTP` or service names ending in
+      `XDB` from unexpected sources; the public exploit
+      opens roughly 64 connections from one source.
+- [ ] Where XDB HTTP is exposed directly: malformed
+      `Authorization` headers (for example `aws ":` or
+      `Basic Ijo=` shapes) in HTTP logs.
+- [ ] Host telemetry: a shell or unexpected program
+      spawned under an Oracle process (for example
+      `ora_s000_<SID>`), or an Oracle process image
+      replaced by `/bin/sh`.
+- [ ] Exposure check per host: `lsnrctl status` — XDB is
+      reachable through the ordinary listener on 1521
+      when connect data selects an XDB service, and a
+      default Free install exposes `FREEXDB` with no
+      extra setup. Fixed releases: 19.33, 23.26.4, and
+      21c via the December 2026 CPU.
 
 ## 4. Blast radius
 - [ ] Database or directory takeover reaches the data

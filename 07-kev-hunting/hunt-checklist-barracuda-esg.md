@@ -11,7 +11,7 @@ Detection and forensic triage only — do not attempt to reproduce the flaw or r
 >
 > **Sources:** CISA KEV: [116606](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-116606) · [111560](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-111560) · [151754](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-151754) · NVD: [116606](https://nvd.nist.gov/vuln/detail/CVE-2026-116606) · [111560](https://nvd.nist.gov/vuln/detail/CVE-2026-111560) · [151754](https://nvd.nist.gov/vuln/detail/CVE-2026-151754) · Vendor advisory: [Barracuda security advisory (pre-authentication authorization bypass / command injection)](https://trust.barracuda.com/security/pre-authentication-authorization-bypass-command-injection)
 >
-> **Verified against CISA KEV on 2026-12-19 (catalog version 2026.12.18).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
+> **Verified against CISA KEV on 2026-12-20 (catalog version 2026.12.18).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
 <!-- kev-verify:end -->
 
 ## 1. Am I even in scope?
@@ -186,10 +186,27 @@ timezone values are inert strings, not working payloads.
 | CVE-2026-151754: unauthenticated OS command injection via web-interface log handling (CWE-78, CWE-306); exploitation confirmed on a limited number of appliances (root, persistent files, removed log entries); patch BNSF-40690; firmware 9.1.x or earlier must move to 9.4.0.033; November patches do not remediate it; patch does not remove attacker files or config changes | [Barracuda advisory CVE-2026-151754](https://trust.barracuda.com/security/cve-2026-151754) |
 | CVE-2026-151754 in CISA KEV: added 2026-12-17; federal due 2026-12-20; `forensicTriage` Yes; `knownRansomwareCampaignUse` Unknown | [CISA KEV JSON](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json) |
 
-Not confirmed, so not used as indicators: any vendor IOC (IP, hash, domain,
-log line) for this chain — none is published in the primary sources; any
-patch or build ID from third-party write-ups; which of the two published
-CVE-2026-111560 version bounds is the correct one.
+**Update 2026-12-18:** Barracuda updated the CVE-2026-151754 advisory
+(2026-12-18 17:00 EST) with indicators of compromise. Hunt for these
+source addresses in appliance, firewall, and mail-flow logs for the
+exposure window:
+
+| Address | Advisory role |
+|---|---|
+| 58.241.7.174 | attacker node (CN) |
+| 123.203.135.164 | attacker node (HK) |
+| 103.40.172.18 | attacker node (HK) |
+| 180.158.190.248 | attacker node (CN) |
+| 45.76.52.198 | operational relay — admin-UI access |
+| 149.54.250.15 | operational relay — reconnaissance / port scan |
+
+The advisory continues to record exploitation observed, patch BNSF-40690,
+and the upgrade path for 9.1.x and earlier to 9.4.0.033; the KEV federal
+due date for CVE-2026-151754 was 2026-12-20.
+
+Not confirmed, so not used as indicators: any patch or build ID from
+third-party write-ups; which of the two published CVE-2026-111560
+version bounds is the correct one.
 
 ## After you practice
 

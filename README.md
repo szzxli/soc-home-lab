@@ -2,7 +2,7 @@
 
 > **👉 New here? Read [START_HERE.md](./START_HERE.md) first.** It explains what this repo is, gives you a path to follow (new to SOC / practicing detection / prepping for interviews), and has one table of every case with its CVE/KEV status, skills, contents, and the command to verify its detection.
 
-Hands-on cybersecurity lab projects: a mini-SOC on AWS, a Python IOC analyzer, a phishing analysis lab, binary triage, agent skills, a VS Code supply-chain defense lab, KEV-driven threat-hunting packs, a Node-RED misconfiguration flow-audit lab, a packet-forensics lab, a multi-agent guardrail lab, and an MCP configuration scan lab. Built to demonstrate verifiable, practical security skills.
+Hands-on cybersecurity lab projects: a mini-SOC on AWS, a Python IOC analyzer, a phishing analysis lab, binary triage, agent skills, a VS Code supply-chain defense lab, KEV-driven threat-hunting packs, a Node-RED misconfiguration flow-audit lab, a packet-forensics lab, and a multi-agent guardrail lab. Built to demonstrate verifiable, practical security skills.
 
 🔗 **https://github.com/szzxli/soc-home-lab**
 
@@ -80,7 +80,7 @@ ATT&CK Navigator layer: [Open the cited-technique layer](https://szzxli.github.i
 
 ### 07 — [kev-hunting](./07-kev-hunting/)
 **Problem:** CISA KEV entries come with a federal deadline, but your network doesn't patch itself — the gap between "KEV published" and "patch deployed" is the hunting window.
-**What it is:** Threat-hunting packs built from the October 2026 CISA KEV additions and same-week in-the-wild cases. Every pack starts with its KEV status, a **Sources** line (CISA KEV, NVD, vendor advisory where one is cited) and the date it was last checked; KEV status last verified 2026-12-19 (catalog version 2026.12.18), re-checked weekly. Each pack has a hunt checklist; detector packs also ship a synthetic log and a reference detection script — fifteen in this repo under [`07-kev-hunting/detect/`](./07-kev-hunting/detect/) (with tests in [`07-kev-hunting/tests/`](./07-kev-hunting/tests/)), the rest in the companion repo [soc-skills](https://github.com/szzxli/soc-skills/tree/main/labs). Per-case details and verify commands are in [START_HERE.md](./START_HERE.md).
+**What it is:** Threat-hunting packs built from the October 2026 CISA KEV additions and same-week in-the-wild cases. Every pack starts with its KEV status, a **Sources** line (CISA KEV, NVD, vendor advisory where one is cited) and the date it was last checked; KEV status last verified 2026-12-20 (catalog version 2026.12.18), re-checked weekly. Each pack has a hunt checklist; detector packs also ship a synthetic log and a reference detection script — fifteen in this repo under [`07-kev-hunting/detect/`](./07-kev-hunting/detect/) (with tests in [`07-kev-hunting/tests/`](./07-kev-hunting/tests/)), the rest in the companion repo [soc-skills](https://github.com/szzxli/soc-skills/tree/main/labs). Per-case details and verify commands are in [START_HERE.md](./START_HERE.md).
 
 - **Hunt packs (checklist + synthetic log + reference detection in soc-skills):** Plex2Shell CVE-2026-96652/96654/96655/96656 · Bricksforge CVE-2026-85097 · Ivanti Connect Secure CVE-2026-104935 · Siemens Software Center CVE-2026-110936 · Redis CVE-2026-25243 · AI agent tool endpoints without auth (CVE-2026-77936 / 75128 / 77932 / 109442 / 109437) · M365 app-identity persistence (ConnectWise incident, no CVE)
 - **Hunt packs (checklist + synthetic log + reference detection in [`07-kev-hunting/detect/`](./07-kev-hunting/detect/)):** Atlassian CVE-2026-21589 · Nextcloud CVE-2026-110447 · BeyondTrust Remote Support CVE-2026-102764 (noisy log + exercises in the 07 README) · WordPress Core CVE-2026-119977 · OpenSSH CVE-2026-123158 · Synology DSM CVE-2024-10441 · PingIDM CVE-2026-80325 / CVE-2026-80326 · Cisco Secure Email Gateway CVE-2026-131530 · ARTEX agentic attack framework traffic (no CVE). TP/FP on the noisy logs: [NOISY_DATA.md](./NOISY_DATA.md)
@@ -104,11 +104,6 @@ ATT&CK Navigator layer: [Open the cited-technique layer](https://szzxli.github.i
 **Problem:** Parallel agents can leave scope, overwrite each other's work, loop on errors, or call HTTP 200 a successful exploit.
 **What it is:** A synthetic goal/planner/worker/reporter exercise with shared knowledge-graph state, prompt templates, hard scope and approval gates, and a deterministic auditor that flags scope violations, false success, resource collisions, retry-budget breaches, and weak verification.
 **Skills:** Agent governance, evidence handling, false-positive triage, parallel-work coordination, detection engineering.
-
-### 11 — [mcp-config-scan](./11-mcp-config-scan/)
-**Problem:** An MCP client config is executable trust: launcher entries (`npx`, `uvx`) run third-party code at every start, and a remote endpoint bound to `0.0.0.0` without auth hands its tools to the network. Floating versions, moving tags, and install-hook droppers turn a routine server adoption into a supply-chain incident.
-**What it is:** A pre-adoption audit lab: six synthetic configs (unpinned launcher, `@latest` tag, args-first key order, unauthenticated wildcard bind, inert install-hook placeholder, pinned-clean baseline), a stdlib structural auditor with tests, a two-scanner adoption flow (skill text first, MCP config second, BLOCK stops, WARN goes to human review), and a measured blind-spot table — the reference MCP scanner passes the `@latest` and args-first samples, which is why the manual checklist exists.
-**Skills:** Supply-chain review, configuration auditing, detection engineering, scanner-coverage analysis.
 
 ## Go deeper (free, complementary)
 
