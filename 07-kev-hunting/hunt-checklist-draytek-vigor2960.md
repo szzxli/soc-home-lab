@@ -10,7 +10,7 @@
 >
 > **Sources:** CISA KEV: [155181](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-155181) · [155966](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-155966) · [155967](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-155967) · [155968](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-155968) · [155969](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-155969) · NVD: [155181](https://nvd.nist.gov/vuln/detail/CVE-2026-155181) · [155966](https://nvd.nist.gov/vuln/detail/CVE-2026-155966) · [155967](https://nvd.nist.gov/vuln/detail/CVE-2026-155967) · [155968](https://nvd.nist.gov/vuln/detail/CVE-2026-155968) · [155969](https://nvd.nist.gov/vuln/detail/CVE-2026-155969) · Vendor advisory: [DrayTek Vigor2960 firmware 1.5.1.7](https://fw.draytek.com.tw/Vigor2960/Firmware/v1.5.1.7/)
 >
-> **Verified against CISA KEV on 2026-12-20 (catalog version 2026.12.18).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
+> **Verified against CISA KEV on 2026-12-22 (catalog version 2026.12.18).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
 <!-- kev-verify:end -->
 
 > **Status:** not in CISA KEV as of 2026-12-20; no exploitation reported. Public proof-of-concept code is available for this batch, which is why it is tracked: five authenticated command-injection flaws in one CGI endpoint of a VPN router, all fixed by one firmware release. This is a different model line from the Vigor2962 DrayOS pack (CVE-2026-151937).
