@@ -167,9 +167,12 @@ def test_pingidm_detector():
 def test_artex_agentic_detector():
     res = load("artex-agentic-detect.py").analyze(SAMPLES / "artex-proxy.log")
     assert verdicts(res) == {"203.0.113.60": "INCIDENT",
+                            "198.51.100.77": "INCIDENT",
                             "198.51.100.30": "SUSPICIOUS",
                             "192.0.2.90": "SUSPICIOUS"}
-    assert flagged_lines(res) == {15, 16, 17, 18, 19}
+    assert flagged_lines(res) == {16, 17, 18, 19, 20, 22, 23}
+    kinds77 = {h[2] for h in res["198.51.100.77"]["hits"]}
+    assert kinds77 == {"ARTEX_UA", "ARTEX_FILENAME"}
     kinds = {h[2] for h in res["203.0.113.60"]["hits"]}
     assert kinds == {"ARTEX_UA", "ARTEX_KEY_HEADER", "UNSIGNED_JWT_PROBE",
                      "CONSOLE_PORT"}

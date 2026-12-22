@@ -13,6 +13,46 @@ Work top to bottom. Check the box when done, note what you found.
 Detection and hunting only — do not deploy the framework, do not scan
 for exposed consoles, and do not attempt to reproduce any attack.
 
+## Threat overview (why this pack exists)
+
+- [ ] Timeline: ARTEX was published on GitHub on 2026-07-26 by a
+      security researcher (handle Autumn-27) as an autonomous
+      penetration-testing framework — Go planner/worker agents, a
+      Next.js web console, PostgreSQL, and no model of its own: it
+      orchestrates external LLMs. The repository was taken down on
+      2026-10-08 after abuse reports; roughly 12,000 copies and
+      renamed variants (AntiFox among them) kept circulating.
+- [ ] Scale, with the counting basis stated: the FBI IC3 flash alert
+      FLASH-20261113-001 (2026-11-13) reports use since August 2026
+      against financial services, government, technology, defense,
+      semiconductors, energy, health care, manufacturing,
+      telecommunications and legal targets, with some intrusions
+      reaching privileged access in under three hours. A follow-up
+      PSA (I-120526-PSA, 2026-12-05) reports government, law
+      enforcement and critical infrastructure targeted from October
+      2026, with the framework automating reconnaissance through
+      data exfiltration.
+- [ ] Vendor numbers are vendor caseloads, not global totals:
+      CrowdStrike reported its AI-assisted intrusion caseload rising
+      from 5 cases in July 2026 to 457 in November 2026, and one
+      China-linked group it tracks as VAPOR PANDA using ARTEX against
+      about 290 organizations in roughly 60 countries. Fortinet
+      (FortiGuard Labs, 2026-12-01) cites the Canadian Centre for
+      Cyber Security putting ARTEX at about 46% of the AI-enabled
+      attack-tool infrastructure it observes.
+- [ ] Documented harm so far includes a personal-information leak
+      affecting roughly 66,000-68,000 people at seven South Korean
+      financial companies (counts differ by source) and mass
+      intrusion of ConnectWise customers (FBI IC3, 2026-11-13).
+      Attacker-run instances reportedly favor low-cost models with
+      weak guardrails, DeepSeek Flash most often (FBI IC3).
+- [ ] The defensive point is speed and identity, not a new exploit:
+      Fortinet's assessment is that the main attack surface is
+      identity, credential abuse and authentication weakness. The
+      framework chains known techniques faster than most manual
+      response, so detection has to fire on the first markers below,
+      not after privilege escalation.
+
 ## 1. Am I even in scope?
 - [ ] ARTEX is an agentic attack framework, not a vulnerability: Go
       planner and worker agents with a web console. AntiFox is the same
@@ -34,8 +74,9 @@ for exposed consoles, and do not attempt to reproduce any attack.
 
 ## 2. The signals (detection)
 - [ ] Branded user agent (ARTEX_UA): a request carrying a user agent
-      starting `artex-` (for example `artex-pentest/1.0`, or the
-      per-role form `artex-<role>/1.0`), `antifox-` (AntiFox), `norma/0.4`,
+      starting `artex-` (for example `artex-pentest/1.0`, the
+      per-role form `artex-<role>/1.0`, or `artex-auth-pentest`, the
+      form named in the FBI PSA), `antifox-` (AntiFox), `norma/0.4`,
       or `spa-api-recon`. A careful operator can change these, so a
       missing user agent does not clear a host — it only removes one
       marker.
@@ -51,6 +92,15 @@ for exposed consoles, and do not attempt to reproduce any attack.
       proxy. On its own this is weak — port 8788 is not reserved — so it
       only ever counts as a supporting marker, never as an incident by
       itself.
+- [ ] Framework name in the URI (ARTEX_FILENAME): a path or file name
+      carrying an `artex` / `artx` token (the FBI PSA lists file names
+      containing "artex" as an indicator). Weak alone — a research
+      blog post about the framework matches too — so it only counts
+      as a supporting marker next to a branded user agent.
+- [ ] Host and cloud fingerprints (check EDR / cloud audit logs, not
+      the proxy log): command lines containing `artx` or `artex`,
+      `art18-` comments, the `C:\ProgramData\artx5v\` directory, and
+      cloud roles with an `artx` prefix (Fortinet, 2026-12-01).
 - [ ] Log source: a proxy or WAF log that records the user agent, the
       request headers (or at least header presence), the full URI, and
       the destination port. A stock access log that drops headers cannot
@@ -80,9 +130,45 @@ for exposed consoles, and do not attempt to reproduce any attack.
       the framework's agents run real attack tools and keep going until
       they reach a goal.
 
+## 5. Hunt the identity abuse, not just the markers
+
+Markers get renamed; the behavior below is harder to hide. Treat any
+of these from one source in a short window as a hunt lead, and as an
+incident when they coincide with a §2 signal:
+
+- [ ] Credential abuse bursts: high-volume sign-in attempts, password
+      spraying, or credential stuffing against internet-facing
+      applications, especially where MFA is absent — the Korean
+      financial-sector cases turned on exactly this split.
+- [ ] Rapid account creation and privilege probing: many new accounts,
+      role assignments, or API keys created in minutes (an FBI-listed
+      indicator), followed immediately by use of the new credentials.
+- [ ] Agent behavior traits: rapid incremental retries after a failed
+      request (small mutations, machine cadence), immediate use of
+      newly discovered credentials, and compressed parallel bursts
+      from several sub-agents against different surfaces at once.
+- [ ] Traffic volume anomaly: a short, dense burst against one
+      application that does not match its normal diurnal pattern
+      (FBI-listed indicator), particularly outside business hours.
+
+## 6. Mitigations that blunt this class
+
+- [ ] MFA everywhere internet-facing, phishing-resistant where
+      possible; remove password-only paths on admin and recruit /
+      partner portals first.
+- [ ] Credential hygiene: breached-password screening, lockout and
+      rate limits on sign-in and account-creation endpoints, alerting
+      on creation bursts.
+- [ ] Harden the internet-facing application layer (the entry point
+      in most reported cases): WAF rules for the §2 markers, header
+      logging on, unsigned-JWT rejection at the edge.
+- [ ] Shorten detection-to-response: with privileged access reported
+      in under three hours, an alert that waits for morning triage is
+      a post-mortem. Page on the §3 incident correlation.
+
 ## Correlation
-- [ ] ARTEX_UA + ARTEX_KEY_HEADER / UNSIGNED_JWT_PROBE / CONSOLE_PORT
-      on one source within 60 min → incident
+- [ ] ARTEX_UA + ARTEX_KEY_HEADER / UNSIGNED_JWT_PROBE / CONSOLE_PORT /
+      ARTEX_FILENAME on one source within 60 min → incident
 - [ ] Any single signal kind alone → suspicious; triage as in §3
 - [ ] No §2 signals → close with the log-coverage evidence from §2
 
@@ -94,11 +180,12 @@ python3 07-kev-hunting/detect/artex-agentic-detect.py \
   07-kev-hunting/samples/artex-proxy.log
 ```
 
-Expect one `[INCIDENT]` (203.0.113.60: branded user agent + key header +
-unsigned-JWT probe + recording-proxy port, inside three minutes) and two
-`[SUSPICIOUS]` (198.51.100.30: lone branded user agent; 192.0.2.90: lone
-unsigned-JWT probe). 192.0.2.10 is clean: normal browser traffic, normal
-API calls, no framework markers. All lines are synthetic training data;
+Expect two `[INCIDENT]` (203.0.113.60: branded user agent + key header +
+unsigned-JWT probe + recording-proxy port, inside three minutes;
+198.51.100.77: `artex-auth-pentest` user agent plus an `artex` file name
+in the URI) and two `[SUSPICIOUS]` (198.51.100.30: lone branded user
+agent; 192.0.2.90: lone unsigned-JWT probe). 192.0.2.10 is clean:
+normal browser traffic, normal API calls, no framework markers. All lines are synthetic training data;
 the user agents and header names are published detection markers, not
 working attack traffic.
 
@@ -108,6 +195,11 @@ working attack traffic.
 | ARTEX: Go planner and worker agents with a web console; AntiFox is the same code renamed; used in intrusions since August 2026 by Storm-0940, Storm-3358, VAPOR PANDA and criminal groups, against Microsoft 365, Okta, AWS, Azure, web applications and Active Directory | [ThreatDefence/agentic-attack-detections](https://github.com/ThreatDefence/agentic-attack-detections) |
 | Branded markers: `artex-<role>/1.0` user agent, `artex-pentest/1.0`, `X-ARTX-KEY`, `C:\ProgramData\artx5v\`, `norma/0.4` and `spa-api-recon` user agents; AntiFox `antifox-enrich/1.0` and `antifox-selfupdate` user agents, unauthenticated recording proxy on port 8788 | [ThreatDefence/agentic-attack-detections](https://github.com/ThreatDefence/agentic-attack-detections) |
 | Sample alerts from the upstream test traffic: ARTEX user agent `artex-<role>/1.0`, placeholder probe path, unsigned `alg: none` JWT in URI | [ThreatDefence/agentic-attack-detections](https://github.com/ThreatDefence/agentic-attack-detections) |
+| Published 2026-07-26, taken down 2026-10-08, ~12,000 copies circulating; Go + Next.js console + PostgreSQL, external LLMs, no bundled model | FBI IC3 FLASH-20261113-001 (2026-11-13); Canadian Centre for Cyber Security via Fortinet |
+| Ten sectors targeted since August 2026; some intrusions to privileged access in under three hours; indicators include `artex-auth-pentest` user agent, file names containing "artex", short traffic bursts, rapid account creation; DeepSeek Flash favored | [FBI IC3 FLASH-20261113-001](https://www.ic3.gov/) and PSA I-120526-PSA (2026-12-05) |
+| AI-assisted caseload 5 (July 2026) → 457 (November 2026), vendor caseload not a global total; VAPOR PANDA ~290 organizations in ~60 countries | CrowdStrike (2026-12-09/10) |
+| Main surface is identity / credential abuse / authentication weakness; fingerprints: `artx`/`artex` command lines, `artx`-prefixed cloud roles, `art18-` comments, `C:\ProgramData\artx5v\`; ARTEX ~46% of observed AI attack-tool infrastructure (Canadian Centre for Cyber Security) | [Fortinet FortiGuard Labs](https://www.fortinet.com/blog/industry-trends/artex-rise-of-autonomous-ai-attack-campaigns) (2026-12-01) |
+| ~66,000-68,000 people affected at seven South Korean financial companies (counts differ by source); ConnectWise customers mass-intruded | FBI IC3 FLASH-20261113-001 (2026-11-13) |
 | No CVE is assigned to the ARTEX framework, so no CISA KEV entry exists for it | [CISA KEV catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) |
 
 Not confirmed, so not used as indicators: the upstream 572-indicator CSV

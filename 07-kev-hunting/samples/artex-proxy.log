@@ -6,9 +6,10 @@
 # Format: ISO-8601 UTC timestamp, proxy host, source IP, method, URI,
 # ua="..." headers="..." dstport=...
 # Contains: one full chain (203.0.113.60: branded user agent + key header +
-# unsigned-JWT probe + recording-proxy port), one lone branded user agent
-# (198.51.100.30), one lone unsigned-JWT probe (192.0.2.90), and clean
-# traffic (192.0.2.10).
+# unsigned-JWT probe + recording-proxy port), one FBI-PSA chain
+# (198.51.100.77: artex-auth-pentest user agent + artex file name in URI),
+# one lone branded user agent (198.51.100.30), one lone unsigned-JWT probe
+# (192.0.2.90), and clean traffic (192.0.2.10).
 2026-11-23T08:00:00Z proxy-01 192.0.2.10 GET /dashboard ua="Mozilla/5.0 (Windows NT 10.0; Win64; x64)" headers="accept:text/html" dstport=443
 2026-11-23T08:05:00Z proxy-01 192.0.2.10 POST /api/v1/reports ua="Mozilla/5.0 (Windows NT 10.0; Win64; x64)" headers="authorization:Bearer synthetic" dstport=443
 2026-11-23T08:10:00Z proxy-01 192.0.2.10 GET /static/app.js ua="Mozilla/5.0 (Windows NT 10.0; Win64; x64)" headers="accept:*/*" dstport=443
@@ -18,3 +19,5 @@
 2026-11-23T14:04:40Z proxy-01 203.0.113.60 GET /recordings ua="antifox-enrich/1.0" headers="accept:text/html" dstport=8788
 2026-11-23T15:20:00Z proxy-01 192.0.2.90 GET /api/auth?token=eyJhbGciOiJub25lIn0.eyJzdWIiOiJzeW50aGV0aWMifQ. ua="Mozilla/5.0 (Windows NT 10.0; Win64; x64)" headers="accept:text/html" dstport=443
 2026-11-23T16:00:00Z proxy-01 192.0.2.10 GET /help ua="Mozilla/5.0 (Windows NT 10.0; Win64; x64)" headers="accept:text/html" dstport=443
+2026-11-23T17:01:00Z proxy-01 198.51.100.77 GET /artex/report ua="artex-auth-pentest" headers="accept:application/json" dstport=443
+2026-11-23T17:02:30Z proxy-01 198.51.100.77 POST /api/users ua="artex-auth-pentest" headers="accept:application/json" dstport=443

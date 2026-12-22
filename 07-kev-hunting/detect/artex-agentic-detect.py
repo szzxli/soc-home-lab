@@ -19,7 +19,8 @@ Log format (one event per line, see ../samples/artex-proxy.log):
 
 Signals (all per source address):
   ARTEX_UA            User agent starting "artex-" (artex-pentest/1.0, the
-                      per-role form artex-<role>/1.0), "antifox-"
+                      per-role form artex-<role>/1.0, artex-auth-pentest
+                      per the FBI PSA), "antifox-"
                       (antifox-enrich/1.0, antifox-selfupdate), "norma/0.4",
                       or "spa-api-recon". A careful operator can change
                       these, so absence of a marker does not clear a host.
@@ -29,6 +30,9 @@ Signals (all per source address):
                       {"alg":"none"} header (eyJhbGciOiJub25l) or an
                       alg/none pair in the query string. Normal JWTs are
                       signed; an alg:none token is a probe, not a credential.
+  ARTEX_FILENAME      URI path or file name carrying an artex/artx token
+                      (FBI PSA indicator). Weak alone; supporting marker
+                      next to a branded user agent.
   CONSOLE_PORT        Connection to destination port 8788, the AntiFox
                       unauthenticated recording proxy. Weak on its own —
                       port 8788 is not reserved — so it only ever counts as
@@ -52,7 +56,9 @@ UA_PATTERNS = (
     re.compile(r"antifox-[a-z0-9_-]+/1\.0", re.I),
     re.compile(r"norma/0\.4", re.I),
     re.compile(r"spa-api-recon", re.I),
+    re.compile(r"artex-auth-pentest", re.I),
 )
+FILENAME_PATTERN = re.compile(r"(?<![a-z0-9])(?:artex|artx)(?![a-z0-9])", re.I)
 JWT_PATTERNS = (
     re.compile(r"eyJhbGciOiJub25l", re.I),          # base64 of {"alg":"none"
     re.compile(r"alg%22%3A%22none", re.I),          # URL-encoded "alg":"none"
@@ -102,6 +108,9 @@ def analyze(path, stats=None):
                 found.append(("ARTEX_KEY_HEADER", "request carries X-ARTX-KEY header"))
             if any(p.search(uri) for p in JWT_PATTERNS):
                 found.append(("UNSIGNED_JWT_PROBE", "URI carries unsigned alg:none JWT marker"))
+            if FILENAME_PATTERN.search(uri):
+                found.append(("ARTEX_FILENAME",
+                              f"URI carries artex/artx file-name token: {uri[:60]!r}"))
             if port == "8788":
                 found.append(("CONSOLE_PORT", "connection to destination port 8788 (AntiFox recording proxy)"))
             for kind, detail in found:
