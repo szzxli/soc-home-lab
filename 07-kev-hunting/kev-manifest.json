@@ -1,7 +1,7 @@
 {
   "_comment": "Single source of truth for every CVE / KEV claim in this repo. tools/verify_kev.py checks this file against the official CISA KEV JSON feed, then checks that every pack's generated 'kev-verify' block and every KEV claim on the site and in the READMEs agree with it. Edit this file, then run: python3 tools/verify_kev.py --write",
   "verified": {
-    "date": "2026-12-20",
+    "date": "2026-12-22",
     "catalogVersion": "2026.12.18"
   },
   "cves": {
@@ -1604,6 +1604,24 @@
       "vendorProject": "Red Hat",
       "product": "OpenShift bpfman Operator",
       "note": "The bpfman Operator under OLM v0 lets a tenant load eBPF programs and read Secrets at node scope; CVSS v3.1 9.9. The CNA record states affected builds without a fixed version; fix availability is UNVERIFIED. Intel only: operator RBAC and eBPF program audit. Not in CISA KEV."
+    },
+    "CVE-2026-145459": {
+      "inKev": false,
+      "vendorProject": "Apple",
+      "product": "iOS and iPadOS (MobileBackup)",
+      "note": "Processing a maliciously crafted SQLite database during backup may lead to arbitrary code execution; Apple states it is aware of a report that the issue may have been exploited in an extremely sophisticated attack against specific targeted individuals on iOS versions before 27.3. Fixed in iOS 27.3.1 / iPadOS 27.3.1 (2026-12-21). Intel only: device version-inventory audit, no lab pack (no public PoC confirmed). Not in CISA KEV."
+    },
+    "CVE-2026-156441": {
+      "inKev": false,
+      "vendorProject": "Quantum",
+      "product": "CatDV Server",
+      "note": "Missing authentication on user-account creation lets a remote attacker create an administrator account and obtain authenticated access; CVSS v3.1 9.1. Affected CatDV Server before 10.8.1; fixed in 10.8.1. CVE record states exploitation in the wild in December 2026. Intel only: rogue-admin account audit. Not in CISA KEV."
+    },
+    "CVE-2026-156442": {
+      "inKev": false,
+      "vendorProject": "Quantum",
+      "product": "CatDV Server",
+      "note": "Authenticated SQL injection degrading confidentiality and integrity; CVSS v3.1 7.7. Affected CatDV Server before 10.8.1; fixed in 10.8.1. CVE record states exploitation in the wild in December 2026. Intel only: companion to CVE-2026-156441 rogue-admin audit. Not in CISA KEV."
     }
   },
   "packs": [
@@ -3202,6 +3220,33 @@
       "vendorAdvisory": {
         "label": "Red Hat CVE-2026-154903",
         "url": "https://access.redhat.com/security/cve/cve-2026-154903"
+      }
+    },
+    {
+      "cve": "CVE-2026-145459",
+      "label": "Apple iOS/iPadOS MobileBackup SQLite backup RCE (exploited, targeted)",
+      "why": "Exploited mobile zero-day with a backup-path trigger; the control is a device version-inventory audit (update to iOS/iPadOS 27.3.1, prioritize plausibly targeted users), recorded as intel — no lab pack, no public PoC confirmed.",
+      "vendorAdvisory": {
+        "label": "Apple security release iOS 27.3.1 (2026-12-21)",
+        "url": "https://support.apple.com/en-us/150281"
+      }
+    },
+    {
+      "cve": "CVE-2026-156441",
+      "label": "Quantum CatDV Server unauthenticated admin account creation (exploited)",
+      "why": "Niche product, but unauthenticated administrator creation with confirmed exploitation has clear hunt value: upgrade to 10.8.1 and audit all accounts for unauthorized admins; recorded as intel rather than a full pack.",
+      "vendorAdvisory": {
+        "label": "CVE record CVE-2026-156441",
+        "url": "https://www.cve.org/CVERecord?id=CVE-2026-156441"
+      }
+    },
+    {
+      "cve": "CVE-2026-156442",
+      "label": "Quantum CatDV Server authenticated SQL injection (exploited)",
+      "why": "Companion to CVE-2026-156441 in the same mandatory 10.8.1 security update; hunt value is the shared rogue-admin and credential-rotation audit, recorded as intel.",
+      "vendorAdvisory": {
+        "label": "CVE record CVE-2026-156442",
+        "url": "https://www.cve.org/CVERecord?id=CVE-2026-156442"
       }
     }
   ]
