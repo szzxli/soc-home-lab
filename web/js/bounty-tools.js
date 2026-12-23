@@ -988,7 +988,7 @@ function quickCheck(name,url){
   zh:"一键检测："+url,en:"One-tap check: "+url,pay:"自定义靶子",url:url});
  TARGET_DIR.push("chatbot");curTarget=PROGRAMS.length-1;
  document.getElementById("app-status").textContent=t("🩺 正在检测 "+url+"，结果在下方第 3 步…","🩺 Checking "+url+" — results in Step 3 below…");
- var s3=document.getElementById("s3");if(s3)s3.scrollIntoView({behavior:"smooth"});
+ var s3=document.getElementById("s3");if(s3){s3.classList.add("on");s3.scrollIntoView({behavior:"smooth"});}
  siteCheck();
 }
 function renderAppChips(){
