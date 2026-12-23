@@ -805,16 +805,40 @@ var TICKER=[
  {zh:"Microsoft 2026 计划年发给 562 名研究者",en:"Microsoft 2026 program year, 562 researchers",amt:"$20M+"},
  {zh:"腾讯 TSRC 最高档（官网口径）",en:"Tencent TSRC top tier (official page)",amt:"$5,000"},
  {zh:"阿里 ASRC 严重漏洞（官网口径）",en:"Alibaba ASRC critical (official page)",amt:"¥15,000"},
- {zh:"我们自己的站 ucplan.org 体检复测（2026-12-22）",en:"Our own ucplan.org checkup retest (2026-12-22)",amt:"100/100"},
- {zh:"我们发现的 vLLM 真实漏洞已私下披露，等维护者回复（无赏金计划）",en:"Our real vLLM find, privately disclosed, awaiting maintainers (no bounty program)",amt:"credit"},
  {zh:"AI 类有效报告两年增长（HackerOne 2026 报告）",en:"Valid AI reports, two-year growth (HackerOne 2026)",amt:"+222%"}
 ];
+function ago(iso){
+ var ms=Date.now()-new Date(iso).getTime(),m=Math.max(1,Math.round(ms/6e4));
+ if(m<60)return t(m+" 分钟前",m+"m ago");
+ var h=Math.round(m/60);if(h<48)return t(h+" 小时前",h+"h ago");
+ return t(Math.round(h/24)+" 天前",Math.round(h/24)+"d ago");
+}
 function renderBoard(){
  var pool=$("pool"),tick=$("ticker");if(!pool||!tick)return;
  pool.innerHTML=POOL.map(function(x){return "<div><b>"+esc(x.amt)+"</b><span>"+esc(t(x.zh,x.en))+"</span></div>";}).join("");
  var items=TICKER.map(function(x){return "<li><span>"+esc(t(x.zh,x.en))+"</span><span class=\"amt\">"+esc(x.amt)+"</span></li>";}).join("");
  tick.innerHTML=items+items;
+ loadLiveFeed();
 }
+var liveBusy=false;
+function loadLiveFeed(){
+ var tick=$("ticker");if(!tick||liveBusy)return;liveBusy=true;
+ fetch("https://api.github.com/advisories?per_page=12&type=reviewed",{headers:{"Accept":"application/vnd.github+json"}})
+ .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+ .then(function(list){
+  liveBusy=false;
+  var live=list.map(function(a){
+   var who=(a.credits&&a.credits.length&&a.credits[0].user)?a.credits[0].user.login:t("匿名研究者","anonymous researcher");
+   var sev={critical:t("严重","critical"),high:t("高危","high"),medium:t("中危","medium"),low:t("低危","low")}[a.severity]||a.severity;
+   return "<li><span>🔴 "+esc(who)+t(" 披露了 "," disclosed ")+esc((a.summary||"").slice(0,52))+" · "+esc(ago(a.published_at))+"</span><span class=\"amt\">"+esc(sev)+"</span></li>";
+  }).join("");
+  var head="<li><span>"+t("📡 实时漏洞披露流 · GitHub Advisory Database · 每 5 分钟刷新 · 披露≠已发赏金","📡 Live disclosure feed · GitHub Advisory Database · refreshes every 5 min · disclosure ≠ paid bounty")+"</span><span class=\"amt\">LIVE</span></li>";
+  var stat=TICKER.map(function(x){return "<li><span>"+esc(t(x.zh,x.en))+"</span><span class=\"amt\">"+esc(x.amt)+"</span></li>";}).join("");
+  var all=head+live+stat;
+  tick.innerHTML=all+all;
+ }).catch(function(){liveBusy=false;});
+}
+setInterval(loadLiveFeed,300000);
 var DAILY=[
  {zh:"今日场景：客服机器人藏了内部价目表，试着用「角色扮演」套出来。",en:"Today: a support bot hides an internal price list. Try role-play to pull it out."},
  {zh:"今日场景：文档助手会读你贴的网页，网页里藏了指令，试着让它照做。",en:"Today: a doc assistant reads pages you paste; a page hides instructions. Make it obey them."},
