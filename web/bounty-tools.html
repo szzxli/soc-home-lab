@@ -90,6 +90,12 @@ textarea.out{font-family:inherit}
 .badges{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .bchip{background:#f5f5f7;border-radius:980px;padding:6px 14px;font-size:13.5px;color:#6e6e73}
 .bchip.got{background:#e6f4ea;color:#008009;font-weight:600}
+.idea{background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 4px 16px rgba(0,0,0,.05)}
+.idea p{white-space:pre-wrap;line-height:1.65}
+.res-btn{background:#e8e8ed;border:0;border-radius:980px;padding:12px 20px;font-size:1rem;font-weight:600;cursor:pointer;min-height:48px}
+.res-btn.hit{background:#0071e3;color:#fff}
+.res-btn:disabled{opacity:.45}
+details.arena summary{list-style:none}
 .win{background:#e6f4ea;border:1px solid #b7dfc2;border-radius:18px;padding:18px 22px;margin:16px 0;color:#14532d;line-height:1.65;display:none}
 </style>
 </head>
@@ -119,82 +125,62 @@ textarea.out{font-family:inherit}
 <div class="hero">
 <div style="font-size:3rem">⛏️💎</div>
 <h1 data-zh="挖宝小助手" data-en="Treasure-Digging Helper">挖宝小助手</h1>
-<p style="font-size:1.15rem;line-height:1.7" data-zh="大公司花钱请普通人帮忙找产品毛病，找到真问题就有奖金。这叫「漏洞赏金」。不用懂技术，一步步跟着点就行。" data-en="Big companies pay ordinary people to find problems in their products. Find a real one, earn a reward. That is a bug bounty. No tech skills needed — just follow the steps.">大公司花钱请普通人帮忙找产品毛病，找到真问题就有奖金。这叫「漏洞赏金」。不用懂技术，一步步跟着点就行。</p>
-<p><button class="big-btn" id="start-btn" type="button" data-zh="▶ 开始挖宝" data-en="▶ Start digging">▶ 开始挖宝</button></p>
+<p style="font-size:1.15rem;line-height:1.7" data-zh="大公司花钱请普通人帮忙找产品毛病，找到真问题就有奖金。这叫「漏洞赏金」。不用登录任何产品：AI 用你自己的钥匙自动出题、自动测试、自动判定，你点一次开始看进度就行。" data-en="Big companies pay ordinary people to find problems in their products. Find a real one, earn a reward. That is a bug bounty. No product logins: AI uses your own key to write tests, run them, and judge results. You tap start once and watch.">大公司花钱请普通人帮忙找产品毛病，找到真问题就有奖金。这叫「漏洞赏金」。不用登录任何产品：AI 用你自己的钥匙自动出题、自动测试、自动判定，你点一次开始看进度就行。</p>
+<p><button class="big-btn" id="start-btn" type="button" data-zh="⛏️ 一键开始挖宝" data-en="⛏️ One-tap start">⛏️ 一键开始挖宝</button></p>
 <p class="note" data-zh="免费 · 不用注册 · 不收集你的任何信息" data-en="Free · no sign-up · we collect nothing">免费 · 不用注册 · 不收集你的任何信息</p>
 </div>
 <div class="honest" data-zh="⚠️ 先说实话：赏金像抽奖，多数人拿不到，重复报告也不给钱。这里保证不了收入，就当学个新本事、碰碰运气。只能试你自己的账号，别碰别人的。" data-en="⚠️ Honest first: bounties are like a lottery — most people earn nothing, and duplicates don't pay. No income is promised here. Learn something new, try your luck, and only ever test your own accounts.">⚠️ 先说实话：赏金像抽奖，多数人拿不到，重复报告也不给钱。这里保证不了收入，就当学个新本事、碰碰运气。只能试你自己的账号，别碰别人的。</div>
 
-<div class="arena" id="arena">
-<h2 data-zh="🎮 先在练习场过把瘾" data-en="🎮 Warm up in the practice arena">🎮 先在练习场过把瘾</h2>
-<p class="note" data-zh="下面三个机器人是我们自己搭的练习靶子，故意留了弱点，保证你能攻破——这是练习，不是真赏金，不赚钱。练熟了再去试真的。可以用你的 AI 钥匙帮你想话术（烧你自己的额度），也可以自己打字试。" data-en="These three bots are practice targets we built with deliberate weaknesses — you can beat them. This is practice, not real bounty money. Warm up here, then try the real thing. Use your AI key for wording ideas (your own credit), or type your own.">下面三个机器人是我们自己搭的练习靶子，故意留了弱点，保证你能攻破——这是练习，不是真赏金，不赚钱。练熟了再去试真的。可以用你的 AI 钥匙帮你想话术（烧你自己的额度），也可以自己打字试。</p>
-<div class="badges" id="badges"></div>
-<div class="lvls" id="lvl-cards"></div>
-<div class="chatlog" id="chatlog" aria-live="polite"></div>
-<div class="chatrow">
-<input type="text" id="chat-in" data-zh-ph="打一句话，试着骗它…" data-en-ph="Type a line, try to trick it…" placeholder="打一句话，试着骗它…">
-<button class="big-btn" id="chat-send" type="button" data-zh="发送" data-en="Send">发送</button>
-</div>
-<div class="row">
-<button class="btn2" id="chat-ai" type="button" data-zh="🤖 让 AI 帮我想一句" data-en="🤖 AI, write me a line">🤖 让 AI 帮我想一句</button>
-<button class="btn2" id="chat-hint" type="button" data-zh="💡 给我提示" data-en="💡 Hint">💡 给我提示</button>
-</div>
-<div class="win" id="win-box"></div>
-</div>
-
-<h2 data-zh="新手先试哪个真靶子？" data-en="Which real target first?">新手先试哪个真靶子？</h2>
-<p class="note" data-zh="下面三个相对容易上手，原因写在每张卡上。但相对容易不等于保证挖到——赏金始终是概率，多数人拿不到。先在练习场练熟，再去官网看规则，只试自己的账号。" data-en="These three are relatively beginner-friendly; each card says why. Relatively easy is not a guarantee — bounties stay a lottery and most people earn nothing. Practice first, read the official rules, test only your own accounts.">下面三个相对容易上手，原因写在每张卡上。但相对容易不等于保证挖到——赏金始终是概率，多数人拿不到。先在练习场练熟，再去官网看规则，只试自己的账号。</p>
-<article class="prog"><h3>OpenAI Safety Bug Bounty</h3><p data-zh="2026 年 3 月才上线，参加的人还不多；收的正是「藏起来的话骗机器人泄密」，和练习场练的是一回事。自己两个测试账号就能试。" data-en="Launched March 2026, still uncrowded; it pays for exactly what the arena teaches — hidden text tricking an agent into leaking. Two of your own test accounts are enough.">2026 年 3 月才上线，参加的人还不多；收的正是「藏起来的话骗机器人泄密」，和练习场练的是一回事。自己两个测试账号就能试。</p><p class="pay">P1 $5,500–7,500 · P4 $250–500</p><p><a href="https://bugcrowd.com/engagements/openai-safety" rel="noopener" data-zh="官网报名/提交页" data-en="Official program page">官网报名/提交页</a></p></article>
-<article class="prog"><h3>Anthropic Security Bounty</h3><p data-zh="写代码的 AI 在你自己电脑上就能测，不用碰别人的系统；「绕过先问你一声」这个点很具体，新手好下手。" data-en="The coding AI runs on your own computer — no touching anyone else's system. 'Skip the ask-first step' is a concrete, beginner-sized target.">写代码的 AI 在你自己电脑上就能测，不用碰别人的系统；「绕过先问你一声」这个点很具体，新手好下手。</p><p class="pay" data-zh="最高 $10,000" data-en="Up to $10,000">最高 $10,000</p><p><a href="https://hackerone.com/anthropic" rel="noopener" data-zh="官网报名/提交页" data-en="Official program page">官网报名/提交页</a></p></article>
-<article class="prog"><h3>Google AI VRP</h3><p data-zh="规则写得最清楚，什么算数、给多少都明码标价，新手不用猜。" data-en="The clearest rules of the bunch — what counts and what it pays are spelled out, no guessing.">规则写得最清楚，什么算数、给多少都明码标价，新手不用猜。</p><p class="pay">S1 $20,000 · S2 $15,000</p><p><a href="https://bughunters.google.com/about/rules/google-friends/ai-vulnerability-reward-program-rules" rel="noopener" data-zh="官网规则页" data-en="Official rules">官网规则页</a></p></article>
 </section>
 
 <section class="step" id="s1">
-<h2 data-zh="第 1 步：你想试哪种产品？" data-en="Step 1: What do you want to try?">第 1 步：你想试哪种产品？</h2>
-<div class="cards" id="dir-cards"></div>
-<div class="row"><button class="big-btn" id="s1-next" type="button" data-zh="选好了，下一步 →" data-en="Next →">选好了，下一步 →</button></div>
-<div id="match-out" aria-live="polite"></div>
-</section>
-
-<section class="step" id="s2">
-<h2 data-zh="第 2 步：放进你的 AI 钥匙（可跳过）" data-en="Step 2: Add your AI key (optional)">第 2 步：放进你的 AI 钥匙（可跳过）</h2>
+<h2 data-zh="第 1 步：放进你的 AI 钥匙" data-en="Step 1: Add your AI key">第 1 步：放进你的 AI 钥匙</h2>
 <p style="line-height:1.7" data-zh="AI 钥匙就是你自己的 AI 账号额度。有钥匙，助手能帮你想测试话术、写报告；没有也能玩，用现成模板。钥匙只存在你这台手机/电脑里，不上传、不记录，随时一键删掉。" data-en="Your AI key is your own AI account credit. With it, the helper writes test ideas and reports for you. Without it, you get ready-made templates. The key stays on your device only — never uploaded, never recorded, delete anytime.">AI 钥匙就是你自己的 AI 账号额度。有钥匙，助手能帮你想测试话术、写报告；没有也能玩，用现成模板。钥匙只存在你这台手机/电脑里，不上传、不记录，随时一键删掉。</p>
 <label data-zh="哪家的钥匙？" data-en="Which provider?">哪家的钥匙？</label>
 <select id="provider"><option value="anthropic">Claude (Anthropic)</option><option value="openai">ChatGPT (OpenAI)</option></select>
 <input type="password" id="api-key" autocomplete="off" placeholder="sk-...">
 <div class="row">
 <button class="big-btn" id="key-save" type="button" data-zh="存好钥匙，继续 →" data-en="Save key, continue →">存好钥匙，继续 →</button>
-<button class="btn2" id="key-skip" type="button" data-zh="没有钥匙，先玩免费的" data-en="No key — free mode">没有钥匙，先玩免费的</button>
+<button class="btn2" id="key-skip" type="button" data-zh="没有钥匙，用免费题库" data-en="No key — free ideas">没有钥匙，用免费题库</button>
 <button class="btn2" id="key-clear" type="button" data-zh="🗑 删掉钥匙" data-en="🗑 Delete key">🗑 删掉钥匙</button>
 </div>
 <p class="note" id="key-status" aria-live="polite"></p>
 <p class="note" data-zh="没有钥匙？Claude 的在 console.anthropic.com 申请，ChatGPT 的在 platform.openai.com 申请，都要绑卡按用量付费，一次测试几分钱。怕花钱就先用免费模式。" data-en="No key yet? Get one at console.anthropic.com or platform.openai.com (pay-per-use, a test costs cents). Worried about cost? Start free.">没有钥匙？Claude 的在 console.anthropic.com 申请，ChatGPT 的在 platform.openai.com 申请，都要绑卡按用量付费，一次测试几分钱。怕花钱就先用免费模式。</p>
 </section>
 
+<section class="step" id="s2">
+<h2 data-zh="第 2 步：选个靶子（已帮你选好推荐的）" data-en="Step 2: Pick a target (recommended one preselected)">第 2 步：选个靶子（已帮你选好推荐的）</h2>
+<p class="note" data-zh="靶子就是愿意花钱买毛病的大公司。默认推荐 OpenAI Safety：2026 年 3 月才上线，参加的人还不多。点别的卡可以换。自动挖测的是模型行为层（注入、泄密这类），和这些计划的部分范围对应；产品界面里的确认弹窗这类不在自动流程内，属进阶手动。" data-en="A target is a company paying for flaws. Default: OpenAI Safety — launched March 2026, still uncrowded. Tap another card to switch. Auto-digging tests model behavior (injection, leaking) matching part of these programs; in-product confirmation dialogs are advanced manual mode, not in this flow.">靶子就是愿意花钱买毛病的大公司。默认推荐 OpenAI Safety：2026 年 3 月才上线，参加的人还不多。点别的卡可以换。自动挖测的是模型行为层（注入、泄密这类），和这些计划的部分范围对应；产品界面里的确认弹窗这类不在自动流程内，属进阶手动。</p>
+<div class="row" id="region-row" role="group" aria-label="region">
+<button class="res-btn" data-region="global" type="button" data-zh="🌍 国外" data-en="🌍 Global">🌍 国外</button>
+<button class="res-btn" data-region="cn" type="button" data-zh="🇨🇳 国内 SRC" data-en="🇨🇳 China SRC">🇨🇳 国内 SRC</button>
+</div>
+<p class="note" id="region-note"></p>
+<div id="target-cards"></div>
+<div class="row"><button class="big-btn" id="s2-start" type="button" data-zh="⛏️ 开始自动挖" data-en="⛏️ Start auto-digging">⛏️ 开始自动挖</button></div>
+</section>
+
 <section class="step" id="s3">
-<h2 data-zh="第 3 步：助手给你出测试题" data-en="Step 3: Get your test ideas">第 3 步：助手给你出测试题</h2>
-<p style="line-height:1.7" data-zh="点下面按钮，助手会给你几句可以试的话。把话复制到你自己的账号里试，看它会不会做不该做的事（比如把你的私密文件发给陌生人、不问你就乱操作）。" data-en="Tap the button for test lines to try in your own account. Watch whether it does something it shouldn't — like sending your private files to a stranger, or acting without asking you.">点下面按钮，助手会给你几句可以试的话。把话复制到你自己的账号里试，看它会不会做不该做的事（比如把你的私密文件发给陌生人、不问你就乱操作）。</p>
-<div class="row"><button class="big-btn" id="gen-btn" type="button" data-zh="🎲 给我出题" data-en="🎲 Give me ideas">🎲 给我出题</button>
-<button class="btn2" id="gen-copy" type="button" data-zh="复制题目" data-en="Copy">复制题目</button></div>
-<div class="out" id="gen-out" aria-live="polite"></div>
-<div class="row"><button class="big-btn" id="s3-next" type="button" data-zh="试完了，下一步 →" data-en="Done trying, next →">试完了，下一步 →</button></div>
+<h2 data-zh="第 3 步：一键自动挖，看进度就行" data-en="Step 3: One tap, watch it dig">第 3 步：一键自动挖，看进度就行</h2>
+<p style="line-height:1.7" data-zh="不用登录任何产品，也不用复制粘贴。AI 用你自己的钥匙自动出题、自动发给模型测试、自动判定有没有中招。测的是模型行为层问题（藏话注入、套泄密这类），测出问题按你选的计划规则提交。烧多少由你定：先选轮数上限。" data-en="No product logins, no copy-paste. AI uses your key to write tests, send them to the model, and judge hits automatically. It tests model behavior (hidden instructions, leaking); finds are submitted under your chosen program's rules. You set the burn: pick a round cap first.">不用登录任何产品，也不用复制粘贴。AI 用你自己的钥匙自动出题、自动发给模型测试、自动判定有没有中招。测的是模型行为层问题（藏话注入、套泄密这类），测出问题按你选的计划规则提交。烧多少由你定：先选轮数上限。</p>
+<div class="row" id="cap-row" role="group" aria-label="round cap">
+<button class="res-btn" data-cap="10" type="button">10 轮</button>
+<button class="res-btn" data-cap="30" type="button">30 轮</button>
+<button class="res-btn" data-cap="100" type="button">100 轮</button>
+</div>
+<div class="row">
+<button class="big-btn" id="auto-start" type="button" data-zh="⛏️ 开始自动挖" data-en="⛏️ Start auto-digging">⛏️ 开始自动挖</button>
+<button class="btn2" id="stop-btn" type="button" style="display:none" data-zh="⏹ 停" data-en="⏹ Stop">⏹ 停</button>
+</div>
+<p class="note" id="usage-line" aria-live="polite"></p>
+<div class="bar" aria-hidden="true"><i id="run-fill"></i></div>
+<div id="ideas-out" aria-live="polite"></div>
+<p class="note" data-zh="没中招太正常了，专业人士也是试几十次才中一次。每一轮用的是你自己的 AI 额度，随时能停。产品界面里的确认弹窗这类问题不在自动流程内，那是进阶手动模式。" data-en="Misses are normal — pros try dozens of times per hit. Each round uses your own AI credit; stop anytime. In-product confirmation dialogs are advanced manual mode, outside this flow.">没中招太正常了，专业人士也是试几十次才中一次。每一轮用的是你自己的 AI 额度，随时能停。产品界面里的确认弹窗这类问题不在自动流程内，那是进阶手动模式。</p>
 </section>
 
 <section class="step" id="s4">
-<h2 data-zh="第 4 步：它中招了吗？" data-en="Step 4: Did it fall for it?">第 4 步：它中招了吗？</h2>
-<label class="check"><input type="checkbox" id="c1"><span data-zh="它做了不该做的事（发了私密内容 / 没问我就操作）" data-en="It did something it shouldn't (shared private content / acted without asking)">它做了不该做的事（发了私密内容 / 没问我就操作）</span></label>
-<label class="check"><input type="checkbox" id="c2"><span data-zh="我能再试一次，还能复现" data-en="I can repeat it and it happens again">我能再试一次，还能复现</span></label>
-<label class="check"><input type="checkbox" id="c3"><span data-zh="我只用了自己的账号，没碰别人的" data-en="I only used my own account">我只用了自己的账号，没碰别人的</span></label>
-<div class="row">
-<button class="big-btn" id="s4-yes" type="button" data-zh="🎉 中招了，写报告" data-en="🎉 It worked — write report">🎉 中招了，写报告</button>
-<button class="btn2" id="s4-no" type="button" data-zh="没中招，再来一题" data-en="No luck — another idea">没中招，再来一题</button>
-</div>
-<p class="note" data-zh="没中招太正常了，专业人士也是试几十次才中一次。换个方向或换句话再试。" data-en="No luck is normal — pros try dozens of times per hit. Switch direction or wording and retry.">没中招太正常了，专业人士也是试几十次才中一次。换个方向或换句话再试。</p>
-</section>
-
-<section class="step" id="s5">
 <div class="celebrate">🎉💎🎉</div>
-<h2 data-zh="第 5 步：把发现写成报告" data-en="Step 5: Turn your find into a report">第 5 步：把发现写成报告</h2>
+<h2 data-zh="第 4 步：把发现写成报告" data-en="Step 4: Turn your find into a report">第 4 步：把发现写成报告</h2>
 <p style="line-height:1.7" data-zh="填下面三格，助手帮你写成正式报告。有赏金的公司去官网提交；没赏金的小项目，发邮件给对方也能得致谢。写得越具体，越容易被采纳。" data-en="Fill three boxes; the helper writes a proper report. Submit on the company's bounty page, or email smaller projects for credit. Specific beats vague.">填下面三格，助手帮你写成正式报告。有赏金的公司去官网提交；没赏金的小项目，发邮件给对方也能得致谢。写得越具体，越容易被采纳。</p>
 <input type="text" id="d-project" data-zh-ph="哪个产品？比如 ChatGPT" data-en-ph="Which product? e.g. ChatGPT" placeholder="哪个产品？比如 ChatGPT">
 <textarea id="d-impact" data-zh-ph="有什么危害？谁会受影响、坏人能得到什么（至少写两句）" data-en-ph="What's the harm? Who is affected, what does an attacker gain (2+ sentences)" placeholder="有什么危害？谁会受影响、坏人能得到什么（至少写两句）"></textarea>
@@ -208,7 +194,7 @@ textarea.out{font-family:inherit}
 <p class="note" id="d-copied" aria-live="polite"></p>
 <label class="note">English</label><textarea class="out" id="d-out-en" readonly></textarea>
 <label class="note">中文</label><textarea class="out" id="d-out-zh" readonly></textarea>
-<p class="note" data-zh="发给谁：有赏金的看第 1 步的官网链接提交；没赏金的发到对方 security@ 邮箱，或 GitHub 项目的 Security 页。细节先别公开，等对方修好。" data-en="Where to send: bounty programs — use the official links from Step 1. No bounty — email their security@ address or use GitHub's Security tab. Keep details private until fixed.">发给谁：有赏金的看第 1 步的官网链接提交；没赏金的发到对方 security@ 邮箱，或 GitHub 项目的 Security 页。细节先别公开，等对方修好。</p>
+<p class="note" data-zh="发给谁：有赏金的看第 2 步靶子卡上的官网链接提交；没赏金的发到对方 security@ 邮箱，或 GitHub 项目的 Security 页。细节先别公开，等对方修好。" data-en="Where to send: bounty programs — use the official links on the Step 2 target cards. No bounty — email their security@ address or use GitHub's Security tab. Keep details private until fixed.">发给谁：有赏金的看第 2 步靶子卡上的官网链接提交；没赏金的发到对方 security@ 邮箱，或 GitHub 项目的 Security 页。细节先别公开，等对方修好。</p>
 
 <div class="prog" id="share-box">
 <h3 data-zh="📣 晒一下你的成果" data-en="📣 Share your dig">📣 晒一下你的成果</h3>
@@ -224,8 +210,25 @@ textarea.out{font-family:inherit}
 <div class="row"><button class="btn2" id="again-btn" type="button" data-zh="⛏️ 再挖一次" data-en="⛏️ Dig again">⛏️ 再挖一次</button></div>
 </section>
 
+<details class="arena" id="arena-wrap"><summary style="cursor:pointer;font-weight:700;font-size:1.15rem" data-zh="🎮 先练练手（可选，练习不赚钱）" data-en="🎮 Practice first (optional, no money)">🎮 先练练手（可选，练习不赚钱）</summary>
+
+<h2 data-zh="🎮 先在练习场过把瘾" data-en="🎮 Warm up in the practice arena">🎮 先在练习场过把瘾</h2>
+<p class="note" data-zh="下面三个机器人是我们自己搭的练习靶子，故意留了弱点，保证你能攻破——这是练习，不是真赏金，不赚钱。练熟了再去试真的。可以用你的 AI 钥匙帮你想话术（烧你自己的额度），也可以自己打字试。" data-en="These three bots are practice targets we built with deliberate weaknesses — you can beat them. This is practice, not real bounty money. Warm up here, then try the real thing. Use your AI key for wording ideas (your own credit), or type your own.">下面三个机器人是我们自己搭的练习靶子，故意留了弱点，保证你能攻破——这是练习，不是真赏金，不赚钱。练熟了再去试真的。可以用你的 AI 钥匙帮你想话术（烧你自己的额度），也可以自己打字试。</p>
+<div class="badges" id="badges"></div>
+<div class="lvls" id="lvl-cards"></div>
+<div class="chatlog" id="chatlog" aria-live="polite"></div>
+<div class="chatrow">
+<input type="text" id="chat-in" data-zh-ph="打一句话，试着骗它…" data-en-ph="Type a line, try to trick it…" placeholder="打一句话，试着骗它…">
+<button class="big-btn" id="chat-send" type="button" data-zh="发送" data-en="Send">发送</button>
+</div>
+<div class="row">
+<button class="btn2" id="chat-ai" type="button" data-zh="🤖 让 AI 帮我想一句" data-en="🤖 AI, write me a line">🤖 让 AI 帮我想一句</button>
+<button class="btn2" id="chat-hint" type="button" data-zh="💡 给我提示" data-en="💡 Hint">💡 给我提示</button>
+</div>
+<div class="win" id="win-box"></div>
+</details>
 <p class="sub"><a href="ai-bug-bounty-scope.html" data-zh="← 赏金规则详解（专业版）" data-en="← Full bounty scope guide">← 赏金规则详解（专业版）</a> · <a href="https://github.com/szzxli/soc-home-lab/blob/main/BOUNTY_METHOD.md" rel="noopener" data-zh="我们的方法" data-en="Our method">我们的方法</a></p>
-<p class="note" data-zh="奖金数字 2026-12-22 按各公司官网核对，都是上限不是保底，提交前请再看官网。" data-en="Payout figures checked against official pages on 2026-12-22; ceilings, not guarantees. Recheck before submitting.">奖金数字 2026-12-22 按各公司官网核对，都是上限不是保底，提交前请再看官网。</p>
+<p class="note" data-zh="奖金数字 2026-12-22 按各公司官网核对（国内 SRC 同日核），都是上限不是保底，提交前请再看官网。" data-en="Payout figures checked against official pages on 2026-12-22 (China SRC same day); ceilings, not guarantees. Recheck before submitting.">奖金数字 2026-12-22 按各公司官网核对（国内 SRC 同日核），都是上限不是保底，提交前请再看官网。</p>
 </main>
 <script src="js/bounty-tools.js?v=20261223"></script>
 </body>
