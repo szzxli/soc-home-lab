@@ -1076,3 +1076,15 @@ function copyAcct(i){
 
 applyLang=function(){_applyLang2();renderBoard();renderDaily();renderPhone();renderAppChips();renderAcct();renderShield();renderTerm();};
 renderBoard();renderDaily();renderPhone();renderAppChips();renderAcct();renderShield();renderTerm();
+
+(function(){
+ var b=$("embed-copy");if(!b)return;
+ b.onclick=function(){
+  var code='<iframe src="https://bounty.ucplan.org/?builder=YOUR-CODE" width="100%" height="720" style="border:0"></iframe>';
+  if(navigator.clipboard)navigator.clipboard.writeText(code);
+  toast(t("嵌入代码已复制","Embed code copied"));
+ };
+ var params=new URLSearchParams(location.search);
+ var builder=params.get("builder");
+ if(builder)localStorage.setItem("bt-builder",builder.slice(0,40));
+})();
