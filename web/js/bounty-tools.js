@@ -988,7 +988,7 @@ function phoneReportText(){
  lines.push(t("攻击是常态，每天一测。bounty.ucplan.org","Attacks are daily; check daily. bounty.ucplan.org"));
  return lines.join("\n");
 }
-document.getElementById("phone-btn").addEventListener("click",function(){
+(document.getElementById("phone-btn")||{addEventListener:function(){}}).addEventListener("click",function(){
  var boxes=document.querySelectorAll("#phone-qs input"),ok=0,ticked=[];
  boxes.forEach(function(c){ticked.push(c.checked);if(c.checked)ok++;});
  var score=ok*10,msg,now=new Date(),today=dayKey(now);
@@ -1009,13 +1009,13 @@ document.getElementById("phone-btn").addEventListener("click",function(){
  else{msg="🩺 Phone agent health "+score+"/100 ("+ok+"/10 passed)"+delta+(score===100?", very healthy 🎉":score>=70?", mostly healthy - fix the unticked items":" - fix the unticked items first, especially permissions and keys")+bonus;}
  document.getElementById("phone-result").textContent=msg;
 });
-document.getElementById("phone-report").addEventListener("click",function(){
+(document.getElementById("phone-report")||{addEventListener:function(){}}).addEventListener("click",function(){
  if(!lastPhone){document.getElementById("phone-btn").click();}
  var blob=new Blob([phoneReportText()],{type:"text/plain;charset=utf-8"});
  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
  a.download="agent-health-"+lastPhone.date+".txt";a.click();URL.revokeObjectURL(a.href);
 });
-document.getElementById("phone-copy").addEventListener("click",function(){
+(document.getElementById("phone-copy")||{addEventListener:function(){}}).addEventListener("click",function(){
  if(!lastPhone){document.getElementById("phone-btn").click();}
  if(navigator.clipboard)navigator.clipboard.writeText(phoneReportText());
  document.getElementById("phone-result").textContent=t("📋 报告摘要已复制，可发微信","📋 Report summary copied");
