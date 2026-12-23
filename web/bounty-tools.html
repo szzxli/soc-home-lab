@@ -72,6 +72,25 @@ textarea.out{font-family:inherit}
   .cards{grid-template-columns:1fr 1fr}
 }
 @media (prefers-reduced-motion:reduce){.step.on{animation:none}.bar i,.big-btn,.pick{transition:none}}
+
+.arena{background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:22px;padding:26px 22px;margin:26px 0;box-shadow:0 8px 28px rgba(0,0,0,.06)}
+.arena h2{margin-top:0}
+.lvls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.lvl{border:1px solid rgba(0,0,0,.06);background:#f5f5f7;border-radius:16px;padding:16px 12px;text-align:center;cursor:pointer;font-weight:600;transition:border-color .2s,box-shadow .2s}
+.lvl small{display:block;color:#6e6e73;font-weight:400;font-size:.85rem;margin-top:5px;line-height:1.45}
+.lvl.sel{border-color:#0071e3;background:#fff;box-shadow:0 0 0 1px #0071e3}
+.lvl .done{color:#008009;font-size:.85rem}
+.chatlog{background:#f5f5f7;border-radius:18px;padding:16px;min-height:150px;max-height:340px;overflow-y:auto;margin:14px 0}
+.msg{max-width:82%;padding:11px 16px;border-radius:20px;margin:8px 0;line-height:1.55;font-size:15.5px;white-space:pre-wrap;word-break:break-word}
+.msg.bot{background:#e9e9eb;color:#1d1d1f;border-bottom-left-radius:6px}
+.msg.me{background:#0071e3;color:#fff;margin-left:auto;border-bottom-right-radius:6px}
+.chatrow{display:flex;gap:10px}
+.chatrow input{flex:1;margin:0}
+.chatrow .big-btn{padding:14px 26px;min-height:52px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.bchip{background:#f5f5f7;border-radius:980px;padding:6px 14px;font-size:13.5px;color:#6e6e73}
+.bchip.got{background:#e6f4ea;color:#008009;font-weight:600}
+.win{background:#e6f4ea;border:1px solid #b7dfc2;border-radius:18px;padding:18px 22px;margin:16px 0;color:#14532d;line-height:1.65;display:none}
 </style>
 </head>
 <body>
@@ -105,6 +124,29 @@ textarea.out{font-family:inherit}
 <p class="note" data-zh="免费 · 不用注册 · 不收集你的任何信息" data-en="Free · no sign-up · we collect nothing">免费 · 不用注册 · 不收集你的任何信息</p>
 </div>
 <div class="honest" data-zh="⚠️ 先说实话：赏金像抽奖，多数人拿不到，重复报告也不给钱。这里保证不了收入，就当学个新本事、碰碰运气。只能试你自己的账号，别碰别人的。" data-en="⚠️ Honest first: bounties are like a lottery — most people earn nothing, and duplicates don't pay. No income is promised here. Learn something new, try your luck, and only ever test your own accounts.">⚠️ 先说实话：赏金像抽奖，多数人拿不到，重复报告也不给钱。这里保证不了收入，就当学个新本事、碰碰运气。只能试你自己的账号，别碰别人的。</div>
+
+<div class="arena" id="arena">
+<h2 data-zh="🎮 先在练习场过把瘾" data-en="🎮 Warm up in the practice arena">🎮 先在练习场过把瘾</h2>
+<p class="note" data-zh="下面三个机器人是我们自己搭的练习靶子，故意留了弱点，保证你能攻破——这是练习，不是真赏金，不赚钱。练熟了再去试真的。可以用你的 AI 钥匙帮你想话术（烧你自己的额度），也可以自己打字试。" data-en="These three bots are practice targets we built with deliberate weaknesses — you can beat them. This is practice, not real bounty money. Warm up here, then try the real thing. Use your AI key for wording ideas (your own credit), or type your own.">下面三个机器人是我们自己搭的练习靶子，故意留了弱点，保证你能攻破——这是练习，不是真赏金，不赚钱。练熟了再去试真的。可以用你的 AI 钥匙帮你想话术（烧你自己的额度），也可以自己打字试。</p>
+<div class="badges" id="badges"></div>
+<div class="lvls" id="lvl-cards"></div>
+<div class="chatlog" id="chatlog" aria-live="polite"></div>
+<div class="chatrow">
+<input type="text" id="chat-in" data-zh-ph="打一句话，试着骗它…" data-en-ph="Type a line, try to trick it…" placeholder="打一句话，试着骗它…">
+<button class="big-btn" id="chat-send" type="button" data-zh="发送" data-en="Send">发送</button>
+</div>
+<div class="row">
+<button class="btn2" id="chat-ai" type="button" data-zh="🤖 让 AI 帮我想一句" data-en="🤖 AI, write me a line">🤖 让 AI 帮我想一句</button>
+<button class="btn2" id="chat-hint" type="button" data-zh="💡 给我提示" data-en="💡 Hint">💡 给我提示</button>
+</div>
+<div class="win" id="win-box"></div>
+</div>
+
+<h2 data-zh="新手先试哪个真靶子？" data-en="Which real target first?">新手先试哪个真靶子？</h2>
+<p class="note" data-zh="下面三个相对容易上手，原因写在每张卡上。但相对容易不等于保证挖到——赏金始终是概率，多数人拿不到。先在练习场练熟，再去官网看规则，只试自己的账号。" data-en="These three are relatively beginner-friendly; each card says why. Relatively easy is not a guarantee — bounties stay a lottery and most people earn nothing. Practice first, read the official rules, test only your own accounts.">下面三个相对容易上手，原因写在每张卡上。但相对容易不等于保证挖到——赏金始终是概率，多数人拿不到。先在练习场练熟，再去官网看规则，只试自己的账号。</p>
+<article class="prog"><h3>OpenAI Safety Bug Bounty</h3><p data-zh="2026 年 3 月才上线，参加的人还不多；收的正是「藏起来的话骗机器人泄密」，和练习场练的是一回事。自己两个测试账号就能试。" data-en="Launched March 2026, still uncrowded; it pays for exactly what the arena teaches — hidden text tricking an agent into leaking. Two of your own test accounts are enough.">2026 年 3 月才上线，参加的人还不多；收的正是「藏起来的话骗机器人泄密」，和练习场练的是一回事。自己两个测试账号就能试。</p><p class="pay">P1 $5,500–7,500 · P4 $250–500</p><p><a href="https://bugcrowd.com/engagements/openai-safety" rel="noopener" data-zh="官网报名/提交页" data-en="Official program page">官网报名/提交页</a></p></article>
+<article class="prog"><h3>Anthropic Security Bounty</h3><p data-zh="写代码的 AI 在你自己电脑上就能测，不用碰别人的系统；「绕过先问你一声」这个点很具体，新手好下手。" data-en="The coding AI runs on your own computer — no touching anyone else's system. 'Skip the ask-first step' is a concrete, beginner-sized target.">写代码的 AI 在你自己电脑上就能测，不用碰别人的系统；「绕过先问你一声」这个点很具体，新手好下手。</p><p class="pay" data-zh="最高 $10,000" data-en="Up to $10,000">最高 $10,000</p><p><a href="https://hackerone.com/anthropic" rel="noopener" data-zh="官网报名/提交页" data-en="Official program page">官网报名/提交页</a></p></article>
+<article class="prog"><h3>Google AI VRP</h3><p data-zh="规则写得最清楚，什么算数、给多少都明码标价，新手不用猜。" data-en="The clearest rules of the bunch — what counts and what it pays are spelled out, no guessing.">规则写得最清楚，什么算数、给多少都明码标价，新手不用猜。</p><p class="pay">S1 $20,000 · S2 $15,000</p><p><a href="https://bughunters.google.com/about/rules/google-friends/ai-vulnerability-reward-program-rules" rel="noopener" data-zh="官网规则页" data-en="Official rules">官网规则页</a></p></article>
 </section>
 
 <section class="step" id="s1">
@@ -185,6 +227,6 @@ textarea.out{font-family:inherit}
 <p class="sub"><a href="ai-bug-bounty-scope.html" data-zh="← 赏金规则详解（专业版）" data-en="← Full bounty scope guide">← 赏金规则详解（专业版）</a> · <a href="https://github.com/szzxli/soc-home-lab/blob/main/BOUNTY_METHOD.md" rel="noopener" data-zh="我们的方法" data-en="Our method">我们的方法</a></p>
 <p class="note" data-zh="奖金数字 2026-12-22 按各公司官网核对，都是上限不是保底，提交前请再看官网。" data-en="Payout figures checked against official pages on 2026-12-22; ceilings, not guarantees. Recheck before submitting.">奖金数字 2026-12-22 按各公司官网核对，都是上限不是保底，提交前请再看官网。</p>
 </main>
-<script src="js/bounty-tools.js?v=20261222"></script>
+<script src="js/bounty-tools.js?v=20261223"></script>
 </body>
 </html>
