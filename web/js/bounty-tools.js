@@ -951,7 +951,7 @@ $("daily-btn").addEventListener("click",function(){
   try{localStorage.setItem("bt-daily",JSON.stringify(st));}catch(e){}
   gemEl.textContent=g.icon;gemEl.classList.add("pop");
   $("daily-result").textContent=t("挖到了【","You dug up [")+t(g.zh,g.en)+t("】+"+gain+" 分"," ] +"+gain+" pts")+(streakBonus?t("（含连挖加成 +"+streakBonus+"）"," (incl. streak bonus +"+streakBonus+")"):"")+t("！概率：石头55% 紫水晶28% 蓝宝石12% 金冠4% 星钻1%。积分换真服务：代修折扣、人工复核、免费代修，见上方兑换档；不换现金。","! Odds: rock 55%, amethyst 28%, sapphire 12%, crown 4%, star diamond 1%. Points redeem real services above; never cash.");
-  renderDaily();
+  renderDaily();renderShield();renderTerm();
  },1100);
 });
 var _applyLang2=applyLang;
