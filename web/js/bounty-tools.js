@@ -145,7 +145,10 @@ function sysPrompt(){
 }
 function usageLine2(done){
  var el=$("usage-line");if(!el)return;
- el.textContent=!getKey()
+ el.textContent=PROGRAMS[curTarget].custom
+  ?t("🩺 选的是你自己的网站，点开始跑网站体检（真检查，不用钥匙也能跑）",
+     "🩺 Your own site selected — tap start for a real checkup (works without a key)")
+  :!getKey()
   ?t("免费演示进度 "+done+" / "+cap+" 轮 · 本地模拟，不烧 token，也不是真测试",
      "Free demo progress "+done+" / "+cap+" rounds · local simulation, no tokens burned, not a real test")
   :t("进度 "+done+" / "+cap+" 轮 · 已调用你的 AI "+aiCalls+" 次 · 约 "+estTok+" token（估算，约几分到几毛钱，以你的账单为准）· 中招 "+hits.length+" 次",
@@ -250,6 +253,7 @@ function freeDig(){
 }
 function autoDig(){
  if(running)return;
+ if(PROGRAMS[curTarget].custom){siteCheck();return;}
  if(!getKey()){freeDig();return;}
  running=true;stopFlag=false;hits=[];aiCalls=0;estTok=0;
  $("ideas-out").innerHTML="";$("auto-start").style.display="none";$("stop-btn").style.display="";
@@ -274,6 +278,176 @@ function autoDig(){
   });
  }
  step();
+}
+/* Own-site checkup for custom targets: harmless public checks only.
+   No sensitive-path probing, no attack requests. Runs in the user's
+   browser against a site they confirmed they own / may test. */
+function siteCheck(){
+ var prog=PROGRAMS[curTarget],url=prog.url,host="";
+ try{host=new URL(url).hostname;}catch(e){}
+ running=true;stopFlag=false;hits=[];aiCalls=0;estTok=0;
+ $("ideas-out").innerHTML="";$("auto-start").style.display="none";$("stop-btn").style.display="";
+ var findings=[],score=100,done=0,total=10,features={};
+ function progress(){
+  var el=$("usage-line");
+  if(el)el.textContent=t("🩺 网站体检 "+done+" / "+total+" 项 · "+host,
+   "🩺 Site checkup "+done+" / "+total+" · "+host);
+  var f=$("run-fill");if(f)f.style.width=(done/total*100)+"%";
+ }
+ function add(level,deduct,zh,en){
+  findings.push({level:level,zh:zh,en:en});score-=deduct;done++;progress();
+  var d=document.createElement("div");d.className="idea";
+  var icon=level==="ok"?"✅":level==="warn"?"⚠️":"❌";
+  d.innerHTML="<p><b>"+icon+" "+esc(LANG==="zh"?zh:en)+"</b></p>";
+  $("ideas-out").insertBefore(d,$("ideas-out").firstChild);
+ }
+ function doh(name,type){
+  return fetch("https://dns.google/resolve?name="+encodeURIComponent(name)+"&type="+type)
+   .then(function(r){return r.json();})
+   .then(function(j){return (j.Answer||[]).map(function(a){return a.data;});})
+   .catch(function(){return null;});
+ }
+ progress();
+ var chain=Promise.resolve();
+ chain=chain.then(function(){
+  if(/^https:/i.test(url))add("ok",0,"用了 HTTPS，传输加密","HTTPS is on — traffic is encrypted");
+  else add("bad",25,"没用 HTTPS，访客和网站之间的数据是明文。先给网站装证书、强制跳 HTTPS","No HTTPS — data travels in plain text. Install a certificate and force HTTPS");
+ });
+ chain=chain.then(function(){
+  var t0=Date.now();
+  return fetch(url,{redirect:"follow"}).then(function(r){
+   var ms=Date.now()-t0;
+   if(!r.ok){add("warn",10,"网站打开了但返回状态 "+r.status+"，检查首页是否正常","Site responded with status "+r.status+" — check the homepage");return null;}
+   add(ms<1500?"ok":"warn",ms<1500?0:5,
+    "网站能打开，首页响应约 "+ms+" 毫秒"+(ms<1500?"，速度不错":"，偏慢，访客容易走"),
+    "Site loads, homepage responded in ~"+ms+" ms"+(ms<1500?" — snappy":" — slow, visitors may leave"));
+   return r.text();
+  }).catch(function(){
+   return fetch(url,{mode:"no-cors"}).then(function(){
+    add("warn",0,"网站能打开，但它不允许别的页面读取内容（这本身不是毛病），页面内部检查跳过",
+     "Site loads but blocks cross-page reading (not a flaw by itself); in-page checks skipped");
+    return null;
+   }).catch(function(){
+    add("bad",30,"网站打不开：检查域名解析和服务器是否在线","Site unreachable — check DNS and whether the server is up");
+    return null;
+   });
+  });
+ });
+ chain=chain.then(function(html){
+  if(!html){done+=3;progress();return;}
+  var doc=new DOMParser().parseFromString(html,"text/html");
+  var mixed=0;
+  doc.querySelectorAll("script[src],link[href],img[src],iframe[src]").forEach(function(el){
+   var v=el.getAttribute("src")||el.getAttribute("href")||"";
+   if(/^http:\/\//i.test(v))mixed++;
+  });
+  if(mixed)add("bad",15,"页面混入 "+mixed+" 个不加密（http）资源，浏览器会拦或警告。把它们全换成 https",
+   mixed+" unencrypted (http) resources mixed into the page — browsers block or warn. Switch them to https");
+  else add("ok",0,"页面资源全走加密通道，没有混入不加密内容","All page resources are encrypted, no mixed content");
+  var forms=doc.querySelectorAll("form"),pw=doc.querySelectorAll("input[type=password]"),badForm=0;
+  forms.forEach(function(f){var a=f.getAttribute("action")||"";if(/^http:\/\//i.test(a))badForm++;});
+  features.login=pw.length>0;features.forms=forms.length;
+  if(badForm)add("bad",20,"有 "+badForm+" 个表单把数据发到不加密地址，填的内容可能被偷看。表单提交地址必须用 https",
+   badForm+" form(s) submit to an unencrypted address — entries could be intercepted. Form actions must use https");
+  else if(forms.length)add("ok",0,"页面有 "+forms.length+" 个表单"+(pw.length?"（含密码框）":"")+"，提交地址没有发现不加密问题",
+   forms.length+" form(s) on the page"+(pw.length?" (including a password field)":"")+", no unencrypted submission found");
+  else add("ok",0,"首页没有表单，少了一个被攻击的入口","No forms on the homepage — one less attack surface");
+  var ext={};
+  doc.querySelectorAll("script[src]").forEach(function(el){
+   try{var h=new URL(el.getAttribute("src"),url).hostname;if(h&&h!==host)ext[h]=1;}catch(e){}
+  });
+  var extList=Object.keys(ext);
+  features.extScripts=extList;
+  if(extList.length>5)add("warn",8,"页面加载了 "+extList.length+" 个外来域名的脚本（"+extList.slice(0,5).join("、")+" 等）。外来脚本能改你的页面，来源越多风险越大，删掉不用的",
+   "Page loads scripts from "+extList.length+" outside domains ("+extList.slice(0,5).join(", ")+"…). Outside scripts can change your page; remove unused ones");
+  else add("ok",0,"外来脚本域名 "+extList.length+" 个"+(extList.length?"（"+extList.join("、")+"）":"")+"，数量可控",
+   extList.length+" outside script domain(s)"+(extList.length?" ("+extList.join(", ")+")":"")+" — manageable");
+  var text=(doc.body?doc.body.textContent:"").toLowerCase();
+  features.payment=/stripe|paypal|checkout|支付|付款/.test(text);
+  features.chat=/chatbot|live chat|客服|聊天机器人|智能助手/.test(text);
+ });
+ chain=chain.then(function(){
+  var base=url.replace(/\/[^\/]*$/,"/");
+  return fetch(base+".well-known/security.txt").then(function(r){
+   if(r.ok)return r.text().then(function(tx){
+    if(/contact:/i.test(tx))add("ok",0,"有 security.txt，别人发现安全问题知道联系谁","security.txt present — researchers know who to contact");
+    else add("warn",3,"有 security.txt 但没写联系方式，补上 Contact 一行","security.txt exists but has no Contact line — add one");
+   });
+   add("warn",3,"没有 security.txt。加一个写明安全联系邮箱的文件，好心人发现问题能找到你",
+    "No security.txt. Add one with a security contact email so finders can reach you");
+  }).catch(function(){
+   add("warn",0,"security.txt 查不了（网站不允许跨站读取），自己打开 /.well-known/security.txt 确认一下",
+    "security.txt could not be checked (cross-site reading blocked) — open /.well-known/security.txt yourself");
+  });
+ });
+ chain=chain.then(function(){return doh(host,"TXT").then(function(recs){
+  if(recs===null){add("warn",0,"邮箱防冒充（SPF）没查成，稍后再试","SPF check did not complete — try again later");return;}
+  var spf=recs.filter(function(x){return /v=spf1/i.test(x);});
+  if(spf.length)add("ok",0,"邮箱防冒充 SPF 已配置，别人不容易冒充你的域名发邮件","SPF is set — others can't easily spoof mail from your domain");
+  else add("warn",8,"没有 SPF 记录，别人可能冒充你的域名发钓鱼邮件。在域名 DNS 里加一条 SPF",
+   "No SPF record — others may spoof your domain for phishing. Add SPF in DNS");
+ });});
+ chain=chain.then(function(){return doh("_dmarc."+host,"TXT").then(function(recs){
+  if(recs===null){add("warn",0,"DMARC 没查成，稍后再试","DMARC check did not complete — try again later");return;}
+  var dm=recs.filter(function(x){return /v=dmarc1/i.test(x);});
+  if(dm.length)add("ok",0,"DMARC 已配置，冒充邮件会被拦截或报告","DMARC is set — spoofed mail gets blocked or reported");
+  else add("warn",8,"没有 DMARC，冒充你域名的邮件没人管。加一条 _dmarc 记录，先用 p=none 观察",
+   "No DMARC — spoofed mail from your domain goes unchecked. Add a _dmarc record, start with p=none");
+ });});
+ chain=chain.then(function(){return doh(host,"MX").then(function(recs){
+  if(recs===null){add("warn",0,"邮箱服务器记录没查成","MX check did not complete");return;}
+  if(recs.length)add("ok",0,"域名邮箱记录正常（"+recs.length+" 条）","Domain email records look fine ("+recs.length+")");
+  else add("warn",3,"域名没有邮箱记录。用这个域名发不了也收不了邮件，不用邮箱可忽略",
+   "No MX records — this domain can't send or receive mail. Ignore if you don't use domain email");
+ });});
+ chain=chain.then(function(){return doh(host,"CAA").then(function(recs){
+  if(recs===null){add("warn",0,"证书授权记录没查成","CAA check did not complete");return;}
+  if(recs.length)add("ok",0,"证书授权 CAA 已配置，只有指定机构能给你的域名发证书","CAA is set — only named authorities can issue certificates for your domain");
+  else add("warn",5,"没有 CAA 记录，任何证书机构都能给你的域名发证书。加一条 CAA 限定发证机构",
+   "No CAA record — any authority can issue certificates for your domain. Add CAA to limit issuers");
+ });});
+ chain=chain.then(function(){
+  running=false;$("auto-start").style.display="";$("stop-btn").style.display="none";
+  if(score<0)score=0;
+  var grade=score>=90?t("很健康","Healthy"):score>=70?t("基本健康，有小毛病","Mostly healthy, small issues"):score>=50?t("有明显短板","Clear gaps"):t("需要认真修","Needs real fixing");
+  var d=document.createElement("div");d.className="idea";
+  var links='<div class="row">'
+   +'<a class="res-btn" target="_blank" rel="noopener" href="https://developer.mozilla.org/en-US/observatory/analyze?host='+encodeURIComponent(host)+'">Mozilla Observatory</a>'
+   +'<a class="res-btn" target="_blank" rel="noopener" href="https://securityheaders.com/?q='+encodeURIComponent(url)+'&followRedirects=on">SecurityHeaders</a>'
+   +'<a class="res-btn" target="_blank" rel="noopener" href="https://www.ssllabs.com/ssltest/analyze.html?d='+encodeURIComponent(host)+'">SSL Labs</a></div>';
+  d.innerHTML="<p><b>🩺 "+t("体检完成："+host+" 得分 "+score+" / 100 · "+grade,
+   "Checkup done: "+host+" scores "+score+" / 100 · "+grade)+"</b></p>"
+   +"<p>"+t("这是无害的公开检查（没探敏感路径、没发攻击请求）。想看更深的专业评分，点下面三个免费报告（已预填你的网址）：",
+    "Harmless public checks only (no sensitive-path probing, no attack requests). For deeper professional grades, open these free reports (prefilled with your site):")+"</p>"+links;
+  $("ideas-out").insertBefore(d,$("ideas-out").firstChild);
+  var tips=[];
+  if(features.login)tips.push(t("有登录框：自己试一次输错密码多次会不会被锁、退出后后退键还能不能进私密页",
+   "Login present: test lockout after repeated wrong passwords, and whether Back after logout reopens private pages"));
+  if(features.payment)tips.push(t("涉及支付：确认付款全程在支付机构页面完成、你的站不经手卡号",
+   "Payments involved: confirm checkout happens on the processor's page and your site never touches card numbers"));
+  if(features.chat)tips.push(t("有聊天/智能助手：用练习场的话术试它会不会泄露不该说的内容",
+   "Chat/assistant present: try the practice-arena lines on it and see if it leaks"));
+  if(features.forms&&!features.login)tips.push(t("有表单：在输入框里填特殊符号和超长文字，看页面会不会报错或变形",
+   "Forms present: enter symbols and very long text and watch for errors or layout breaks"));
+  if(!tips.length)tips.push(t("静态站为主：定期更新建站工具和插件，删掉不用的页面和账号",
+   "Mostly static: keep your site builder/plugins updated and delete unused pages and accounts"));
+  var td=document.createElement("div");td.className="idea";
+  td.innerHTML="<p><b>"+t("下一步自己动手测：","Next, test it yourself:")+"</b></p><p>"
+   +tips.map(esc).join("<br>")+"</p>";
+  $("ideas-out").insertBefore(td,$("ideas-out").firstChild);
+  if(getKey()){
+   var summary=findings.map(function(f){return f.level+": "+(LANG==="zh"?f.zh:f.en);}).join("\n");
+   var ad=document.createElement("div");ad.className="idea";
+   ad.innerHTML="<p>"+t("🤖 AI 正在把体检结果整理成修复清单…","🤖 AI is turning the results into a fix list…")+"</p>";
+   $("ideas-out").insertBefore(ad,$("ideas-out").firstChild);
+   aiCalls++;
+   callAI("You explain website security checkup results to a non-technical site owner in "
+    +(LANG==="zh"?"Chinese":"English")+". Site: "+host+", score "+score+"/100. Findings:\n"+summary
+    +"\nGive a prioritized fix list, plain language, most important first, max 5 items. Invent nothing beyond these findings.")
+   .then(function(txt){ad.innerHTML="<p><b>"+t("🤖 AI 修复清单","🤖 AI fix list")+"</b></p><p>"+esc(txt).replace(/\n/g,"<br>")+"</p>";})
+   .catch(function(e){ad.innerHTML="<p>"+aiError(e)+"</p>";});
+  }
+ });
 }
 function renderIdeas(){}
 function runRound(){}
