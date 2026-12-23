@@ -4,6 +4,16 @@
 
 Hands-on cybersecurity lab projects: a mini-SOC on AWS, a Python IOC analyzer, a phishing analysis lab, binary triage, agent skills, a VS Code supply-chain defense lab, KEV-driven threat-hunting packs, a Node-RED misconfiguration flow-audit lab, a packet-forensics lab, and a multi-agent guardrail lab. Built to demonstrate verifiable, practical security skills.
 
+## Why this repo exists
+
+Most home labs show screenshots. This one is built to be checked: analyses ship with their sample data, scripts you can re-run, false-positive reasoning, and stated limitations. The point is not to replace a commercial SIEM or to save money — it is to turn one-off security analysis into a verifiable, low-hallucination workflow asset with honest boundaries.
+
+- **For job seekers and junior blue-teamers:** evidence an interviewer can verify quickly — what you can detect, and where you honestly cannot.
+- **For working SOC analysts:** narrow triage actions packaged as skills with explicit input/output contracts, so an LLM assistant stays auditable instead of inventing indicators.
+- **For detection engineers:** a lightweight local sandbox to validate single-event detection logic against true- and false-positive cases before it goes anywhere near production.
+
+In short: credibility for people, controllability for AI.
+
 🔗 **https://github.com/szzxli/soc-home-lab**
 
 [![KEV labs](web/img/kev-labs.svg)](https://szzxli.github.io/soc-home-lab/web/kev-this-week.html?ref=gh-badge)
