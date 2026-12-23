@@ -210,3 +210,19 @@ $("d-gen").addEventListener("click",function(){
 
 $("provider").value=getProv();
 applyLang();
+
+/* Share: X intent + WeChat copy. Text never contains vuln details. */
+var PAGE_URL="https://szzxli.github.io/soc-home-lab/web/bounty-tools.html";
+function shareText(){
+ return t("我刚用 AI 助手完成了一次漏洞赏金练习 ⛏️ 大公司花钱请普通人找产品毛病，免费一步步带你试：",
+          "I just finished a bug-bounty practice round with an AI helper ⛏️ Big companies pay people to find product flaws — try it free, step by step:");
+}
+$("share-x").addEventListener("click",function(){
+ var u="https://x.com/intent/post?text="+encodeURIComponent(shareText())
+      +"&url="+encodeURIComponent(PAGE_URL);
+ window.open(u,"_blank","noopener");
+});
+$("share-wx").addEventListener("click",function(){
+ copyText(shareText()+" "+PAGE_URL);
+ $("share-copied").textContent=t("✅ 文案复制好了，粘贴到微信发给朋友吧。","✅ Copied — paste it into WeChat.");
+});
