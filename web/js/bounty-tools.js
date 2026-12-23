@@ -817,9 +817,13 @@ function renderTerm(){
  var d=JSON.parse(localStorage.getItem("bt-daily")||"{}");
  var hist=JSON.parse(localStorage.getItem("bt-health-history")||"[]");
  var lastScore=hist.length?hist[hist.length-1].score:"—";
- p.innerHTML='<div class="pos"><span>'+t("积分","Points")+'</span><b>'+(d.points||0)+'</b></div>'
+ var pts=d.points||0,nextMile=pts<100?100:pts<300?300:pts<700?700:pts<1500?1500:null;
+ var mileTxt=nextMile?t("距解锁 "+nextMile+" 分还差 "+(nextMile-pts)+" 分",""+(nextMile-pts)+" pts to the "+nextMile+" unlock"):t("里程碑全解锁","All milestones unlocked");
+ var openRisks=lastScore==="—"?t("还没测","Not checked yet"):t("手机体检未过 "+Math.round((100-lastScore)/10)+" 项","Phone check: "+Math.round((100-lastScore)/10)+" item(s) open");
+ p.innerHTML='<div class="pos"><span>'+t("积分","Points")+'</span><b>'+pts+'</b></div>'
+  +'<div class="pos"><span>'+t("解锁进度","Unlock progress")+'</span><b>'+mileTxt+'</b></div>'
+  +'<div class="pos"><span>'+t("未修风险","Open risks")+'</span><b>'+openRisks+'</b></div>'
   +'<div class="pos"><span>'+t("连检天数","Day streak")+'</span><b>'+(d.streak||0)+'</b></div>'
-  +'<div class="pos"><span>'+t("最近健康分","Latest health score")+'</span><b>'+lastScore+'</b></div>'
   +'<div class="pos"><span>'+t("防护策略","Strategy")+'</span><b>'+t("最新 · 2026-12-23","Latest · 2026-12-23")+'</b></div>';
 }
 applyLang=function(){_applyLang();renderArena();botSay(LEVELS[curLv]);};
