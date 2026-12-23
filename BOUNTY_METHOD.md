@@ -34,6 +34,12 @@ pack — that is the only part that becomes public.
    have thinner researcher coverage than mature web surfaces; duplicate
    rates climb fast, so timing is part of selection.
 
+For the policy-level view — what programs accept or exclude, safe-harbor
+basics, and a reproducible-report checklist — see the companion
+[bounty scope guide](https://szzxli.github.io/soc-home-lab/web/ai-bug-bounty-scope.html)
+in this repo's web pages. This page covers selection and method; that page
+covers scope and reporting.
+
 ## Example target programs (public facts, checked 2026-12-22)
 
 Amounts are the programs' published ranges/ceilings as of the check date;
