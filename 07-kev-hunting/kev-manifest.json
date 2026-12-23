@@ -2,7 +2,7 @@
   "_comment": "Single source of truth for every CVE / KEV claim in this repo. tools/verify_kev.py checks this file against the official CISA KEV JSON feed, then checks that every pack's generated 'kev-verify' block and every KEV claim on the site and in the READMEs agree with it. Edit this file, then run: python3 tools/verify_kev.py --write",
   "verified": {
     "date": "2026-12-22",
-    "catalogVersion": "2026.12.18"
+    "catalogVersion": "2026.12.22"
   },
   "cves": {
     "CVE-2026-96652": {
@@ -1102,10 +1102,12 @@
       "note": "SMA 1000 management console REST API authentication bypass (CWE-288); CVSS v3 9.8. An unauthenticated attacker reaching the management interface can read appliance configuration and change security-relevant settings; where SSH is reachable, may take over the underlying OS. Affected: SMA1000 6210/7210/8200v on 12.4.3-03670 (platform-hotfix) and older 12.4.x. Fixed: 12.4.3-04052 (platform-hotfix) and higher (SNWLID-2026-0024, 2026-12-17). SonicWall is aware of suspected exploitation attempts; exploitation affecting customer systems remains unconfirmed. SMA 100 Series and firewall SSL-VPN are not affected. Not in CISA KEV."
     },
     "CVE-2026-138442": {
-      "inKev": false,
+      "inKev": true,
       "vendorProject": "ServiceNow",
-      "product": "AI Platform",
-      "note": "Unauthenticated script sandbox escape (CWE-470) leading to arbitrary code execution on the instance; CVSS 4.0 9.3. ServiceNow detected limited exploitation prior to remediation and notified affected customers directly (CNA record published 2026-12-17); hosted instances were updated by ServiceNow, partners and self-hosted instances must apply the fix. Fixed builds: Yokohama Patch 13 Hot Fix 5a; Zurich Patch 10 Hot Fix 4b, Patch 12, 12a, 13; Australia Patch 5, 5a, 6, 7, 8; Brazil Patch 1, Patch 2; earlier builds affected. Not in CISA KEV."
+      "product": "ServiceNow AI Platform",
+      "vulnerabilityName": "ServiceNow AI Platform Unsafe Reflection Vulnerability",
+      "dateAdded": "2026-12-22",
+      "dueDate": "2026-12-25"
     },
     "CVE-2026-129922": {
       "inKev": false,
@@ -1606,10 +1608,12 @@
       "note": "The bpfman Operator under OLM v0 lets a tenant load eBPF programs and read Secrets at node scope; CVSS v3.1 9.9. The CNA record states affected builds without a fixed version; fix availability is UNVERIFIED. Intel only: operator RBAC and eBPF program audit. Not in CISA KEV."
     },
     "CVE-2026-145459": {
-      "inKev": false,
+      "inKev": true,
       "vendorProject": "Apple",
-      "product": "iOS and iPadOS (MobileBackup)",
-      "note": "Processing a maliciously crafted SQLite database during backup may lead to arbitrary code execution; Apple states it is aware of a report that the issue may have been exploited in an extremely sophisticated attack against specific targeted individuals on iOS versions before 27.3. Fixed in iOS 27.3.1 / iPadOS 27.3.1 (2026-12-21). Intel only: device version-inventory audit, no lab pack (no public PoC confirmed). Not in CISA KEV."
+      "product": "iOS and iPadOS",
+      "vulnerabilityName": "Apple iOS and iPadOS SQL Injection Vulnerability",
+      "dateAdded": "2026-12-22",
+      "dueDate": "2026-12-25"
     },
     "CVE-2026-156441": {
       "inKev": false,
@@ -1622,6 +1626,36 @@
       "vendorProject": "Quantum",
       "product": "CatDV Server",
       "note": "Authenticated SQL injection degrading confidentiality and integrity; CVSS v3.1 7.7. Affected CatDV Server before 10.8.1; fixed in 10.8.1. CVE record states exploitation in the wild in December 2026. Intel only: companion to CVE-2026-156441 rogue-admin audit. Not in CISA KEV."
+    },
+    "CVE-2026-139968": {
+      "inKev": false,
+      "vendorProject": "Six Apart",
+      "product": "Movable Type",
+      "note": "Code injection (CWE-94) in the Listing Framework; a remote unauthenticated attacker may execute arbitrary Perl code. CVSS v3.0 9.8 / v4.0 9.3 (JVN#87281170, 2026-12-22). Affected: Movable Type 9.3.2 and earlier, 9.0.12 and earlier, 8.8.8 and earlier (incl. Advanced), Premium 9.3.2/9.0.12/2.20 and earlier, plus EOL 5.1 and later. Fixed in 9.3.3 / 9.0.13 / 8.8.9 (Premium 9.3.3 / 9.0.13 / 2.21); Cloud Edition fixed 2026-12-22. No exploitation of this flaw reported by the developer. Not in CISA KEV."
+    },
+    "CVE-2026-144980": {
+      "inKev": false,
+      "vendorProject": "Six Apart",
+      "product": "Movable Type",
+      "note": "Observable discrepancy (CWE-203) in Data API list endpoints; a remote unauthenticated attacker may obtain sensitive information. CVSS v3.0 7.5 / v4.0 8.7 (JVN#87281170, 2026-12-22). The developer states attacks exploiting this flaw have been observed. Same affected/fixed versions as CVE-2026-139968. Not in CISA KEV."
+    },
+    "CVE-2026-150519": {
+      "inKev": false,
+      "vendorProject": "Six Apart",
+      "product": "Movable Type",
+      "note": "Improper encoding or escaping of output (CWE-116); password-reset email content may be tampered by a remote unauthenticated attacker. CVSS v3.0 5.3 / v4.0 6.9 (JVN#87281170, 2026-12-22). Same affected/fixed versions as CVE-2026-139968. Not in CISA KEV."
+    },
+    "CVE-2026-154040": {
+      "inKev": false,
+      "vendorProject": "Six Apart",
+      "product": "Movable Type",
+      "note": "SQL injection (CWE-89); arbitrary SQL may be executed by a remote unauthenticated attacker. CVSS v3.0 7.3 / v4.0 6.9 (JVN#87281170, 2026-12-22). Same affected/fixed versions as CVE-2026-139968. Not in CISA KEV."
+    },
+    "CVE-2026-128050": {
+      "inKev": false,
+      "vendorProject": "NextGen Healthcare",
+      "product": "Mirth Connect",
+      "note": "Use of default credentials (CWE-1392); CVSS v3.1 9.8 / v4.0 9.3. Affected: Mirth Connect before 4.7.0, Innovar BridgeLink before 26.3.1, Open Integration Engine 4.6.0 and earlier, when a new instance keeps the default admin password, exposes its API port, and (Mirth Connect) lacks RBAC limits; an attacker can log in and create channels that execute arbitrary scripts. Unit 42 reported in-the-wild exploitation observed 2026-12-02 (reported 2026-12-22), harvesting cloud and AI API keys. Not in CISA KEV."
     }
   },
   "packs": [
@@ -3041,6 +3075,53 @@
           "Update xoa-updater to 0.53.0",
           "Restrict updater reachability to admin networks",
           "Hunt for uninitiated updates and root-level appliance changes"
+        ]
+      }
+    },
+    {
+      "id": "movable-type-december-2026",
+      "title": "Movable Type December 2026 batch — exploited Data API leak + unauthenticated Perl RCE (CVE-2026-144980, CVE-2026-139968)",
+      "file": "07-kev-hunting/hunt-checklist-movable-type-december-2026.md",
+      "cves": [
+        "CVE-2026-139968",
+        "CVE-2026-144980",
+        "CVE-2026-150519",
+        "CVE-2026-154040"
+      ],
+      "vendorAdvisory": {
+        "label": "JVN#87281170 — Multiple vulnerabilities in Movable Type (2026-12-22)",
+        "url": "https://jvn.jp/en/jp/JVN87281170/"
+      },
+      "lab": {
+        "title": "Movable Type — Data API Exposure Review",
+        "summary": "Update Movable Type to 9.3.3 / 9.0.13 / 8.8.9 (Premium 2.21), or disable the Data API and restrict mt.cgi / mt-data-api.cgi, then hunt access logs for unauthenticated Data API list calls.",
+        "tasks": [
+          "Inventory every Movable Type install incl. EOL 5.1+ microsites",
+          "Update to 9.3.3 / 9.0.13 / 8.8.9 or disable mt-data-api.cgi",
+          "Restrict mt.cgi and mt-data-api.cgi to trusted IPs",
+          "Hunt access logs for unauthenticated Data API requests"
+        ]
+      }
+    },
+    {
+      "id": "mirth-connect-128050",
+      "title": "Mirth Connect default credentials exploited for cloud/AI key harvesting (CVE-2026-128050)",
+      "file": "07-kev-hunting/hunt-checklist-mirth-connect-128050.md",
+      "cves": [
+        "CVE-2026-128050"
+      ],
+      "vendorAdvisory": {
+        "label": "CVE record CVE-2026-128050 (CISA ICSMA-26-335-01)",
+        "url": "https://www.cve.org/CVERecord?id=CVE-2026-128050"
+      },
+      "lab": {
+        "title": "Mirth Connect — Default-Credential Exposure Review",
+        "summary": "Upgrade Mirth Connect to 4.7.0+ (BridgeLink 26.3.1+), change default admin credentials, keep the API port off untrusted networks, then hunt for shell children of the Mirth service and rogue channels.",
+        "tasks": [
+          "Inventory Mirth Connect / BridgeLink / Open Integration Engine instances and versions",
+          "Upgrade and change default admin credentials",
+          "Restrict API port exposure and configure RBAC",
+          "Hunt mcservice child processes, rogue channels, and credential-file reads"
         ]
       }
     }
