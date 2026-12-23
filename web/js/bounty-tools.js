@@ -272,7 +272,7 @@ function autoDig(){
    usageLine2(i);
    var d=document.createElement("div");d.className="idea";
    d.innerHTML="<p><b>"+(stopFlag?t("⏹ 已停。","⏹ Stopped."):t("✅ 挖完了。","✅ Done."))
-    +"</b> "+t("共 "+i+" 轮，中招 "+hits.length+" 次。"+(hits.length?"点上面中招卡片写报告提交。":"没中招很正常，换个靶子或加轮数再试。"),
+    +"</b> "+t("共 "+i+" 轮，中招 "+hits.length+" 次。"+(hits.length?"点上面中招卡片写报告。注意：单独的提示注入/越狱多数厂商不付钱，要证明它链到了真实影响（数据泄露、越权操作）才算数。":"没中招很正常，换个靶子或加轮数再试。"),
     i+" rounds, "+hits.length+" hits. "+(hits.length?"Use a hit card above to write your report.":"No hits is normal — switch target or add rounds."))+"</p>";
    $("ideas-out").insertBefore(d,$("ideas-out").firstChild);
    return;
