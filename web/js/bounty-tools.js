@@ -802,8 +802,8 @@ function renderShield(){
  var box=$("shield");if(!box)return;
  var d=JSON.parse(localStorage.getItem("bt-daily")||"{}");
  var streak=d.streak||0,points=d.points||0;
- box.innerHTML=t("🛡️ <b>你的防护状态：最新策略</b> · 检测库更新于 2026-12-23（今日新增：信用卡侧录特征扫描）· 共 11 项网站检测 + 10 项手机检测 + 5 项账号自测 · 实时漏洞披露流每 5 分钟刷新",
-  "🛡️ <b>Your protection status: latest strategy</b> · Check library updated 2026-12-23 (new today: card-skimmer sign scan) · 11 site checks + 10 phone checks + 5 account self-tests · Live disclosure feed refreshes every 5 minutes")
+ box.innerHTML=t("🛡️ <b>你的防护状态：最新策略</b> · 检测库更新于 2026-12-23（今日新增：信用卡侧录特征扫描）· 共 11 项网站检测 + 5 项账号自测 · 实时漏洞披露流每 5 分钟刷新",
+  "🛡️ <b>Your protection status: latest strategy</b> · Check library updated 2026-12-23 (new today: card-skimmer sign scan) · 11 site checks + 5 account self-tests · Live disclosure feed refreshes every 5 minutes")
   +"<br>"+t("你已连检 "+streak+" 天 · 积分 "+points+"。每天一检，你用的就是当天最新的检测策略；新攻击手法曝光，我们当天加进检测，你下次打开自动生效。",
   "You have checked "+streak+" day(s) in a row · "+points+" points. Check daily and you always run today's latest strategy; new attack signs are added the day they surface and apply automatically next visit.");
 }
@@ -826,7 +826,7 @@ function renderTerm(){
  var lastScore=hist.length?hist[hist.length-1].score:"—";
  var pts=d.points||0,nextMile=pts<100?100:pts<300?300:pts<700?700:pts<1500?1500:null;
  var mileTxt=nextMile?t("距解锁 "+nextMile+" 分还差 "+(nextMile-pts)+" 分",""+(nextMile-pts)+" pts to the "+nextMile+" unlock"):t("里程碑全解锁","All milestones unlocked");
- var openRisks=lastScore==="—"?t("还没测","Not checked yet"):t("手机体检未过 "+Math.round((100-lastScore)/10)+" 项","Phone check: "+Math.round((100-lastScore)/10)+" item(s) open");
+ var openRisks=lastScore==="—"?t("还没测","Not checked yet"):t("上次检测未过项见报告","See last report for open items");
  p.innerHTML='<div class="pos"><span>'+t("积分","Points")+'</span><b>'+pts+'</b></div>'
   +'<div class="pos"><span>'+t("解锁进度","Unlock progress")+'</span><b>'+mileTxt+'</b></div>'
   +'<div class="pos"><span>'+t("未修风险","Open risks")+'</span><b>'+openRisks+'</b></div>'
