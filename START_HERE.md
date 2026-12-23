@@ -10,6 +10,8 @@ a synthetic log to hunt in, and most come with a reference detection script you
 can run yourself. All logs and samples are **synthetic training data**. No real
 incident data is included.
 
+Want to run one small case end to end and package it as checkable evidence? See [RUN_THE_LOOP.md](./RUN_THE_LOOP.md).
+
 ## Pick your path
 
 | If you are… | Start with | Then |
