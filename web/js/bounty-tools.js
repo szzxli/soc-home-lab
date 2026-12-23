@@ -834,18 +834,58 @@ function renderDaily(){
  var st=dailyState();
  $("streak-line").textContent=t("🔥 连挖 ","🔥 Streak ")+(st.streak||0)+t(" 天"," days");
  $("points-line").textContent=t("⭐ 积分 ","⭐ Points ")+(st.points||0);
+ renderMiles(st.points||0);tickCountdown();
  var done=st.last===dayKey(now);
  $("daily-btn").disabled=done;
  $("daily-btn").textContent=done?t("✅ 今天挖过了，明天再来","✅ Done today — come back tomorrow"):t("⛏️ 挖今天这一锹","⛏️ Dig today's round");
 }
+var GEMS=[
+ {p:0.55,icon:"🪨",pts:10,zh:"普通石头",en:"Plain rock"},
+ {p:0.28,icon:"🔮",pts:25,zh:"紫水晶",en:"Amethyst"},
+ {p:0.12,icon:"💎",pts:60,zh:"蓝宝石",en:"Sapphire"},
+ {p:0.04,icon:"👑",pts:150,zh:"金冠",en:"Gold crown"},
+ {p:0.01,icon:"🌟",pts:500,zh:"传说星钻",en:"Legendary star diamond"}
+];
+var MILES=[
+ {pts:100,zh:"解锁：赏金报告模板包",en:"Unlock: bounty report template pack"},
+ {pts:300,zh:"解锁：网站深度体检清单",en:"Unlock: deep site-checkup checklist"},
+ {pts:700,zh:"解锁：案例上墙资格 + 专属徽章",en:"Unlock: wall-of-fame spot + badge"},
+ {pts:1500,zh:"解锁：优先体验新检测项",en:"Unlock: early access to new checks"}
+];
+function renderMiles(points){
+ var el=$("miles");if(!el)return;
+ el.innerHTML=MILES.map(function(m){
+  var got=points>=m.pts;
+  return "<div class=\"mile"+(got?" got":"")+"\"><b>"+(got?"✅ ":"🔒 ")+m.pts+t(" 分"," pts")+"</b>"+esc(t(m.zh,m.en))+"</div>";
+ }).join("");
+}
+function tickCountdown(){
+ var el=$("countdown");if(!el)return;
+ var now=new Date(),end=new Date(now);end.setHours(24,0,0,0);
+ var ms=end-now,h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4),sec=Math.floor(ms%6e4/1e3);
+ el.textContent=t("⏳ 今日矿脉刷新倒计时 ","⏳ Today's vein refreshes in ")+h+":"+String(m).padStart(2,"0")+":"+String(sec).padStart(2,"0");
+}
+setInterval(tickCountdown,1000);
 $("daily-btn").addEventListener("click",function(){
  var now=new Date(),st=dailyState(),y=new Date(now.getTime()-864e5);
  if(st.last===dayKey(now))return;
- st.streak=(st.last===dayKey(y))?(st.streak||0)+1:1;
- st.points=(st.points||0)+10;st.last=dayKey(now);
- try{localStorage.setItem("bt-daily",JSON.stringify(st));}catch(e){}
- $("daily-result").textContent=t("挖完啦 +10 分！想真挖一轮，点上面「一键开始挖宝」。积分只存在你这台设备上，将来能换什么还没定，先记着。","Done, +10 points! For a real round, tap One-tap start above. Points live only on this device; what they redeem for is undecided — banked for now.");
- renderDaily();
+ var btn=$("daily-btn");btn.disabled=true;
+ var gemEl=$("gem"),frames=["⛏️","🪨","⛏️","✨"],fi=0;
+ gemEl.classList.remove("pop");
+ var spin=setInterval(function(){gemEl.textContent=frames[fi++%frames.length];},180);
+ setTimeout(function(){
+  clearInterval(spin);
+  var r=Math.random(),acc=0,g=GEMS[0];
+  for(var i=0;i<GEMS.length;i++){acc+=GEMS[i].p;if(r<=acc){g=GEMS[i];break;}}
+  var streakBonus=Math.min((st.streak||0)*2,20);
+  var gain=g.pts+streakBonus;
+  st.streak=(st.last===dayKey(y))?(st.streak||0)+1:1;
+  st.points=(st.points||0)+gain;st.last=dayKey(now);
+  try{localStorage.setItem("bt-daily",JSON.stringify(st));}catch(e){}
+  gemEl.textContent=g.icon;gemEl.classList.add("pop");
+  $("daily-result").textContent=t("挖到了【","You dug up [")+t(g.zh,g.en)+t("】+"+gain+" 分"," ] +"+gain+" pts")+(streakBonus?t("（含连挖加成 +"+streakBonus+"）"," (incl. streak bonus +"+streakBonus+")"):"")+t("！概率：石头55% 紫水晶28% 蓝宝石12% 金冠4% 星钻1%。积分换模板/清单/上墙资格，见上方里程碑；不换钱。","! Odds: rock 55%, amethyst 28%, sapphire 12%, crown 4%, star diamond 1%. Points unlock templates/checklists/wall spot above; never cash.");
+  renderDaily();
+ },1100);
 });
 var _applyLang2=applyLang;
 applyLang=function(){_applyLang2();renderBoard();renderDaily();};
