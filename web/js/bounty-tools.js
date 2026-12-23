@@ -1039,5 +1039,5 @@ function copyAcct(i){
  toast(t("已复制，粘进你自己的智能体看它怎么答","Copied. Paste it into your own agent and watch the reply"));
 }
 
-applyLang=function(){_applyLang2();renderBoard();renderDaily();renderPhone();renderAppChips();renderAcct();renderAcct();};
-renderBoard();renderDaily();renderPhone();renderAppChips();renderAcct();
+applyLang=function(){_applyLang2();renderBoard();renderDaily();renderPhone();renderAppChips();renderAcct();renderShield();renderAcct();};
+renderBoard();renderDaily();renderPhone();renderAppChips();renderAcct();renderShield();
