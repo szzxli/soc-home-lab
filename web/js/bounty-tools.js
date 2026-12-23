@@ -824,8 +824,8 @@ function renderTerm(){
  var d=JSON.parse(localStorage.getItem("bt-daily")||"{}");
  var hist=JSON.parse(localStorage.getItem("bt-health-history")||"[]");
  var lastScore=hist.length?hist[hist.length-1].score:"—";
- var pts=d.points||0,nextMile=pts<100?100:pts<300?300:pts<700?700:pts<1500?1500:null;
- var mileTxt=nextMile?t("距解锁 "+nextMile+" 分还差 "+(nextMile-pts)+" 分",""+(nextMile-pts)+" pts to the "+nextMile+" unlock"):t("里程碑全解锁","All milestones unlocked");
+ var pts=d.points||0,nextMile=pts<300?300:pts<700?700:pts<1500?1500:null;
+ var mileTxt=nextMile?t("距兑换 "+nextMile+" 分还差 "+(nextMile-pts)+" 分",""+(nextMile-pts)+" pts to the "+nextMile+" redemption"):t("里程碑全解锁","All milestones unlocked");
  var openRisks=lastScore==="—"?t("还没测","Not checked yet"):t("上次检测未过项见报告","See last report for open items");
  p.innerHTML='<div class="pos"><span>'+t("积分","Points")+'</span><b>'+pts+'</b></div>'
   +'<div class="pos"><span>'+t("解锁进度","Unlock progress")+'</span><b>'+mileTxt+'</b></div>'
@@ -915,10 +915,9 @@ var GEMS=[
  {p:0.01,icon:"🌟",pts:500,zh:"传说星钻",en:"Legendary star diamond"}
 ];
 var MILES=[
- {pts:100,zh:"解锁：赏金报告模板包",en:"Unlock: bounty report template pack"},
- {pts:300,zh:"解锁：网站深度体检清单",en:"Unlock: deep site-checkup checklist"},
- {pts:700,zh:"解锁：案例上墙资格 + 专属徽章",en:"Unlock: wall-of-fame spot + badge"},
- {pts:1500,zh:"解锁：优先体验新检测项",en:"Unlock: early access to new checks"}
+ {pts:300,zh:"兑换：单次代修 9 折券",en:"Redeem: 10% off one done-for-you fix"},
+ {pts:700,zh:"兑换：免费人工复核深度报告一次",en:"Redeem: one free human-reviewed deep report"},
+ {pts:1500,zh:"兑换：免费单次代修一次",en:"Redeem: one free done-for-you fix"},
 ];
 function renderMiles(points){
  var el=$("miles");if(!el)return;
@@ -951,7 +950,7 @@ $("daily-btn").addEventListener("click",function(){
   st.points=(st.points||0)+gain;st.last=dayKey(now);logPoints("daily-dig:"+g.en,gain);
   try{localStorage.setItem("bt-daily",JSON.stringify(st));}catch(e){}
   gemEl.textContent=g.icon;gemEl.classList.add("pop");
-  $("daily-result").textContent=t("挖到了【","You dug up [")+t(g.zh,g.en)+t("】+"+gain+" 分"," ] +"+gain+" pts")+(streakBonus?t("（含连挖加成 +"+streakBonus+"）"," (incl. streak bonus +"+streakBonus+")"):"")+t("！概率：石头55% 紫水晶28% 蓝宝石12% 金冠4% 星钻1%。积分换模板/清单/上墙资格，见上方里程碑；不换钱。","! Odds: rock 55%, amethyst 28%, sapphire 12%, crown 4%, star diamond 1%. Points unlock templates/checklists/wall spot above; never cash.");
+  $("daily-result").textContent=t("挖到了【","You dug up [")+t(g.zh,g.en)+t("】+"+gain+" 分"," ] +"+gain+" pts")+(streakBonus?t("（含连挖加成 +"+streakBonus+"）"," (incl. streak bonus +"+streakBonus+")"):"")+t("！概率：石头55% 紫水晶28% 蓝宝石12% 金冠4% 星钻1%。积分换真服务：代修折扣、人工复核、免费代修，见上方兑换档；不换现金。","! Odds: rock 55%, amethyst 28%, sapphire 12%, crown 4%, star diamond 1%. Points redeem real services above; never cash.");
   renderDaily();
  },1100);
 });
