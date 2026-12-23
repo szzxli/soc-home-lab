@@ -976,5 +976,34 @@ document.getElementById("phone-copy").addEventListener("click",function(){
  if(navigator.clipboard)navigator.clipboard.writeText(phoneReportText());
  document.getElementById("phone-result").textContent=t("📋 报告摘要已复制，可发微信","📋 Report summary copied");
 });
+var APP_SITES=[
+ {name:"ChatGPT",url:"https://chatgpt.com"},{name:"Claude",url:"https://claude.ai"},
+ {name:"Gemini",url:"https://gemini.google.com"},{name:"豆包",url:"https://www.doubao.com"},
+ {name:"DeepSeek",url:"https://chat.deepseek.com"},{name:"Kimi",url:"https://www.kimi.com"},
+ {name:"通义千问",url:"https://www.qianwen.com"},{name:"智谱清言",url:"https://chatglm.cn"},
+ {name:"Copilot",url:"https://copilot.microsoft.com"},{name:"Perplexity",url:"https://www.perplexity.ai"},
+ {name:"Grok",url:"https://grok.com"},{name:"文心一言",url:"https://yiyan.baidu.com"}];
+function quickCheck(name,url){
+ PROGRAMS.push({name:name,skills:["agent-mcp"],access:"custom",region:"custom",custom:true,
+  zh:"一键检测："+url,en:"One-tap check: "+url,pay:"自定义靶子",url:url});
+ TARGET_DIR.push("chatbot");curTarget=PROGRAMS.length-1;
+ document.getElementById("app-status").textContent=t("🩺 正在检测 "+url+"，结果在下方第 3 步…","🩺 Checking "+url+" — results in Step 3 below…");
+ var s3=document.getElementById("s3");if(s3)s3.scrollIntoView({behavior:"smooth"});
+ siteCheck();
+}
+function renderAppChips(){
+ var box=document.getElementById("app-chips");if(!box)return;
+ box.innerHTML=APP_SITES.map(function(a,i){return '<button class="big-btn" type="button" data-app="'+i+'">'+a.name+'</button>';}).join("");
+ box.querySelectorAll("[data-app]").forEach(function(b){b.addEventListener("click",function(){
+  var a=APP_SITES[+b.dataset.app];quickCheck(a.name,a.url);});});
+}
+document.getElementById("app-go").addEventListener("click",function(){
+ var url=document.getElementById("app-url").value.trim();
+ if(url&&!/^https?:\/\//i.test(url))url="https://"+url;
+ if(!/^https?:\/\/[^\s.]+\.[^\s]+$/.test(url)){
+  document.getElementById("app-status").textContent=t("填一个网址，比如 ucplan.org 就行。","Enter a URL, e.g. ucplan.org.");return;}
+ var host=url;try{host=new URL(url).hostname;}catch(e){}
+ quickCheck(host,url);
+});
 applyLang=function(){_applyLang2();renderBoard();renderDaily();renderPhone();renderAppChips();};
 renderBoard();renderDaily();renderPhone();renderAppChips();
