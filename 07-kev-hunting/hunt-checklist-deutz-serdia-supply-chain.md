@@ -8,7 +8,7 @@ Work top to bottom. Check the box when done, note what you found.
 >
 > **Sources:** [CISA KEV catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) · Vendor advisory: [Microsoft Threat Intelligence — agentic offensive framework supply-chain attack](https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/)
 >
-> **Verified against CISA KEV on 2026-12-22 (catalog version 2026.12.18).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
+> **Verified against CISA KEV on 2026-12-22 (catalog version 2026.12.22).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
 <!-- kev-verify:end -->
 
 Detection and exposure review only — no exploit steps in this lab.
