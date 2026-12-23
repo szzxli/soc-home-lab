@@ -44,19 +44,21 @@
 <p class="eyebrow">$ ./verify_kev.py --weekly</p>
 <h1>KEV this week <span class="accent">· coverage</span></h1>
 <p class="lead">What CISA added to the Known Exploited Vulnerabilities catalog this week, and which of those entries already have a hunt pack in this repo. Entries without a pack say so plainly.</p>
-<p id="week-status">This week: 37 new KEV entries; 37 covered by 25 hunt packs; 0 intel-only with reasons recorded. Next weekly update: 2026-12-28.</p>
+<p id="week-status">This week: 37 new KEV entries; 36 covered by 24 hunt packs; 1 intel-only with reasons recorded. Next weekly update: 2026-12-28.</p>
 <p class="sub" style="margin:8px 0 0;font-size:14px"><a href="./">← back to all projects</a></p>
 </header>
 
 <div class="card">
 <h2>Last checked</h2>
-<p>Last checked 2026-12-22 against the CISA KEV catalog (version 2026.12.18, released 2026-12-18). Coverage now: 43 KEV labs covering 65 of 82 tracked in-catalog CVEs. Hunt packs use synthetic training data.</p>
+<p>Last checked 2026-12-23 against the CISA KEV catalog (version 2026.12.22, released 2026-12-22). Coverage now: 44 KEV labs covering 66 of 84 tracked in-catalog CVEs. Hunt packs use synthetic training data.</p>
 <p><button class="btn" id="showWeek" data-count="kev-week-view" aria-expanded="true">Hide this week's KEV entries</button></p>
 <div id="weekTable">
 <div class="table-wrap">
 <table class="sum">
 <thead><tr><th>CVE</th><th>Vendor / product</th><th>Added</th><th>Due</th><th>Coverage</th></tr></thead>
 <tbody>
+<tr><td>CVE-2026-145459</td><td>Apple iOS and iPadOS</td><td>Added 2026-12-22</td><td>Due 2026-12-25</td><td>intel only — Exploited mobile zero-day with a backup-path trigger; the control is a device version-inventory audit (update to iOS/iPadOS 27.3.1, prioritize plausibly targeted users), recorded as intel — no lab pack, no public PoC confirmed.</td></tr>
+<tr><td>CVE-2026-138442</td><td>ServiceNow ServiceNow AI Platform</td><td>Added 2026-12-22</td><td>Due 2026-12-25</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-servicenow-138442.md">servicenow-138442</a> <a href="lab-record.html?lab=servicenow-138442&ref=lab-cert">Make a self-attested completion record</a>. It is not a certificate and cannot be verified.</td></tr>
 <tr><td>CVE-2026-155117</td><td>Mitel MiCollab</td><td>Added 2026-12-18</td><td>Due 2026-12-21</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-mitel-misa-2026-0015.md">mitel-misa-2026-0015</a> <a href="lab-record.html?lab=mitel-misa-2026-0015&ref=lab-cert">Make a self-attested completion record</a>. It is not a certificate and cannot be verified.</td></tr>
 <tr><td>CVE-2026-155112</td><td>Mitel MiCollab</td><td>Added 2026-12-18</td><td>Due 2026-12-21</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-mitel-misa-2026-0015.md">mitel-misa-2026-0015</a> <a href="lab-record.html?lab=mitel-misa-2026-0015&ref=lab-cert">Make a self-attested completion record</a>. It is not a certificate and cannot be verified.</td></tr>
 <tr><td>CVE-2026-155111</td><td>Mitel MiCollab</td><td>Added 2026-12-18</td><td>Due 2026-12-21</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-mitel-misa-2026-0015.md">mitel-misa-2026-0015</a> <a href="lab-record.html?lab=mitel-misa-2026-0015&ref=lab-cert">Make a self-attested completion record</a>. It is not a certificate and cannot be verified.</td></tr>
@@ -92,8 +94,6 @@
 <tr><td>CVE-2022-32793</td><td>Apple Multiple Products</td><td>Added 2026-12-16</td><td>Due 2026-12-19</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-cve-2022-32793.md">apple-gpu-2022</a> <a href="lab-record.html?lab=apple-gpu-2022&ref=lab-cert">Make a self-attested completion record</a>. It is not a certificate and cannot be verified.</td></tr>
 <tr><td>CVE-2022-26771</td><td>Apple Multiple Products</td><td>Added 2026-12-16</td><td>Due 2026-12-19</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-cve-2022-32793.md">apple-gpu-2022</a> <a href="lab-record.html?lab=apple-gpu-2022&ref=lab-cert">Make a self-attested completion record</a>. It is not a certificate and cannot be verified.</td></tr>
 <tr><td>CVE-2022-0342</td><td>Zyxel Multiple Firewalls</td><td>Added 2026-12-16</td><td>Due 2026-12-19</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-cve-2022-0342.md">zyxel-0342</a> <a href="lab-record.html?lab=zyxel-0342&ref=lab-cert">Make a self-attested completion record</a>. It is not a certificate and cannot be verified.</td></tr>
-<tr><td>CVE-2026-142119</td><td>ONLYOFFICE Workspace</td><td>Added 2026-12-15</td><td>Due 2026-12-18</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-cve-2026-142119.md">onlyoffice-142119</a> <a href="lab-record.html?lab=onlyoffice-142119&ref=lab-cert">Make a self-attested completion record</a>. It is not a certificate and cannot be verified.</td></tr>
-<tr><td>CVE-2026-123903</td><td>Broadcom VMware vCenter Server</td><td>Added 2026-12-15</td><td>Due 2026-12-18</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-cve-2026-123903.md">vcenter-123903</a> <a href="lab-record.html?lab=vcenter-123903&ref=lab-cert">Make a self-attested completion record</a>. It is not a certificate and cannot be verified.</td></tr>
 </tbody>
 </table>
 </div>
@@ -107,14 +107,14 @@
 <table class="sum">
 <thead><tr><th>CVE</th><th>Vendor / product</th><th>Added</th><th>Due</th><th>Coverage</th></tr></thead>
 <tbody>
+<tr><td>CVE-2026-142119</td><td>ONLYOFFICE Workspace</td><td>Added 2026-12-15</td><td>Due 2026-12-18</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-cve-2026-142119.md">onlyoffice-142119</a> <a href="lab-record.html?lab=onlyoffice-142119&ref=lab-cert">Make a self-attested completion record</a>. It is not a certificate and cannot be verified.</td></tr>
+<tr><td>CVE-2026-123903</td><td>Broadcom VMware vCenter Server</td><td>Added 2026-12-15</td><td>Due 2026-12-18</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-cve-2026-123903.md">vcenter-123903</a> <a href="lab-record.html?lab=vcenter-123903&ref=lab-cert">Make a self-attested completion record</a>. It is not a certificate and cannot be verified.</td></tr>
 <tr><td>CVE-2026-140097</td><td>Vite Vite</td><td>Added 2026-12-11</td><td>Due 2026-12-14</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-cve-2026-140097.md">vite-140097</a> <a href="lab-record.html?lab=vite-140097&ref=lab-cert">Make a self-attested completion record</a>. It is not a certificate and cannot be verified.</td></tr>
 <tr><td>CVE-2026-147577</td><td>Fortinet FortiAnalyzer and FortiManager</td><td>Added 2026-12-10</td><td>Due 2026-12-13</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-cve-2026-147577.md">fortinet-147577</a> <a href="lab-record.html?lab=fortinet-147577&ref=lab-cert">Make a self-attested completion record</a>. It is not a certificate and cannot be verified.</td></tr>
 <tr><td>CVE-2026-136858</td><td>JetBrains TeamCity</td><td>Added 2026-12-10</td><td>Due 2026-12-13</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-cve-2026-136858.md">teamcity-136858</a> <a href="lab-record.html?lab=teamcity-136858&ref=lab-cert">Make a self-attested completion record</a>. It is not a certificate and cannot be verified.</td></tr>
 <tr><td>CVE-2026-105519</td><td>Microsoft Windows</td><td>Added 2026-12-10</td><td>Due 2026-12-13</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-iis-december-2026.md">iis-december-2026</a> <a href="lab-record.html?lab=iis-december-2026&ref=lab-cert">Make a self-attested completion record</a>. It is not a certificate and cannot be verified.</td></tr>
 <tr><td>CVE-2026-0342</td><td>Palo Alto Networks PAN-OS</td><td>Added 2026-12-10</td><td>Due 2026-12-24</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-cve-2026-0342.md">pan-os-saml</a> <a href="lab-record.html?lab=pan-os-saml&ref=lab-cert">Make a self-attested completion record</a>. It is not a certificate and cannot be verified.</td></tr>
 <tr><td>CVE-2026-52910</td><td>Linux Kernel</td><td>Added 2026-12-09</td><td>Due 2026-12-12</td><td>intel only — Local kernel race; CISA publishes no customer log indicator</td></tr>
-<tr><td>CVE-2026-23871</td><td>Meta Platforms WhatsApp</td><td>Added 2026-12-09</td><td>Due 2026-12-23</td><td>intel only — Client-side IP disclosure when a crafted ad-reply renders; no customer server log in the CISA entry</td></tr>
-<tr><td>CVE-2026-145717</td><td>F5 BIG-IP APM</td><td>Added 2026-12-09</td><td>Due 2026-12-12</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-cve-2026-145717.md">f5-145717</a> <a href="lab-record.html?lab=f5-145717&ref=lab-cert">Make a self-attested completion record</a>. It is not a certificate and cannot be verified.</td></tr>
 </tbody>
 </table>
 </div>
