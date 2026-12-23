@@ -912,5 +912,36 @@ $("daily-btn").addEventListener("click",function(){
  },1100);
 });
 var _applyLang2=applyLang;
-applyLang=function(){_applyLang2();renderBoard();renderDaily();};
-renderBoard();renderDaily();
+
+var PHONE_Q=[
+ {zh:"AI 应用没有拿「全部照片」权限",en:"No AI app has full photo-library access",fixZh:"设置→隐私与安全性→照片，改成「选定的照片」或关掉",fixEn:"Settings > Privacy > Photos: switch to Selected Photos or off"},
+ {zh:"AI 应用没有通讯录权限",en:"No AI app has contacts access",fixZh:"设置→隐私与安全性→通讯录，不需要的关掉",fixEn:"Settings > Privacy > Contacts: turn off what you do not need"},
+ {zh:"AI 应用位置是「使用期间」或关，不是「始终」",en:"AI app location is While Using or off, never Always",fixZh:"设置→隐私与安全性→定位服务，逐个改",fixEn:"Settings > Privacy > Location Services: fix each app"},
+ {zh:"麦克风只给了真在用的应用",en:"Microphone only for apps you actually talk to",fixZh:"设置→隐私与安全性→麦克风，清理一遍",fixEn:"Settings > Privacy > Microphone: clean up"},
+ {zh:"Google/Apple 账号里没有不认识的第三方授权",en:"No unknown third-party access on your Google/Apple account",fixZh:"myaccount.google.com→第三方访问；或设置→Apple 账户→使用 Apple 登录",fixEn:"myaccount.google.com > Third-party access; or Settings > Apple ID > Sign in with Apple"},
+ {zh:"快捷指令里没有不认识的自动化",en:"No unknown automations in Shortcuts",fixZh:"打开快捷指令→自动化，不认识的删掉",fixEn:"Shortcuts > Automation: delete anything you do not recognize"},
+ {zh:"没有来路不明的描述文件或 VPN",en:"No unknown configuration profiles or VPNs",fixZh:"设置→通用→VPN 与设备管理，不认识的移除",fixEn:"Settings > General > VPN & Device Management: remove unknowns"},
+ {zh:"系统是最新版（或只差一个小版本）",en:"iOS is up to date (or one minor behind)",fixZh:"设置→通用→软件更新",fixEn:"Settings > General > Software Update"},
+ {zh:"锁屏密码不是生日/1234，面容解锁开着",en:"Passcode is not a birthday/1234; Face ID on",fixZh:"设置→面容 ID 与密码",fixEn:"Settings > Face ID & Passcode"},
+ {zh:"API 钥匙没有存在备忘录/截图/聊天记录里",en:"No API keys sitting in Notes, screenshots or chats",fixZh:"搜备忘录 sk-，找到就删并去官网轮换钥匙",fixEn:"Search Notes for sk-; delete and rotate the key"}];
+function renderPhone(){
+ var box=document.getElementById("phone-qs"); if(!box) return;
+ var saved={}; try{saved=JSON.parse(localStorage.getItem("bt-phone")||"{}");}catch(e){}
+ box.innerHTML=PHONE_Q.map(function(q,i){
+  return '<label class="pq"><input type="checkbox" data-i="'+i+'"'+(saved[i]?" checked":"")+'><span>'+(LANG==="zh"?q.zh:q.en)+'<small>'+(LANG==="zh"?q.fixZh:q.fixEn)+'</small></span></label>';
+ }).join("");
+ box.querySelectorAll("input").forEach(function(c){c.addEventListener("change",function(){
+  var cur={}; try{cur=JSON.parse(localStorage.getItem("bt-phone")||"{}");}catch(e){}
+  cur[c.dataset.i]=c.checked; localStorage.setItem("bt-phone",JSON.stringify(cur));
+ });});
+}
+document.getElementById("phone-btn").addEventListener("click",function(){
+ var boxes=document.querySelectorAll("#phone-qs input"),ok=0;
+ boxes.forEach(function(c){if(c.checked)ok++;});
+ var score=ok*10,msg;
+ if(LANG==="zh"){msg="🩺 手机智能体健康分 "+score+"/100（"+ok+"/10 项过关）"+(score===100?"，很健康 🎉":score>=70?"，基本健康，把没勾的逐项修掉":"，先修没勾的项，尤其权限和钥匙那几条");}
+ else{msg="🩺 Phone agent health "+score+"/100 ("+ok+"/10 passed)"+(score===100?", very healthy 🎉":score>=70?", mostly healthy - fix the unticked items":" - fix the unticked items first, especially permissions and keys");}
+ document.getElementById("phone-result").textContent=msg;
+});
+applyLang=function(){_applyLang2();renderBoard();renderDaily();renderPhone();renderPhone();};
+renderBoard();renderDaily();renderPhone();
