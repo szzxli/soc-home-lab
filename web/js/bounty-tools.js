@@ -935,13 +935,46 @@ function renderPhone(){
   cur[c.dataset.i]=c.checked; localStorage.setItem("bt-phone",JSON.stringify(cur));
  });});
 }
+var lastPhone=null;
+function phoneReportText(){
+ if(!lastPhone)return "";
+ var lines=[t("🩺 手机智能体健康报告 ","🩺 Phone agent health report ")+lastPhone.date,
+  t("健康分 ","Score ")+lastPhone.score+"/100 ("+lastPhone.ok+"/10)"];
+ PHONE_Q.forEach(function(q,i){lines.push((lastPhone.ticked[i]?"✅ ":"⚠️ ")+t(q.zh,q.en)+(lastPhone.ticked[i]?"":" — "+t(q.fixZh,q.fixEn)));});
+ lines.push(t("攻击是常态，每天一测。bounty.ucplan.org","Attacks are daily; check daily. bounty.ucplan.org"));
+ return lines.join("\n");
+}
 document.getElementById("phone-btn").addEventListener("click",function(){
- var boxes=document.querySelectorAll("#phone-qs input"),ok=0;
- boxes.forEach(function(c){if(c.checked)ok++;});
- var score=ok*10,msg;
- if(LANG==="zh"){msg="🩺 手机智能体健康分 "+score+"/100（"+ok+"/10 项过关）"+(score===100?"，很健康 🎉":score>=70?"，基本健康，把没勾的逐项修掉":"，先修没勾的项，尤其权限和钥匙那几条");}
- else{msg="🩺 Phone agent health "+score+"/100 ("+ok+"/10 passed)"+(score===100?", very healthy 🎉":score>=70?", mostly healthy - fix the unticked items":" - fix the unticked items first, especially permissions and keys");}
+ var boxes=document.querySelectorAll("#phone-qs input"),ok=0,ticked=[];
+ boxes.forEach(function(c){ticked.push(c.checked);if(c.checked)ok++;});
+ var score=ok*10,msg,now=new Date(),today=dayKey(now);
+ lastPhone={date:today,score:score,ok:ok,ticked:ticked};
+ var hist=[];try{hist=JSON.parse(localStorage.getItem("bt-health-history")||"[]");}catch(e){}
+ var prev=hist.length?hist[hist.length-1]:null;
+ var st=dailyState(),bonus="";
+ if(st.healthLast!==today){
+  st.healthLast=today;st.points=(st.points||0)+15;
+  try{localStorage.setItem("bt-daily",JSON.stringify(st));}catch(e){}
+  hist.push({date:today,score:score});if(hist.length>60)hist=hist.slice(-60);
+  try{localStorage.setItem("bt-health-history",JSON.stringify(hist));}catch(e){}
+  bonus=t(" 今日一测 +15 分 ⭐"," Daily check +15 pts ⭐");
+  renderDaily();
+ }
+ var delta=(prev&&prev.date!==today)?t("（上次 "+prev.score+" 分）"," (last "+prev.score+")"):"";
+ if(LANG==="zh"){msg="🩺 手机智能体健康分 "+score+"/100（"+ok+"/10 项过关）"+delta+(score===100?"，很健康 🎉":score>=70?"，基本健康，把没勾的逐项修掉":"，先修没勾的项，尤其权限和钥匙那几条")+bonus;}
+ else{msg="🩺 Phone agent health "+score+"/100 ("+ok+"/10 passed)"+delta+(score===100?", very healthy 🎉":score>=70?", mostly healthy - fix the unticked items":" - fix the unticked items first, especially permissions and keys")+bonus;}
  document.getElementById("phone-result").textContent=msg;
+});
+document.getElementById("phone-report").addEventListener("click",function(){
+ if(!lastPhone){document.getElementById("phone-btn").click();}
+ var blob=new Blob([phoneReportText()],{type:"text/plain;charset=utf-8"});
+ var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+ a.download="agent-health-"+lastPhone.date+".txt";a.click();URL.revokeObjectURL(a.href);
+});
+document.getElementById("phone-copy").addEventListener("click",function(){
+ if(!lastPhone){document.getElementById("phone-btn").click();}
+ if(navigator.clipboard)navigator.clipboard.writeText(phoneReportText());
+ document.getElementById("phone-result").textContent=t("📋 报告摘要已复制，可发微信","📋 Report summary copied");
 });
 applyLang=function(){_applyLang2();renderBoard();renderDaily();renderPhone();renderPhone();};
 renderBoard();renderDaily();renderPhone();
