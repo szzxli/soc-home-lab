@@ -415,8 +415,16 @@ function siteCheck(){
    +'<a class="res-btn" target="_blank" rel="noopener" href="https://developer.mozilla.org/en-US/observatory/analyze?host='+encodeURIComponent(host)+'">Mozilla Observatory</a>'
    +'<a class="res-btn" target="_blank" rel="noopener" href="https://securityheaders.com/?q='+encodeURIComponent(url)+'&followRedirects=on">SecurityHeaders</a>'
    +'<a class="res-btn" target="_blank" rel="noopener" href="https://www.ssllabs.com/ssltest/analyze.html?d='+encodeURIComponent(host)+'">SSL Labs</a></div>';
+  var when=new Date().toISOString().slice(0,10);
+  var lines=findings.map(function(f){
+   return (f.level==="ok"?"✅":f.level==="warn"?"⚠️":"❌")+" "+(LANG==="zh"?f.zh:f.en);});
+  window.__lastReport={host:host,score:score,grade:grade,when:when,lines:lines,url:url};
+  var dl='<div class="row"><button class="res-btn" onclick="downloadReport()">'
+   +t("⬇️ 下载体检报告","⬇️ Download report")+'</button>'
+   +'<button class="res-btn" onclick="copyReport()">'
+   +t("📋 复制报告摘要","📋 Copy summary")+'</button></div>';
   d.innerHTML="<p><b>🩺 "+t("体检完成："+host+" 得分 "+score+" / 100 · "+grade,
-   "Checkup done: "+host+" scores "+score+" / 100 · "+grade)+"</b></p>"
+   "Checkup done: "+host+" scores "+score+" / 100 · "+grade)+"</b></p>"+dl
    +"<p>"+t("这是无害的公开检查（没探敏感路径、没发攻击请求）。想看更深的专业评分，点下面三个免费报告（已预填你的网址）：",
     "Harmless public checks only (no sensitive-path probing, no attack requests). For deeper professional grades, open these free reports (prefilled with your site):")+"</p>"+links;
   $("ideas-out").insertBefore(d,$("ideas-out").firstChild);
@@ -448,6 +456,49 @@ function siteCheck(){
    .catch(function(e){ad.innerHTML="<p>"+aiError(e)+"</p>";});
   }
  });
+}
+function toast(msg){
+ var d=document.createElement("div");
+ d.textContent=msg;
+ d.style.cssText="position:fixed;left:50%;bottom:32px;transform:translateX(-50%);background:#1d1d1f;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.25)";
+ document.body.appendChild(d);
+ setTimeout(function(){d.remove();},2600);
+}
+function reportText(){
+ var r=window.__lastReport;if(!r)return "";
+ return t("🩺 网站体检报告","🩺 Website checkup report")+"\n"
+  +r.host+" · "+r.when+"\n"
+  +t("得分 ","Score ")+r.score+" / 100 · "+r.grade+"\n\n"
+  +r.lines.join("\n")+"\n\n"
+  +t("无害公开检查：没探敏感路径、没发攻击请求。更深评分：Mozilla Observatory / SecurityHeaders / SSL Labs。",
+     "Harmless public checks only. Deeper grades: Mozilla Observatory / SecurityHeaders / SSL Labs.");
+}
+function copyReport(){
+ var tx=reportText();if(!tx)return;
+ if(navigator.clipboard&&navigator.clipboard.writeText)
+  navigator.clipboard.writeText(tx).then(function(){toast(t("报告摘要已复制","Summary copied"));});
+}
+function downloadReport(){
+ var r=window.__lastReport;if(!r)return;
+ var rows=r.lines.map(function(l){return "<li>"+esc(l)+"</li>";}).join("");
+ var html="<!DOCTYPE html><html lang=\""+(LANG==="zh"?"zh":"en")+"\"><head><meta charset=\"utf-8\">"
+  +"<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
+  +"<title>"+esc(r.host)+" "+t("网站体检报告","checkup report")+"</title>"
+  +"<style>body{font-family:-apple-system,'PingFang SC',sans-serif;max-width:720px;margin:40px auto;padding:0 20px;color:#1d1d1f;line-height:1.7}"
+  +"h1{font-size:28px}.score{font-size:56px;font-weight:700}li{margin:10px 0}.muted{color:#6e6e73;font-size:14px}</style></head><body>"
+  +"<h1>🩺 "+esc(r.host)+" "+t("网站体检报告","website checkup report")+"</h1>"
+  +"<p class=\"muted\">"+r.when+" · "+esc(r.url)+"</p>"
+  +"<p class=\"score\">"+r.score+" / 100</p><p><b>"+esc(r.grade)+"</b></p><ul>"+rows+"</ul>"
+  +"<p class=\"muted\">"+t("无害公开检查：没探敏感路径、没发攻击请求。更深的专业评分可查 Mozilla Observatory、SecurityHeaders、SSL Labs（免费）。",
+   "Harmless public checks only: no sensitive-path probing, no attack requests. Deeper free grades: Mozilla Observatory, SecurityHeaders, SSL Labs.")+"</p>"
+  +"</body></html>";
+ var blob=new Blob([html],{type:"text/html;charset=utf-8"});
+ var a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);
+ a.download=r.host+"-checkup-"+r.when+".html";
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+ toast(t("报告已生成下载","Report download started"));
 }
 function renderIdeas(){}
 function runRound(){}
