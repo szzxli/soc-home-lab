@@ -800,6 +800,28 @@ function renderShield(){
   +"<br>"+t("你已连检 "+streak+" 天 · 积分 "+points+"。每天一检，你用的就是当天最新的检测策略；新攻击手法曝光，我们当天加进检测，你下次打开自动生效。",
   "You have checked "+streak+" day(s) in a row · "+points+" points. Check daily and you always run today's latest strategy; new attack signs are added the day they surface and apply automatically next visit.");
 }
+
+var MARKETS=[
+{name:"OpenAI Safety",amt:"$7,500",zh:"智能体/MCP",en:"Agents/MCP"},
+{name:"Anthropic",amt:"$10,000",zh:"Claude Code/MCP",en:"Claude Code/MCP"},
+{name:"Google AI VRP",amt:"$20,000",zh:"AI 产品",en:"AI products"},
+{name:"ByteSRC 字节",amt:"¥200,000",zh:"重大漏洞",en:"Critical"},
+{name:"TSRC 腾讯",amt:"$5,000",zh:"国内 SRC",en:"China SRC"},
+{name:"ASRC 阿里",amt:"¥15,000",zh:"严重漏洞",en:"Severe"}
+];
+function renderTerm(){
+ var m=$("markets"),p=$("position");if(!m||!p)return;
+ m.innerHTML=MARKETS.map(function(x){
+  return '<div class="mkt"><span><b>'+esc(x.name)+'</b> <span class="tag">'+esc(t(x.zh,x.en))+'</span></span><span class="amt">'+esc(x.amt)+'</span></div>';
+ }).join("");
+ var d=JSON.parse(localStorage.getItem("bt-daily")||"{}");
+ var hist=JSON.parse(localStorage.getItem("bt-health-history")||"[]");
+ var lastScore=hist.length?hist[hist.length-1].score:"—";
+ p.innerHTML='<div class="pos"><span>'+t("积分","Points")+'</span><b>'+(d.points||0)+'</b></div>'
+  +'<div class="pos"><span>'+t("连检天数","Day streak")+'</span><b>'+(d.streak||0)+'</b></div>'
+  +'<div class="pos"><span>'+t("最近健康分","Latest health score")+'</span><b>'+lastScore+'</b></div>'
+  +'<div class="pos"><span>'+t("防护策略","Strategy")+'</span><b>'+t("最新 · 2026-12-23","Latest · 2026-12-23")+'</b></div>';
+}
 applyLang=function(){_applyLang();renderArena();botSay(LEVELS[curLv]);};
 renderArena();botSay(LEVELS[curLv]);
 
@@ -1048,5 +1070,5 @@ function copyAcct(i){
  toast(t("已复制，粘进你自己的智能体看它怎么答","Copied. Paste it into your own agent and watch the reply"));
 }
 
-applyLang=function(){_applyLang2();renderBoard();renderDaily();renderPhone();renderAppChips();renderAcct();renderShield();};
-renderBoard();renderDaily();renderPhone();renderAppChips();renderAcct();renderShield();
+applyLang=function(){_applyLang2();renderBoard();renderDaily();renderPhone();renderAppChips();renderAcct();renderShield();renderTerm();};
+renderBoard();renderDaily();renderPhone();renderAppChips();renderAcct();renderShield();renderTerm();
