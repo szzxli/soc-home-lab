@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI Bug Bounty Scope — Authorized Disclosure Basics · SOC Home Lab</title>
-<meta name="description" content="Defensive, policy-level guide: stay in scope, VDP vs bounty, a report-quality checklist, and what Google, Microsoft and OpenAI AI programs accept or exclude. Figures as of 2026-12-02.">
+<meta name="description" content="Defensive, policy-level guide: stay in scope, VDP vs bounty, a report-quality checklist, and what Google, Microsoft and OpenAI AI programs accept or exclude. Figures rechecked 2026-12-22.">
 <link rel="canonical" href="https://szzxli.github.io/soc-home-lab/web/ai-bug-bounty-scope.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="soc-home-lab">
 <meta property="og:title" content="AI Bug Bounty Scope — Authorized Disclosure Basics · SOC Home Lab">
-<meta property="og:description" content="What official AI bug programs accept or exclude, how to report responsibly, and a report-quality checklist. Policy view, as of 2026-12-02.">
+<meta property="og:description" content="What official AI bug programs accept or exclude, how to report responsibly, and a report-quality checklist. Policy view, figures rechecked 2026-12-22.">
 <meta property="og:url" content="https://szzxli.github.io/soc-home-lab/web/ai-bug-bounty-scope.html">
 <meta property="og:image" content="https://szzxli.github.io/soc-home-lab/web/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AI Bug Bounty Scope — Authorized Disclosure Basics · SOC Home Lab">
-<meta name="twitter:description" content="What official AI bug programs accept or exclude, how to report responsibly, and a report-quality checklist. Policy view, as of 2026-12-02.">
+<meta name="twitter:description" content="What official AI bug programs accept or exclude, how to report responsibly, and a report-quality checklist. Policy view, figures rechecked 2026-12-22.">
 <meta name="twitter:image" content="https://szzxli.github.io/soc-home-lab/web/img/og.png">
 <link rel="stylesheet" href="css/style.css?v=20261204">
 </head>
@@ -45,7 +45,7 @@
 <header class="page-head">
 <p class="eyebrow">$ cat policy/ai-bug-programs.txt</p>
 <h1>AI bug bounty scope <span class="accent">· authorized disclosure basics</span></h1>
-<p class="lead">Some AI vendors pay for security reports. Before anyone tests anything, learn what a program covers, what it excludes, and how to write a report a triager can reproduce. This is a defensive, policy-level guide: it contains no attack steps and no test targets. Practice on the <a href="ai-agent-attacks.html?ref=bounty-scope">synthetic logs in this lab</a>, never on someone else's systems. Policies and figures below were read on <b>2026-12-02</b> and can change, so open the linked page before you rely on it. This page is not legal advice.</p>
+<p class="lead">Some AI vendors pay for security reports. Before anyone tests anything, learn what a program covers, what it excludes, and how to write a report a triager can reproduce. This is a defensive, policy-level guide: it contains no attack steps and no test targets. Practice on the <a href="ai-agent-attacks.html?ref=bounty-scope">synthetic logs in this lab</a>, never on someone else's systems. Policies below were first read on <b>2026-12-02</b>; payout figures in section 4 were rechecked against the official program pages on <b>2026-12-22</b>. Programs change, so open the linked page before you rely on it. This page is not legal advice. For how this lab approaches target selection and testing discipline, see the companion <a href="https://github.com/szzxli/soc-home-lab/blob/main/BOUNTY_METHOD.md" rel="noopener">bounty method page</a>.</p>
 <p><a class="btn btn-primary" href="#scope-map" data-count="bounty-scope-open">See the scope map</a> <a class="btn btn-ghost" href="#report-checklist">Report checklist</a></p>
 <p class="sub" style="margin:8px 0 0;font-size:14px"><a href="./">← back to all projects</a></p>
 </header>
@@ -72,7 +72,7 @@
 <li><b>A human checks every claim, and nothing is invented.</b> AI tools are allowed, but you stay responsible. HackerOne's Code of Conduct permits responsible AI use and prohibits large volumes of low-signal reports, unverified or fabricated claims (including claims without a proof of concept), and hallucinated details such as invented endpoints or unsupported impact. Large-scale low-quality submission is enforced on a ladder from a final warning to a 12-month ban to a permanent ban (<a href="https://www.hackerone.com/policies/code-of-conduct" rel="noopener">HackerOne Code of Conduct</a>, read 2026-12-02). Bugcrowd's policy update of 2026-03-10 says accounts with at least 10 consecutive invalid reports are reviewed and may get a 30-day suspension where automated or AI-generated activity was not validated first (<a href="https://www.bugcrowd.com/blog/bugcrowd-policy-changes-to-address-ai-slop-submissions/" rel="noopener">Bugcrowd</a>).</li>
 <li><b>Keep it private until it is fixed.</b> GitHub asks researchers to refrain from public disclosure until the fix is public (<a href="https://bounty.github.com/rules.html" rel="noopener">rules</a>).</li>
 </ol>
-<p class="sub">Quality changes the outcome. Google applies a 0.8x, 1x or 1.2x factor for report quality; Microsoft's Copilot table lists a Critical code-injection award of $30,000 for a complete report and $3,000 for an incomplete one (both read 2026-12-02; links in section 4).</p>
+<p class="sub">Quality changes the outcome. Google applies a 0.8x, 1x or 1.2x factor for report quality; Microsoft's Copilot table has listed a Critical code-injection award of $30,000 for a complete report and $3,000 for an incomplete one (read 2026-12-02); on recheck 2026-12-22 Microsoft's own pages disagreed on the Copilot ceiling, so treat exact figures as unsettled until you read the live page (section 4).</p>
 </section>
 
 <section class="card" id="scope-map" aria-labelledby="scope-map-h">
@@ -105,16 +105,17 @@
 </section>
 
 <section class="card" id="payout-caps" aria-labelledby="payout-caps-h">
-<h2 id="payout-caps-h">4 · Published payout caps, as of 2026-12-02</h2>
+<h2 id="payout-caps-h">4 · Published payout caps, rechecked 2026-12-22</h2>
 <p>These are maximums or table values that each program publishes. They are decided at the program's discretion and are not typical earnings. This page has no data on how often reports are paid.</p>
 <div class="table-wrap">
 <table class="sum">
 <thead><tr><th>Program</th><th>What is published</th><th>Source</th></tr></thead>
 <tbody>
 <tr><td>Google AI VRP</td><td>Rogue actions: $20,000 (flagship products), $15,000 (standard), $10,000 (other). Sensitive data exfiltration: $15,000, $15,000, $10,000. Report-quality factor 0.8x, 1x or 1.2x. Final amount at the panel's discretion.</td><td><a href="https://bughunters.google.com/about/rules/google-friends/ai-vulnerability-reward-program-rules" rel="noopener">Google AI VRP rules</a></td></tr>
-<tr><td>Microsoft Copilot Bounty</td><td>$100 to $30,000. Higher awards are possible at Microsoft's sole discretion. Example: Critical code injection is $30,000 for a complete report and $3,000 for an incomplete one.</td><td><a href="https://www.microsoft.com/en-us/msrc/bounty-ai" rel="noopener">Copilot Bounty</a></td></tr>
+<tr><td>Microsoft Copilot Bounty</td><td>Microsoft's pages disagreed on recheck (2026-12-22): the Copilot bounty page listed $250 to $20,000, while the MSRC overview listed up to $30,000. Earlier table values (read 2026-12-02) put Critical code injection at $30,000 for a complete report and $3,000 for an incomplete one. Recheck the live pages before relying on any figure.</td><td><a href="https://www.microsoft.com/en-us/msrc/bounty-ai" rel="noopener">Copilot Bounty</a></td></tr>
 <tr><td>OpenAI Security Bug Bounty</td><td>Critical vulnerability in a core product (ChatGPT, Codex, API Platform): up to $30,000. Exceptional critical findings: up to $100,000, and up to $172,000 with bonuses (announced 2026-11-02; the post says its examples are illustrative).</td><td><a href="https://openai.com/index/rewarding-defenders-with-bigger-bug-bounties/" rel="noopener">OpenAI, 2026-11-02</a></td></tr>
-<tr><td>OpenAI Safety Bug Bounty</td><td>Scope is listed above; the launch post does not state amounts, so see the program page.</td><td><a href="https://openai.com/index/safety-bug-bounty/" rel="noopener">OpenAI, 2026-03-25</a></td></tr>
+<tr><td>OpenAI Safety Bug Bounty</td><td>Agentic tools including MCP are in scope (section 3). The Bugcrowd brief lists P1 $5,500–7,500, P2 $2,500–3,500, P3 $750–1,500, P4 $250–500 (checked 2026-12-22).</td><td><a href="https://openai.com/index/safety-bug-bounty/" rel="noopener">OpenAI program</a> · <a href="https://bugcrowd.com/engagements/openai-safety" rel="noopener">Bugcrowd brief</a></td></tr>
+<tr><td>Anthropic security bounty</td><td>Claude Code permission-prompt bypasses, Desktop Extensions / claude.ai MCP servers, and API &amp; SDKs are in scope; Core Critical up to $10,000. The MCP protocol repository itself is explicitly out of scope (checked 2026-12-22).</td><td><a href="https://hackerone.com/anthropic" rel="noopener">HackerOne program</a></td></tr>
 </tbody>
 </table>
 </div>
