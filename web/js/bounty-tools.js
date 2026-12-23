@@ -1,3 +1,10 @@
+
+function logPoints(source,amount){
+ var led=[];try{led=JSON.parse(localStorage.getItem("bt-points-ledger")||"[]");}catch(e){}
+ led.push({ts:new Date().toISOString(),source:source,amount:amount,rule:"v1-2026-12-23",builder:localStorage.getItem("bt-builder")||null});
+ if(led.length>500)led=led.slice(-500);
+ try{localStorage.setItem("bt-points-ledger",JSON.stringify(led));}catch(e){}
+}
 "use strict";
 /* Bounty helper: guided, plain-language. BYOK only — key in localStorage,
    browser calls the provider directly. No data leaves except to the
@@ -941,7 +948,7 @@ $("daily-btn").addEventListener("click",function(){
   var streakBonus=Math.min((st.streak||0)*2,20);
   var gain=g.pts+streakBonus;
   st.streak=(st.last===dayKey(y))?(st.streak||0)+1:1;
-  st.points=(st.points||0)+gain;st.last=dayKey(now);
+  st.points=(st.points||0)+gain;st.last=dayKey(now);logPoints("daily-dig:"+g.en,gain);
   try{localStorage.setItem("bt-daily",JSON.stringify(st));}catch(e){}
   gemEl.textContent=g.icon;gemEl.classList.add("pop");
   $("daily-result").textContent=t("挖到了【","You dug up [")+t(g.zh,g.en)+t("】+"+gain+" 分"," ] +"+gain+" pts")+(streakBonus?t("（含连挖加成 +"+streakBonus+"）"," (incl. streak bonus +"+streakBonus+")"):"")+t("！概率：石头55% 紫水晶28% 蓝宝石12% 金冠4% 星钻1%。积分换模板/清单/上墙资格，见上方里程碑；不换钱。","! Odds: rock 55%, amethyst 28%, sapphire 12%, crown 4%, star diamond 1%. Points unlock templates/checklists/wall spot above; never cash.");
@@ -990,7 +997,7 @@ document.getElementById("phone-btn").addEventListener("click",function(){
  var prev=hist.length?hist[hist.length-1]:null;
  var st=dailyState(),bonus="";
  if(st.healthLast!==today){
-  st.healthLast=today;st.points=(st.points||0)+15;
+  st.healthLast=today;st.points=(st.points||0)+15;logPoints("daily-phone-check",15);
   try{localStorage.setItem("bt-daily",JSON.stringify(st));}catch(e){}
   hist.push({date:today,score:score});if(hist.length>60)hist=hist.slice(-60);
   try{localStorage.setItem("bt-health-history",JSON.stringify(hist));}catch(e){}
