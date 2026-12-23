@@ -7,36 +7,71 @@
 <meta name="description" content="大公司花钱请普通人帮忙找产品毛病。免费、不用注册，一步步带你试。Bug bounty, explained simply: free guided tools, no login.">
 <link rel="stylesheet" href="css/style.css?v=20261204">
 <style>
-.hero{text-align:center;padding:28px 12px 8px}
-.hero h1{font-size:2.2rem;margin:8px 0}
-.big-btn{display:inline-block;background:var(--green,#3ddc84);color:#06281a;font-size:1.35rem;font-weight:800;border:0;border-radius:999px;padding:18px 46px;cursor:pointer;box-shadow:0 6px 24px rgba(61,220,132,.35)}
-.big-btn:active{transform:scale(.98)}
-.btn2{display:inline-block;background:transparent;color:var(--text);border:1px solid var(--border);border-radius:999px;padding:12px 26px;font-size:1.05rem;cursor:pointer}
-.lang-btn{float:right;background:transparent;color:var(--text);border:1px solid var(--border);border-radius:999px;padding:6px 16px;cursor:pointer;font-size:15px}
-.bar{height:10px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden;margin:16px 0}
-.bar i{display:block;height:100%;background:var(--green,#3ddc84);width:0;transition:width .5s}
-.step{display:none}.step.on{display:block;animation:pop .35s}
-@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
-.pick{border:2px solid var(--border);border-radius:16px;padding:20px 12px;text-align:center;cursor:pointer;background:rgba(255,255,255,.03);font-size:1.1rem}
-.pick .ico{font-size:2.2rem;display:block;margin-bottom:8px}
-.pick.sel{border-color:var(--green,#3ddc84);background:rgba(61,220,132,.12)}
-.pick small{display:block;color:var(--dim);font-size:.85rem;margin-top:6px}
-input[type=password],input[type=text],textarea,select{width:100%;box-sizing:border-box;background:var(--bg,#0a0e14);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:13px;font:inherit;font-size:16px;margin:8px 0}
+/* Apple-style product page (visual layer only; overrides shared dark theme) */
+:root{--bg:#f5f5f7;--panel:#fff;--border:#d2d2d7;--text:#1d1d1f;--dim:#6e6e73;--green:#0066cc;--blue:#0066cc}
+body{background:#f5f5f7;color:#1d1d1f;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:#0066cc;text-decoration:none}
+a:hover{color:#0066cc;text-decoration:underline}
+:focus-visible{outline:3px solid rgba(0,102,204,.5);outline-offset:2px}
+.nav{background:rgba(251,251,253,.8);border-bottom:1px solid rgba(0,0,0,.08);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+.nav .wrap{height:52px}
+.brand{font-family:inherit;font-weight:600;color:#1d1d1f;letter-spacing:-.01em}
+.brand span{color:#6e6e73}
+.nav ul a{color:#424245;font-size:13px}
+.nav ul a:hover,.nav ul a[aria-current="page"]{color:#1d1d1f;text-decoration:none}
+main.wrap{max-width:760px;padding:32px 22px 72px}
+section{padding:8px 0;border-top:0}
+h1{font-size:clamp(2.4rem,7vw,3.4rem);font-weight:700;letter-spacing:-.022em;line-height:1.08;color:#1d1d1f}
+h2{font-size:clamp(1.55rem,4.5vw,2rem);font-weight:700;letter-spacing:-.018em;line-height:1.15;color:#1d1d1f;margin:12px 0 14px}
+h3{color:#1d1d1f;letter-spacing:-.01em}
+.hero{text-align:center;padding:56px 8px 24px}
+.hero h1{margin:14px 0 16px}
+.hero p{color:#424245;max-width:34em;margin-left:auto;margin-right:auto}
+.big-btn{display:inline-block;background:#0071e3;color:#fff;font-size:1.12rem;font-weight:600;letter-spacing:-.01em;border:0;border-radius:980px;padding:16px 36px;cursor:pointer;min-height:56px;transition:background .2s,transform .15s}
+.big-btn:hover{background:#0077ed}
+.big-btn:active{transform:scale(.98);background:#006edb}
+.btn2{display:inline-block;background:#e8e8ed;color:#1d1d1f;border:0;border-radius:980px;padding:14px 28px;font-size:1.02rem;font-weight:500;cursor:pointer;min-height:52px;transition:background .2s}
+.btn2:hover{background:#dedee3}
+.lang-btn{float:right;background:#e8e8ed;color:#1d1d1f;border:0;border-radius:980px;padding:8px 18px;cursor:pointer;font-size:14px;font-weight:500;min-height:38px}
+.bar{height:5px;background:#e3e3e8;border-radius:980px;overflow:hidden;margin:26px 0 10px}
+.bar i{display:block;height:100%;background:#0071e3;width:0;border-radius:980px;transition:width .5s ease}
+.step{display:none}.step.on{display:block;animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:20px 0}
+.pick{border:1px solid rgba(0,0,0,.06);border-radius:18px;padding:26px 14px;text-align:center;cursor:pointer;background:#fff;font-size:1.08rem;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,.05);transition:border-color .2s,box-shadow .2s,transform .15s}
+.pick:hover{box-shadow:0 8px 24px rgba(0,0,0,.09)}
+.pick:active{transform:scale(.98)}
+.pick .ico{font-size:2.4rem;display:block;margin-bottom:10px}
+.pick.sel{border-color:#0071e3;box-shadow:0 0 0 1px #0071e3,0 8px 24px rgba(0,113,227,.14)}
+.pick small{display:block;color:#6e6e73;font-size:.85rem;font-weight:400;margin-top:6px;line-height:1.45}
+input[type=password],input[type=text],textarea,select{width:100%;box-sizing:border-box;background:#fff;color:#1d1d1f;border:1px solid #d2d2d7;border-radius:12px;padding:15px 16px;font:inherit;font-size:16px;margin:8px 0;transition:border-color .2s,box-shadow .2s}
+input[type=password]:focus,input[type=text]:focus,textarea:focus,select:focus{outline:0;border-color:#0071e3;box-shadow:0 0 0 4px rgba(0,113,227,.18)}
 textarea{min-height:110px}
-.out{white-space:pre-wrap;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:12px;padding:16px;margin:12px 0;font-size:15px;line-height:1.6}
-.prog{border:1px solid var(--border);border-radius:14px;padding:16px;margin:12px 0;background:rgba(255,255,255,.02)}
-.prog .pay{color:var(--green,#3ddc84);font-weight:700;font-size:1.1rem}
-.tag{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:1px 10px;font-size:12px;color:var(--dim);margin-right:6px}
-.honest{border:1px solid #b3541e;border-radius:14px;padding:14px 18px;margin:18px 0;color:#f0c9a0;line-height:1.7}
-.note{color:var(--dim);font-size:14px;line-height:1.6}
-.gate{border:1px solid #b3541e;border-radius:12px;padding:12px 16px;margin:12px 0;color:#f0b27a;display:none}
-.check{display:block;font-size:1.05rem;padding:12px;border:1px solid var(--border);border-radius:12px;margin:10px 0;cursor:pointer}
-.check input{width:22px;height:22px;vertical-align:-4px;margin-right:10px}
-.celebrate{text-align:center;font-size:1.3rem;padding:18px}
+.out{white-space:pre-wrap;background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:18px;padding:20px;margin:14px 0;font-size:15.5px;line-height:1.65;box-shadow:0 4px 16px rgba(0,0,0,.05)}
+textarea.out{font-family:inherit}
+.prog{border:1px solid rgba(0,0,0,.06);border-radius:18px;padding:22px;margin:14px 0;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.05)}
+.prog h3{margin:0 0 8px;font-size:1.18rem}
+.prog p{color:#424245;margin:6px 0}
+.prog .pay{color:#1d1d1f;font-weight:700;font-size:1.15rem;letter-spacing:-.01em}
+.tag{display:inline-block;background:#f5f5f7;border:0;border-radius:980px;padding:2px 11px;font-size:12px;color:#6e6e73;margin-right:6px}
+.honest{background:#fff8ec;border:1px solid #f0dcb8;border-radius:18px;padding:18px 22px;margin:26px 0;color:#7a5a12;line-height:1.7;font-size:15.5px}
+.note{color:#6e6e73;font-size:14.5px;line-height:1.65}
+.gate{background:#fdf0ec;border:1px solid #f3cdbd;border-radius:14px;padding:14px 18px;margin:12px 0;color:#a33c14;display:none}
+.check{display:block;font-size:1.05rem;padding:18px 20px;border:1px solid rgba(0,0,0,.06);border-radius:18px;margin:12px 0;cursor:pointer;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.05)}
+.check input{width:24px;height:24px;vertical-align:-5px;margin-right:12px;accent-color:#0071e3}
+.celebrate{text-align:center;font-size:1.6rem;padding:26px 0 4px}
 .spin{display:inline-block;animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
-.row{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+.sub{color:#6e6e73;margin-top:44px}
+@media (max-width:600px){
+  main.wrap{padding:22px 18px 60px}
+  .hero{padding:36px 4px 16px}
+  .big-btn{width:100%;padding:17px 24px}
+  .row .btn2{flex:1 1 auto}
+  .cards{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){.step.on{animation:none}.bar i,.big-btn,.pick{transition:none}}
 </style>
 </head>
 <body>
