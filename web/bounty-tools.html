@@ -132,6 +132,18 @@ textarea{min-height:110px}
 <label class="note">English</label><textarea class="out" id="d-out-en" readonly></textarea>
 <label class="note">中文</label><textarea class="out" id="d-out-zh" readonly></textarea>
 <p class="note" data-zh="发给谁：有赏金的看第 1 步的官网链接提交；没赏金的发到对方 security@ 邮箱，或 GitHub 项目的 Security 页。细节先别公开，等对方修好。" data-en="Where to send: bounty programs — use the official links from Step 1. No bounty — email their security@ address or use GitHub's Security tab. Keep details private until fixed.">发给谁：有赏金的看第 1 步的官网链接提交；没赏金的发到对方 security@ 邮箱，或 GitHub 项目的 Security 页。细节先别公开，等对方修好。</p>
+
+<div class="prog" id="share-box">
+<h3 data-zh="📣 晒一下你的成果" data-en="📣 Share your dig">📣 晒一下你的成果</h3>
+<p class="note" data-zh="分享文案只说你完成了一次练习，不含漏洞细节——没修好的问题不能提前公开。" data-en="Share text only says you finished a practice round — no vulnerability details. Unfixed issues must stay private.">分享文案只说你完成了一次练习，不含漏洞细节——没修好的问题不能提前公开。</p>
+<div class="row">
+<button class="btn2" id="share-x" type="button" data-zh="分享到 X" data-en="Share on X">分享到 X</button>
+<button class="btn2" id="share-wx" type="button" data-zh="复制微信文案" data-en="Copy WeChat text">复制微信文案</button>
+</div>
+<p class="note" id="share-copied" aria-live="polite"></p>
+<div style="text-align:center;background:#fff;border-radius:12px;padding:10px;width:168px;margin:8px auto"><svg xmlns="http://www.w3.org/2000/svg" width="148" height="148" role="img" aria-label="QR code" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#0a0e14" d="M2 2.5h7m5 0h1m1 0h1m3 0h1m1 0h3m3 0h7m-33 1h1m5 0h1m1 0h1m2 0h4m1 0h1m5 0h1m1 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h3m1 0h2m1 0h2m1 0h2m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h2m3 0h3m2 0h2m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m3 0h1m1 0h2m1 0h1m1 0h1m1 0h2m2 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h1m1 0h1m5 0h1m2 0h1m5 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m2 0h2m5 0h3m1 0h2m-24 1h1m5 0h1m1 0h2m1 0h1m1 0h3m1 0h1m1 0h1m3 0h4m2 0h3m-28 1h2m1 0h2m1 0h2m2 0h3m1 0h2m1 0h3m4 0h3m-30 1h1m3 0h2m1 0h1m1 0h3m2 0h4m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m-31 1h1m1 0h2m7 0h2m1 0h2m4 0h1m3 0h8m-32 1h3m1 0h1m1 0h1m1 0h9m1 0h3m3 0h1m1 0h1m5 0h1m-32 1h2m5 0h2m1 0h1m1 0h2m2 0h7m2 0h2m1 0h1m1 0h2m-28 1h3m2 0h1m1 0h4m2 0h1m1 0h1m1 0h1m1 0h3m1 0h4m-32 1h4m3 0h1m3 0h1m1 0h1m5 0h1m2 0h4m1 0h1m1 0h2m1 0h1m-33 1h2m2 0h3m1 0h2m1 0h3m3 0h1m1 0h2m1 0h1m2 0h1m1 0h2m3 0h1m-33 1h1m1 0h4m1 0h1m1 0h1m2 0h9m2 0h1m1 0h2m2 0h2m1 0h1m-33 1h3m3 0h2m3 0h1m1 0h3m3 0h3m1 0h2m1 0h2m1 0h2m1 0h1m-33 1h2m1 0h1m1 0h1m2 0h1m1 0h3m2 0h2m1 0h1m4 0h3m2 0h4m-31 1h2m1 0h5m2 0h2m1 0h1m2 0h1m1 0h1m2 0h4m1 0h3m1 0h2m-33 1h1m1 0h3m2 0h1m1 0h1m1 0h3m1 0h1m1 0h3m3 0h1m4 0h2m-30 1h1m1 0h10m1 0h5m4 0h1m4 0h2m1 0h2m-32 1h1m2 0h1m3 0h1m4 0h1m3 0h1m3 0h1m1 0h2m1 0h2m2 0h4m-33 1h4m1 0h2m5 0h1m1 0h1m1 0h1m1 0h3m3 0h6m1 0h1m-24 1h1m1 0h1m4 0h7m1 0h2m3 0h1m1 0h1m1 0h1m-33 1h7m3 0h1m1 0h2m1 0h2m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m2 0h1m2 0h1m2 0h2m1 0h1m4 0h2m3 0h4m-32 1h1m1 0h3m1 0h1m8 0h1m1 0h1m2 0h1m3 0h6m1 0h2m-33 1h1m1 0h3m1 0h1m3 0h1m1 0h2m1 0h3m1 0h3m3 0h1m1 0h2m1 0h3m-33 1h1m1 0h3m1 0h1m3 0h2m1 0h4m2 0h1m1 0h3m3 0h2m1 0h3m-33 1h1m5 0h1m2 0h1m3 0h1m2 0h1m3 0h1m1 0h1m4 0h4m-31 1h7m1 0h10m1 0h2m1 0h1m1 0h1m1 0h2m3 0h1"/></g></svg></div>
+<p class="note" style="text-align:center" data-zh="微信扫一扫，打开挖宝小助手" data-en="Scan with WeChat to open the helper">微信扫一扫，打开挖宝小助手</p>
+</div>
 <div class="row"><button class="btn2" id="again-btn" type="button" data-zh="⛏️ 再挖一次" data-en="⛏️ Dig again">⛏️ 再挖一次</button></div>
 </section>
 
