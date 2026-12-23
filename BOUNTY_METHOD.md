@@ -38,7 +38,10 @@ For the policy-level view — what programs accept or exclude, safe-harbor
 basics, and a reproducible-report checklist — see the companion
 [bounty scope guide](https://szzxli.github.io/soc-home-lab/web/ai-bug-bounty-scope.html)
 in this repo's web pages. This page covers selection and method; that page
-covers scope and reporting.
+covers scope and reporting. Free no-login tools built on the same checked
+data — a program matcher and a bilingual responsible-disclosure email
+generator — live at
+[bounty tools](https://szzxli.github.io/soc-home-lab/web/bounty-tools.html).
 
 ## Example target programs (public facts, checked 2026-12-22)
 

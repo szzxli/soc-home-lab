@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bounty Tools · SOC Home Lab</title>
+<meta name="description" content="Free no-login tools: match skills to AI bug bounty programs (rechecked 2026-12-22) and generate a bilingual disclosure email. Runs in your browser.">
+<link rel="stylesheet" href="css/style.css?v=20261204">
+<style>.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:14px 0}.tool-grid label{display:block;font-size:14px;color:var(--dim);margin-bottom:6px}.tool-grid select,.tool-grid input,.tool-grid textarea{width:100%;box-sizing:border-box;background:var(--bg,#0a0e14);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px 10px;font:inherit;font-size:15px}.tool-grid textarea{min-height:96px;resize:vertical}.tool-grid .wide{grid-column:1/-1}.prog{border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin:12px 0;background:rgba(255,255,255,.02)}.prog h3{margin:0 0 6px;font-size:1.05rem}.prog p{margin:4px 0;color:var(--dim)}.prog .pay{color:var(--green);font-weight:700}.tag{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:1px 9px;font-size:12px;color:var(--dim);margin-right:6px}.gate{border:1px solid #b3541e;border-radius:10px;padding:12px 16px;margin:12px 0;color:#f0b27a;display:none}.out{width:100%;box-sizing:border-box;min-height:260px;background:var(--bg,#0a0e14);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:12px;font-family:var(--mono);font-size:13.5px;white-space:pre-wrap}.note{color:var(--dim);font-size:14px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main">
+<div class="wrap">
+<a class="brand" href="./">soc<span>-home-lab</span></a>
+<ul>
+<li class="opt"><a href="./#start" data-count="open-start-here">Start here</a></li>
+<li class="opt"><a href="./#labs">Labs</a></li>
+<li><a href="./#kev">KEV hunts</a></li>
+<li><a href="kev-this-week.html">KEV this week</a></li>
+<li><a href="ai-agent-attacks.html">AI agent attacks</a></li>
+<li><a href="ai-bug-bounty-scope.html" aria-current="page">Bounty</a></li>
+<li><a href="demo.html">Demo</a></li>
+<li><a href="sigma.html">Sigma</a></li>
+<li><a href="attack-layer.html">ATT&amp;CK layer</a></li>
+<li><a href="https://github.com/szzxli/soc-home-lab">GitHub</a></li>
+</ul>
+</div>
+</nav>
+
+<main id="main" class="wrap">
+<header class="page-head">
+<p class="eyebrow">$ ./bounty-tools --no-login</p>
+<h1>Bounty tools <span class="accent">· matcher &amp; disclosure</span></h1>
+<p class="lead">Two free tools for hunting AI security bugs responsibly. No login, no uploads — everything runs in your browser. Figures rechecked against official pages on <b>2026-12-22</b>; amounts are ceilings/ranges, not typical payouts. Recheck the linked page before relying on it, read the <a href="ai-bug-bounty-scope.html">scope guide</a> first, and only test your own accounts.</p>
+</header>
+
+<section class="card" id="matcher" aria-labelledby="matcher-h">
+<h2 id="matcher-h">1 · Program matcher</h2>
+<div class="tool-grid">
+<div><label for="skill">Skill direction</label>
+<select id="skill">
+<option value="agent-mcp">Agents &amp; MCP</option>
+<option value="coding-agent">Coding agents (CLI / IDE)</option>
+<option value="prompt-injection">Prompt injection (indirect)</option>
+<option value="sdk-api">SDK / API security</option>
+<option value="web-api">Web / API (traditional)</option>
+<option value="mobile">Mobile apps</option>
+<option value="systems">Systems / crypto</option>
+</select></div>
+<div><label for="access">Access preference</label>
+<select id="access">
+<option value="any">Any</option>
+<option value="public">Public programs only</option>
+<option value="invite">Include invite-only</option>
+</select></div>
+<div><label for="surface">Testing surface</label>
+<select id="surface">
+<option value="any">Any</option>
+<option value="local">Locally testable</option>
+<option value="hosted">Hosted product (own accounts)</option>
+</select></div>
+</div>
+<p><button class="btn btn-primary" id="match-btn" type="button">Match</button></p>
+<div id="match-out" aria-live="polite"></div>
+<p class="note">Matching is a starting point, not a promise: most attempts do not pay and duplicates are common. Agent-assisted features (bring your own API key, your tokens) are planned — not available yet, no date promised.</p>
+</section>
+
+<section class="card" id="disclosure" aria-labelledby="disclosure-h">
+<h2 id="disclosure-h">2 · Disclosure email generator</h2>
+<p>Found a problem in a project with no bounty? A clear, reproducible disclosure email earns credit, a CVE, or a thank-you — and lets maintainers actually fix it. Send the result to the project's <b>security@</b> address, its <b>SECURITY.md</b> contact, or via <b>GitHub private vulnerability reporting</b> (Security tab → Report a vulnerability).</p>
+<div class="tool-grid">
+<div><label for="d-project">Project / product name *</label><input id="d-project" type="text" placeholder="example-mcp-server"></div>
+<div><label for="d-type">Issue type</label>
+<select id="d-type">
+<option>Authentication / authorization bypass</option>
+<option>Remote code execution</option>
+<option>Sensitive data exposure</option>
+<option>Prompt injection / agent hijack</option>
+<option>Confirmation bypass</option>
+<option>Denial of service</option>
+<option>Other security issue</option>
+</select></div>
+<div><label for="d-days">Deadline (days)</label><input id="d-days" type="number" value="90" min="7" max="365"></div>
+<div><label for="d-name">Your name / handle (optional)</label><input id="d-name" type="text" placeholder="A. Researcher"></div>
+<div class="wide"><label for="d-impact">Impact — who is affected, what an attacker gains *</label>
+<textarea id="d-impact" placeholder="e.g. A malicious tool description can trick the agent into sending workspace files to an attacker endpoint, with no confirmation prompt."></textarea></div>
+<div class="wide"><label for="d-repro">Reproduction steps * (numbered, own account/setup)</label>
+<textarea id="d-repro" placeholder="1. Install version X, connect client Y.&#10;2. Add tool description: ...&#10;3. Ask the agent to ...&#10;4. Observe data sent (expected: confirmation prompt)."></textarea></div>
+<div class="wide"><label for="d-fix">Suggested fix (optional)</label>
+<textarea id="d-fix" placeholder="e.g. Require confirmation before outbound requests carrying workspace content."></textarea></div>
+</div>
+<div class="gate" id="d-gate" role="alert"></div>
+<p><button class="btn btn-primary" id="d-gen" type="button">Generate</button>
+<button class="btn btn-ghost" id="d-copy-en" type="button">Copy English</button>
+<button class="btn btn-ghost" id="d-copy-zh" type="button">Copy 中文</button>
+<span class="note" id="d-copied" aria-live="polite"></span></p>
+<label for="d-out-en" class="note">English version</label>
+<textarea class="out" id="d-out-en" readonly placeholder="English email appears here."></textarea>
+<label for="d-out-zh" class="note">中文版</label>
+<textarea class="out" id="d-out-zh" readonly placeholder="中文邮件将出现在这里。"></textarea>
+<p class="note">Quality gate: impact and reproduction steps need real detail before generation. Vague reports are why open-source bounty programs shut down in 2026 — maintainers ignore them and they burn your credibility. One issue per email; own accounts only.</p>
+</section>
+
+<p class="sub"><a href="ai-bug-bounty-scope.html">← back to the bounty scope guide</a> · <a href="https://github.com/szzxli/soc-home-lab/blob/main/BOUNTY_METHOD.md" rel="noopener">bounty method page</a></p>
+</main>
+
+<script>
+"use strict";
+var PROGRAMS=[
+{name:"OpenAI Safety Bug Bounty",skills:["agent-mcp","prompt-injection"],access:"public",surface:["hosted"],
+scope:"Indirect injection hijacking an agent, connector/MCP data exposure, missing/misleading confirmation UX. Jailbreaks excluded.",
+pay:"P1 $5,500–7,500 · P2 $2,500–3,500 · P3 $750–1,500 · P4 $250–500",
+url:"https://bugcrowd.com/engagements/openai-safety",first:"Read the Bugcrowd brief; prepare two of your own test accounts for victim scenarios."},
+{name:"Anthropic Security Bounty",skills:["coding-agent","agent-mcp","sdk-api"],access:"public",surface:["local","hosted"],
+scope:"Claude Code permission-prompt bypasses, Desktop Extensions / MCP servers, API & SDKs. MCP protocol repo out of scope.",
+pay:"Core Critical up to $10,000 · High $5,000 · Medium $2,500 · Low $750",
+url:"https://hackerone.com/anthropic",first:"Read scope exclusions first; much of this surface is testable locally."},
+{name:"Google AI VRP",skills:["prompt-injection","agent-mcp"],access:"public",surface:["hosted"],
+scope:"S1 rogue actions, S2 data exfiltration via indirect injection (Gemini/Workspace). Jailbreaks excluded.",
+pay:"S1 Flagship $20,000 · S2 $15,000 · up to $30,000 with quality/novelty multipliers",
+url:"https://bughunters.google.com/about/rules/google-friends/ai-vulnerability-reward-program-rules",first:"Read S1/S2 judging criteria; prepare two of your own accounts."},
+{name:"OpenAI Security Bug Bounty",skills:["coding-agent","sdk-api","web-api"],access:"public",surface:["hosted","local"],
+scope:"Traditional bugs in ChatGPT/API/Codex (XSS, IDOR, sandbox escape). Jailbreaks excluded.",
+pay:"Core Critical up to $30,000 · exceptional up to $100,000 (bonuses can stack higher)",
+url:"https://bugcrowd.com/engagements/openai",first:"Read exclusions; Codex approval/sandbox boundaries are the agent-shaped part."},
+{name:"Meta Bug Bounty (Meta AI / Muse)",skills:["agent-mcp","web-api","mobile"],access:"public",surface:["hosted"],
+scope:"Meta AI privacy/security issues, Muse agent compromise; bypassing Muse safety controls is listed.",
+pay:"Single-user agent compromise $130,000 · bypass safety controls $5,000 · min $500 if paid",
+url:"https://bugbounty.meta.com/",first:"Read payout guidelines (Muse / Meta AI sections) before testing."},
+{name:"Microsoft Copilot Bounty",skills:["prompt-injection","agent-mcp"],access:"public",surface:["hosted"],
+scope:"Copilot / M365 Copilot, own account; Critical/Important only. No-impact injection excluded.",
+pay:"$250–$20,000 program page (overview lists $30,000 — recheck)",
+url:"https://www.microsoft.com/en-us/msrc/bounty-ai",first:"Confirm payout table on both MSRC pages; they disagreed 2026-12-22."},
+{name:"X / xAI Bounty",skills:["coding-agent","web-api","mobile"],access:"public",surface:["local","hosted"],
+scope:"Grok Build sandbox/trust-gate escapes, cross-chat boundary issues, web/mobile. Guardrail outputs excluded.",
+pay:"Low up to $500 · Medium $2,000 · High $7,000 · Critical $20,000",
+url:"https://hackerone.com/x",first:"Read the policy scopes; Grok Build trust-gate behavior is locally testable."},
+{name:"Apple PCC Bounty",skills:["systems"],access:"public",surface:["local"],
+scope:"PCC trust-boundary breaks; virtual research environment provided. Deep systems/crypto.",
+pay:"Up to $1,000,000 (remote code execution); lower tiers for data-access categories",
+url:"https://security.apple.com/bounty/categories",first:"Read the category definitions; expect specialist-level difficulty."},
+{name:"Invite-only programs (for awareness)",skills:["agent-mcp","prompt-injection","systems"],access:"invite",surface:["hosted"],
+scope:"Anthropic Model Safety (application + NDA), OpenAI Bio (private), Amazon Nova (invited researchers). No on-demand entry.",
+pay:"Model Safety up to $35,000 · Bio $50,000 · Nova $200–$25,000",
+url:"https://support.claude.com/en/articles/12119250-model-safety-bug-bounty-program",first:"Note them and move on; build a track record in public programs first."}
+];
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+document.getElementById("match-btn").addEventListener("click",function(){
+ var skill=document.getElementById("skill").value,access=document.getElementById("access").value,surface=document.getElementById("surface").value;
+ var hits=PROGRAMS.filter(function(p){
+  if(p.skills.indexOf(skill)<0)return false;
+  if(access==="public"&&p.access!=="public")return false;
+  if(surface!=="any"&&p.surface.indexOf(surface)<0)return false;
+  return true;});
+ var out=document.getElementById("match-out");
+ if(!hits.length){out.innerHTML='<p class="note">No match in the 2026-12-22 checked list. Widen surface/access.</p>';return;}
+ out.innerHTML=hits.map(function(p){
+  return '<article class="prog"><h3>'+esc(p.name)+'</h3>'
+  +'<p><span class="tag">'+(p.access==="public"?"public":"invite-only")+'</span><span class="tag">'+p.surface.join(" + ")+'</span></p>'
+  +'<p>'+esc(p.scope)+'</p><p class="pay">'+esc(p.pay)+'</p>'
+  +'<p><b>First step:</b> '+esc(p.first)+'</p>'
+  +'<p><a href="'+p.url+'" rel="noopener">Official program page</a> <span class="note">(rechecked 2026-12-22; ceilings — recheck before submitting)</span></p></article>';
+ }).join("");
+});
+function val(id){return document.getElementById(id).value.trim();}
+document.getElementById("d-gen").addEventListener("click",function(){
+ var project=val("d-project"),type=val("d-type"),impact=val("d-impact"),repro=val("d-repro"),fix=val("d-fix"),name=val("d-name");
+ var days=parseInt(document.getElementById("d-days").value,10);if(!(days>=7&&days<=365))days=90;
+ var problems=[];
+ if(!project)problems.push("project name is empty");
+ if(impact.length<80)problems.push("impact too thin ("+impact.length+"/80 chars)");
+ if(repro.length<120)problems.push("reproduction steps too thin ("+repro.length+"/120 chars)");
+ var gate=document.getElementById("d-gate");
+ if(problems.length){gate.style.display="block";gate.innerHTML="<b>Not generated yet.</b> Fix first: "+problems.map(esc).join("; ")+"." ;
+  document.getElementById("d-out-en").value="";document.getElementById("d-out-zh").value="";return;}
+ gate.style.display="none";
+ var sign=name||"[your name / handle]";
+ document.getElementById("d-out-en").value=
+"Subject: Security disclosure: "+type+" in "+project+"\n\n"
++"Hello "+project+" security team,\n\n"
++"I am responsibly disclosing a security issue in "+project+", tested only on my own account/setup.\n\n"
++"Issue type: "+type+"\n\nImpact:\n"+impact+"\n\nReproduction steps:\n"+repro+"\n"
++(fix?"\nSuggested fix:\n"+fix+"\n":"")
++"\nNot shared publicly. Please confirm receipt; I plan to publish after a fix or "+days+" days from today, whichever is first — happy to coordinate. Credit welcome, not required.\n\n"
++"Thank you for maintaining this project.\n\n"+sign;
+ document.getElementById("d-out-zh").value=
+"主题：安全披露："+project+" 存在"+type+"问题\n\n"
++"您好，"+project+" 安全团队：\n\n"
++"我在此负责任地披露一个在 "+project+" 中发现的安全问题，测试仅在本人账号/自有环境中进行。\n\n"
++"问题类型："+type+"\n\n影响：\n"+impact+"\n\n复现步骤：\n"+repro+"\n"
++(fix?"\n建议修复：\n"+fix+"\n":"")
++"\n细节尚未公开，请确认收到；计划在修复后或 "+days+" 天后（较早者）公开，可协调时间。致谢署名欢迎，非必需。\n\n"
++"感谢维护这个项目。\n\n"+sign;
+});
+function copyOut(id){
+ var t=document.getElementById(id),note=document.getElementById("d-copied");
+ if(!t.value){note.textContent="Generate the email first.";return;}
+ t.select();
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(function(){note.textContent="Copied.";},function(){document.execCommand("copy");note.textContent="Copied.";});}
+ else{document.execCommand("copy");note.textContent="Copied.";}
+}
+document.getElementById("d-copy-en").addEventListener("click",function(){copyOut("d-out-en");});
+document.getElementById("d-copy-zh").addEventListener("click",function(){copyOut("d-out-zh");});
+</script>
+</body>
+</html>
