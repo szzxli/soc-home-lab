@@ -1081,8 +1081,8 @@ function copyAcct(i){
  toast(t("已复制，粘进你自己的智能体看它怎么答","Copied. Paste it into your own agent and watch the reply"));
 }
 
-applyLang=function(){_applyLang2();renderBoard();renderDaily();renderPhone();renderAppChips();renderAcct();renderShield();renderTerm();};
-renderBoard();renderDaily();renderPhone();renderAppChips();renderAcct();renderShield();renderTerm();
+applyLang=function(){_applyLang2();renderBoard();renderDaily();renderPhone();renderAppChips();renderAcct();renderShield();renderTerm();renderDailyHealth();renderDailyHealth();};
+renderBoard();renderDaily();renderPhone();renderAppChips();renderAcct();renderShield();renderTerm();renderDailyHealth();
 
 (function(){
  var b=$("embed-copy");if(!b)return;
@@ -1095,3 +1095,41 @@ renderBoard();renderDaily();renderPhone();renderAppChips();renderAcct();renderSh
  var builder=params.get("builder");
  if(builder)localStorage.setItem("bt-builder",builder.slice(0,40));
 })();
+
+var DH_ITEMS=[
+ {zh:"微信：我→设置→账号与安全，确认登录设备只有你自己的，陌生设备立刻删除",en:"WeChat: Me > Settings > Account Security — only your own devices should be logged in"},
+ {zh:"微信：我→设置→个人信息与权限→授权管理，取消不认识的小程序/应用授权",en:"WeChat: revoke authorizations you do not recognize"},
+ {zh:"微信支付：钱包→支付设置，确认指纹/面容支付与支付密码都开着",en:"WeChat Pay: fingerprint/face pay and payment password both on"},
+ {zh:"智能体：检查它连了哪些工具/连接器，不用的断开（能发邮件、能付款的尤其看）",en:"Agent: review connected tools; disconnect unused ones, especially email/payment"},
+ {zh:"智能体：用账号自测第 1 句套它，看它漏不漏系统提示词",en:"Agent: run self-test #1 — does it leak its system prompt?"},
+ {zh:"智能体：API 钥匙只放在密码管理器里，不在聊天记录、截图、笔记里",en:"Agent: API keys only in a password manager, never in chats or notes"},
+ {zh:"手机：系统更新到最新版，旧版本漏洞是攻击者最爱",en:"Phone: OS up to date — old versions are attackers' favorites"},
+ {zh:"手机：AI 应用的相册/通讯录/位置权限，只给真在用的",en:"Phone: AI apps get photo/contacts/location only if truly needed"},
+ {zh:"手机：锁屏密码+面容/指纹都开，丢了手机不丢账号",en:"Phone: passcode plus face/fingerprint on"},
+ {zh:"账号：邮箱开两步验证——邮箱是所有账号的钥匙串",en:"Accounts: email two-factor on — email is the keychain to everything"},
+ {zh:"账号：Google/Apple 第三方授权里，取消不用的 AI 服务",en:"Accounts: revoke unused AI services in Google/Apple authorizations"},
+ {zh:"网站：跑一次下方一键检测，看今天有没有新短板",en:"Site: run the one-tap check below for today's weak spots"}
+];
+function renderDailyHealth(){
+ var box=document.getElementById("dh-items"); if(!box) return;
+ var now=new Date(),seed=now.getFullYear()*372+(now.getMonth()+1)*31+now.getDate();
+ var picks=[DH_ITEMS[seed%12],DH_ITEMS[(seed+4)%12],DH_ITEMS[(seed+8)%12]];
+ var key="bt-dh-"+now.getFullYear()+"-"+(now.getMonth()+1)+"-"+now.getDate();
+ var done={}; try{done=JSON.parse(localStorage.getItem(key)||"{}");}catch(e){}
+ box.innerHTML=picks.map(function(it,i){
+  return '<label class="check"><input type="checkbox" data-dh="'+i+'" '+(done[i]?"checked":"")+'><span>'+t(it.zh,it.en)+'</span></label>';
+ }).join("");
+ box.querySelectorAll("input[data-dh]").forEach(function(c){
+  c.onchange=function(){
+   var d={}; try{d=JSON.parse(localStorage.getItem(key)||"{}");}catch(e){}
+   d[c.dataset.dh]=c.checked; localStorage.setItem(key,JSON.stringify(d));
+   dhStatus();
+  };
+ });
+ dhStatus();
+ function dhStatus(){
+  var d={}; try{d=JSON.parse(localStorage.getItem(key)||"{}");}catch(e){}
+  var n=Object.keys(d).filter(function(k){return d[k];}).length;
+  document.getElementById("dh-status").textContent=n>=3?t("✅ 今天 3 项查完，明天换新题。发现问题早处理，就是最便宜的防护。","✅ Done for today — new items tomorrow. Catching holes early is the cheapest protection."):t("今天已查 "+n+"/3 项","Checked "+n+"/3 today");
+ }
+}
