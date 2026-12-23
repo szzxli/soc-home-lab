@@ -12,6 +12,8 @@ incident data is included.
 
 Want to run one small case end to end and package it as checkable evidence? See [RUN_THE_LOOP.md](./RUN_THE_LOOP.md).
 
+Curious how the same agent/MCP boundary work is applied to public AI bug bounty programs? See [BOUNTY_METHOD.md](./BOUNTY_METHOD.md).
+
 ## Pick your path
 
 | If you are… | Start with | Then |
