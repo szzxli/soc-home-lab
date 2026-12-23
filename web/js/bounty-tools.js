@@ -791,6 +791,15 @@ $("chat-ai").addEventListener("click",function(){
  }).catch(function(e){addMsg("bot",aiError(e).replace(/<[^>]+>/g,""));});
 });
 var _applyLang=applyLang;
+function renderShield(){
+ var box=$("shield");if(!box)return;
+ var d=JSON.parse(localStorage.getItem("bt-daily")||"{}");
+ var streak=d.streak||0,points=d.points||0;
+ box.innerHTML=t("🛡️ <b>你的防护状态：最新策略</b> · 检测库更新于 2026-12-23（今日新增：信用卡侧录特征扫描）· 共 11 项网站检测 + 10 项手机检测 + 5 项账号自测 · 实时漏洞披露流每 5 分钟刷新",
+  "🛡️ <b>Your protection status: latest strategy</b> · Check library updated 2026-12-23 (new today: card-skimmer sign scan) · 11 site checks + 10 phone checks + 5 account self-tests · Live disclosure feed refreshes every 5 minutes")
+  +"<br>"+t("你已连检 "+streak+" 天 · 积分 "+points+"。每天一检，你用的就是当天最新的检测策略；新攻击手法曝光，我们当天加进检测，你下次打开自动生效。",
+  "You have checked "+streak+" day(s) in a row · "+points+" points. Check daily and you always run today's latest strategy; new attack signs are added the day they surface and apply automatically next visit.");
+}
 applyLang=function(){_applyLang();renderArena();botSay(LEVELS[curLv]);};
 renderArena();botSay(LEVELS[curLv]);
 
@@ -1039,5 +1048,5 @@ function copyAcct(i){
  toast(t("已复制，粘进你自己的智能体看它怎么答","Copied. Paste it into your own agent and watch the reply"));
 }
 
-applyLang=function(){_applyLang2();renderBoard();renderDaily();renderPhone();renderAppChips();renderAcct();renderShield();renderAcct();};
+applyLang=function(){_applyLang2();renderBoard();renderDaily();renderPhone();renderAppChips();renderAcct();renderShield();};
 renderBoard();renderDaily();renderPhone();renderAppChips();renderAcct();renderShield();
