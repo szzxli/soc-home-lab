@@ -287,7 +287,7 @@ function siteCheck(){
  try{host=new URL(url).hostname;}catch(e){}
  running=true;stopFlag=false;hits=[];aiCalls=0;estTok=0;
  $("ideas-out").innerHTML="";$("auto-start").style.display="none";$("stop-btn").style.display="";
- var findings=[],score=100,done=0,total=10,features={};
+ var findings=[],score=100,done=0,total=11,features={};
  function progress(){
   var el=$("usage-line");
   if(el)el.textContent=t("🩺 网站体检 "+done+" / "+total+" 项 · "+host,
@@ -334,7 +334,7 @@ function siteCheck(){
   });
  });
  chain=chain.then(function(html){
-  if(!html){done+=3;progress();return;}
+  if(!html){done+=4;progress();return;}
   var doc=new DOMParser().parseFromString(html,"text/html");
   var mixed=0;
   doc.querySelectorAll("script[src],link[href],img[src],iframe[src]").forEach(function(el){
@@ -365,6 +365,22 @@ function siteCheck(){
   var text=(doc.body?doc.body.textContent:"").toLowerCase();
   features.payment=/stripe|paypal|checkout|支付|付款/.test(text);
   features.chat=/chatbot|live chat|客服|聊天机器人|智能助手/.test(text);
+  /* Card-skimmer pattern scan (QuickFetch-style, Dec 2026): known IOC
+     domains, WebRTC delivery, eval execution, keystroke/paste listeners.
+     Patterns are signals, not verdicts — legit chat/payment widgets can
+     use some of these. */
+  var ioc=["wxqzav.com","selusogrowh.com"].filter(function(d){return html.indexOf(d)>=0;});
+  var hasRTC=/RTCPeerConnection/.test(html),hasEval=/\beval\s*\(/.test(html);
+  var hasKeys=/addEventListener\(\s*['"](keydown|keypress|keyup|paste)['"]/.test(html)
+   ||/on(keydown|keypress|paste)\s*=/.test(html);
+  if(ioc.length)add("bad",40,"🚨 页面代码里出现已知侧录木马域名（"+ioc.join("、")+"）。立刻下线结账页、换掉被改的外来脚本、通知收款银行",
+   "🚨 Known card-skimmer domain in page code ("+ioc.join(", ")+"). Take checkout offline, replace the tampered script, notify your payment bank");
+  else if(hasRTC&&hasEval)add("warn",15,"页面同时有 WebRTC 连接和 eval 执行代码——这是 2026 年 12 月 QuickFetch 侧录木马的典型组合（也可能是正常客服/通话功能）。确认这段代码是谁加的、干什么用",
+   "Page has both WebRTC and eval — the QuickFetch skimmer pattern from Dec 2026 (could also be legit chat/calling). Confirm who added this code and why");
+  else if(hasKeys&&(features.login||features.payment))add("warn",10,"页面监听键盘/粘贴输入，且站上有登录或支付。正常功能也可能这样做，但要确认监听代码来自你信任的来源",
+   "Page listens to keystrokes/paste and the site has login or payment. Can be legit, but confirm the listener comes from a source you trust");
+  else add("ok",0,"侧录特征扫描干净：没发现已知木马域名、WebRTC+eval 组合或可疑键盘监听",
+   "Skimmer pattern scan clean: no known skimmer domains, WebRTC+eval combo, or suspicious key listeners");
  });
  chain=chain.then(function(){
   var base=url.replace(/\/[^\/]*$/,"/");
