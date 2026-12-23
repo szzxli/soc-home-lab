@@ -439,9 +439,11 @@ function siteCheck(){
    +t("⬇️ 下载体检报告","⬇️ Download report")+'</button>'
    +'<button class="res-btn" onclick="copyReport()">'
    +t("📋 复制报告摘要","📋 Copy summary")+'</button></div>';
+  var fixCta=score<100?'<p>'+t("🔧 上面每项都写了自己怎么修，照着做免费。修不好或没时间？邮件 info@ucplan.org 咨询代修（单次服务或订阅持续盯，报价按问题定）。",
+   "🔧 Every item above says how to fix it yourself, free. Stuck or short on time? Email info@ucplan.org about done-for-you fixes (one-off or subscription monitoring, quoted per issue).")+'</p>':"";
   d.innerHTML="<p><b>🩺 "+t("体检完成："+host+" 得分 "+score+" / 100 · "+grade,
    "Checkup done: "+host+" scores "+score+" / 100 · "+grade)+"</b></p>"+dl
-   +"<p>"+t("这是无害的公开检查（没探敏感路径、没发攻击请求）。想看更深的专业评分，点下面三个免费报告（已预填你的网址）：",
+   +fixCta+"<p>"+t("这是无害的公开检查（没探敏感路径、没发攻击请求）。想看更深的专业评分，点下面三个免费报告（已预填你的网址）：",
     "Harmless public checks only (no sensitive-path probing, no attack requests). For deeper professional grades, open these free reports (prefilled with your site):")+"</p>"+links;
   $("ideas-out").insertBefore(d,$("ideas-out").firstChild);
   var tips=[];
