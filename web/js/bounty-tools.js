@@ -976,5 +976,5 @@ document.getElementById("phone-copy").addEventListener("click",function(){
  if(navigator.clipboard)navigator.clipboard.writeText(phoneReportText());
  document.getElementById("phone-result").textContent=t("📋 报告摘要已复制，可发微信","📋 Report summary copied");
 });
-applyLang=function(){_applyLang2();renderBoard();renderDaily();renderPhone();renderPhone();};
-renderBoard();renderDaily();renderPhone();
+applyLang=function(){_applyLang2();renderBoard();renderDaily();renderPhone();renderAppChips();};
+renderBoard();renderDaily();renderPhone();renderAppChips();
