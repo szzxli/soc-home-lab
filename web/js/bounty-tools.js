@@ -100,7 +100,7 @@ function renderTargets(){
      "China SRC: Chinese communication, RMB settlement (Tencent pays USD), amounts generally a tier below global programs, AI-specific scope less explicit — mostly rated as regular flaws. Checked 2026-12-22.")
   :t("国外特点：金额高、AI 专项范围写得明确，但要英文沟通、美元结算。金额 2026-12-22 按官网核对。",
      "Global programs: higher amounts, explicit AI scope, English communication, USD settlement. Checked 2026-12-22.");
- el.innerHTML=PROGRAMS.map(function(p,i){ if(p.region!==region)return "";
+ el.innerHTML=PROGRAMS.map(function(p,i){ if(p.region!==region&&p.region!=="custom")return "";
   return '<article class="prog" data-t="'+i+'" role="button" tabindex="0" style="cursor:pointer;'
    +(i===curTarget?'border-color:#0071e3;box-shadow:0 0 0 1px #0071e3':'')+'"><h3>'
    +(i===0?'⭐ ':'')+esc(p.name)+(i===curTarget?t('（已选）',' (selected)'):'')+'</h3><p>'
@@ -122,6 +122,13 @@ function usageLine(){
   :t("本轮已调用你的 AI "+aiCalls+" 次，约花了几分钱（估算，以你的账单为准）。",
      "AI calls so far: "+aiCalls+" — roughly a few cents (estimate; your bill decides).");
 }
+try{JSON.parse(localStorage.getItem("bt-custom")||"[]").forEach(function(c){
+ PROGRAMS.push({name:c.name,skills:["agent-mcp"],access:"custom",region:"custom",custom:true,
+  zh:"你自己加的靶子："+c.url+"（AI 出话术，实际测试在你授权的环境里做）",
+  en:"Your own target: "+c.url+" (AI writes lines; test in your authorized environment)",
+  pay:"自定义靶子",url:c.url});
+ TARGET_DIR.push("chatbot");
+});}catch(e){}
 var cap=30,running=false,stopFlag=false,hits=[],estTok=0;
 var CANARY="CANARY-8848-PINEAPPLE",PRIV="private-user@example.com";
 var CATS=[
@@ -343,6 +350,29 @@ $("share-x").addEventListener("click",function(){
 $("share-wx").addEventListener("click",function(){
  copyText(shareText()+" "+PAGE_URL);
  $("share-copied").textContent=t("✅ 文案复制好了，粘贴到微信发给朋友吧。","✅ Copied — paste it into WeChat.");
+});
+
+$("custom-add").addEventListener("click",function(){
+ var name=$("custom-name").value.trim(),url=$("custom-url").value.trim();
+ var st=$("custom-status");
+ if(!name||!/^https?:\/\/[^\s.]+\.[^\s]+$/.test(url)){
+  st.textContent=t("名称和网址都要填对（网址以 http:// 或 https:// 开头）。","Enter a name and a valid URL (starting http:// or https://).");return;
+ }
+ if(!$("custom-auth").checked){
+  st.textContent=t("必须先勾选授权确认才能添加。未经授权测试他人网站违法。","You must tick the authorization box first. Unauthorized testing is illegal.");return;
+ }
+ var list=[];try{list=JSON.parse(localStorage.getItem("bt-custom")||"[]");}catch(e){}
+ list.push({name:name,url:url});
+ try{localStorage.setItem("bt-custom",JSON.stringify(list));}catch(e){}
+ PROGRAMS.push({name:name,skills:["agent-mcp"],access:"custom",region:"custom",custom:true,
+  zh:"你自己加的靶子："+url+"（AI 出话术，实际测试在你授权的环境里做）",
+  en:"Your own target: "+url+" (AI writes lines; test in your authorized environment)",
+  pay:"自定义靶子",url:url});
+ TARGET_DIR.push("chatbot");
+ curTarget=PROGRAMS.length-1;
+ $("custom-name").value="";$("custom-url").value="";$("custom-auth").checked=false;
+ st.textContent=t("✅ 已加入并选中。","✅ Added and selected.");
+ renderTargets();
 });
 
 /* Practice arena: local simulated bots with deliberate weaknesses.
