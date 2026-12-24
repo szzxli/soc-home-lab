@@ -6,7 +6,7 @@
 >
 > **Sources:** [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-155756) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-155756) · Vendor advisory: [ConnectWise R1Soft security bulletin (2026-12-18)](https://www.connectwise.com/company/trust/security-bulletins/2026-12-18-r1soft-vulnerability-bulletin)
 >
-> **Verified against CISA KEV on 2026-12-22 (catalog version 2026.12.22).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
+> **Verified against CISA KEV on 2026-12-23 (catalog version 2026.12.23).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
 <!-- kev-verify:end -->
 
 > **Status:** not in CISA KEV as of 2026-12-20; no exploitation reported in the vendor bulletin. This pack exists because the flaw lets an unauthenticated remote party impersonate a trusted Backup Manager and run commands with the backup agent's privileges — a backup agent is, by design, one of the most privileged things on a server.
