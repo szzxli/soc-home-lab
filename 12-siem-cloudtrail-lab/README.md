@@ -14,8 +14,8 @@ Companion SIEM layer built directly on the **19 synthetic CloudTrail records** i
 
 | Rule ID | Detection | MITRE ATT&CK | Expected Hit on `sample_cloudtrail.json` |
 | :--- | :--- | :--- | :--- |
-| `CT-001` | Successful `ConsoleLogin` from non-baseline IP | `T1078.004` | 1 event (`jdoe` from `185.220.101.4` at `11:30:19Z`) |
-| `CT-002` | Brute-force `ConsoleLogin` failure spike (≥5 in 10 min) | `T1110.001` | 1 burst (6 failures, `91.108.55.77`, `12:01:03Z`–`12:08:36Z`) |
+| `CT-001` | Successful `ConsoleLogin` from non-baseline IP | `T1078.004` | 1 event (`jdoe` from `203.0.113.104` at `11:30:19Z`) |
+| `CT-002` | Brute-force `ConsoleLogin` failure spike (≥5 in 10 min) | `T1110.001` | 1 burst (6 failures, `198.51.100.77`, `12:01:03Z`–`12:08:36Z`) |
 | `CT-003` | Inline IAM policy creation (`PutUserPolicy`) | `T1098` | 1 event (`jdoe` → `svc-backup`, `PersistPolicy`) |
 | `CT-004` | High-risk managed policy attachment (`AttachUserPolicy` / `AdministratorAccess`) | `T1098.003` | 1 event (`jdoe` → `jdoe`, `AdministratorAccess`) |
 | `CT-005` | Large/high-compute EC2 launch (`RunInstances` ≥4 or `4xlarge+`) | `T1496` | 1 event (`jdoe`, 4× `c5.4xlarge`) |

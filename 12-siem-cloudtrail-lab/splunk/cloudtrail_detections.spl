@@ -5,7 +5,7 @@
 // ============================================================================
 
 // [CT-001] Successful ConsoleLogin from Non-Baseline Source IP (MITRE T1078.004)
-// Expected hit on sample data: 1 event (jdoe from 185.220.101.4)
+// Expected hit on sample data: 1 event (jdoe from 203.0.113.104)
 // Tuning note: replace the static IP exclusion list with a real GeoIP / corporate VPN lookup.
 index=cloudtrail_lab eventName="ConsoleLogin" "responseElements.ConsoleLogin"="Success"
 | where NOT match(sourceIPAddress, "^(13\.52\.|72\.14\.|52\.95\.)")
@@ -14,7 +14,7 @@ index=cloudtrail_lab eventName="ConsoleLogin" "responseElements.ConsoleLogin"="S
 | sort eventTime
 
 // [CT-002] Brute-Force ConsoleLogin Failure Spike (>=5 in 10m) (MITRE T1110.001)
-// Expected hit on sample data: 1 burst (6 failures from 91.108.55.77)
+// Expected hit on sample data: 1 burst (6 failures from 198.51.100.77)
 // Tuning note: raise threshold to 10–15 in high-volume orgs or correlate with MFA prompt spam.
 index=cloudtrail_lab eventName="ConsoleLogin" "responseElements.ConsoleLogin"="Failure"
 | bin _time span=10m
