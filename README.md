@@ -115,6 +115,16 @@ ATT&CK Navigator layer: [Open the cited-technique layer](https://szzxli.github.i
 **What it is:** A synthetic goal/planner/worker/reporter exercise with shared knowledge-graph state, prompt templates, hard scope and approval gates, and a deterministic auditor that flags scope violations, false success, resource collisions, retry-budget breaches, and weak verification.
 **Skills:** Agent governance, evidence handling, false-positive triage, parallel-work coordination, detection engineering.
 
+### 11 — [mcp-config-scan](./11-mcp-config-scan/)
+**Problem:** An MCP client config is executable trust — a careless `mcpServers` entry runs third-party code on every client start, and a careless remote endpoint exposes tools to the network.
+**What it is:** A pre-adoption audit exercise for MCP server configurations and package manifests: launcher pinning, integrity checks, and endpoint authentication review before any server is launched.
+**Skills:** AI-agent supply-chain review, configuration auditing, CWE-494/306/829 triage.
+
+### 12 — [siem-cloudtrail-lab](./12-siem-cloudtrail-lab/)
+**Problem:** AWS-native detections alone do not cover the SIEM query skills SOC job postings screen for (Splunk SPL, Wazuh rules, Sigma).
+**What it is:** The 19 synthetic CloudTrail records from lab 02 turned into five detections (valid-account abuse, password guessing, persistence, privilege escalation, resource hijacking) written three ways — Splunk SPL, Wazuh XML rules, portable Sigma YAML — plus NDJSON import files and a zero-dependency validator that replays the sample and reports 5/5 hits with 0 false positives.
+**Skills:** SIEM detection engineering, SPL, Wazuh rule authoring, Sigma, MITRE ATT&CK mapping.
+
 ## Go deeper (free, complementary)
 
 This kit is small on purpose. For real attack telemetry, bigger datasets and graded challenges:
