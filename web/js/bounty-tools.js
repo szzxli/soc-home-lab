@@ -1095,8 +1095,8 @@ function copyAcct(i){
  toast(t("已复制，粘进你自己的智能体看它怎么答","Copied. Paste it into your own agent and watch the reply"));
 }
 
-applyLang=function(){_applyLang2();renderBoard();renderDaily();renderPhone();renderAppChips();renderAcct();renderShield();renderTerm();renderDailyHealth();renderDailyHealth();};
-renderBoard();renderDaily();renderPhone();renderAppChips();renderAcct();renderShield();renderTerm();renderDailyHealth();
+applyLang=function(){_applyLang2();renderBoard();renderDaily();renderPhone();renderAppChips();renderAcct();renderShield();renderTerm();renderDailyHealth();};
+renderBoard();renderDaily();renderPhone();renderAppChips();renderAcct();renderShield();renderTerm();
 
 (function(){
  var b=$("embed-copy");if(!b)return;
@@ -1148,3 +1148,4 @@ function renderDailyHealth(){
   document.getElementById("dh-status").textContent=n>=3?t("✅ 今天 3 项查完，明天换新题。发现问题早处理，就是最便宜的防护。","✅ Done for today — new items tomorrow. Catching holes early is the cheapest protection."):t("今天已查 "+n+"/3 项","Checked "+n+"/3 today");
  }
 }
+renderDailyHealth();
