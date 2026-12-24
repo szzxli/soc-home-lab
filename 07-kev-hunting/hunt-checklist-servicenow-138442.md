@@ -141,5 +141,7 @@ and data access behind.
 
 ## After you practice
 
+Make a [self-attested completion record](https://szzxli.github.io/soc-home-lab/web/lab-record.html?lab=servicenow-138442&ref=lab-cert). It is not a certificate and cannot be verified.
+
 Check your skill gaps in the sister project [soc-skills](https://szzxli.github.io/soc-skills/web/?ref=home-lab).
 

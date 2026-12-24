@@ -137,4 +137,6 @@ Detection and exposure review only — no exploit steps in this lab.
 Record how many installs you found that nobody owned — EOL CMS
 instances are scored by inventory completeness, not patch speed.
 
+Make a [self-attested completion record](https://szzxli.github.io/soc-home-lab/web/lab-record.html?lab=movable-type-december-2026&ref=lab-cert). It is not a certificate and cannot be verified.
+
 Check your skill gaps in the sister project [soc-skills](https://szzxli.github.io/soc-skills/web/?ref=home-lab).
