@@ -1,8 +1,8 @@
 {
   "_comment": "Single source of truth for every CVE / KEV claim in this repo. tools/verify_kev.py checks this file against the official CISA KEV JSON feed, then checks that every pack's generated 'kev-verify' block and every KEV claim on the site and in the READMEs agree with it. Edit this file, then run: python3 tools/verify_kev.py --write",
   "verified": {
-    "date": "2026-12-22",
-    "catalogVersion": "2026.12.22"
+    "date": "2026-12-23",
+    "catalogVersion": "2026.12.23"
   },
   "cves": {
     "CVE-2026-96652": {
@@ -1616,16 +1616,20 @@
       "dueDate": "2026-12-25"
     },
     "CVE-2026-156441": {
-      "inKev": false,
+      "inKev": true,
       "vendorProject": "Quantum",
-      "product": "CatDV Server",
-      "note": "Missing authentication on user-account creation lets a remote attacker create an administrator account and obtain authenticated access; CVSS v3.1 9.1. Affected CatDV Server before 10.8.1; fixed in 10.8.1. CVE record states exploitation in the wild in December 2026. Intel only: rogue-admin account audit. Not in CISA KEV."
+      "product": "CatDV",
+      "vulnerabilityName": "Quantum CatDV Server Missing Authentication for Critical Function Vulnerability",
+      "dateAdded": "2026-12-23",
+      "dueDate": "2026-12-26"
     },
     "CVE-2026-156442": {
-      "inKev": false,
+      "inKev": true,
       "vendorProject": "Quantum",
-      "product": "CatDV Server",
-      "note": "Authenticated SQL injection degrading confidentiality and integrity; CVSS v3.1 7.7. Affected CatDV Server before 10.8.1; fixed in 10.8.1. CVE record states exploitation in the wild in December 2026. Intel only: companion to CVE-2026-156441 rogue-admin audit. Not in CISA KEV."
+      "product": "CatDV",
+      "vulnerabilityName": "Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability",
+      "dateAdded": "2026-12-23",
+      "dueDate": "2026-12-26"
     },
     "CVE-2026-139968": {
       "inKev": false,
@@ -1634,10 +1638,12 @@
       "note": "Code injection (CWE-94) in the Listing Framework; a remote unauthenticated attacker may execute arbitrary Perl code. CVSS v3.0 9.8 / v4.0 9.3 (JVN#87281170, 2026-12-22). Affected: Movable Type 9.3.2 and earlier, 9.0.12 and earlier, 8.8.8 and earlier (incl. Advanced), Premium 9.3.2/9.0.12/2.20 and earlier, plus EOL 5.1 and later. Fixed in 9.3.3 / 9.0.13 / 8.8.9 (Premium 9.3.3 / 9.0.13 / 2.21); Cloud Edition fixed 2026-12-22. No exploitation of this flaw reported by the developer. Not in CISA KEV."
     },
     "CVE-2026-144980": {
-      "inKev": false,
+      "inKev": true,
       "vendorProject": "Six Apart",
       "product": "Movable Type",
-      "note": "Observable discrepancy (CWE-203) in Data API list endpoints; a remote unauthenticated attacker may obtain sensitive information. CVSS v3.0 7.5 / v4.0 8.7 (JVN#87281170, 2026-12-22). The developer states attacks exploiting this flaw have been observed. Same affected/fixed versions as CVE-2026-139968. Not in CISA KEV."
+      "vulnerabilityName": "Six Apart Movable Type Observable Discrepancy Vulnerability",
+      "dateAdded": "2026-12-23",
+      "dueDate": "2026-12-26"
     },
     "CVE-2026-150519": {
       "inKev": false,
@@ -1656,6 +1662,32 @@
       "vendorProject": "NextGen Healthcare",
       "product": "Mirth Connect",
       "note": "Use of default credentials (CWE-1392); CVSS v3.1 9.8 / v4.0 9.3. Affected: Mirth Connect before 4.7.0, Innovar BridgeLink before 26.3.1, Open Integration Engine 4.6.0 and earlier, when a new instance keeps the default admin password, exposes its API port, and (Mirth Connect) lacks RBAC limits; an attacker can log in and create channels that execute arbitrary scripts. Unit 42 reported in-the-wild exploitation observed 2026-12-02 (reported 2026-12-22), harvesting cloud and AI API keys. Not in CISA KEV."
+    },
+    "CVE-2026-125615": {
+      "inKev": true,
+      "vendorProject": "Six Apart",
+      "product": "Movable Type",
+      "vulnerabilityName": "Six Apart Movable Type OS Command Injection Vulnerability",
+      "dateAdded": "2026-12-23",
+      "dueDate": "2026-12-26"
+    },
+    "CVE-2026-13403": {
+      "inKev": false,
+      "vendorProject": "Trellix",
+      "product": "HX Console",
+      "note": "SSRF (CWE-918) in an unauthenticated PDF generation endpoint: an arbitrary code query parameter lets an unauthenticated user execute arbitrary commands on Trellix HX Console 10.0.5 and all prior versions; CVSS v4.0 10.0 (Trellix CNA). Trellix confirmed zero-day exploitation against a small number of HX customers on 2026-12-05 (vendor advisory via secondary reporting read 2026-12-23; advisory itself behind login). Fix is per-version Security Content / hotfix, not a version bump. Not in CISA KEV."
+    },
+    "CVE-2026-107105": {
+      "inKev": false,
+      "vendorProject": "Trellix",
+      "product": "HX Console",
+      "note": "Authentication bypass using an alternate path (CWE-288): specially crafted data bypasses all authorization controls and enables uploading arbitrary files to the security content update directory on HX Console 10.0.5 and all prior versions; CVSS v4.0 9.2 (Trellix CNA). Same December 2026 HX advisory as CVE-2026-13403; which of the three flaws was exploited is UNVERIFIED. Not in CISA KEV."
+    },
+    "CVE-2026-107101": {
+      "inKev": false,
+      "vendorProject": "Trellix",
+      "product": "HX Console",
+      "note": "Authentication bypass by spoofing (CWE-290) via host header injection exposing protected information on HX Console 10.0.5 and all prior versions; CVSS v4.0 9.2 (Trellix CNA). Same December 2026 HX advisory as CVE-2026-13403; which of the three flaws was exploited is UNVERIFIED. Not in CISA KEV."
     }
   },
   "packs": [
@@ -3080,13 +3112,14 @@
     },
     {
       "id": "movable-type-december-2026",
-      "title": "Movable Type December 2026 batch — exploited Data API leak + unauthenticated Perl RCE (CVE-2026-144980, CVE-2026-139968)",
+      "title": "Movable Type December 2026 — KEV Data API leak + installer-wizard command injection (CVE-2026-144980, CVE-2026-125615)",
       "file": "07-kev-hunting/hunt-checklist-movable-type-december-2026.md",
       "cves": [
         "CVE-2026-139968",
         "CVE-2026-144980",
         "CVE-2026-150519",
-        "CVE-2026-154040"
+        "CVE-2026-154040",
+        "CVE-2026-125615"
       ],
       "vendorAdvisory": {
         "label": "JVN#87281170 — Multiple vulnerabilities in Movable Type (2026-12-22)",
@@ -3094,12 +3127,13 @@
       },
       "lab": {
         "title": "Movable Type — Data API Exposure Review",
-        "summary": "Update Movable Type to 9.3.3 / 9.0.13 / 8.8.9 (Premium 2.21), or disable the Data API and restrict mt.cgi / mt-data-api.cgi, then hunt access logs for unauthenticated Data API list calls.",
+        "summary": "Update Movable Type to 9.3.3 / 9.0.13 / 8.8.9 (Premium 2.21), or disable the Data API and restrict mt.cgi / mt-data-api.cgi / mt-wizard.cgi, then hunt access logs for unauthenticated Data API list calls and wizard requests.",
         "tasks": [
           "Inventory every Movable Type install incl. EOL 5.1+ microsites",
           "Update to 9.3.3 / 9.0.13 / 8.8.9 or disable mt-data-api.cgi",
           "Restrict mt.cgi and mt-data-api.cgi to trusted IPs",
-          "Hunt access logs for unauthenticated Data API requests"
+          "Hunt access logs for unauthenticated Data API requests",
+          "Hunt mt-wizard.cgi requests and remove or fence the installer on production installs"
         ]
       }
     },
@@ -3122,6 +3156,30 @@
           "Upgrade and change default admin credentials",
           "Restrict API port exposure and configure RBAC",
           "Hunt mcservice child processes, rogue channels, and credential-file reads"
+        ]
+      }
+    },
+    {
+      "id": "trellix-hx-december-2026",
+      "title": "Trellix HX zero-day — unauthenticated console takeover trio (CVE-2026-13403, CVE-2026-107105, CVE-2026-107101)",
+      "file": "07-kev-hunting/hunt-checklist-trellix-hx-december-2026.md",
+      "cves": [
+        "CVE-2026-13403",
+        "CVE-2026-107105",
+        "CVE-2026-107101"
+      ],
+      "vendorAdvisory": {
+        "label": "Trellix support article 000015975 (HX security update, December 2026)",
+        "url": "https://support.trellix.com/s/article/000015975"
+      },
+      "lab": {
+        "title": "Trellix HX — Console Exposure Review",
+        "summary": "Confirm every HX Primary / HX-DMZ appliance carries the Security Content level Trellix lists for its version (999.108/999.208 or higher for most; HX-DMZ also Hotfix 1), fence the agent-facing web service, then hunt unauthenticated console requests and unexpected files in the security content update directory.",
+        "tasks": [
+          "Inventory HX Primary and HX-DMZ appliances, versions, and Security Content levels",
+          "Apply per-version Security Content / hotfixes; verify after reboot",
+          "Restrict agent-facing web service reachability",
+          "Hunt unauthenticated PDF-endpoint requests, host-header anomalies, and new files in the content update directory"
         ]
       }
     }
