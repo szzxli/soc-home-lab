@@ -409,14 +409,45 @@ def test_site_og_image_is_local_1200x627():
 
 
 def test_kev_week_status_and_intel_reasons():
+    # Counts come from the generated page itself (tools/gen_kev_week.py),
+    # never hardcoded here: covered + intel-only must add up to the new
+    # entries, and the homepage summary must carry the same numbers.
     html = _text("kev-this-week.html")
-    assert 'id="week-status"' in html
-    assert "37 new KEV entries" in html
-    assert "37 covered by 25 hunt packs" in html
-    assert "0 intel-only with reasons recorded" in html
-    assert "Next weekly update: 2026-12-21" in html
-    assert "hunt-checklist-cve-2026-131524.md" in html
+    m = re.search(
+        r'id="week-status">This week: (\d+) new KEV entries; '
+        r'(\d+) covered by (\d+) hunt packs; '
+        r'(\d+) intel-only with reasons recorded\. '
+        r'Next weekly update: (\d{4}-\d{2}-\d{2})\.</p>', html)
+    assert m, "week-status summary missing or malformed"
+    new_entries, covered, packs, intel = (int(m.group(i)) for i in range(1, 5))
+    assert covered + intel == new_entries
+    assert 0 < packs <= covered or covered == 0
+    summary = m.group(0).split(">", 1)[1].removesuffix("</p>")
+    assert summary in _text("index.html"), "homepage weekly summary out of sync"
     assert SKILL_GAPS in html
+
+
+def test_checklist_packs_are_not_labelled_python():
+    # Checklist-only packs ship no detection script, so their tiles must
+    # not carry the Python prerequisite tag; script packs must.
+    html = _text("index.html")
+    tiles = re.findall(
+        r'<article class="tile[^"]*" data-[^>]*data-kev="(?:yes|no)">(.*?)</article>',
+        html, re.S)
+    assert tiles
+    for tile in tiles:
+        if 'class="method">Checklist pack:' in tile:
+            assert '<span class="pq">Python</span>' not in tile
+        else:
+            assert '<span class="pq">Python</span>' in tile
+    assert "Every pack includes" not in html
+
+
+def test_tile_long_words_wrap_on_narrow_screens():
+    # Long unbroken names (IOSurfaceAccelerator) must not overflow a
+    # 360px tile: headings and body text both wrap anywhere.
+    css = (WEB / "css" / "style.css").read_text(encoding="utf-8")
+    assert ".tile h3 a, .tile p { overflow-wrap: anywhere; }" in css
 
 
 def test_after_you_practice_links_hunt_pages():

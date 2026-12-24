@@ -1,0 +1,55 @@
+# Runs every test suite in the repo on each push and pull request, so a
+# broken homepage, checklist, or lab fails before it can merge.
+# Free tier only: one short ubuntu job, no matrix.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install test dependencies
+        run: |
+          python -m pip install --quiet pytest requests pysigma "pyelftools>=0.30"
+
+      # Each suite runs in its own pytest process: several suites reuse
+      # module names, and collecting them together would collide.
+      - name: Run all test suites
+        run: |
+          set -e
+          for suite in \
+            web/tests \
+            tools/tests \
+            02-python-ioc-analyzer/tests \
+            04-rea-triage/tests \
+            05-soc-skills/skills/intent-drift-ledger/tests \
+            07-kev-hunting/tests \
+            08-nodered-flow-audit/tests \
+            09-pcap-forensics/tests \
+            10-multi-agent-lab/tests \
+            11-mcp-config-scan/tests
+          do
+            echo "== $suite"
+            python -m pytest -q "$suite"
+          done
