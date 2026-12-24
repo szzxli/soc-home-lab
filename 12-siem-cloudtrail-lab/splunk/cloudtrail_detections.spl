@@ -1,0 +1,59 @@
+// ============================================================================
+// Splunk SPL Detection Pack — AWS CloudTrail (Synthetic Lab Dataset)
+// Source data: 02-python-ioc-analyzer/sample_data/sample_cloudtrail.json
+// Index assumption: index=cloudtrail_lab sourcetype=_json (or aws:cloudtrail)
+// ============================================================================
+
+// [CT-001] Successful ConsoleLogin from Non-Baseline Source IP (MITRE T1078.004)
+// Expected hit on sample data: 1 event (jdoe from 185.220.101.4)
+// Tuning note: replace the static IP exclusion list with a real GeoIP / corporate VPN lookup.
+index=cloudtrail_lab eventName="ConsoleLogin" "responseElements.ConsoleLogin"="Success"
+| where NOT match(sourceIPAddress, "^(13\.52\.|72\.14\.|52\.95\.)")
+| table eventTime, "userIdentity.userName", sourceIPAddress, awsRegion, "responseElements.ConsoleLogin"
+| rename "userIdentity.userName" AS actor, "responseElements.ConsoleLogin" AS login_status
+| sort eventTime
+
+// [CT-002] Brute-Force ConsoleLogin Failure Spike (>=5 in 10m) (MITRE T1110.001)
+// Expected hit on sample data: 1 burst (6 failures from 91.108.55.77)
+// Tuning note: raise threshold to 10–15 in high-volume orgs or correlate with MFA prompt spam.
+index=cloudtrail_lab eventName="ConsoleLogin" "responseElements.ConsoleLogin"="Failure"
+| bin _time span=10m
+| stats count AS failed_attempts, min(eventTime) AS first_seen, max(eventTime) AS last_seen, values("userIdentity.userName") AS target_users BY _time, sourceIPAddress
+| where failed_attempts >= 5
+| sort -failed_attempts
+
+// [CT-003] Inline IAM Policy Persistence (PutUserPolicy) (MITRE T1098)
+// Expected hit on sample data: 1 event (jdoe -> svc-backup / PersistPolicy)
+// Tuning note: exclude approved CI/CD deployment roles via a change-control allowlist.
+index=cloudtrail_lab eventSource="iam.amazonaws.com" eventName="PutUserPolicy"
+| table eventTime, "userIdentity.userName", sourceIPAddress, "requestParameters.userName", "requestParameters.policyName"
+| rename "userIdentity.userName" AS actor, "requestParameters.userName" AS target_user, "requestParameters.policyName" AS policy_name
+| sort eventTime
+
+// [CT-004] High-Risk Managed Policy Attachment (AdministratorAccess) (MITRE T1098.003)
+// Expected hit on sample data: 1 event (jdoe -> jdoe / AdministratorAccess)
+// Tuning note: expand policyArn match to include PowerUserAccess / IAMFullAccess in production.
+index=cloudtrail_lab eventSource="iam.amazonaws.com" eventName="AttachUserPolicy" "requestParameters.policyArn"="*AdministratorAccess*"
+| table eventTime, "userIdentity.userName", sourceIPAddress, "requestParameters.userName", "requestParameters.policyArn"
+| rename "userIdentity.userName" AS actor, "requestParameters.userName" AS target_user, "requestParameters.policyArn" AS policy_arn
+| sort eventTime
+
+// [CT-005] Suspicious EC2 Launch / Potential Resource Abuse (MITRE T1496)
+// Expected hit on sample data: 1 event (jdoe launched 4x c5.4xlarge)
+// Tuning note: exclude autoscaling group service-linked roles and approved Terraform runners.
+index=cloudtrail_lab eventSource="ec2.amazonaws.com" eventName="RunInstances"
+| spath path="requestParameters.instancesSet.items{}" output=items
+| mvexpand items
+| spath input=items path=instanceType output=instance_type
+| spath input=items path=maxCount output=max_count
+| where max_count >= 4 OR match(instance_type, "\.(4|8|12|16|24)xlarge$")
+| table eventTime, "userIdentity.userName", sourceIPAddress, instance_type, max_count
+| rename "userIdentity.userName" AS actor
+| sort eventTime
+
+// ============================================================================
+// Dashboard Panel Quick Query — Event Volume Summary
+// ============================================================================
+index=cloudtrail_lab
+| stats count BY eventName
+| sort -count

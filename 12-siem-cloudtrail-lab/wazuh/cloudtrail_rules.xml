@@ -1,0 +1,79 @@
+<!--
+  Wazuh Custom Rules — AWS CloudTrail (Synthetic Lab Dataset)
+  Source data: 02-python-ioc-analyzer/sample_data/sample_cloudtrail.json
+  Install path (Wazuh manager): /var/ossec/etc/rules/local_cloudtrail_rules.xml
+  Note: Adjust <if_sid> if your AWS integration uses a custom parent rule ID.
+-->
+<group name="aws,cloudtrail,soc_home_lab,">
+
+  <!-- [CT-001] Successful ConsoleLogin from non-baseline IP -->
+  <rule id="100501" level="8">
+    <decoded_as>json</decoded_as>
+    <field name="eventName">^ConsoleLogin$</field>
+    <field name="responseElements.ConsoleLogin">^Success$</field>
+    <field name="sourceIPAddress" negate="yes">^(13\.52\.|72\.14\.|52\.95\.)</field>
+    <description>CT-001: AWS ConsoleLogin succeeded from non-baseline IP $(sourceIPAddress) by $(userIdentity.userName)</description>
+    <mitre>
+      <id>T1078.004</id>
+    </mitre>
+    <group>authentication_success,cloud_login,</group>
+  </rule>
+
+  <!-- Base event for failed ConsoleLogin (supports CT-002 frequency rule) -->
+  <rule id="100500" level="3">
+    <decoded_as>json</decoded_as>
+    <field name="eventName">^ConsoleLogin$</field>
+    <field name="responseElements.ConsoleLogin">^Failure$</field>
+    <description>AWS ConsoleLogin failure from $(sourceIPAddress) for $(userIdentity.userName)</description>
+    <group>authentication_failed,</group>
+  </rule>
+
+  <!-- [CT-002] Brute-force ConsoleLogin failure spike (>=5 within 600s) -->
+  <rule id="100502" level="11" frequency="5" timeframe="600">
+    <if_matched_sid>100500</if_matched_sid>
+    <same_field>sourceIPAddress</same_field>
+    <description>CT-002: Possible AWS ConsoleLogin brute force (>=5 failures in 10m) from $(sourceIPAddress)</description>
+    <mitre>
+      <id>T1110.001</id>
+    </mitre>
+    <group>authentication_failures,brute_force,</group>
+  </rule>
+
+  <!-- [CT-003] Inline IAM policy creation (PutUserPolicy) -->
+  <rule id="100503" level="12">
+    <decoded_as>json</decoded_as>
+    <field name="eventSource">^iam\.amazonaws\.com$</field>
+    <field name="eventName">^PutUserPolicy$</field>
+    <description>CT-003: Inline IAM policy $(requestParameters.policyName) applied to $(requestParameters.userName) by $(userIdentity.userName)</description>
+    <mitre>
+      <id>T1098</id>
+    </mitre>
+    <group>iam_persistence,privilege_escalation,</group>
+  </rule>
+
+  <!-- [CT-004] High-risk managed policy attached (AdministratorAccess) -->
+  <rule id="100504" level="13">
+    <decoded_as>json</decoded_as>
+    <field name="eventSource">^iam\.amazonaws\.com$</field>
+    <field name="eventName">^AttachUserPolicy$</field>
+    <field name="requestParameters.policyArn">AdministratorAccess</field>
+    <description>CT-004: AdministratorAccess attached to $(requestParameters.userName) by $(userIdentity.userName)</description>
+    <mitre>
+      <id>T1098.003</id>
+    </mitre>
+    <group>iam_privilege_escalation,</group>
+  </rule>
+
+  <!-- [CT-005] Large / high-compute EC2 RunInstances launch -->
+  <rule id="100505" level="9">
+    <decoded_as>json</decoded_as>
+    <field name="eventSource">^ec2\.amazonaws\.com$</field>
+    <field name="eventName">^RunInstances$</field>
+    <description>CT-005: EC2 RunInstances triggered by $(userIdentity.userName) from $(sourceIPAddress) — verify instance size/count</description>
+    <mitre>
+      <id>T1496</id>
+    </mitre>
+    <group>cloud_resource_abuse,</group>
+  </rule>
+
+</group>

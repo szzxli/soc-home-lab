@@ -1,0 +1,95 @@
+# Portable Sigma-style detection rules for AWS CloudTrail
+# Aligned with 02-python-ioc-analyzer/sample_data/sample_cloudtrail.json
+
+title: AWS ConsoleLogin From Non-Baseline IP
+id: ct-001-non-baseline-console-login
+status: experimental
+description: Detects successful AWS ConsoleLogin outside the known baseline IP prefixes.
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName: ConsoleLogin
+    responseElements.ConsoleLogin: Success
+  filter_baseline:
+    sourceIPAddress|startswith:
+      - '13.52.'
+      - '72.14.'
+      - '52.95.'
+  condition: selection and not filter_baseline
+level: medium
+tags:
+  - attack.valid_accounts
+  - attack.t1078.004
+---
+title: AWS ConsoleLogin Brute-Force Spike
+id: ct-002-console-login-bruteforce
+status: experimental
+description: Detects 5 or more failed ConsoleLogin attempts from the same source IP within 10 minutes.
+note: Requires stateful correlation engine (SPL/Wazuh/ELK) — not single-event selection only.
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName: ConsoleLogin
+    responseElements.ConsoleLogin: Failure
+  timeframe: 10m
+  condition: selection | count() by sourceIPAddress >= 5
+level: high
+tags:
+  - attack.credential_access
+  - attack.t1110.001
+---
+title: AWS Inline IAM Policy Created on User
+id: ct-003-iam-put-user-policy
+status: experimental
+description: Detects PutUserPolicy calls indicating potential IAM persistence.
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: iam.amazonaws.com
+    eventName: PutUserPolicy
+  condition: selection
+level: high
+tags:
+  - attack.persistence
+  - attack.t1098
+---
+title: AWS AdministratorAccess Policy Attached to IAM User
+id: ct-004-iam-attach-admin-policy
+status: experimental
+description: Detects attachment of AdministratorAccess managed policy to an IAM user.
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: iam.amazonaws.com
+    eventName: AttachUserPolicy
+    requestParameters.policyArn|contains: AdministratorAccess
+  condition: selection
+level: high
+tags:
+  - attack.privilege_escalation
+  - attack.t1098.003
+---
+title: AWS High-Compute or Bulk EC2 Launch
+id: ct-005-ec2-high-compute-launch
+status: experimental
+description: Detects EC2 RunInstances launching >=4 instances or 4xlarge+ compute classes.
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: ec2.amazonaws.com
+    eventName: RunInstances
+  condition: selection (inspect maxCount >= 4 or instanceType matches 4xlarge+)
+level: medium
+tags:
+  - attack.impact
+  - attack.t1496
