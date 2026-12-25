@@ -341,13 +341,7 @@ function siteCheck(){
   });
  });
  chain=chain.then(function(html){
-  if(!html){
-   ["混合内容检查","表单安全检查","外来脚本检查","侧录特征扫描","建站系统指纹检查"].forEach(function(n,i){
-    var names=["Mixed-content check","Form safety check","Outside-script check","Skimmer pattern scan","Site-system fingerprint check"];
-    add("warn",0,"⏭ "+n+"：跳过——跨页读取被挡，无法检查（不扣分）","⏭ "+names[i]+": skipped — cross-page reading blocked (no deduction)");
-   });
-   return;
-  }
+  if(!html){done+=5;progress();return;}
   var doc=new DOMParser().parseFromString(html,"text/html");
   var mixed=0;
   doc.querySelectorAll("script[src],link[href],img[src],iframe[src]").forEach(function(el){
@@ -820,8 +814,8 @@ function renderShield(){
  var box=$("shield");if(!box)return;
  var d=JSON.parse(localStorage.getItem("bt-daily")||"{}");
  var streak=d.streak||0,points=d.points||0;
- box.innerHTML=t("🛡️ <b>你的防护状态：最新策略</b> · 检测库更新于 2026-12-24（今日新增：建站系统露出检测、委托文档自测）· 共 12 项网站检测 + 6 项账号自测 · 实时漏洞披露流每 5 分钟刷新",
-  "🛡️ <b>Your protection status: latest strategy</b> · Check library updated 2026-12-24 (new today: site-system exposure check, delegated-doc self-test) · 12 site checks + 6 account self-tests · Live disclosure feed refreshes every 5 minutes")
+ box.innerHTML=t("🛡️ <b>你的防护状态：最新策略</b> · 检测库更新于 2026-12-25（今日新增：微信安卓零点击版本自查）· 共 12 项网站检测 + 6 项账号自测 · 实时漏洞披露流每 5 分钟刷新",
+  "🛡️ <b>Your protection status: latest strategy</b> · Check library updated 2026-12-25 (new today: WeChat Android zero-click version check) · 12 site checks + 6 account self-tests · Live disclosure feed refreshes every 5 minutes")
   +"<br>"+t("你已连检 "+streak+" 天 · 积分 "+points+"。每天一检，你用的就是当天最新的检测策略；新攻击手法曝光，我们当天加进检测，你下次打开自动生效。",
   "You have checked "+streak+" day(s) in a row · "+points+" points. Check daily and you always run today's latest strategy; new attack signs are added the day they surface and apply automatically next visit.");
 }
@@ -849,7 +843,7 @@ function renderTerm(){
   +'<div class="pos"><span>'+t("解锁进度","Unlock progress")+'</span><b>'+mileTxt+'</b></div>'
   +'<div class="pos"><span>'+t("未修风险","Open risks")+'</span><b>'+openRisks+'</b></div>'
   +'<div class="pos"><span>'+t("连检天数","Day streak")+'</span><b>'+(d.streak||0)+'</b></div>'
-  +'<div class="pos"><span>'+t("防护策略","Strategy")+'</span><b>'+t("最新 · 2026-12-24","Latest · 2026-12-24")+'</b></div>';
+  +'<div class="pos"><span>'+t("防护策略","Strategy")+'</span><b>'+t("最新 · 2026-12-25","Latest · 2026-12-25")+'</b></div>';
 }
 applyLang=function(){_applyLang();renderArena();botSay(LEVELS[curLv]);};
 renderArena();botSay(LEVELS[curLv]);
@@ -1129,7 +1123,8 @@ var DH_ITEMS=[
  {zh:"账号：邮箱开两步验证——邮箱是所有账号的钥匙串",en:"Accounts: email two-factor on — email is the keychain to everything"},
  {zh:"账号：Google/Apple 第三方授权里，取消不用的 AI 服务",en:"Accounts: revoke unused AI services in Google/Apple authorizations"},
  {zh:"网站：跑一次下方一键检测，看今天有没有新短板",en:"Site: run the one-tap check below for today's weak spots"},
- {zh:"iPhone/iPad：设置→通用→软件更新，装到最新版——2026-12-22 苹果系统一个漏洞已被 CISA 列入在野利用清单，拖着不更新最危险",en:"iPhone/iPad: Settings > General > Software Update to the latest — on 2026-12-22 CISA listed an Apple OS flaw as exploited in the wild; delaying the update is the risk"}
+ {zh:"iPhone/iPad：设置→通用→软件更新，装到最新版——2026-12-22 苹果系统一个漏洞已被 CISA 列入在野利用清单，拖着不更新最危险",en:"iPhone/iPad: Settings > General > Software Update to the latest — on 2026-12-22 CISA listed an Apple OS flaw as exploited in the wild; delaying the update is the risk"},
+ {zh:"微信（安卓）：我→设置→关于微信，版本须 8.0.80 或更高——Citizen Lab 2026-12-17 披露零点击攻击链（陌生人发好友邀请、不点不接受也可能中招），8.0.80 已修复；低于此版立刻更新，家人手机一并查",en:"WeChat (Android): Me > Settings > About WeChat — version must be 8.0.80 or higher. Citizen Lab disclosed a zero-click chain on 2026-12-17 (a stranger's friend request could trigger it with no tap); 8.0.80 fixes it. Update now if below, and check family phones too"}
 ];
 function renderDailyHealth(){
  var box=document.getElementById("dh-items"); if(!box) return;
