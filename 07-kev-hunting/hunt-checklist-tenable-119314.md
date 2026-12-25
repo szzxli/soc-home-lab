@@ -9,7 +9,7 @@
 >
 > **Sources:** CISA KEV: [119314](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-119314) · [119315](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-119315) · [119316](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-119316) · [106126](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-106126) · NVD: [119314](https://nvd.nist.gov/vuln/detail/CVE-2026-119314) · [119315](https://nvd.nist.gov/vuln/detail/CVE-2026-119315) · [119316](https://nvd.nist.gov/vuln/detail/CVE-2026-119316) · [106126](https://nvd.nist.gov/vuln/detail/CVE-2026-106126) · Vendor advisory: [Tenable TNS-2026-34](https://www.tenable.com/security/tns-2026-34)
 >
-> **Verified against CISA KEV on 2026-12-23 (catalog version 2026.12.23).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
+> **Verified against CISA KEV on 2026-12-24 (catalog version 2026.12.23).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
 <!-- kev-verify:end -->
 
 > **Status:** not in CISA KEV as of 2026-12-20. CISA SSVC data (2026-12-18) records no exploitation for CVE-2026-119314. This pack tracks the disclosure because the flaw turns any low-privileged authenticated account into SYSTEM command execution on the domain controller holding the PDC emulator role — the single most sensitive host in an Active Directory forest.

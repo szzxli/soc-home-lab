@@ -10,7 +10,7 @@ Work top to bottom. Check the box when done, note what you found.
 >
 > **Sources:** CISA KEV: [105519](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-105519) · [142748](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-142748) · [145705](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-145705) · NVD: [105519](https://nvd.nist.gov/vuln/detail/CVE-2026-105519) · [142748](https://nvd.nist.gov/vuln/detail/CVE-2026-142748) · [145705](https://nvd.nist.gov/vuln/detail/CVE-2026-145705)
 >
-> **Verified against CISA KEV on 2026-12-23 (catalog version 2026.12.23).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
+> **Verified against CISA KEV on 2026-12-24 (catalog version 2026.12.23).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
 <!-- kev-verify:end -->
 Detection and exposure review only — no exploit steps in this lab.
 
@@ -43,6 +43,21 @@ per flaw.
 > Details beyond the KEV listings are secondary reporting and
 > **UNVERIFIED** against Microsoft advisories. Check the MSRC pages
 > before citing versions or KB numbers in a ticket.
+
+
+> **Update 2026-12-24 — Hyper-V update-offering gap
+> (CVE-2026-142748).** Microsoft revised its advisory on
+> 2026-12-23: the December 2026 security updates fixing this
+> exploited .NET Framework flaw were not being offered to
+> Hyper-V systems; the update-offering metadata has been
+> corrected. Already-updated systems need no further action;
+> systems that have not installed the December updates should
+> install them through the regular process. Hunt consequence:
+> a Hyper-V host (or a guest whose patch state was inferred
+> from the host) that shows "no updates offered" before
+> 2026-12-23 is not evidence of being patched — re-scan and
+> verify the December .NET Framework update is installed and
+> the server has restarted.
 
 ## 1. Am I even in scope?
 - [ ] Internet-facing IIS on supported Windows / Windows Server?
