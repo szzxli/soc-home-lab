@@ -18,7 +18,8 @@
     var next = new URLSearchParams();
     var lab = q.get('lab') || '';
     if (LAB_ID.test(lab) || CVE_ID.test(lab)) next.set('lab', lab);
-    if (q.get('ref') === 'lab-cert') next.set('ref', 'lab-cert');
+    var ref = q.get('ref');
+    if (ref === 'lab-cert' || ref === 'shl-share') next.set('ref', ref);
     var nocount = q.get('nocount');
     if (nocount === '1' || nocount === '0') next.set('nocount', nocount);
     ['v', 'cb', '_'].forEach(function (k) { if (q.has(k)) next.set(k, '1'); });
@@ -44,7 +45,10 @@
       if (!p || !LAB_ID.test(p.id) || !p.title) return;
       var file = typeof p.file === 'string' && FILE_PATH.test(p.file) && p.file.indexOf('..') === -1 ? p.file : '';
       var cves = (Array.isArray(p.cves) ? p.cves : []).filter(function (c) { return CVE_ID.test(c); });
-      labs.push({ id: p.id, title: String(p.title), cves: cves, file: file });
+      var kevCount = cves.filter(function (c) {
+        return manifest.cves && manifest.cves[c] && manifest.cves[c].inKev;
+      }).length;
+      labs.push({ id: p.id, title: String(p.title), cves: cves, kevCount: kevCount, file: file });
     });
     labs.sort(function (a, b) { return a.title.localeCompare(b.title); });
     ((manifest && manifest.intel) || []).forEach(function (item) {
@@ -63,18 +67,48 @@
     return PUBLIC_ORIGIN + '?lab=' + encodeURIComponent(id) + '&ref=lab-cert';
   }
 
-  function shareCopy(pack) {
-    return [
-      'I finished a self-study lab in soc-home-lab: ' + pack.title + '.',
-      '',
-      'This is a self-attested completion record for detection practice on synthetic data. It is not a certificate and cannot be verified.',
-      '',
-      publicPage(pack.id)
-    ].join('\n');
+  function sharePage(id) {
+    return PUBLIC_ORIGIN + '?lab=' + encodeURIComponent(id) + '&ref=shl-share';
+  }
+
+  function shareCopy(pack, dateStr) {
+    var lines = ['I finished a self-study lab in soc-home-lab: ' + pack.title + '.', ''];
+    var n = (pack.cves || []).length;
+    if (n > 0) {
+      var kev = pack.kevCount || 0;
+      if (kev > 0 && kev === n) {
+        lines.push('It covers ' + n + (n === 1 ? ' CVE' : ' CVEs') + ' listed in the CISA KEV catalog.');
+      } else if (kev > 0) {
+        lines.push('It covers ' + n + (n === 1 ? ' CVE' : ' CVEs') + ', ' + kev + ' of them in the CISA KEV catalog.');
+      } else {
+        lines.push('It covers ' + n + (n === 1 ? ' CVE' : ' CVEs') + '.');
+      }
+      lines.push('');
+    }
+    lines.push('This is a self-attested completion record for detection practice on synthetic data. It is not a certificate and cannot be verified.');
+    if (dateStr) {
+      lines.push('');
+      lines.push('Noted on ' + dateStr + '.');
+    }
+    lines.push('');
+    lines.push(sharePage(pack.id));
+    return lines.join('\n');
+  }
+
+  function shareShortText(pack) {
+    return 'I finished a self-study lab in soc-home-lab: ' + pack.title + '. Self-attested record (not a certificate) for detection practice on synthetic data.';
   }
 
   function linkedInHref(id) {
-    return 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(publicPage(id));
+    return 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(sharePage(id));
+  }
+
+  function xHref(pack) {
+    return 'https://x.com/intent/post?text=' + encodeURIComponent(shareShortText(pack) + ' ' + sharePage(pack.id));
+  }
+
+  function blueskyHref(pack) {
+    return 'https://bsky.app/intent/compose?text=' + encodeURIComponent(shareShortText(pack) + ' ' + sharePage(pack.id));
   }
 
   function fileName(id) {
@@ -85,7 +119,8 @@
     var cur = new URLSearchParams(root.location.search);
     var next = new URLSearchParams();
     if (LAB_ID.test(labId) || CVE_ID.test(labId)) next.set('lab', labId);
-    if (cur.get('ref') === 'lab-cert') next.set('ref', 'lab-cert');
+    var ref = cur.get('ref');
+    if (ref === 'lab-cert' || ref === 'shl-share') next.set('ref', ref);
     var nocount = cur.get('nocount');
     if (nocount === '1' || nocount === '0') next.set('nocount', nocount);
     ['v', 'cb', '_'].forEach(function (k) { if (cur.has(k)) next.set(k, '1'); });
@@ -106,6 +141,8 @@
     var download = doc.getElementById('download');
     var copyBtn = doc.getElementById('copy-text');
     var shareLink = doc.getElementById('share-linkedin');
+    var shareX = doc.getElementById('share-x');
+    var shareBluesky = doc.getElementById('share-bluesky');
     var shareText = doc.getElementById('share-text');
     var canvas = doc.getElementById('record');
     var labLink = doc.getElementById('lab-link');
@@ -139,6 +176,10 @@
       copyBtn.disabled = true;
       shareLink.hidden = true;
       shareLink.removeAttribute('href');
+      shareX.hidden = true;
+      shareX.removeAttribute('href');
+      shareBluesky.hidden = true;
+      shareBluesky.removeAttribute('href');
       shareText.value = '';
       drawEmpty();
     }
@@ -166,9 +207,13 @@
         cves: pack.cves,
         date: formatDate(new Date())
       });
-      shareText.value = shareCopy(pack);
+      shareText.value = shareCopy(pack, formatDate(new Date()));
       shareLink.href = linkedInHref(pack.id);
       shareLink.hidden = false;
+      shareX.href = xHref(pack);
+      shareX.hidden = false;
+      shareBluesky.href = blueskyHref(pack);
+      shareBluesky.hidden = false;
       download.disabled = false;
       copyBtn.disabled = false;
       ready = true;
@@ -399,7 +444,7 @@
     }
     ctx.fillStyle = '#9aa4af';
     ctx.font = '400 18px ' + FONT;
-    ctx.fillText('Noted on ' + fields.date + ' · self-attested', 64, 530);
+    ctx.fillText('Noted on ' + fields.date + ' · self-attested · github.com/szzxli/soc-home-lab', 64, 530);
   }
 
   var api = {
@@ -408,8 +453,11 @@
     formatDate: formatDate,
     packLists: packLists,
     publicPage: publicPage,
+    sharePage: sharePage,
     shareCopy: shareCopy,
     linkedInHref: linkedInHref,
+    xHref: xHref,
+    blueskyHref: blueskyHref,
     fileName: fileName
   };
   root.LabRecord = api;
