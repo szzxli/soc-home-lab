@@ -120,6 +120,4 @@ Record how many Application Servers were internet-reachable
 through a proxy nobody had listed — exposure inventory, not
 patch speed, is the scored skill in this pack.
 
-Make a [self-attested completion record](https://szzxli.github.io/soc-home-lab/web/lab-record.html?lab=papercut-ng-mf-december-2026&ref=lab-cert). It is not a certificate and cannot be verified.
-
 Check your skill gaps in the sister project [soc-skills](https://szzxli.github.io/soc-skills/web/?ref=home-lab).
