@@ -108,6 +108,4 @@ Record how many Grafana instances had anonymous Viewer or a
 default-on feature toggle nobody had reviewed — default-on
 attack surface is the scored skill in this pack.
 
-Make a [self-attested completion record](https://szzxli.github.io/soc-home-lab/web/lab-record.html?lab=grafana-142621&ref=lab-cert). It is not a certificate and cannot be verified.
-
 Check your skill gaps in the sister project [soc-skills](https://szzxli.github.io/soc-skills/web/?ref=home-lab).
