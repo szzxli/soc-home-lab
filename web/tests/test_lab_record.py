@@ -77,8 +77,9 @@ def test_no_form_and_name_field_is_not_submitted():
     assert "name" not in inputs[0]
     assert inputs[0]["id"] == "learner-name"
     assert inputs[0].get("autocomplete") == "off"
-    share = [a for t, a in page.tags if t == "a" and a.get("id") == "share-linkedin"]
-    assert len(share) == 1 and "href" not in share[0]
+    for sid in ("share-linkedin", "share-x", "share-bluesky"):
+        share = [a for t, a in page.tags if t == "a" and a.get("id") == sid]
+        assert len(share) == 1 and "href" not in share[0], sid
     for t, a in page.tags:
         href = (a.get("href") or "") + (a.get("action") or "")
         low = href.lower()
@@ -88,7 +89,7 @@ def test_no_form_and_name_field_is_not_submitted():
 
 def test_events_and_inbound_ref():
     html = _html()
-    for event in ("lab-record/generate", "lab-record/download", "lab-record/copy-text", "lab-record/share-linkedin"):
+    for event in ("lab-record/generate", "lab-record/download", "lab-record/copy-text", "lab-record/share-linkedin", "lab-record/share-x", "lab-record/share-bluesky"):
         assert html.count(f'data-count="{event}"') == 1, event
     index = (WEB / "index.html").read_text(encoding="utf-8")
     assert index.count('href="lab-record.html?ref=lab-cert"') == 2
@@ -129,6 +130,7 @@ def test_query_guard_and_pack_split():
         "?lab=David%20Lee",
         "?lab=DavidLee",
         "?ref=lab-cert&lab=plex2shell",
+        "?ref=shl-share&lab=plex2shell",
         "?ref=other",
         "?nocount=1&lab=plex2shell",
         "?v=DavidLee",
@@ -164,8 +166,11 @@ const out = cases.map((search) => {
     guard: fromGuard,
     js: api.sanitizeSearch(search),
     publicPage: api.publicPage('plex2shell'),
-    share: api.shareCopy({ id: 'plex2shell', title: 'Plex2Shell (Plex Media Server RCE chain)' }),
+    sharePage: api.sharePage('plex2shell'),
+    share: api.shareCopy({ id: 'plex2shell', title: 'Plex2Shell (Plex Media Server RCE chain)', cves: ['CVE-2026-106931'], kevCount: 1 }, '2026-12-21'),
     linkedin: api.linkedInHref('plex2shell'),
+    x: api.xHref({ id: 'plex2shell', title: 'Plex2Shell (Plex Media Server RCE chain)' }),
+    bluesky: api.blueskyHref({ id: 'plex2shell', title: 'Plex2Shell (Plex Media Server RCE chain)' }),
     file: api.fileName('plex2shell'),
     name: api.cleanName('  David   Lee \n'),
     longName: api.cleanName('A'.repeat(200)).length,
@@ -186,6 +191,7 @@ console.log(JSON.stringify(out));
     assert by_search["?lab=David%20Lee"]["js"] == ""
     assert by_search["?lab=DavidLee"]["js"] == ""
     assert by_search["?ref=lab-cert&lab=plex2shell"]["js"] == "lab=plex2shell&ref=lab-cert"
+    assert by_search["?ref=shl-share&lab=plex2shell"]["js"] == "lab=plex2shell&ref=shl-share"
     assert by_search["?ref=other"]["js"] == ""
     assert by_search["?v=DavidLee"]["js"] == "v=1"
     assert by_search["?lab=CVE-2026-106931"]["js"] == "lab=CVE-2026-106931"
@@ -197,13 +203,24 @@ console.log(JSON.stringify(out));
     assert sample["file"] == "soc-home-lab-self-study-record-plex2shell.png"
     assert "David" not in sample["file"]
     assert sample["publicPage"] == "https://szzxli.github.io/soc-home-lab/web/lab-record.html?lab=plex2shell&ref=lab-cert"
+    assert sample["sharePage"] == "https://szzxli.github.io/soc-home-lab/web/lab-record.html?lab=plex2shell&ref=shl-share"
     assert "David" not in sample["share"] and "not a certificate" in sample["share"].lower()
+    assert "It covers 1 CVE listed in the CISA KEV catalog." in sample["share"]
+    assert "Noted on 2026-12-21." in sample["share"]
+    assert sample["share"].rstrip().endswith(sample["sharePage"])
     assert "profile/add" not in sample["linkedin"]
     href = urlparse(sample["linkedin"])
     assert href.netloc == "www.linkedin.com" and href.path == "/sharing/share-offsite/"
     shared = parse_qs(href.query)["url"][0]
-    assert shared == sample["publicPage"]
+    assert shared == sample["sharePage"]
     assert "David" not in sample["linkedin"]
+    x_href = urlparse(sample["x"])
+    assert x_href.netloc == "x.com" and x_href.path == "/intent/post"
+    assert sample["sharePage"] in parse_qs(x_href.query)["text"][0]
+    assert "not a certificate" in parse_qs(x_href.query)["text"][0]
+    b_href = urlparse(sample["bluesky"])
+    assert b_href.netloc == "bsky.app" and b_href.path == "/intent/compose"
+    assert sample["sharePage"] in parse_qs(b_href.query)["text"][0]
     lists = sample["lists"]
     assert {p["id"] for p in lists["labs"]} == {p["id"] for p in manifest["packs"]}
     assert {p["id"] for p in lists["unavailable"]} == {p["cve"] for p in manifest["intel"]}
