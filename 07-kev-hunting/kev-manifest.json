@@ -1,7 +1,7 @@
 {
   "_comment": "Single source of truth for every CVE / KEV claim in this repo. tools/verify_kev.py checks this file against the official CISA KEV JSON feed, then checks that every pack's generated 'kev-verify' block and every KEV claim on the site and in the READMEs agree with it. Edit this file, then run: python3 tools/verify_kev.py --write",
   "verified": {
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "catalogVersion": "2026.12.23"
   },
   "cves": {
@@ -1635,7 +1635,7 @@
       "inKev": false,
       "vendorProject": "Six Apart",
       "product": "Movable Type",
-      "note": "Code injection (CWE-94) in the Listing Framework; a remote unauthenticated attacker may execute arbitrary Perl code. CVSS v3.0 9.8 / v4.0 9.3 (JVN#87281170, 2026-12-22). Affected: Movable Type 9.3.2 and earlier, 9.0.12 and earlier, 8.8.8 and earlier (incl. Advanced), Premium 9.3.2/9.0.12/2.20 and earlier, plus EOL 5.1 and later. Fixed in 9.3.3 / 9.0.13 / 8.8.9 (Premium 9.3.3 / 9.0.13 / 2.21); Cloud Edition fixed 2026-12-22. No exploitation of this flaw reported by the developer. Not in CISA KEV."
+      "note": "Code injection (CWE-94) in the Listing Framework; a remote unauthenticated attacker may execute arbitrary Perl code. CVSS v3.0 9.8 / v4.0 9.3 (JVN#87281170, 2026-12-22). Affected: Movable Type 9.3.2 and earlier, 9.0.12 and earlier, 8.8.8 and earlier (incl. Advanced), Premium 9.3.2/9.0.12/2.20 and earlier, plus EOL 5.1 and later. Fixed in 9.3.3 / 9.0.13 / 8.8.9 (Premium 9.3.3 / 9.0.13 / 2.21); Cloud Edition fixed 2026-12-22. Developer states attacks exploiting this flaw have been observed (JVN#87281170 updated 2026-12-24). Not in CISA KEV."
     },
     "CVE-2026-144980": {
       "inKev": true,
@@ -1688,6 +1688,24 @@
       "vendorProject": "Trellix",
       "product": "HX Console",
       "note": "Authentication bypass by spoofing (CWE-290) via host header injection exposing protected information on HX Console 10.0.5 and all prior versions; CVSS v4.0 9.2 (Trellix CNA). Same December 2026 HX advisory as CVE-2026-13403; which of the three flaws was exploited is UNVERIFIED. Not in CISA KEV."
+    },
+    "CVE-2026-142621": {
+      "inKev": false,
+      "vendorProject": "Grafana",
+      "product": "Grafana OSS and Enterprise",
+      "note": "Race condition (CWE-362) in SQL Expressions could corrupt memory; a Viewer user, or an anonymous visitor where anonymous Viewer access is enabled, could crash the server and could execute arbitrary code as the Grafana process. CVSS v4.0 9.2 (Grafana CNA, 2026-12-22). SQL Expressions enabled by default from Grafana 13.1.0; earlier affected versions only with the sqlExpressions toggle enabled. Fixed in 13.4.1 / 13.3.4 / 13.2.9 / 13.1.13 / 13.0.16 / 12.4.18; 12.1-12.3 lines receive no fix. Disabling sqlExpressions prevents the issue. No exploitation recorded as of 2026-12-22 reporting. Not in CISA KEV."
+    },
+    "CVE-2026-155101": {
+      "inKev": false,
+      "vendorProject": "MongoDB",
+      "product": "Ops Manager",
+      "note": "Unicode case-handling mismatch (CWE-178) in password reset lets an unauthenticated party, where self-registration is enabled (the default), set the password of another local account including the Global Owner. CVSS v4.0 9.3 / v3.1 9.8 (MongoDB CNA, published 2026-12-22, updated 2026-12-24). Affected 8.0.0 to before 8.0.29 and 9.0.0 to before 9.0.3; fixed in 8.0.29 / 9.0.3. CISA ADP exploitation: none (2026-12-22). Not in CISA KEV."
+    },
+    "CVE-2026-159204": {
+      "inKev": false,
+      "vendorProject": "n8n-io",
+      "product": "n8n",
+      "note": "Information disclosure (CWE-201): NVIDIA, Azure AI Foundry, Custom Endpoint and Custom Model Endpoint LangChain nodes skip host-header guards, so an authenticated user who can create credentials and run workflows can point a base URL at a server they control and receive host OPENAI_CUSTOM_HEADERS secrets and OpenAI organization/project identifiers. CVSS v4.0 7.1 / v3.1 6.5 (VulnCheck CNA, 2026-12-24). Affected 2.22.0 to before 2.50.19, 3.0.0 to before 3.7.5, 3.8.0 to before 3.8.1; fixed in 2.50.19 / 3.7.5 / 3.8.1 (three release branches - a single-branch floor check is wrong). No exploitation in the CVE record. Not in CISA KEV."
     }
   },
   "packs": [
@@ -3182,6 +3200,48 @@
           "Hunt unauthenticated PDF-endpoint requests, host-header anomalies, and new files in the content update directory"
         ]
       }
+    },
+    {
+      "id": "papercut-ng-mf-december-2026",
+      "title": "PaperCut NG/MF zero-day chain — targeted exploitation, fix scheduled 2026-12-28 (no CVE yet)",
+      "file": "07-kev-hunting/hunt-checklist-papercut-ng-mf-december-2026.md",
+      "cves": [],
+      "vendorAdvisory": {
+        "label": "PaperCut advance notice — NG/MF security update scheduled 2026-12-29 AEDT (2026-12-24)",
+        "url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/"
+      },
+      "lab": {
+        "title": "PaperCut NG/MF — Internet Exposure Review",
+        "summary": "Take internet-facing PaperCut NG/MF Application Servers off the internet (including reverse proxies) until 26.0.8 / 25.0.15 ship 2026-12-28 23:00 UTC, hunt the vendor IoC list, then upgrade in a reserved window; version 24 and earlier gets no backport.",
+        "tasks": [
+          "Inventory NG/MF Application Servers, versions, and internet reachability incl. reverse proxies",
+          "Block inbound internet access until the fix is applied",
+          "Hunt vendor IoCs: unknown admins, created-then-deleted accounts, lib-ext plugins, truncated server.log, outbound connections",
+          "Upgrade to 26.0.8 / 25.0.15 on release; move 24-and-earlier to version 26 first"
+        ]
+      }
+    },
+    {
+      "id": "grafana-142621",
+      "title": "Grafana SQL Expressions Viewer-to-RCE race (CVE-2026-142621)",
+      "file": "07-kev-hunting/hunt-checklist-grafana-142621.md",
+      "cves": [
+        "CVE-2026-142621"
+      ],
+      "vendorAdvisory": {
+        "label": "Grafana advisory CVE-2026-142621 (2026-12-22)",
+        "url": "https://grafana.com/security/security-advisories/cve-2026-142621/"
+      },
+      "lab": {
+        "title": "Grafana — Viewer Exposure Review",
+        "summary": "Upgrade Grafana to a fixed build (13.4.1 / 13.3.4 / 13.2.9 / 13.1.13 / 13.0.16 / 12.4.18) or disable sqlExpressions, audit anonymous Viewer access, then hunt recursive-CTE SQL expression use and Grafana crashes.",
+        "tasks": [
+          "Inventory Grafana version, sqlExpressions toggle, and anonymous Viewer setting",
+          "Upgrade to a fixed build or set sqlExpressions = false",
+          "Hunt crafted SQL expressions, recursive CTEs, and server crashes",
+          "Rotate data-source credentials if code execution is suspected"
+        ]
+      }
     }
   ],
   "intel": [
@@ -3387,6 +3447,24 @@
         "label": "CVE record CVE-2026-156442",
         "url": "https://www.cve.org/CVERecord?id=CVE-2026-156442"
       }
+    },
+    {
+      "cve": "CVE-2026-155101",
+      "label": "MongoDB Ops Manager unauthenticated Global Owner password reset (default self-registration)",
+      "vendorAdvisory": {
+        "label": "CVE record CVE-2026-155101 (MongoDB CNA, updated 2026-12-24)",
+        "url": "https://www.cve.org/CVERecord?id=CVE-2026-155101"
+      },
+      "why": "Unauthenticated takeover of the management console in the default configuration has clear hunt value (upgrade to 8.0.29 / 9.0.3, enable invitation-only mode, audit password resets and new local accounts), but Ops Manager is a niche self-hosted console with no free repro lab here; recorded as intel rather than a full pack. Fix-version confusion in the first disclosure (fixed builds initially listed inside the affected range) was resolved by the 2026-12-24 CVE record update."
+    },
+    {
+      "cve": "CVE-2026-159204",
+      "label": "n8n LangChain nodes leak host OPENAI_CUSTOM_HEADERS to attacker base URL",
+      "vendorAdvisory": {
+        "label": "CVE record CVE-2026-159204 (VulnCheck CNA, 2026-12-24)",
+        "url": "https://www.cve.org/CVERecord?id=CVE-2026-159204"
+      },
+      "why": "Authenticated, no exploitation in the record, but directly relevant to agent-workflow hosts: the detection lesson is the three-branch fix floor (2.50.19 / 3.7.5 / 3.8.1) and auditing who can create credentials and set custom base URLs. Recorded as intel; upgrade and rotate OPENAI_CUSTOM_HEADERS secrets if untrusted workflow authors had access."
     }
   ]
 }
