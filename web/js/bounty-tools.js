@@ -341,7 +341,13 @@ function siteCheck(){
   });
  });
  chain=chain.then(function(html){
-  if(!html){done+=5;progress();return;}
+  if(!html){
+   ["混合内容检查","表单安全检查","外来脚本检查","侧录特征扫描","建站系统指纹检查"].forEach(function(n,i){
+    var names=["Mixed-content check","Form safety check","Outside-script check","Skimmer pattern scan","Site-system fingerprint check"];
+    add("warn",0,"⏭ "+n+"：跳过——跨页读取被挡，无法检查（不扣分）","⏭ "+names[i]+": skipped — cross-page reading blocked (no deduction)");
+   });
+   return;
+  }
   var doc=new DOMParser().parseFromString(html,"text/html");
   var mixed=0;
   doc.querySelectorAll("script[src],link[href],img[src],iframe[src]").forEach(function(el){
