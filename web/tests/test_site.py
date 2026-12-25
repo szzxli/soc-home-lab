@@ -290,7 +290,9 @@ def test_ai_agent_attacks_kev_status_is_honest():
         assert cve in html, cve
     assert "not in CISA KEV" in html
     assert "ARTEX has <b>no CVE</b>" in html and "no KEV entry" in html
-    assert "Checked 2026-12-01" in html
+    manifest = json.loads((WEB.parent / "07-kev-hunting" / "kev-manifest.json").read_text(encoding="utf-8"))
+    assert f"Checked {manifest['verified']['date']}" in html
+    assert f"catalog {manifest['verified']['catalogVersion']}" in html
     assert 'href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog"' in html
     for mapping in ("OWASP LLM01:2025 Prompt Injection", "AML.T0051 LLM Prompt Injection",
                     "OWASP LLM06:2025 Excessive Agency", "AML.T0053 AI Agent Tool Invocation",
@@ -307,7 +309,7 @@ def test_ai_agent_attacks_linked_from_homepage_and_sitemap(index):
     assert 'href="ai-agent-attacks.html#exercise-prompt-injection"' in start
     sitemap = (WEB.parent / "sitemap.xml").read_text(encoding="utf-8")
     assert "https://szzxli.github.io/soc-home-lab/web/ai-agent-attacks.html" in sitemap
-    assert "<lastmod>2026-12-02</lastmod>" in sitemap
+    assert "<lastmod>2026-12-25</lastmod>" in sitemap
 
 
 def test_ai_tiles_are_not_labeled_kev():
