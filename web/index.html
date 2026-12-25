@@ -149,6 +149,12 @@
 
 <section id="labs" aria-labelledby="labs-h">
 <h2 id="labs-h">Labs</h2>
+<div class="tile-search" role="search">
+<label for="tile-q">Search labs &amp; hunt packs</label>
+<input id="tile-q" type="search" placeholder="e.g. phishing, CVE-2026, KEV, Python" autocomplete="off">
+<button id="tile-clear" type="button">Clear</button>
+<span class="count" id="tile-count" aria-live="polite"></span>
+</div>
 <p class="sec-sub">Ten hands-on projects, each opens on GitHub. Prerequisites: <span class="pq">browser</span> read or run in a browser · <span class="pq">Python</span> run locally · <span class="pq">Docker</span> local containers · <span class="pq">AWS $</span> your own AWS account, costs money.</p>
 <div class="grid">
 <article class="tile"><span class="num">01</span><h3><a href="https://github.com/szzxli/soc-home-lab/tree/main/01-mini-soc">AWS mini-SOC detections</a></h3><p>Deploy CloudTrail → GuardDuty → SecurityHub with Terraform, emulate attacks with Stratus Red Team, triage the findings.</p><p class="pre"><span class="pq aws">AWS $</span> about $5–15/month; run <code>terraform destroy</code> when done</p></article>
@@ -413,6 +419,24 @@ pip install -r requirements.txt &amp;&amp; python -m pytest tests/ -v</code></pr
 <p>Privacy: we use <a href="https://www.goatcounter.com" rel="noopener">GoatCounter</a>, a privacy-friendly, cookie-free page-view counter (no personal data, no cookies; its small script loads from gc.zgo.at). Logs you paste into the demo are analyzed in your browser and never leave it.</p>
 </div>
 </footer>
+<script>
+(function(){
+ var q=document.getElementById('tile-q'),c=document.getElementById('tile-clear'),n=document.getElementById('tile-count');
+ if(!q)return;
+ var tiles=[].slice.call(document.querySelectorAll('.tile'));
+ function run(){
+  var v=q.value.trim().toLowerCase(),shown=0;
+  tiles.forEach(function(t){
+   var hay=(t.textContent+' '+(t.getAttribute('data-cve')||'')+' '+(t.getAttribute('data-kev')==='yes'?'kev':'')).toLowerCase();
+   var ok=!v||hay.indexOf(v)>=0;
+   t.hidden=!ok; if(ok)shown++;
+  });
+  n.textContent=v?shown+' of '+tiles.length+' shown':'';
+ }
+ q.addEventListener('input',run);
+ c.addEventListener('click',function(){q.value='';run();q.focus();});
+})();
+</script>
 <script src="js/analytics.js" defer></script>
 <!-- GoatCounter: privacy-friendly, cookie-free page-view counter (no personal data). -->
 <script>/* GoatCounter loader: test visits are never counted. ?nocount=1 turns counting off in this browser (localStorage skipgc=t, GoatCounter's own flag; ?nocount=0 turns it back on); URLs with v=, cb=, cachebust, _= or nocount are skipped too. */

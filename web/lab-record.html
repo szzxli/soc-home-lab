@@ -21,7 +21,7 @@
 <meta name="twitter:image" content="https://szzxli.github.io/soc-home-lab/web/img/lab-record-og.png">
 <link rel="stylesheet" href="css/style.css?v=20261207">
 <script id="lab-record-query-guard">
-/* lab-record query guard: keep a lab id, ref=lab-cert, and GoatCounter test flags. Drop every other parameter before the page view is sent. The name is never written into the address. */
+/* lab-record query guard: keep a lab id, ref=lab-cert or ref=shl-share, and GoatCounter test flags. Drop every other parameter before the page view is sent. The name is never written into the address. */
 (function (l, hist) {
   function sanitizeSearch(search) {
     var raw = search.charAt(0) === '?' ? search.slice(1) : (search || '');
@@ -29,7 +29,8 @@
     var next = new URLSearchParams();
     var lab = q.get('lab') || '';
     if (/^[a-z0-9][a-z0-9-]{0,40}$/.test(lab) || /^CVE-\d{4}-\d{4,7}$/.test(lab)) next.set('lab', lab);
-    if (q.get('ref') === 'lab-cert') next.set('ref', 'lab-cert');
+    var ref = q.get('ref');
+    if (ref === 'lab-cert' || ref === 'shl-share') next.set('ref', ref);
     var nocount = q.get('nocount');
     if (nocount === '1' || nocount === '0') next.set('nocount', nocount);
     ['v', 'cb', '_'].forEach(function (k) { if (q.has(k)) next.set(k, '1'); });
@@ -94,11 +95,13 @@
 <button type="button" class="btn" id="download" data-count="lab-record/download" disabled>Download PNG</button>
 <button type="button" class="btn btn-ghost" id="copy-text" data-count="lab-record/copy-text" disabled>Copy text</button>
 <a id="share-linkedin" class="btn btn-ghost" data-count="lab-record/share-linkedin" hidden rel="noopener noreferrer" target="_blank">Share the page on LinkedIn</a>
+<a id="share-x" class="btn btn-ghost" data-count="lab-record/share-x" hidden rel="noopener noreferrer" target="_blank">Share the page on X</a>
+<a id="share-bluesky" class="btn btn-ghost" data-count="lab-record/share-bluesky" hidden rel="noopener noreferrer" target="_blank">Share the page on Bluesky</a>
 </div>
 <div class="record-field">
 <label for="share-text">Text you can paste with the image</label>
 <textarea id="share-text" readonly rows="7" placeholder="The text appears here after you generate a record. It does not include your name."></textarea>
-<p class="sub">This text does not include your name. Download the PNG and attach it yourself if you post it. The LinkedIn link shares the public page only. There is no Add to Profile link.</p>
+<p class="sub">This text does not include your name. Download the PNG and attach it yourself if you post it. The share links post the public page link only. There is no Add to Profile link.</p>
 </div>
 </div>
 
