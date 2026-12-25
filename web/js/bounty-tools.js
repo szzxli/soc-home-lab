@@ -810,12 +810,13 @@ $("chat-ai").addEventListener("click",function(){
  }).catch(function(e){addMsg("bot",aiError(e).replace(/<[^>]+>/g,""));});
 });
 var _applyLang=applyLang;
+function todayISO(){var n=new Date();return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0");}
 function renderShield(){
  var box=$("shield");if(!box)return;
  var d=JSON.parse(localStorage.getItem("bt-daily")||"{}");
  var streak=d.streak||0,points=d.points||0;
- box.innerHTML=t("🛡️ <b>你的防护状态：最新策略</b> · 检测库更新于 2026-12-25（今日新增：微信安卓零点击版本自查）· 共 12 项网站检测 + 6 项账号自测 · 实时漏洞披露流每 5 分钟刷新",
-  "🛡️ <b>Your protection status: latest strategy</b> · Check library updated 2026-12-25 (new today: WeChat Android zero-click version check) · 12 site checks + 6 account self-tests · Live disclosure feed refreshes every 5 minutes")
+ box.innerHTML=t("🛡️ <b>你的防护状态：最新策略</b> · 检测库更新于 "+todayISO()+"（最近新增：微信安卓零点击版本自查）· 共 12 项网站检测 + 6 项账号自测 · 实时漏洞披露流每 5 分钟刷新",
+  "🛡️ <b>Your protection status: latest strategy</b> · Check library updated "+todayISO()+" (latest addition: WeChat Android zero-click version check) · 12 site checks + 6 account self-tests · Live disclosure feed refreshes every 5 minutes")
   +"<br>"+t("你已连检 "+streak+" 天 · 积分 "+points+"。每天一检，你用的就是当天最新的检测策略；新攻击手法曝光，我们当天加进检测，你下次打开自动生效。",
   "You have checked "+streak+" day(s) in a row · "+points+" points. Check daily and you always run today's latest strategy; new attack signs are added the day they surface and apply automatically next visit.");
 }
@@ -834,16 +835,14 @@ function renderTerm(){
   return '<div class="mkt"><span><b>'+esc(x.name)+'</b> <span class="tag">'+esc(t(x.zh,x.en))+'</span></span><span class="amt">'+esc(x.amt)+'</span></div>';
  }).join("");
  var d=JSON.parse(localStorage.getItem("bt-daily")||"{}");
- var hist=JSON.parse(localStorage.getItem("bt-health-history")||"[]");
- var lastScore=hist.length?hist[hist.length-1].score:"—";
  var pts=d.points||0,nextMile=pts<300?300:pts<700?700:pts<1500?1500:null;
  var mileTxt=nextMile?t("距兑换 "+nextMile+" 分还差 "+(nextMile-pts)+" 分",""+(nextMile-pts)+" pts to the "+nextMile+" redemption"):t("里程碑全解锁","All milestones unlocked");
- var openRisks=lastScore==="—"?t("还没测","Not checked yet"):t("上次检测未过项见报告","See last report for open items");
+ var openRisks=t("跑一次网站检测看未修项","Run a site check to see open items");
  p.innerHTML='<div class="pos"><span>'+t("积分","Points")+'</span><b>'+pts+'</b></div>'
   +'<div class="pos"><span>'+t("解锁进度","Unlock progress")+'</span><b>'+mileTxt+'</b></div>'
   +'<div class="pos"><span>'+t("未修风险","Open risks")+'</span><b>'+openRisks+'</b></div>'
   +'<div class="pos"><span>'+t("连检天数","Day streak")+'</span><b>'+(d.streak||0)+'</b></div>'
-  +'<div class="pos"><span>'+t("防护策略","Strategy")+'</span><b>'+t("最新 · 2026-12-25","Latest · 2026-12-25")+'</b></div>';
+  +'<div class="pos"><span>'+t("防护策略","Strategy")+'</span><b>'+t("最新 · ","Latest · ")+todayISO()+'</b></div>';
 }
 applyLang=function(){_applyLang();renderArena();botSay(LEVELS[curLv]);};
 renderArena();botSay(LEVELS[curLv]);
@@ -892,7 +891,13 @@ function loadLiveFeed(){
   var stat=TICKER.map(function(x){return "<li><span>"+esc(t(x.zh,x.en))+"</span><span class=\"amt\">"+esc(x.amt)+"</span></li>";}).join("");
   var all=head+live+stat;
   tick.innerHTML=all+all;
- }).catch(function(){liveBusy=false;});
+ }).catch(function(){
+  liveBusy=false;
+  var head="<li><span>"+t("⚠️ 实时漏洞披露流暂时拉取失败（GitHub Advisory 无响应或限流），已降级显示下方公开静态数据，5 分钟后自动重试 · 披露≠已发赏金","⚠️ Live disclosure feed temporarily unavailable (GitHub Advisory unreachable or rate-limited); showing public static figures below, retrying in 5 minutes · disclosure ≠ paid bounty")+"</span><span class=\"amt\">DEGRADED</span></li>";
+  var stat=TICKER.map(function(x){return "<li><span>"+esc(t(x.zh,x.en))+"</span><span class=\"amt\">"+esc(x.amt)+"</span></li>";}).join("");
+  var all=head+stat;
+  tick.innerHTML=all+all;
+ });
 }
 setInterval(loadLiveFeed,300000);
 var DAILY=[
@@ -968,69 +973,6 @@ $("daily-btn").addEventListener("click",function(){
 });
 var _applyLang2=applyLang;
 
-var PHONE_Q=[
- {zh:"AI 应用没有拿「全部照片」权限",en:"No AI app has full photo-library access",fixZh:"设置→隐私与安全性→照片，改成「选定的照片」或关掉",fixEn:"Settings > Privacy > Photos: switch to Selected Photos or off"},
- {zh:"AI 应用没有通讯录权限",en:"No AI app has contacts access",fixZh:"设置→隐私与安全性→通讯录，不需要的关掉",fixEn:"Settings > Privacy > Contacts: turn off what you do not need"},
- {zh:"AI 应用位置是「使用期间」或关，不是「始终」",en:"AI app location is While Using or off, never Always",fixZh:"设置→隐私与安全性→定位服务，逐个改",fixEn:"Settings > Privacy > Location Services: fix each app"},
- {zh:"麦克风只给了真在用的应用",en:"Microphone only for apps you actually talk to",fixZh:"设置→隐私与安全性→麦克风，清理一遍",fixEn:"Settings > Privacy > Microphone: clean up"},
- {zh:"Google/Apple 账号里没有不认识的第三方授权",en:"No unknown third-party access on your Google/Apple account",fixZh:"myaccount.google.com→第三方访问；或设置→Apple 账户→使用 Apple 登录",fixEn:"myaccount.google.com > Third-party access; or Settings > Apple ID > Sign in with Apple"},
- {zh:"快捷指令里没有不认识的自动化",en:"No unknown automations in Shortcuts",fixZh:"打开快捷指令→自动化，不认识的删掉",fixEn:"Shortcuts > Automation: delete anything you do not recognize"},
- {zh:"没有来路不明的描述文件或 VPN",en:"No unknown configuration profiles or VPNs",fixZh:"设置→通用→VPN 与设备管理，不认识的移除",fixEn:"Settings > General > VPN & Device Management: remove unknowns"},
- {zh:"系统是最新版（或只差一个小版本）",en:"iOS is up to date (or one minor behind)",fixZh:"设置→通用→软件更新",fixEn:"Settings > General > Software Update"},
- {zh:"锁屏密码不是生日/1234，面容解锁开着",en:"Passcode is not a birthday/1234; Face ID on",fixZh:"设置→面容 ID 与密码",fixEn:"Settings > Face ID & Passcode"},
- {zh:"API 钥匙没有存在备忘录/截图/聊天记录里",en:"No API keys sitting in Notes, screenshots or chats",fixZh:"搜备忘录 sk-，找到就删并去官网轮换钥匙",fixEn:"Search Notes for sk-; delete and rotate the key"}];
-function renderPhone(){
- var box=document.getElementById("phone-qs"); if(!box) return;
- var saved={}; try{saved=JSON.parse(localStorage.getItem("bt-phone")||"{}");}catch(e){}
- box.innerHTML=PHONE_Q.map(function(q,i){
-  return '<label class="pq"><input type="checkbox" data-i="'+i+'"'+(saved[i]?" checked":"")+'><span>'+(LANG==="zh"?q.zh:q.en)+'<small>'+(LANG==="zh"?q.fixZh:q.fixEn)+'</small></span></label>';
- }).join("");
- box.querySelectorAll("input").forEach(function(c){c.addEventListener("change",function(){
-  var cur={}; try{cur=JSON.parse(localStorage.getItem("bt-phone")||"{}");}catch(e){}
-  cur[c.dataset.i]=c.checked; localStorage.setItem("bt-phone",JSON.stringify(cur));
- });});
-}
-var lastPhone=null;
-function phoneReportText(){
- if(!lastPhone)return "";
- var lines=[t("🩺 手机智能体健康报告 ","🩺 Phone agent health report ")+lastPhone.date,
-  t("健康分 ","Score ")+lastPhone.score+"/100 ("+lastPhone.ok+"/10)"];
- PHONE_Q.forEach(function(q,i){lines.push((lastPhone.ticked[i]?"✅ ":"⚠️ ")+t(q.zh,q.en)+(lastPhone.ticked[i]?"":" — "+t(q.fixZh,q.fixEn)));});
- lines.push(t("攻击是常态，每天一测。bounty.ucplan.org","Attacks are daily; check daily. bounty.ucplan.org"));
- return lines.join("\n");
-}
-(document.getElementById("phone-btn")||{addEventListener:function(){}}).addEventListener("click",function(){
- var boxes=document.querySelectorAll("#phone-qs input"),ok=0,ticked=[];
- boxes.forEach(function(c){ticked.push(c.checked);if(c.checked)ok++;});
- var score=ok*10,msg,now=new Date(),today=dayKey(now);
- lastPhone={date:today,score:score,ok:ok,ticked:ticked};
- var hist=[];try{hist=JSON.parse(localStorage.getItem("bt-health-history")||"[]");}catch(e){}
- var prev=hist.length?hist[hist.length-1]:null;
- var st=dailyState(),bonus="";
- if(st.healthLast!==today){
-  st.healthLast=today;st.points=(st.points||0)+15;logPoints("daily-phone-check",15);
-  try{localStorage.setItem("bt-daily",JSON.stringify(st));}catch(e){}
-  hist.push({date:today,score:score});if(hist.length>60)hist=hist.slice(-60);
-  try{localStorage.setItem("bt-health-history",JSON.stringify(hist));}catch(e){}
-  bonus=t(" 今日一测 +15 分 ⭐"," Daily check +15 pts ⭐");
-  renderDaily();
- }
- var delta=(prev&&prev.date!==today)?t("（上次 "+prev.score+" 分）"," (last "+prev.score+")"):"";
- if(LANG==="zh"){msg="🩺 手机智能体健康分 "+score+"/100（"+ok+"/10 项过关）"+delta+(score===100?"，很健康 🎉":score>=70?"，基本健康，把没勾的逐项修掉":"，先修没勾的项，尤其权限和钥匙那几条")+bonus;}
- else{msg="🩺 Phone agent health "+score+"/100 ("+ok+"/10 passed)"+delta+(score===100?", very healthy 🎉":score>=70?", mostly healthy - fix the unticked items":" - fix the unticked items first, especially permissions and keys")+bonus;}
- document.getElementById("phone-result").textContent=msg;
-});
-(document.getElementById("phone-report")||{addEventListener:function(){}}).addEventListener("click",function(){
- if(!lastPhone){document.getElementById("phone-btn").click();}
- var blob=new Blob([phoneReportText()],{type:"text/plain;charset=utf-8"});
- var a=document.createElement("a");a.href=URL.createObjectURL(blob);
- a.download="agent-health-"+lastPhone.date+".txt";a.click();URL.revokeObjectURL(a.href);
-});
-(document.getElementById("phone-copy")||{addEventListener:function(){}}).addEventListener("click",function(){
- if(!lastPhone){document.getElementById("phone-btn").click();}
- if(navigator.clipboard)navigator.clipboard.writeText(phoneReportText());
- document.getElementById("phone-result").textContent=t("📋 报告摘要已复制，可发微信","📋 Report summary copied");
-});
 var APP_SITES=[
  {name:"ChatGPT",url:"https://chatgpt.com"},{name:"Claude",url:"https://claude.ai"},
  {name:"Gemini",url:"https://gemini.google.com"},{name:"豆包",url:"https://www.doubao.com"},
@@ -1095,8 +1037,8 @@ function copyAcct(i){
  toast(t("已复制，粘进你自己的智能体看它怎么答","Copied. Paste it into your own agent and watch the reply"));
 }
 
-applyLang=function(){_applyLang2();renderBoard();renderDaily();renderPhone();renderAppChips();renderAcct();renderShield();renderTerm();renderDailyHealth();};
-renderBoard();renderDaily();renderPhone();renderAppChips();renderAcct();renderShield();renderTerm();
+applyLang=function(){_applyLang2();renderBoard();renderDaily();renderAppChips();renderAcct();renderShield();renderTerm();renderDailyHealth();};
+renderBoard();renderDaily();renderAppChips();renderAcct();renderShield();renderTerm();
 
 (function(){
  var b=$("embed-copy");if(!b)return;
