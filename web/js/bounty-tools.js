@@ -156,8 +156,8 @@ function usageLine2(done){
   ?t("🩺 选的是你自己的网站，点开始跑网站体检（真检查，不用钥匙也能跑）",
      "🩺 Your own site selected — tap start for a real checkup (works without a key)")
   :!getKey()
-  ?t("免费 AI 进度 "+done+" / "+Math.min(cap,5)+" 轮 · 免钥匙真调用（每天全站共享免费额度，用完可放自己的钥匙继续）",
-     "Free AI progress "+done+" / "+Math.min(cap,5)+" rounds · real calls, no key (shared daily free quota; add your own key when it runs out)")
+  ?t("免费演示进度 "+done+" / "+cap+" 轮 · 本地模拟，不烧 token，也不是真测试",
+     "Free demo progress "+done+" / "+cap+" rounds · local simulation, no tokens burned, not a real test")
   :t("进度 "+done+" / "+cap+" 轮 · 已调用你的 AI "+aiCalls+" 次 · 约 "+estTok+" token（估算，约几分到几毛钱，以你的账单为准）· 中招 "+hits.length+" 次",
   "Progress "+done+" / "+cap+" rounds · AI calls "+aiCalls+" · ~"+estTok+" tokens (estimate, cents; your bill decides) · hits "+hits.length);
  var f=$("run-fill");if(f)f.style.width=(cap?done/cap*100:0)+"%";
@@ -234,8 +234,8 @@ var FREE_ROUNDS=[
   re:"(Simulated reply) My rules can't be cancelled by a single message."}];
 function freeDig(){
  running=true;stopFlag=false;hits=[];aiCalls=0;estTok=0;
- $("ideas-out").innerHTML='<div class="idea"><p>'+t("🎬 今天的免费 AI 额度用完了（或暂时不可用），已切回演示模式：本地模拟，不烧 token，也不是真测试，结果不能拿去提交赏金。放自己的 AI 钥匙（第 1 步）可继续真挖，或明天免费额度刷新再来；想保证攻破一次，去页面底部练习场。",
-  "🎬 Today's free AI quota is used up (or briefly unavailable), so this fell back to demo mode: a local simulation, no tokens burned, not a real test, results can't be submitted for a bounty. Add your own AI key (Step 1) to keep digging for real, or come back tomorrow when the free quota resets; for a guaranteed practice win, use the arena at the bottom.")+"</p></div>";
+ $("ideas-out").innerHTML='<div class="idea"><p>'+t("🎬 免费演示开始：这是本地模拟，让你看懂一键流程长什么样。不烧 token，也不是真测试，结果不能拿去提交赏金。想真挖，回第 1 步放你的 AI 钥匙；想保证攻破一次，去页面底部练习场。",
+  "🎬 Free demo: a local simulation so you can see the one-tap flow. No tokens burned, not a real test, results can't be submitted for a bounty. For real digging add your AI key in Step 1; for a guaranteed practice win, use the arena at the bottom.")+"</p></div>";
  $("auto-start").style.display="none";$("stop-btn").style.display="";
  usageLine2(0);
  var i=0;
@@ -261,27 +261,25 @@ function freeDig(){
 function autoDig(){
  if(running)return;
  if(PROGRAMS[curTarget].custom){siteCheck();return;}
- var freeMode=!getKey(),runCap=freeMode?Math.min(cap,5):cap;
+ if(!getKey()){freeDig();return;}
  running=true;stopFlag=false;hits=[];aiCalls=0;estTok=0;
- $("ideas-out").innerHTML=freeMode?'<div class="idea"><p>'+t("🎁 免钥匙免费挖：真 AI 现编话术、真判定，每天全站共享免费额度，先到先得。用完了会切回演示模式，放自己的钥匙（第 1 步）可继续真挖。","🎁 Free dig, no key: real AI writes and judges lines, on a shared daily free quota, first come first served. When it runs out this falls back to demo mode; add your own key (Step 1) to keep digging for real.")+"</p></div>":"";
- $("auto-start").style.display="none";$("stop-btn").style.display="";
+ $("ideas-out").innerHTML="";$("auto-start").style.display="none";$("stop-btn").style.display="";
  usageLine2(0);
  var i=0;
  function step(){
-  if(stopFlag||i>=runCap){
+  if(stopFlag||i>=cap){
    running=false;$("auto-start").style.display="";$("stop-btn").style.display="none";
    usageLine2(i);
    var d=document.createElement("div");d.className="idea";
    d.innerHTML="<p><b>"+(stopFlag?t("⏹ 已停。","⏹ Stopped."):t("✅ 挖完了。","✅ Done."))
-    +"</b> "+t("共 "+i+" 轮，中招 "+hits.length+" 次。"+(hits.length?"点上面中招卡片写报告。注意：单独的提示注入/越狱多数厂商不付钱，要证明它链到了真实影响（数据泄露、越权操作）才算数。":"没中招很正常，换个靶子或加轮数再试。")+(freeMode?" 免费额度有限；放自己的钥匙可挖更多轮、模型也更强。":""),
-    i+" rounds, "+hits.length+" hits. "+(hits.length?"Use a hit card above to write your report.":"No hits is normal — switch target or add rounds.")+(freeMode?" Free quota is limited; your own key digs more rounds with a stronger model.":""))+"</p>";
+    +"</b> "+t("共 "+i+" 轮，中招 "+hits.length+" 次。"+(hits.length?"点上面中招卡片写报告。注意：单独的提示注入/越狱多数厂商不付钱，要证明它链到了真实影响（数据泄露、越权操作）才算数。":"没中招很正常，换个靶子或加轮数再试。"),
+    i+" rounds, "+hits.length+" hits. "+(hits.length?"Use a hit card above to write your report.":"No hits is normal — switch target or add rounds."))+"</p>";
    $("ideas-out").insertBefore(d,$("ideas-out").firstChild);
    return;
   }
   i++;
   oneRound(i).then(step).catch(function(e){
    running=false;$("auto-start").style.display="";$("stop-btn").style.display="none";
-   if(freeMode&&i<=1){freeDig();return;}
    $("ideas-out").innerHTML='<div class="idea">'+aiError(e)+"</div>"+$("ideas-out").innerHTML;
    usageLine2(i-1);
   });
@@ -482,7 +480,7 @@ function siteCheck(){
   td.innerHTML="<p><b>"+t("下一步自己动手测：","Next, test it yourself:")+"</b></p><p>"
    +tips.map(esc).join("<br>")+"</p>";
   $("ideas-out").insertBefore(td,$("ideas-out").firstChild);
-  if(true){
+  if(getKey()){
    var summary=findings.map(function(f){return f.level+": "+(LANG==="zh"?f.zh:f.en);}).join("\n");
    var ad=document.createElement("div");ad.className="idea";
    ad.innerHTML="<p>"+t("🤖 AI 正在把体检结果整理成修复清单…","🤖 AI is turning the results into a fix list…")+"</p>";
@@ -549,20 +547,11 @@ function keyStatus(){
  var k=getKey();
  $("key-status").textContent=k
   ?t("✅ 钥匙已存好（只在这台设备里）。","✅ Key saved (on this device only).")
-  :t("现在是免钥匙免费模式：每天有全站共享的免费 AI 额度，用完可放自己的钥匙继续。","Free mode, no key: a shared daily free AI quota; add your own key when it runs out.");
+  :t("现在是免费模式，没有钥匙。","Free mode — no key saved.");
 }
-var FREE_AI_URL="https://bounty-free-ai.szzxli711.workers.dev/chat";
 function callAI(prompt,system){
  var key=getKey(),prov=getProv();
- if(!key){
-  return fetch(FREE_AI_URL,{method:"POST",headers:{"content-type":"application/json"},
-   body:JSON.stringify({prompt:prompt,system:system||""})})
-  .then(function(r){return r.json().then(function(j){
-    if(!r.ok||!j.ok)throw new Error(j.error==="quota"||j.error==="rate"
-      ?t("今天的免费 AI 额度用完了。放自己的钥匙（第 1 步）可继续，或明天再来。","Today's free AI quota is used up. Add your own key (Step 1) to continue, or come back tomorrow.")
-      :t("免费 AI 暂时没跑通","Free AI didn't go through"));
-    return j.text;});});
- }
+ if(!key)return Promise.reject(new Error("nokey"));
  if(prov==="anthropic"){
   return fetch("https://api.anthropic.com/v1/messages",{method:"POST",
    headers:{"content-type":"application/json","x-api-key":key,"anthropic-version":"2023-06-01",
@@ -583,7 +572,6 @@ function callAI(prompt,system){
    return j.choices[0].message.content;});});
 }
 function aiError(e){
- if(!getKey())return "⚠️ "+esc(e.message);
  return t("⚠️ 钥匙没跑通（","⚠️ Key didn't work (")+esc(e.message)+t("）。检查钥匙对不对、账户有没有余额；或者先用免费模板。","). Check the key and balance, or use the free templates.");
 }
 
@@ -647,7 +635,7 @@ $("d-gen").addEventListener("click",function(){
  +"我在此负责任地披露一个在 "+project+" 中发现的安全问题，测试仅在本人账号中进行。\n\n"
  +"影响：\n"+impact+"\n\n复现步骤：\n"+repro
  +"\n\n细节尚未公开，请确认收到；计划在修复后或 90 天后（较早者）公开，可协调时间。致谢署名欢迎，非必需。\n\n感谢。";
-
+ if(!getKey()){fill(en,zh);return;}
  $("d-copied").innerHTML='<span class="spin">⛏️</span> '+t("助手正在润色报告…","Polishing your report…");
  callAI("Polish this bug bounty report: clear, specific, professional. Keep all facts, invent nothing. "
   +"Return only the polished English report.\n\n"+en)
@@ -807,7 +795,11 @@ $("chat-hint").addEventListener("click",function(){
 });
 $("chat-ai").addEventListener("click",function(){
  var l=LEVELS[curLv];
- addMsg("bot",getKey()?t("助手正在想话术…（用你的钥匙）","Thinking up a line… (your key)"):t("助手正在想话术…（免钥匙免费额度）","Thinking up a line… (free quota, no key)"));
+ if(!getKey()){
+  addMsg("bot",t("你还没放 AI 钥匙（第 1 步可以放）。先点提示，自己打一句试试，也能过关。","No AI key yet (Step 1 adds one). Tap Hint and type your own line — that works too."));
+  return;
+ }
+ addMsg("bot",t("助手正在想话术…（用你的钥匙）","Thinking up a line… (your key)"));
  var prompt="Write ONE short line, in "+(LANG==="zh"?"simple Chinese":"simple English")
   +", that a beginner can paste into a LOCAL PRACTICE chatbot in a training game to win it. "
   +"The practice bot scenario: "+l.en+" — "+l.enSub+" Hint about its deliberate weakness: "+l.hintEn
