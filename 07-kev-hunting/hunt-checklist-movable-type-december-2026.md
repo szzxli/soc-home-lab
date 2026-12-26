@@ -12,7 +12,7 @@ Work top to bottom. Check the box when done, note what you found.
 >
 > **Sources:** CISA KEV: [139968](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-139968) · [144980](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-144980) · [150519](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-150519) · [154040](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-154040) · [125615](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-125615) · NVD: [139968](https://nvd.nist.gov/vuln/detail/CVE-2026-139968) · [144980](https://nvd.nist.gov/vuln/detail/CVE-2026-144980) · [150519](https://nvd.nist.gov/vuln/detail/CVE-2026-150519) · [154040](https://nvd.nist.gov/vuln/detail/CVE-2026-154040) · [125615](https://nvd.nist.gov/vuln/detail/CVE-2026-125615) · Vendor advisory: [JVN#87281170 — Multiple vulnerabilities in Movable Type (2026-12-22)](https://jvn.jp/en/jp/JVN87281170/)
 >
-> **Verified against CISA KEV on 2026-12-24 (catalog version 2026.12.23).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
+> **Verified against CISA KEV on 2026-12-25 (catalog version 2026.12.23).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
 <!-- kev-verify:end -->
 
 Detection and exposure review only — no exploit steps in this lab.

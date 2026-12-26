@@ -10,7 +10,7 @@ Work top to bottom. Check the box when done, note what you found.
 >
 > **Sources:** CISA KEV: [13403](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-13403) · [107105](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-107105) · [107101](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-107101) · NVD: [13403](https://nvd.nist.gov/vuln/detail/CVE-2026-13403) · [107105](https://nvd.nist.gov/vuln/detail/CVE-2026-107105) · [107101](https://nvd.nist.gov/vuln/detail/CVE-2026-107101) · Vendor advisory: [Trellix support article 000015975 (HX security update, December 2026)](https://support.trellix.com/s/article/000015975)
 >
-> **Verified against CISA KEV on 2026-12-24 (catalog version 2026.12.23).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
+> **Verified against CISA KEV on 2026-12-25 (catalog version 2026.12.23).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
 <!-- kev-verify:end -->
 
 Detection and exposure review only — no exploit steps in this lab.

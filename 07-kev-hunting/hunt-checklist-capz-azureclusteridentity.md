@@ -9,7 +9,7 @@
 >
 > **Sources:** CISA KEV: [150035](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-150035) · [153059](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-153059) · [153060](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-153060) · [153061](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-153061) · NVD: [150035](https://nvd.nist.gov/vuln/detail/CVE-2026-150035) · [153059](https://nvd.nist.gov/vuln/detail/CVE-2026-153059) · [153060](https://nvd.nist.gov/vuln/detail/CVE-2026-153060) · [153061](https://nvd.nist.gov/vuln/detail/CVE-2026-153061) · Vendor advisory: [CAPZ GHSA-j8rp-m8w3-6jwm](https://github.com/kubernetes-sigs/cluster-api-provider-azure/security/advisories/GHSA-j8rp-m8w3-6jwm)
 >
-> **Verified against CISA KEV on 2026-12-24 (catalog version 2026.12.23).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
+> **Verified against CISA KEV on 2026-12-25 (catalog version 2026.12.23).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
 <!-- kev-verify:end -->
 
 > **Status:** not in CISA KEV as of 2026-12-20; no exploitation reported. Disclosed in the Kubernetes security announcement of 2026-12-18. This pack exists because the four flaws break the namespace boundary that multi-tenant Cluster API management clusters rely on to keep tenants' Azure credentials apart.

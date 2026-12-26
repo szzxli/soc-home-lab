@@ -6,7 +6,7 @@
 >
 > **Sources:** [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-91974) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-91974) · Vendor advisory: [Xen Orchestra GHSA-49m6-wr7w-2vch](https://github.com/vatesfr/xen-orchestra/security/advisories/GHSA-49m6-wr7w-2vch)
 >
-> **Verified against CISA KEV on 2026-12-24 (catalog version 2026.12.23).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
+> **Verified against CISA KEV on 2026-12-25 (catalog version 2026.12.23).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
 <!-- kev-verify:end -->
 
 > **Status:** not in CISA KEV as of 2026-12-20; no exploitation reported. This pack exists because the flaw needs no credentials at all: anyone who can reach the appliance's updater WebSocket can hand it an update URL and digest and get root code execution on the host that manages your virtualization estate.
