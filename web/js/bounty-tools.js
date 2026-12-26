@@ -550,7 +550,7 @@ function keyStatus(){
  $("key-status").textContent=k
   ?t("✅ 钥匙已存好（只在这台设备里）。","✅ Key saved (on this device only).")
   :t("现在是免钥匙免费模式：每天有全站共享的免费 AI 额度，用完可放自己的钥匙继续。","Free mode, no key: a shared daily free AI quota; add your own key when it runs out.");
- if(!k&&typeof showFreeQuota==="function")showFreeQuota();
+ if(typeof showFreeQuota==="function")showFreeQuota();
 }
 var FREE_AI_URL="https://bounty-free-ai.szzxli711.workers.dev/chat";
 function callAIRaw(prompt,system){
@@ -562,6 +562,7 @@ function callAIRaw(prompt,system){
     if(!r.ok||!j.ok)throw new Error(j.error==="quota"||j.error==="rate"
       ?t("今天的免费 AI 额度用完了。放自己的钥匙（第 1 步）可继续，或明天再来。","Today's free AI quota is used up. Add your own key (Step 1) to continue, or come back tomorrow.")
       :t("免费 AI 暂时没跑通","Free AI didn't go through"));
+    if(typeof showFreeQuota==="function")showFreeQuota();
     return j.text;});});
  }
  if(prov==="anthropic"){
@@ -593,13 +594,19 @@ function callAI(prompt,system){
  });
 }
 function showFreeQuota(){
- if(getKey())return;
+ var line=$("free-quota-line");
+ if(getKey()){if(line){line.textContent="";line.style.display="none";}return;}
+ if(line)line.style.display="";
  fetch("https://bounty-free-ai.szzxli711.workers.dev/quota").then(function(r){return r.json();}).then(function(q){
-  if(!q||!q.ok)return;
-  var el=$("key-status");if(!el)return;
-  el.textContent=t("现在是免钥匙免费模式：今天全站免费额度还剩约 "+q.global_remaining_calls+" 次调用，用完可放自己的钥匙继续。",
+  if(!q||!q.ok||typeof q.global_remaining_calls!=="number")throw new Error("quota");
+  var msg=t("现在是免钥匙免费模式：今天全站免费额度还剩约 "+q.global_remaining_calls+" 次调用，用完可放自己的钥匙继续。",
    "Free mode, no key: about "+q.global_remaining_calls+" free calls left site-wide today; add your own key when they run out.");
- }).catch(function(){});
+  var el=$("key-status");if(el)el.textContent=msg;
+  if(line)line.textContent="🎁 "+msg;
+ }).catch(function(){
+  if(line)line.textContent=t("🎁 免钥匙免费模式：今天的免费额度暂时查不到，用完可放自己的钥匙继续。",
+   "🎁 Free mode, no key: today's free quota can't be checked right now; add your own key when it runs out.");
+ });
 }
 function aiError(e){
  if(!getKey())return "⚠️ "+esc(e.message);
