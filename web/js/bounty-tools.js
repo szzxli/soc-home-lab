@@ -815,8 +815,8 @@ function renderShield(){
  var box=$("shield");if(!box)return;
  var d=JSON.parse(localStorage.getItem("bt-daily")||"{}");
  var streak=d.streak||0,points=d.points||0;
- box.innerHTML=t("🛡️ <b>你的防护状态：最新策略</b> · 检测库更新于 "+todayISO()+"（最近新增：微信安卓零点击版本自查）· 共 12 项网站检测 + 6 项账号自测 · 实时漏洞披露流每 5 分钟刷新",
-  "🛡️ <b>Your protection status: latest strategy</b> · Check library updated "+todayISO()+" (latest addition: WeChat Android zero-click version check) · 12 site checks + 6 account self-tests · Live disclosure feed refreshes every 5 minutes")
+ box.innerHTML=t("🛡️ <b>你的防护状态：最新策略</b> · 检测库更新于 "+todayISO()+"（最近新增：MCP 工具版本自查——git 报错泄 token、fetch 跳转内网）· 共 12 项网站检测 + 6 项账号自测 · 实时漏洞披露流每 5 分钟刷新",
+  "🛡️ <b>Your protection status: latest strategy</b> · Check library updated "+todayISO()+" (latest addition: MCP tool version checks — git error token leak, fetch redirect to internal addresses) · 12 site checks + 6 account self-tests · Live disclosure feed refreshes every 5 minutes")
   +"<br>"+t("你已连检 "+streak+" 天 · 积分 "+points+"。每天一检，你用的就是当天最新的检测策略；新攻击手法曝光，我们当天加进检测，你下次打开自动生效。",
   "You have checked "+streak+" day(s) in a row · "+points+" points. Check daily and you always run today's latest strategy; new attack signs are added the day they surface and apply automatically next visit.");
 }
@@ -1066,7 +1066,9 @@ var DH_ITEMS=[
  {zh:"账号：Google/Apple 第三方授权里，取消不用的 AI 服务",en:"Accounts: revoke unused AI services in Google/Apple authorizations"},
  {zh:"网站：跑一次下方一键检测，看今天有没有新短板",en:"Site: run the one-tap check below for today's weak spots"},
  {zh:"iPhone/iPad：设置→通用→软件更新，装到最新版——2026-12-22 苹果系统一个漏洞已被 CISA 列入在野利用清单，拖着不更新最危险",en:"iPhone/iPad: Settings > General > Software Update to the latest — on 2026-12-22 CISA listed an Apple OS flaw as exploited in the wild; delaying the update is the risk"},
- {zh:"微信（安卓）：我→设置→关于微信，版本须 8.0.80 或更高——Citizen Lab 2026-12-17 披露零点击攻击链（陌生人发好友邀请、不点不接受也可能中招），8.0.80 已修复；低于此版立刻更新，家人手机一并查",en:"WeChat (Android): Me > Settings > About WeChat — version must be 8.0.80 or higher. Citizen Lab disclosed a zero-click chain on 2026-12-17 (a stranger's friend request could trigger it with no tap); 8.0.80 fixes it. Update now if below, and check family phones too"}
+ {zh:"微信（安卓）：我→设置→关于微信，版本须 8.0.80 或更高——Citizen Lab 2026-12-17 披露零点击攻击链（陌生人发好友邀请、不点不接受也可能中招），8.0.80 已修复；低于此版立刻更新，家人手机一并查",en:"WeChat (Android): Me > Settings > About WeChat — version must be 8.0.80 or higher. Citizen Lab disclosed a zero-click chain on 2026-12-17 (a stranger's friend request could trigger it with no tap); 8.0.80 fixes it. Update now if below, and check family phones too"},
+ {zh:"智能体 MCP：若用 mcp-server-git，升到 2026.12.25 或更高并确认实际装上的版本（Python 3.10 会静默装回旧版）——2026-12-25 披露旧版报错可能把远程地址里藏的 token 原样回给模型；token 别放进远程地址，曾出现在报错里就立刻轮换",en:"Agent MCP: if you use mcp-server-git, upgrade to 2026.12.25 or later and confirm the installed version (Python 3.10 silently keeps the old build) — disclosed 2026-12-25, old versions could return a token embedded in the remote URL to the model in error text. Keep tokens out of remote URLs; rotate any that appeared in an error"},
+ {zh:"智能体 MCP：若用 @yawlabs/fetch-mcp，版本须 0.7.1 或更高——CVE-2026-159632（2026-12-25 公布）：旧版会跟随网页跳转到内网或云元数据地址，页面里藏一句指令就能把智能体引进去；不用这个工具可跳过",en:"Agent MCP: if you use @yawlabs/fetch-mcp, version must be 0.7.1 or later — CVE-2026-159632 (published 2026-12-25): old versions followed redirects to internal or cloud-metadata addresses, so a hidden instruction on a page could steer your agent inside. Skip if you do not use it"}
 ];
 function renderDailyHealth(){
  var box=document.getElementById("dh-items"); if(!box) return;
