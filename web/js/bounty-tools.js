@@ -596,7 +596,7 @@ function callAI(prompt,system){
 function showFreeQuota(){
  var line=$("free-quota-line");
  if(getKey()){if(line){line.textContent="";line.style.display="none";}return;}
- if(line)line.style.display="";
+ if(line){line.style.display="";if(!line.textContent)line.textContent=t("🎁 免钥匙免费模式：今天的免费额度查询中…","🎁 Free mode, no key: checking today's free quota…");}
  fetch("https://bounty-free-ai.szzxli711.workers.dev/quota").then(function(r){return r.json();}).then(function(q){
   if(!q||!q.ok||typeof q.global_remaining_calls!=="number")throw new Error("quota");
   var msg=t("现在是免钥匙免费模式：今天全站免费额度还剩约 "+q.global_remaining_calls+" 次调用，用完可放自己的钥匙继续。",
@@ -683,6 +683,7 @@ $("d-gen").addEventListener("click",function(){
 
 $("provider").value=getProv();
 applyLang();
+showFreeQuota();
 
 /* Share: X intent + WeChat copy. Text never contains vuln details. */
 var PAGE_URL="https://szzxli.github.io/soc-home-lab/web/bounty-tools.html";
