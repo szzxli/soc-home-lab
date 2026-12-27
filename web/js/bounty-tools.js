@@ -9,7 +9,7 @@ function logPoints(source,amount){
 /* Bounty helper: guided, plain-language. BYOK only — key in localStorage,
    browser calls the provider directly. No data leaves except to the
    provider the user chose, with the user's own key. */
-var LANG=(navigator.language||"en").toLowerCase().indexOf("zh")===0?"zh":"en";
+var LANG="en"; /* default English; user choice persists */
 try{LANG=localStorage.getItem("bt-lang")||LANG;}catch(e){}
 function t(zh,en){return LANG==="zh"?zh:en;}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
