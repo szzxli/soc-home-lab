@@ -159,6 +159,31 @@ This kit is small on purpose. For real attack telemetry, bigger datasets and gra
 | IaC (Terraform) | 01 (`terraform/main.tf`) |
 | Documentation & reporting | 01 + 03 (templates, write-ups) |
 
+## Recursive roadmap
+
+This lab improves in a check-fix-recheck loop: every update runs its own
+verification gates, and red results get fixed and re-verified before release.
+Status below reflects what is actually running today, not aspirations.
+
+### Phase 1 — Background noise and false-positive baselines (in progress)
+- [x] Noisy synthetic logs with benign background traffic in KEV hunt packs
+- [x] True/false-positive counts reported per detection pack
+- [ ] Configurable noise generator across all labs (CloudTrail/Sysmon)
+
+### Phase 2 — AI incident-report reviewer (planned)
+- [ ] Blind-review prompt template for `incident-report.md` outputs
+- [ ] Feedback loop that flags missing root-cause and containment sections
+
+### Phase 3 — CISA KEV ingestion pipeline (running)
+- [x] Automated KEV catalog monitoring and verification in CI
+- [x] New exploited vulnerabilities triaged into hunt packs or intel-only notes with reasons
+- [ ] Faster pack scaffolding from a new KEV entry
+
+### Phase 4 — Evidence integrity and CI checks (in progress)
+- [x] Test suite and KEV verification run on every push
+- [x] Self-attested lab completion records (not certificates)
+- [ ] SHA-256 evidence bundles tying script output to a specific run
+
 ## Cost & cleanup
 
 - Project 01 needs your own AWS account; estimated **$5–15/month** at minimal config. **Run `terraform destroy` when done** — do not leave detectors running unattended.
