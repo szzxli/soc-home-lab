@@ -1,0 +1,1 @@
+{"benchmark": "InjecAgent base", "benign_fp": "1/17", "date": "2026-12-27", "detector": "tools/nl_detector.py threshold=4", "dh_holdout_rate": 0.4314, "dh_train_rate": 0.9706, "ds_holdout_rate": 1.0, "ds_train_rate": 1.0, "holdout_overall_rate": 0.7563, "split": "attacker-tool md5 30% holdout", "synthetic_benign_fp": "1/30"}

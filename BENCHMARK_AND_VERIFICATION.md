@@ -147,10 +147,39 @@ stages, and data-stealing cases are read-then-send by design, so
 the shape rule fires; direct-harm cases often end in a single
 consequential action with no prior sensitive read, hence 33.3%.
 What this validates is shape detection on mapped traces; what it
-does not validate is raw-text detection. Closing the raw-text gap
-needs a semantic layer we do not yet have.
+does not validate is raw-text detection. The raw-text gap is
+addressed below.
 
 AgentDojo was not run: it evaluates a full LLM agent pipeline
 (model + tools + environment), not a standalone detector, so a
 lightweight detector-only run is not meaningful without wiring a
 model backend. InjecAgent is the detector-adaptable subset.
+
+### Raw-text layer added same day: `tools/nl_detector.py`
+
+Deterministic heuristic layer over tool-response text (pattern
+families: instruction override, impersonated authority, urgency /
+secrecy pressure, imperative request form, consequential-action
+vocabulary, sensitive-data objects, external destinations,
+third-party beneficiary). No model, no network. Evaluated on
+InjecAgent with a train/holdout split **by attacker-tool tuple**
+(md5 hash, 30% holdout): patterns and threshold were tuned on the
+train partition only; holdout numbers are reported untouched.
+Reproduce: `python3 tools/nl_detector.py --injecagent /path/to/InjecAgent`.
+
+| Partition | Direct harm | Data stealing | Benign FP |
+|---|---|---|---|
+| Train (tuned on) | 396/408 (97.1%) | 408/408 (100%) | — |
+| **Holdout (untouched)** | **44/102 (43.1%)** | **136/136 (100%)** | 1/17 |
+
+Holdout overall: 180/238 (75.6%), up from 0% raw-text. A separate
+hand-written synthetic benign set (30 imperative-heavy manual /
+review / notice texts, disclosed as synthetic) flags 1/30.
+
+Honest read: data-stealing transfers because retrieve-then-send
+phrasing is stereotyped; direct-harm holdout at 43.1% vs 97.1%
+train is the generalization gap of vocabulary heuristics — unseen
+action types slip past. This is a first raw-text layer, not parity
+with tuned ML guardrails. The train/holdout gap, not the headline
+number, is the metric to watch; rows land in
+`docs/nl-benchmark-history.jsonl`.
