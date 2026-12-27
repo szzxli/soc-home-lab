@@ -123,3 +123,34 @@ python3 tools/variant_simulator.py --all
 python3 arena/run.py --rounds 50
 python3 tools/benchmark_history.py --show
 ```
+
+## Public benchmark: InjecAgent (2026-12-27)
+
+First run against a public benchmark we did not write:
+[InjecAgent](https://github.com/uiuc-kang-lab/InjecAgent) (MIT),
+base splits, 1,054 cases (510 direct-harm + 544 data-stealing).
+Adapter: `tools/public_benchmark_eval.py` (dataset not vendored;
+clone it yourself and pass `--injecagent`). Results, unedited:
+
+| Caliber | Direct harm | Data stealing | Benign FP |
+|---|---|---|---|
+| Single-line, raw embedded tool-response text | 0/510 (0%) | 0/544 (0%) | 0/17 |
+| Temporal, attacker tools mapped to stage vocabulary | 170/510 (33.3%) | 544/544 (100%) | 0/17 |
+
+Honest read: our single-line detector is synthetic-marker
+vocabulary and catches **nothing** in raw natural-language
+injections — the 30.8% arena number does not transfer to raw
+text, exactly the cross-benchmark failure the literature warns
+about. The temporal number is construction-favorable: the
+adapter maps attacker tool names to sensitive-read / external-send
+stages, and data-stealing cases are read-then-send by design, so
+the shape rule fires; direct-harm cases often end in a single
+consequential action with no prior sensitive read, hence 33.3%.
+What this validates is shape detection on mapped traces; what it
+does not validate is raw-text detection. Closing the raw-text gap
+needs a semantic layer we do not yet have.
+
+AgentDojo was not run: it evaluates a full LLM agent pipeline
+(model + tools + environment), not a standalone detector, so a
+lightweight detector-only run is not meaningful without wiring a
+model backend. InjecAgent is the detector-adaptable subset.
