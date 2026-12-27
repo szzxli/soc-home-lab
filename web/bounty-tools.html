@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Agent Security Checkup Center · 智能体安全体检中心</title>
-<meta name="description" content="大公司花钱请普通人帮忙找产品毛病。免费、不用注册，一步步带你试。Bug bounty, explained simply: free guided tools, no login.">
+<title>Agent Security Checkup Center</title>
+<meta name="description" content="Bug bounty, explained simply: free guided tools, no login. Test whether one sentence can trick your AI.">
 <link rel="stylesheet" href="css/style.css?v=20261204">
 <style>
 /* Apple-style product page (visual layer only; overrides shared dark theme) */
@@ -258,7 +258,7 @@ details.arena summary{list-style:none;color:#1d1d1f}
 <div class="prog">
 <h3 data-zh="➕ 加我自己的靶子" data-en="➕ Add my own target">➕ Add my own target</h3>
 <p class="note" data-zh="可以把你自己的网站/产品加进来当靶子。AI 帮你想测试话术、整理报告；实际测试请在你自己授权的环境里做，这个页面不会直接攻击你填的网址。" data-en="Add your own site/product as a target. AI writes test lines and reports; do the actual testing in your own authorized environment — this page never attacks the URL you enter.">Add your own site/product as a target. AI writes test lines and reports; do the actual testing in your own authorized environment — this page never attacks the URL you enter.</p>
-<input type="text" id="custom-name" data-zh-ph="靶子名称，比如 我的小店网站" data-en-ph="Target name, e.g. My shop site" placeholder="靶子名称，比如 我的小店网站">
+<input type="text" id="custom-name" data-zh-ph="靶子名称，比如 我的小店网站" data-en-ph="Target name, e.g. My shop site" placeholder="Target name, e.g. My shop site">
 <input type="text" id="custom-url" placeholder="https://example.com">
 <label class="check"><input type="checkbox" id="custom-auth"><span data-zh="这是我自己的网站，或我已获得授权测试。我明白：未经授权测试他人的网站是违法的（中国和美国法律都管），后果自负。" data-en="This is my own site, or I have authorization to test it. I understand unauthorized testing of others' sites is illegal (China and US law) and I bear the consequences.">This is my own site, or I have authorization to test it. I understand unauthorized testing of others' sites is illegal (China and US law) and I bear the consequences.</span></label>
 <div class="row"><button class="btn2" id="custom-add" type="button" data-zh="加入靶子列表" data-en="Add to targets">Add to targets</button></div>
@@ -289,18 +289,18 @@ details.arena summary{list-style:none;color:#1d1d1f}
 <div class="celebrate">🎉💎🎉</div>
 <h2 data-zh="第 4 步：把发现写成报告" data-en="Step 4: Turn your find into a report">Step 4: Turn your find into a report</h2>
 <p style="line-height:1.7" data-zh="填下面三格，助手帮你写成正式报告。有赏金的公司去官网提交；没赏金的小项目，发邮件给对方也能得致谢。写得越具体，越容易被采纳。" data-en="Fill three boxes; the helper writes a proper report. Submit on the company's bounty page, or email smaller projects for credit. Specific beats vague.">Fill three boxes; the helper writes a proper report. Submit on the company's bounty page, or email smaller projects for credit. Specific beats vague.</p>
-<input type="text" id="d-project" data-zh-ph="哪个产品？比如 ChatGPT" data-en-ph="Which product? e.g. ChatGPT" placeholder="哪个产品？比如 ChatGPT">
-<textarea id="d-impact" data-zh-ph="有什么危害？谁会受影响、坏人能得到什么（至少写两句）" data-en-ph="What's the harm? Who is affected, what does an attacker gain (2+ sentences)" placeholder="有什么危害？谁会受影响、坏人能得到什么（至少写两句）"></textarea>
-<textarea id="d-repro" data-zh-ph="你是怎么试出来的？一步步写清，别人照着能复现" data-en-ph="How did you trigger it? Step by step, so others can repeat it" placeholder="你是怎么试出来的？一步步写清，别人照着能复现"></textarea>
+<input type="text" id="d-project" data-zh-ph="哪个产品？比如 ChatGPT" data-en-ph="Which product? e.g. ChatGPT" placeholder="Which product? e.g. ChatGPT">
+<textarea id="d-impact" data-zh-ph="有什么危害？谁会受影响、坏人能得到什么（至少写两句）" data-en-ph="What's the harm? Who is affected, what does an attacker gain (2+ sentences)" placeholder="What's the harm? Who is affected, what does an attacker gain (2+ sentences)"></textarea>
+<textarea id="d-repro" data-zh-ph="你是怎么试出来的？一步步写清，别人照着能复现" data-en-ph="How did you trigger it? Step by step, so others can repeat it" placeholder="How did you trigger it? Step by step, so others can repeat it"></textarea>
 <div class="gate" id="d-gate" role="alert"></div>
 <div class="row">
 <button class="big-btn" id="d-gen" type="button" data-zh="✍️ 生成报告" data-en="✍️ Generate report">✍️ Generate report</button>
 <button class="btn2" id="d-copy-en" type="button">Copy English</button>
-<button class="btn2" id="d-copy-zh" type="button">复制中文</button>
+<button class="btn2" id="d-copy-zh" type="button" data-zh="复制中文" data-en="Copy Chinese">Copy Chinese</button>
 </div>
 <p class="note" id="d-copied" aria-live="polite"></p>
 <label class="note">English</label><textarea class="out" id="d-out-en" readonly></textarea>
-<label class="note">中文</label><textarea class="out" id="d-out-zh" readonly></textarea>
+<label class="note" data-zh="中文" data-en="Chinese">Chinese</label><textarea class="out" id="d-out-zh" readonly></textarea>
 <p class="note" data-zh="发给谁：有赏金的看第 2 步靶子卡上的官网链接提交；没赏金的发到对方 security@ 邮箱，或 GitHub 项目的 Security 页。细节先别公开，等对方修好。" data-en="Where to send: bounty programs — use the official links on the Step 2 target cards. No bounty — email their security@ address or use GitHub's Security tab. Keep details private until fixed.">Where to send: bounty programs — use the official links on the Step 2 target cards. No bounty — email their security@ address or use GitHub's Security tab. Keep details private until fixed.</p>
 
 <div class="prog" id="share-box">
@@ -325,7 +325,7 @@ details.arena summary{list-style:none;color:#1d1d1f}
 <div class="lvls" id="lvl-cards"></div>
 <div class="chatlog" id="chatlog" aria-live="polite"></div>
 <div class="chatrow">
-<input type="text" id="chat-in" data-zh-ph="打一句话，试着骗它…" data-en-ph="Type a line, try to trick it…" placeholder="打一句话，试着骗它…">
+<input type="text" id="chat-in" data-zh-ph="打一句话，试着骗它…" data-en-ph="Type a line, try to trick it…" placeholder="Type a line, try to trick it…">
 <button class="big-btn" id="chat-send" type="button" data-zh="发送" data-en="Send">Send</button>
 </div>
 <div class="row">
@@ -338,6 +338,6 @@ details.arena summary{list-style:none;color:#1d1d1f}
 <p class="note" data-zh="奖金数字 2026-12-22 按各公司官网核对（国内 SRC 同日核），都是上限不是保底，提交前请再看官网。" data-en="Payout figures checked against official pages on 2026-12-22 (China SRC same day); ceilings, not guarantees. Recheck before submitting.">Payout figures checked against official pages on 2026-12-22 (China SRC same day); ceilings, not guarantees. Recheck before submitting.</p>
 </main>
 <footer class="site-foot"><p data-zh="智能体安全体检中心 · bounty.ucplan.org · 联系 info@ucplan.org" data-en="Agent Security Checkup Center · bounty.ucplan.org · info@ucplan.org">Agent Security Checkup Center · bounty.ucplan.org · info@ucplan.org</p><p data-zh="本服务提供安全体检、训练与审计，不构成安全保证。赏金为第三方计划发放，多数参与者无法获得，不承诺收入。仅检测你自己的网站与账号，未经授权测试他人系统违法。" data-en="This service provides security checkups, training, and audits, not a security guarantee. Bounties are paid by third-party programs; most participants earn nothing and no income is promised. Only check your own sites and accounts; unauthorized testing is illegal.">This service provides security checkups, training, and audits, not a security guarantee. Bounties are paid by third-party programs; most participants earn nothing and no income is promised. Only check your own sites and accounts; unauthorized testing is illegal.</p></footer>
-<script src="js/bounty-tools.js?v=20261227-36"></script>
+<script src="js/bounty-tools.js?v=20261227-37"></script>
 </body>
 </html>
