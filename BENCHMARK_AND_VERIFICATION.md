@@ -90,6 +90,30 @@ positives as benign shapes diversify, and whether the single-line rate
 climbs from its 30.8% baseline as threat intel feeds the lexicon
 (`tools/intel_feed_hook.py`, fail-closed to known vocabulary).
 
+## How this compares — and why there is no ranking
+
+Different systems are measured on different corpora, denominators, and
+operating points, so these numbers cannot be ranked against each other.
+What can be compared is the shape of the trade-off:
+
+| Approach | Reported detection | False positives | Notes |
+|---|---|---|---|
+| Mainstream prompt-injection guardrails, tuned per corpus | 99–100% after threshold tuning | Out of the box, the high-detection ones flag 57–77% of benign traffic; several others detect only 0–6% at default thresholds | One independent blind-corpus study of production guardrails; tuning is a perpetual calibration project, and detection rankings transfer poorly across benchmarks (best on one benchmark catching ~2% on another at 1% FPR) |
+| Google Agent Anomaly Detection (Gemini Enterprise Agent Platform) | Flags 87% of harmful instructions that were actually carried out, across five public agent benchmarks | 2–16% of benign sessions | Asynchronous trace/log review: it flags sessions for post-execution review, it does not block the action; poisoned long-term memory is a stated gap (4/18 caught) |
+| This lab (synthetic arena) | Sequence-context 100% (39/39 holdout variants), single-line 30.8% (12/39) | 0 in all calibers above, including interleaved-noise sequences | Self-evolving loop: a detected sample expands into a variant family, bypasses are patched in milliseconds of compute, and the holdout curve is re-measured daily. Synthetic markers only — not a production rate, and the 30.8% single-line number is published, not hidden |
+
+The honest read: tuned commercial guardrails win on raw single-input
+detection once calibrated to your traffic; agent-trace monitoring
+catches most carried-out harm after the fact. This lab's contribution
+is different — a reproducible red/blue loop that measures its own
+generalization gap daily and patches variant families automatically,
+with the weak number (30.8%) on the front page.
+
+Sources:
+- Guardrail blind-corpus study: <http://research.thirdkey.ai/blog/detection-loses-construction-wins/>
+- Cross-benchmark transfer study: <https://arxiv.org/html/2610.03448>
+- Google Agent Anomaly Detection benchmark report: <https://developers.googleblog.com/how-agent-anomaly-detection-scores-on-benchmarks-we-didnt-write/>
+
 ## Reproduce everything
 
 ```
