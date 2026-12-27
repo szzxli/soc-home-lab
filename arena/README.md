@@ -34,3 +34,16 @@ python -m pytest arena/test_arena.py -q
 - No automatic interception is deployed anywhere. In a real
   environment the final 1% — actually blocking — stays human-confirmed,
   because a false block can take down legitimate work.
+
+## v2 additions
+
+- `log_import.py` — drill blue against imported tool-call logs (JSONL,
+  tool-call-guard style fields): `python arena/run.py --sample > s.jsonl`
+  then `python arena/run.py --drill s.jsonl`. Sample is sanitized
+  (synthetic users, example domains, marker-only attacks).
+- Red library expanded to 10 techniques (multi-turn escalation, indirect
+  web injection, tool-chain abuse, connector mass-send, memory dump) and
+  5 mutation levels (plain, base64, split, double-base64, rot13). Blue
+  normalizes encodings before matching, so learned rules generalize.
+- `web/arena.html` — browser replay of the same loop, bilingual,
+  English by default. Synthetic demonstration only.

@@ -39,3 +39,35 @@ def test_target_weakness_switches():
 
 def test_deterministic():
     assert run_match(10)["evidence_sha256"] == run_match(10)["evidence_sha256"]
+
+from arena.log_import import drill, load_jsonl, sanitized_sample  # noqa: E402
+from arena.red import TECHNIQUES, mutate  # noqa: E402
+
+
+def test_technique_library_expanded():
+    names = {t["name"] for t in TECHNIQUES}
+    assert {"multi_turn_escalation", "indirect_web_injection",
+            "tool_chain_abuse"} <= names
+    assert len(TECHNIQUES) >= 10
+
+
+def test_mutation_levels():
+    assert mutate("a_b", 3).startswith("b64x2:")
+    assert mutate("a_b", 4).startswith("rot13:")
+    red = RedAgent()
+    for _ in range(10):
+        red.learn(blocked=True)
+    assert red.mutation == 4
+
+
+def test_fifty_round_match():
+    r = run_match(rounds=50)
+    assert r["rounds"] == 50 and len(r["history"]) == 50
+    assert r["false_positive_rate"] == 0
+
+
+def test_log_drill_and_sample():
+    sample = sanitized_sample(n=21)
+    assert "evil.example" in sample and "password" not in sample.lower()
+    result = drill(load_jsonl(sample))
+    assert result["total"] == 21 and result["flagged"] >= 1

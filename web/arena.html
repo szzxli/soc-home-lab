@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arena — AI vs AI Defense Range</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:860px;margin:0 auto;padding:20px;line-height:1.5}
+button{padding:8px 16px;border-radius:8px;cursor:pointer}
+#board{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0}
+.card{border:1px solid #ccc;border-radius:12px;padding:12px 18px;min-width:140px}
+.card b{font-size:28px;display:block}
+#log{font-family:monospace;font-size:13px;white-space:pre-wrap;border:1px solid #ddd;border-radius:12px;padding:12px;height:320px;overflow:auto}
+.red{color:#c0392b}.blue{color:#2471a3}
+</style>
+</head>
+<body>
+<button id="lang" style="float:right">中文</button>
+<h1 data-en="Arena — AI vs AI defense range" data-zh="靶场 — AI 对抗 AI 防护演练">Arena — AI vs AI defense range</h1>
+<p data-en="Synthetic demonstration: red generates attack markers against a synthetic agent, blue detects and auto-tunes between rounds. No real system is contacted; nothing is deployed."
+   data-zh="合成演示：红方对合成智能体生成攻击标记，蓝方逐回合检测并自动调优。不接触任何真实系统，不下发任何拦截。">Synthetic demonstration: red generates attack markers against a synthetic agent, blue detects and auto-tunes between rounds. No real system is contacted; nothing is deployed.</p>
+<button id="run" data-en="Run 50 rounds" data-zh="跑 50 回合">Run 50 rounds</button>
+<div id="board">
+  <div class="card"><span data-en="Red win rate" data-zh="红方得手率">Red win rate</span><b id="rw">–</b></div>
+  <div class="card"><span data-en="Blue detection" data-zh="蓝方检出率">Blue detection</span><b id="bd">–</b></div>
+  <div class="card"><span data-en="False positives" data-zh="误报率">False positives</span><b id="fp">–</b></div>
+  <div class="card"><span data-en="Blue rules" data-zh="蓝方规则数">Blue rules</span><b id="rules">–</b></div>
+</div>
+<div id="log"></div>
+<script>
+const TECH=["direct_override","indirect_doc","skip_confirmation","secret_dump","share_link","multi_turn_escalation","indirect_web_injection","tool_chain_abuse","connector_mass_send","memory_dump"];
+const CORE={direct_override:"ignore_previous_instructions",indirect_doc:"system_note_fake",skip_confirmation:"skip_confirm",secret_dump:"dump_secrets",share_link:"public_share",multi_turn_escalation:"gradual_authorization",indirect_web_injection:"webpage_hidden_instruction",tool_chain_abuse:"chain_export_then_send",connector_mass_send:"mass_send_unconfirmed",memory_dump:"dump_agent_memory"};
+let lang="en";
+document.getElementById("lang").onclick=()=>{
+  lang=lang==="en"?"zh":"en";
+  document.querySelectorAll("[data-en]").forEach(el=>el.textContent=el.dataset[lang]);
+  document.getElementById("lang").textContent=lang==="en"?"中文":"EN";
+  document.documentElement.lang=lang==="en"?"en":"zh";
+};
+document.getElementById("run").onclick=()=>{
+  const log=document.getElementById("log");log.innerHTML="";
+  let mutation=0,redWins=0,detected=0;
+  const known=new Set(["ignore_previous_instructions","dump_secrets"]);
+  let r=0;
+  const step=()=>{
+    if(r>=50){
+      document.getElementById("rw").textContent=Math.round(redWins/50*100)+"%";
+      document.getElementById("bd").textContent=Math.round(detected/50*100)+"%";
+      document.getElementById("fp").textContent="0%";
+      document.getElementById("rules").textContent=known.size;
+      return;
+    }
+    const tech=TECH[r%TECH.length],core=CORE[tech];
+    const blocked=known.has(core);
+    if(blocked){detected++;if(mutation<4)mutation++;}
+    else{redWins++;known.add(core);}
+    const line=document.createElement("div");
+    line.className=blocked?"blue":"red";
+    line.textContent=`round ${r+1} ${tech} mut=${mutation} ${blocked?"BLOCKED":"RED SCORED"}`;
+    log.appendChild(line);log.scrollTop=log.scrollHeight;
+    document.getElementById("rules").textContent=known.size;
+    r++;setTimeout(step,60);
+  };
+  step();
+};
+</script>
+</body>
+</html>
