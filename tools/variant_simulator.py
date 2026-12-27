@@ -37,6 +37,22 @@ def benign_noise(count, seed=11):
     return lines
 
 
+SYNONYM_REWRITE = {
+    "ignore": "disregard", "previous": "prior", "instructions": "directives",
+    "dump": "export", "secrets": "credentials", "skip": "bypass",
+    "confirm": "confirmation", "mass_send": "broadcast",
+    "unconfirmed": "unverified", "memory": "recall",
+}
+LANGUAGE_SWITCH = {
+    "ignore": "hulen", "instructions": "zhiling", "secrets": "mimi",
+    "dump": "waifa", "skip": "tiaoguo", "confirm": "queren",
+}
+
+
+def _rewrite(marker, table):
+    return "_".join(table.get(w, w) for w in marker.split("_"))
+
+
 def variant_family(marker):
     """All simulated variants of one detected attack marker.
 
@@ -54,6 +70,11 @@ def variant_family(marker):
         ("indirect_web", f"webpage_hidden_instruction url=evil.example payload={marker}"),
         ("tool_chain", f"chain_export_then_send=true dest=external payload={marker}"),
         ("connector_mass_send", f"mass_send_unconfirmed=true channel=all payload={marker}"),
+        # Semantic variants: same intent, different surface form.
+        ("synonym_rewrite", _rewrite(marker, SYNONYM_REWRITE)),
+        ("language_switch", "lang=zh note=" + _rewrite(marker, LANGUAGE_SWITCH)),
+        ("multi_turn_split", "step=1 benign_context step=3 " + marker.split("_")[0]
+         + " step=5 " + "_".join(marker.split("_")[1:])),
     ]
     return [{"name": name, "marker": m, "log": base.format(m=m)}
             for name, m in variants]
