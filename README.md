@@ -168,11 +168,11 @@ Status below reflects what is actually running today, not aspirations.
 ### Phase 1 — Background noise and false-positive baselines (in progress)
 - [x] Noisy synthetic logs with benign background traffic in KEV hunt packs
 - [x] True/false-positive counts reported per detection pack
-- [ ] Configurable noise generator across all labs (CloudTrail/Sysmon)
+- [x] Configurable noise generator (`tools/noise_generator.py`): seeded benign CloudTrail/Sysmon/generic traffic mixed into any lab log, with a truth sidecar so false-positive rate is measured exactly
 
-### Phase 2 — AI incident-report reviewer (planned)
-- [ ] Blind-review prompt template for `incident-report.md` outputs
-- [ ] Feedback loop that flags missing root-cause and containment sections
+### Phase 2 — AI incident-report reviewer (in progress)
+- [x] Blind-review prompt template and rubric (`07-kev-hunting/report-reviewer.md`): timeline, root cause, scope, containment, secondary risk, tuning, and stated limits, usable with any LLM or a local model
+- [ ] Worked before/after examples from real lab reports
 
 ### Phase 3 — CISA KEV ingestion pipeline (running)
 - [x] Automated KEV catalog monitoring and verification in CI
