@@ -182,7 +182,9 @@ Status below reflects what is actually running today, not aspirations.
 ### Phase 4 — Evidence integrity and CI checks (in progress)
 - [x] Test suite and KEV verification run on every push
 - [x] Self-attested lab completion records (not certificates)
-- [ ] SHA-256 evidence bundles tying script output to a specific run
+- [x] SHA-256 evidence bundles tying script output to a specific run (`tools/evidence_pack.py`, local hash chain — not a TEE attestation)
+- [x] Deterministic rule auto-tuning loop (`tools/rule_tuner.py`): iterates exclusions/widening against generated noise until recall and false-positive targets are met; output is a proposal, never auto-deployed
+- Architecture and honest limits: `docs/autonomous-flywheel.md` (99% automated, 1% human gate on any interception)
 
 ## Cost & cleanup
 
