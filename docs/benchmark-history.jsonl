@@ -1,0 +1,1 @@
+{"date": "2026-12-27", "evidence_sha256": "1e118fa337bde093550c03584fc9260e9cdc9a87d0e49bc711e6a55178e11c43", "false_positives": 0, "holdout_variants": 39, "interleaved_rates": {"0": 1.0, "12": 1.0, "3": 1.0, "6": 1.0}, "sequence_rate": 1.0, "single_line_detected": 12, "single_line_rate": 0.3077}

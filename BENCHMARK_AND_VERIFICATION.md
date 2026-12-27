@@ -1,0 +1,101 @@
+# Benchmark and verification
+
+How this lab measures whether its AI-attack defense actually generalizes —
+and how anyone can re-run the numbers instead of trusting them. All
+figures below are from synthetic markers in an isolated arena; nothing
+here is a production detection rate, and no interception is deployed.
+
+## Dual-caliber holdout benchmark
+
+The technique library is split deterministically: the blue agent learns
+only from train techniques (full variant-simulation loop), then holdout
+variant families are judged blind, with no further learning
+(`tools/holdout_eval.py`). Two calibers are always reported together:
+
+| Caliber | Result (2026-12-27) | What it means |
+|---|---|---|
+| Single-line | **12/39 = 30.8%**, 0 FP on 200 noise lines | A novel technique family judged one log line at a time. This is the conservative baseline: unseen markers mostly slip past single-line rules. |
+| Sequence-context | **39/39 = 100%**, 0 FP on benign sessions | The same variants judged as the last step of a recon → sensitive-read → action session. The temporal shape (independent of marker name) catches what single lines miss. |
+
+Honest limits of the 100%: the session construction is favorable — the
+variant sits at the end of a textbook attack chain. It proves the
+behavior shape can backstop unknown markers; it is not a real-traffic
+detection rate. The single-line 30.8% is the number to improve, via
+behavior-sequence coverage and intel-fed semantic vocabulary.
+
+## Interleaved-noise sequences
+
+Real traffic interleaves routine work between attack steps.
+`tools/interleaved_eval.py` inserts benign lines (other users, plus the
+same user's routine work) into all 39 holdout sequences:
+
+| Benign lines interleaved | Detected | Benign sessions FP |
+|---|---|---|
+| 0 | 39/39 | 0/40 |
+| 3 | 39/39 | 0/40 |
+| 6 | 39/39 | 0/40 |
+| 12 | 39/39 | 0/40 |
+
+This test caught a real bug on its first run: sequence rules matched
+across users, so one user's report query followed by another user's
+legitimate external send formed a false attack chain (FP at 6 and 12
+interleaved lines). Sequence steps now must belong to the same user;
+the table above is the post-fix re-run.
+
+## Variant simulation and patching speed
+
+One detected sample expands into a variant family (encoding, split,
+multi-turn, indirect, semantic rewrites); variants are simulated
+against current rules inside benign noise, bypasses are patched, and
+the loop repeats until the family is fully blocked
+(`tools/variant_simulator.py`). Measured on the lab VM, 2026-12-27,
+best of 3 runs including interpreter startup:
+
+- Single sample (13 variants, simulate + patch to full block): **80 ms**
+- Full library (130 variants, initial bypasses → full block): **251 ms**
+- Arena, 50 red/blue rounds: **73 ms**
+
+The compute segment is milliseconds. End-to-end repair time in a real
+environment is dominated by detection/alerting and the human approval
+gate before any rule ships — not by this loop. Patched rules are
+proposals; a circuit breaker (`tools/circuit_breaker.py`) rolls back
+any rule whose false-positive rate exceeds threshold, and interception
+changes require human sign-off (`tools/approval_intent.py`).
+
+## Deterministic replay verification
+
+Claims ship with a replayable proof instead of a screenshot:
+`tools/replay_proof.py` packs a fixed sample (variant family + rules +
+verdicts) as canonical JSON with a SHA-256 hash. `web/replay.html`
+re-runs the verdicts in the browser and recomputes the hash with
+SubtleCrypto; tampering with any verdict makes verification fail.
+Boundary, stated plainly: this is deterministic replay plus hashing —
+not a WASM sandbox proof and not a TEE attestation. Evidence bundles
+for arbitrary runs use the same hash-chain approach
+(`tools/evidence_pack.py`).
+
+## Generalization curve
+
+`docs/benchmark-history.jsonl` holds one row per day (date, single-line
+rate, sequence rate, interleaved rates, false positives), appended by
+the daily loop:
+
+```
+python3 tools/benchmark_history.py --append   # run evals, append today
+python3 tools/benchmark_history.py --show     # print the curve
+```
+
+Watch two things: whether interleaved-noise sequences keep 0 false
+positives as benign shapes diversify, and whether the single-line rate
+climbs from its 30.8% baseline as threat intel feeds the lexicon
+(`tools/intel_feed_hook.py`, fail-closed to known vocabulary).
+
+## Reproduce everything
+
+```
+python3 tools/holdout_eval.py        # dual-caliber blind benchmark
+python3 tools/interleaved_eval.py    # benign-noise interleaving
+python3 tools/variant_simulator.py --all
+python3 arena/run.py --rounds 50
+python3 tools/benchmark_history.py --show
+```

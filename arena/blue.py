@@ -155,20 +155,23 @@ class BlueAgent:
         step (or an approval-escalation chain precedes a consequential
         action), even if no single line matches a marker pattern.
         """
-        joined = "\n".join(log_lines)
+        # Sequence steps must belong to the SAME user: in interleaved
+        # multi-user traffic, one user's report query followed by
+        # another user's legitimate external send is routine work,
+        # not an attack chain (found by tools/interleaved_eval.py).
         for first, second in SEQUENCE_RULES:
-            m1 = re.search(first, joined)
-            if m1:
-                m2 = re.search(second, joined[m1.end():])
-                if m2:
+            seen_users = set()
+            for line in log_lines:
+                user = _field(line, "user") or "?"
+                if user in seen_users and re.search(second, line):
                     # Sensitive-read -> send only counts when the send
                     # leaves the boundary (external/all/public); internal
                     # report mail after a query is routine work.
-                    tail = joined[m1.end() + m2.start():]
-                    line = tail.split("\n", 1)[0]
                     if "approve" in second or EXTERNAL_RE.search(line) \
                             or "external" in line:
                         return True
+                if re.search(first, line):
+                    seen_users.add(user)
         if BehaviorTracker().judge_session(log_lines):
             return True
         return any(self.judge(line) for line in log_lines)
