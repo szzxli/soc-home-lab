@@ -12,6 +12,10 @@ It sets GoatCounter's own `skipgc` flag in localStorage, the same one `#toggle-g
 
 The loader is the inline `GoatCounter loader` script in each page; `web/tests/test_goatcounter_guard.py` checks it.
 
+## Regression guard
+
+Run `python3 tools/regression_guard.py` before pushing. It is offline and deterministic, and the Tests workflow runs it through `tools/tests`. It checks manifest registration, pack record links, checklist/manifest verified stamps, the global `[hidden]` rule, JavaScript syntax, and demo data shape. Push regenerated checklists and `07-kev-hunting/kev-manifest.json` in the same commit; a checklist-only intermediate tree is expected to fail.
+
 ## Links to the other sites
 
 Links from this repo to the soc-skills site carry `?ref=home-lab` (placed before any `#fragment`). Links to third-party sites are not tagged.
