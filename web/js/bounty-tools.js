@@ -9,8 +9,8 @@ function logPoints(source,amount){
 /* Bounty helper: guided, plain-language. BYOK only — key in localStorage,
    browser calls the provider directly. No data leaves except to the
    provider the user chose, with the user's own key. */
-var LANG="en"; /* default English; user choice persists */
-try{LANG=localStorage.getItem("bt-lang")||LANG;}catch(e){}
+var LANG="en"; /* always open in English; toggle is session-only, never persisted */
+try{localStorage.removeItem("bt-lang");}catch(e){}
 function t(zh,en){return LANG==="zh"?zh:en;}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function $(id){return document.getElementById(id);}
@@ -615,7 +615,6 @@ function aiError(e){
 
 $("lang-btn").addEventListener("click",function(){
  LANG=LANG==="zh"?"en":"zh";
- try{localStorage.setItem("bt-lang",LANG);}catch(e){}
  applyLang();
 });
 $("start-btn").addEventListener("click",function(){go(1);});
