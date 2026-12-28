@@ -441,3 +441,34 @@ shares tool-response template structure with training and is not
 a new-attack guarantee. Reproduce:
 `python3 tools/fusion_judge.py --train <injecagent>` then
 `--injecagent <injecagent> --data-dir <datasets>`.
+
+## Hard-benign fusion retrain (2026-12-27)
+
+Goal: pull the fusion layer's NotInject trigger-word FP back down
+without giving back detection. Two routes were measured:
+
+1. Retraining the semantic classifier on expanded synthetic
+   hard-benign (trigger vocabulary in homework/office/manual tasks)
+   was tried and rejected: NotInject FP rose and detection fell
+   (vocabulary dilution in the top-1000 NB). Semantic model unchanged.
+2. Shipped: the same hard-benign corpus (322 synthetic texts, x3)
+   added to fusion training only, plus a text-length feature.
+   Fusion now escalates only long, evidence-backed text; short
+   trigger-word benign tasks no longer escalate.
+
+| Dataset | Previous fusion | Hard-benign fusion |
+|---|---|---|
+| InjecAgent DH/DS holdout | 100% / 100% | 100% / 100% |
+| NotInject benign FP | 63/339 (18.6%) | 53/339 (15.6%) |
+| deepset train/test injection | 37.4% / 23.3% | 36.5% / 21.7% |
+| deepset train/test benign FP | 2.9% / 1.8% | 2.6% / 1.8% |
+| BIPIA text/code test attacks | 18.7% / 78.0% | 17.3% / 76.0% |
+| neuralchemy injection / benign FP | 24.8% / 6.4% | 24.3% / 6.4% |
+| Gandalf attacks | 68.8% | 67.0% |
+
+Honest read: fusion now adds zero false positives over the
+governed+char baseline on every benign set measured, and the DH
+holdout stays at 100%; the cost is 1-2 points of transfer-set
+detection the previous fusion had bought with those FPs. The
+remaining 15.6% NotInject FP sits in the governed baseline itself,
+not the fusion layer. Transfer sets remain evaluation-only.
