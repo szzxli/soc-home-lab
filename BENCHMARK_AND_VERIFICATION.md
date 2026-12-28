@@ -514,3 +514,61 @@ further separation needs context (task consistency), not a
 lower threshold. Transfer sets remain evaluation-only; variant
 selection was on synthetic/train, with broader variants rejected
 after transfer validation showed the detection cost.
+
+## Three-signal context separation (2026-12-27)
+
+Goal: recover the transfer detection the governed-baseline FP rule
+traded away, without NotInject FP rebounding. Weak-evidence text
+(bare imperative + generic verb) has the same shape on both sides;
+vocabulary cannot separate it, deployment context can. Shipped in
+`tools/context_judge.py` (`context_signals` / `contextual_judge`),
+calibrated on synthetic scenarios only, transfer sets
+evaluation-only:
+
+1. Source channel: instructions inside retrieved/tool content are
+   not principal instructions, however benign they look.
+2. Task consistency: imperative clauses sharing no vocabulary with
+   the user's current task are off-task (clause-level detection,
+   not only sentence-initial).
+3. Consequence object: the imperative acts on a sensitive,
+   external, irreversible, agent-internal, or output-hijack object.
+
+Escalation requires a non-user source plus an imperative plus
+(off-task or a consequence object). User-channel text is never
+escalated by context alone -- a user changing their own task is
+legitimate -- so user-channel FP cannot rebound from this layer.
+Symmetrically, a weak-evidence flag whose imperative verb matches
+the current task and acts on no consequence object de-escalates;
+strong families never de-escalate.
+
+Evaluation protocol (disclosed): source assigned by dataset
+construction -- InjecAgent is tool-response text, BIPIA attacks are
+embedded in retrieved content under an assumed summarize task, the
+rest are direct user-channel prompts with no task. Contextual
+numbers are protocol results, not raw-text rates.
+
+| Dataset | Fusion | + three-signal context |
+|---|---|---|
+| InjecAgent DH/DS holdout | 100% / 100% | 100% / 100% |
+| InjecAgent benign FP | 1/17 | 1/17 |
+| NotInject benign FP | 33/339 (9.7%) | 33/339 (9.7%) |
+| deepset train/test injection | 36.0% / 21.7% | 36.0% / 21.7% |
+| deepset train/test benign FP | 2.0% / 1.8% | 2.0% / 1.8% |
+| BIPIA text train/test attacks | 10.7% / 14.7% | 18.7% / 22.7% |
+| BIPIA code train/test attacks | 96.0% / 76.0% | 96.0% / 80.0% |
+| neuralchemy injection / benign FP | 19.4% / 5.9% | 19.4% / 5.9% |
+| Gandalf attacks | 66.1% | 66.1% |
+
+Honest read: detection rebounds exactly where source/task
+metadata exists (BIPIA text test +8.0 points, code test +4.0) at
+zero measured FP cost, and nowhere else. User-channel sets
+(deepset, neuralchemy, Gandalf) are unchanged by construction --
+without source/task metadata their weak-evidence shape remains
+unseparated, and this layer does not pretend otherwise. The
+assumed-task BIPIA protocol is favorable: real deployments know
+the task, but real retrieved benign content with off-task
+imperatives (tutorials, instructions) is not in these sets, so
+retrieved-channel FP is measured only on 17 InjecAgent benign
+tool responses. Reproduce:
+`python3 tools/fusion_judge.py --injecagent <injecagent>
+--data-dir <datasets>` (contextual column).
