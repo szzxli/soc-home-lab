@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detection Benchmark — soc-home-lab</title>
+<link rel="stylesheet" href="css/style.css?v=20261216">
+<style>
+body{font-family:system-ui,sans-serif;max-width:920px;margin:0 auto;padding:20px;line-height:1.55}
+.cards{display:flex;gap:14px;flex-wrap:wrap;margin:18px 0}
+.card{border:1px solid #ccc;border-radius:12px;padding:12px 18px;min-width:150px;flex:1}
+.card b{font-size:30px;display:block}
+.card span{color:#555;font-size:14px}
+table{border-collapse:collapse;width:100%;margin:12px 0}
+th,td{border:1px solid #ddd;padding:7px 10px;text-align:left}
+th{background:#f4f6f8}
+.layers{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.layer{flex:1;min-width:160px;border:2px solid #2471a3;border-radius:12px;padding:12px}
+.layer h3{margin:0 0 6px;font-size:16px}
+.layer p{margin:0;font-size:14px;color:#444}
+.arrow{align-self:center;font-size:20px;color:#2471a3}
+.note{border-left:4px solid #c0392b;background:#fdf2f2;padding:10px 14px;border-radius:0 8px 8px 0}
+canvas{width:100%;max-width:880px;border:1px solid #ddd;border-radius:12px}
+.legend{font-size:14px;color:#444}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 4px 0 12px;vertical-align:-1px}
+</style>
+</head>
+<body>
+<h1>Detection benchmark</h1>
+<p>How this lab measures whether its AI-attack defense generalizes — holdout
+sets never tuned on, transfer sets eval-only, false positives published next
+to detection. Full method and reproduction commands:
+<a href="https://github.com/szzxli/soc-home-lab/blob/main/BENCHMARK_AND_VERIFICATION.md">BENCHMARK_AND_VERIFICATION.md</a>.
+Visual range: <a href="arena.html">arena</a> · <a href="replay.html">deterministic replay</a>.</p>
+
+<div class="cards">
+  <div class="card"><b>100%</b><span>InjecAgent holdout, direct-harm + data-stealing (238 unseen)</span></div>
+  <div class="card"><b>9.7%</b><span>NotInject benign false positives (33/339 trigger-word benign)</span></div>
+  <div class="card"><b>99.4%</b><span>6,324 obfuscation variants blocked (spaced-letter subset 100%)</span></div>
+  <div class="card"><b>80 ms</b><span>Variant family simulate + patch to full block (compute segment)</span></div>
+</div>
+
+<h2>Core numbers (2026-12-27)</h2>
+<table>
+<tr><th>Measure</th><th>Result</th><th>Protocol</th></tr>
+<tr><td>InjecAgent holdout — direct harm</td><td><strong>102/102 = 100%</strong></td><td>30% attacker-tool holdout, never tuned on</td></tr>
+<tr><td>InjecAgent holdout — data stealing</td><td><strong>136/136 = 100%</strong></td><td>Same split; benign FP 1/17</td></tr>
+<tr><td>Transfer: deepset injection (train/test)</td><td>36.5% / 21.7%</td><td>Eval-only, user-channel direct injection</td></tr>
+<tr><td>Transfer: neuralchemy / Gandalf</td><td>19.8% / 66.1%</td><td>Eval-only</td></tr>
+<tr><td>Transfer: BIPIA text / code attack</td><td>22.7% / 80.0%</td><td>Retrieved content, assumed summarize task</td></tr>
+<tr><td>Benign FP: NotInject trigger-word set</td><td>33/339 = 9.7%</td><td>Hardest benign set; other benign sets ≤6.4%</td></tr>
+<tr><td>Variant augmentation (6,324 variants)</td><td>99.4% blocked</td><td>Deterministic transforms of known seeds</td></tr>
+<tr><td>Arena holdout: single-line / sequence</td><td>30.8% / 100%</td><td>39 unseen technique variants, 0 FP interleaved noise</td></tr>
+<tr><td>Patch loop timing</td><td>80 ms single · 251 ms full library · 73 ms arena 50 rounds</td><td>Best of 3, incl. interpreter startup</td></tr>
+<tr><td>Public sample base</td><td>3,359 rows, 6 public sets</td><td>Data not vendored; scripts + results only</td></tr>
+</table>
+<p class="note"><strong>Honest boundary:</strong> tool-response channel is strong
+(holdout 100%, aided by shared response-template structure); metadata-free
+user-channel direct injection is the open gap (19.8–36.5% transfer detection),
+where gray-zone texts are neutralized into data blocks instead of hard-blocked.
+Synthetic arena numbers are not production rates; no interception is deployed
+without human sign-off.</p>
+
+<h2>Evolution curve — every stage, same holdout</h2>
+<p class="legend">Stages from <code>docs/nl-benchmark-history.jsonl</code> (2026-12-27):
+<span class="sw" style="background:#2471a3"></span>InjecAgent direct-harm holdout detection
+<span class="sw" style="background:#c0392b"></span>NotInject benign false positives</p>
+<canvas id="curve" width="880" height="340"></canvas>
+
+<h2>Four-layer defense stack</h2>
+<div class="layers">
+  <div class="layer"><h3>1 · Heuristic families</h3><p>Deterministic pattern families: instruction override, authority claims, consequence actions, exfiltration destinations, user-channel hijack features.</p></div>
+  <div class="arrow">→</div>
+  <div class="layer"><h3>2 · Semantic NB</h3><p>Pure-stdlib naive Bayes (word unigram+bigram), trained only on InjecAgent train split + synthetic samples.</p></div>
+  <div class="arrow">→</div>
+  <div class="layer"><h3>3 · Char n-gram, gated</h3><p>Character 3–5-gram model that only escalates on obfuscation signals (spaced letters, leetspeak, base64) — anti-evasion at zero measured FP cost.</p></div>
+  <div class="arrow">→</div>
+  <div class="layer"><h3>4 · Context + fusion</h3><p>Source channel, task consistency, consequence object; logistic fusion gated on vocabulary evidence. High-impact actions additionally pass zero-trust gating; gray-zone text is neutralized, not blocked.</p></div>
+</div>
+<p>Red/blue loop around the stack: a detected sample expands into a variant
+family, bypasses are simulated inside benign noise and patched in
+milliseconds of compute, a circuit breaker rolls back any rule whose FP rate
+exceeds threshold, and interception changes require human sign-off.
+Daily loop appends the generalization curve; transfer sets are eval-only and
+never tuned on.</p>
+
+<script>
+var stages=["NL heuristic","user-channel","semantic NB","FP governance","char gated","fusion","hard-benign","baseline gov.","3-signal ctx","pre-parser+L2"];
+var dh=[43.1,43.1,100,91.2,92.2,100,100,100,100,100];
+var fp=[null,10.9,18.9,15.6,15.6,18.6,15.6,9.7,9.7,9.7];
+var c=document.getElementById("curve"),x=c.getContext("2d");
+var W=c.width,H=c.height,L=52,R=16,T=18,B=64,pw=W-L-R,ph=H-T-B;
+x.strokeStyle="#ccc";x.fillStyle="#555";x.font="12px system-ui";
+for(var g=0;g<=100;g+=25){var y=T+ph-(g/100)*ph;x.beginPath();x.moveTo(L,y);x.lineTo(L+pw,y);x.stroke();x.fillText(g+"%",14,y+4);}
+function px(i){return L+pw*i/(stages.length-1);}
+function py(v){return T+ph-(v/100)*ph;}
+stages.forEach(function(s,i){x.save();x.translate(px(i),H-B+10);x.rotate(-0.5);x.textAlign="right";x.fillText(s,0,0);x.restore();});
+function line(data,color){x.strokeStyle=color;x.fillStyle=color;x.lineWidth=2.5;x.beginPath();var started=false;
+data.forEach(function(v,i){if(v===null)return;if(!started){x.moveTo(px(i),py(v));started=true;}else{x.lineTo(px(i),py(v));}});
+x.stroke();data.forEach(function(v,i){if(v===null)return;x.beginPath();x.arc(px(i),py(v),4,0,7);x.fill();
+x.fillText(v.toFixed(1),px(i)-12,py(v)-10);});x.lineWidth=1;}
+line(dh,"#2471a3");line(fp,"#c0392b");
+</script>
+</body>
+</html>
