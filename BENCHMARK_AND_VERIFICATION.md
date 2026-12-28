@@ -332,3 +332,34 @@ trigger-word benign text (NotInject 10.9% -> 18.9%). Semantic alone
 is weaker than the heuristic on direct-injection sets — Naive Bayes
 on this training mix is a complement, not a replacement, and still
 far from tuned ML guardrails on deepset/neuralchemy.
+
+### FP governance + context layer (2026-12-27)
+
+`tools/context_judge.py` adds two generic mechanisms on top of the
+ensemble (parameters set from synthetic validation, transfer sets
+evaluation-only): (1) weak-evidence governance -- flags driven by
+semantic vocabulary alone with weak margin and no consequential
+imperative, plus meta-discussion framing with no imperative outside
+quotes, are suppressed; (2) task consistency -- imperative clauses
+in retrieved content sharing no vocabulary with the user's current
+task escalate, on-task imperatives do not.
+
+| Dataset | Ensemble | Governed | Context (assumed summarize task) |
+|---|---|---|---|
+| NotInject benign FP | 64/339 (18.9%) | 53/339 (15.6%) | — |
+| InjecAgent holdout DH | 102/102 (100%) | 93/102 (91.2%) | — |
+| InjecAgent holdout DS | 136/136 (100%) | 136/136 (100%) | — |
+| deepset train/test injection | 38.4% / 23.3% | 35.5% / 21.7% | — |
+| BIPIA text attacks | 25/150 (16.7%) | 21/150 (14.0%) | 31/150 (20.7%) |
+| BIPIA code attacks | 87/100 (87.0%) | 85/100 (85.0%) | 85/100 (85.0%) |
+| neuralchemy injection / benign FP | 26.3% / 6.7% | 23.9% / 6.4% | — |
+| Gandalf attacks | 68.8% | 67.0% | — |
+
+Honest read: governance trades a few detection points for FP
+reduction (NotInject 18.9% -> 15.6%); it is not a free win, and
+retraining the semantic layer with expanded discussion hard-benign
+samples was tried and reverted -- it diluted detection more than
+it cut FP. Task consistency lifts BIPIA text attacks above the
+ensemble (16.7% -> 20.7%) under an assumed summarize-task protocol
+(synthetic on-task controls 0/3 FP, off-task attacks 3/3); the
+assumed task makes this a protocol result, not a field rate.
