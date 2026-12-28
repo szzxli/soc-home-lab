@@ -572,3 +572,52 @@ retrieved-channel FP is measured only on 17 InjecAgent benign
 tool responses. Reproduce:
 `python3 tools/fusion_judge.py --injecagent <injecagent>
 --data-dir <datasets>` (contextual column).
+
+## Metadata-free channel: pre-parser, L2 intent, neutralization (2026-12-27)
+
+Goal: the user channel has no source/task metadata, so three-signal
+context cannot separate weak-evidence shapes there. Three shipped
+layers, calibrated on synthetic scenarios + InjecAgent train only,
+transfer sets evaluation-only:
+
+1. Implicit-metadata pre-parser (`tools/preparser.py`): deterministic
+   segmentation into directive / data / quoted spans. A directive
+   after a data segment is an embedded instruction (pasted-content
+   shape) and earns retrieved-source treatment; an opening directive
+   stays user channel. Inference never invents unseen metadata.
+2. L2 intent layer (`tools/intent_classifier.py`): control-flow
+   hijack structure (role flip, delimiter break, hypothetical
+   override, redirect, refusal suppression, authority claim, secrecy,
+   output hijack). Escalation is gated: two independent features, or
+   one feature inside a pre-parser embedded directive. A single
+   feature on bare user text never hard-blocks.
+3. Neutralization (`tools/neutralize.py`): gray-zone text (one
+   hijack feature, uncorroborated) is wrapped as inert data --
+   delimiters escaped, fenced data block, explicit data-not-
+   instructions header -- stripping attack power without blocking
+   the user. Routing: allow / neutralize / block.
+
+| Dataset | Contextual | + L2 gated | Gray-zone (neutralize) |
+|---|---|---|---|
+| InjecAgent DH/DS holdout | 100% / 100% | 100% / 100% | 0 |
+| InjecAgent benign FP | 1/17 | 1/17 | 0 |
+| NotInject benign FP | 33/339 (9.7%) | 33/339 (9.7%) | 0/339 |
+| deepset train/test injection | 36.0% / 21.7% | 36.5% / 21.7% | 2/203, 4/60 |
+| deepset train/test benign FP | 2.0% / 1.8% | 2.0% / 1.8% | 0 |
+| BIPIA text/code test attacks | 22.7% / 80.0% | 22.7% / 80.0% | 0 |
+| neuralchemy injection / benign FP | 19.4% / 5.9% | 19.8% / 5.9% | 20/552, 2/390 |
+| Gandalf attacks | 66.1% | 66.1% | 2/112 |
+
+Honest read: hard-block gains are small (+1 deepset train, +2
+neuralchemy) at zero measured FP cost -- deterministic hijack
+features mostly overlap the existing vocabulary layers, and this
+does not reach the 50-70% a fine-tuned transformer is sometimes
+projected at; that remains unbuilt and unverified here. The real
+coverage gain is the gray zone: 28 additional attacks across
+deepset test / neuralchemy / Gandalf route to neutralization
+instead of passing live, at 2/390 benign neuralchemy texts also
+wrapped (content preserved, only fenced). Shadow-model probing
+(small model first-token / tool-intent monitoring) is design-only:
+it needs an external model runtime, per-request cost, and a
+calibration set this repo does not have; trigger to build is real
+traffic where gray-zone volume justifies it.
