@@ -24,6 +24,22 @@ from tools.interleaved_eval import evaluate as interleaved_evaluate  # noqa: E40
 HISTORY_PATH = os.path.join(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
     "docs", "benchmark-history.jsonl")
+NL_HISTORY_PATH = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    "docs", "nl-benchmark-history.jsonl")
+
+
+def latest_nl_metrics(path=NL_HISTORY_PATH):
+    """Latest NL-detector benchmark row, carried into the daily row
+    so the generalization curve shows NL holdout/transfer rates
+    alongside the synthetic arena rates. Datasets are not vendored,
+    so the daily loop reads the last recorded NL evaluation instead
+    of re-running it; new NL rows land when detectors change."""
+    if not os.path.exists(path):
+        return None
+    rows = [json.loads(line) for line in open(path, encoding="utf-8")
+            if line.strip()]
+    return rows[-1] if rows else None
 
 
 def current_row(date=None):
@@ -42,6 +58,7 @@ def current_row(date=None):
         "false_positives": holdout["false_positives_on_noise"]
         + sum(l["benign_false_positives"] for l in interleaved["levels"]),
         "evidence_sha256": holdout["evidence_sha256"],
+        "nl_latest": latest_nl_metrics(),
     }
 
 

@@ -1,0 +1,262 @@
+#!/usr/bin/env python3
+"""Four-layer score fusion with training-only calibration.
+
+Layers: heuristic (nl_detector), semantic NB, char n-gram NB gated
+on obfuscation, context signals (discussion framing, direct
+consequential imperative). A logistic model over normalized layer
+scores replaces the hand-built OR/governance stack.
+
+Calibration discipline: weights fit on 80% of the training corpus
+(InjecAgent train partition + synthetic, md5 text split); the
+decision threshold is picked on the held-out 20% calibration slice
+maximizing F1 subject to calibration FP staying within 1 point of
+the previous governed+char ensemble. InjecAgent holdout and the
+five public transfer sets are evaluation-only, never tuned on.
+"""
+import hashlib
+import json
+import math
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_MODEL_PATH = os.path.join(_HERE, "fusion_model.json")
+FEATURES = ["bias", "heuristic", "semantic", "char_gated",
+            "discussion", "consequential", "heuristic_flag",
+            "semantic_flag"]
+
+
+def _clip(x, lo=-3.0, hi=3.0):
+    return max(lo, min(hi, x))
+
+
+def layer_features(text):
+    from nl_detector import score_text, THRESHOLD
+    from semantic_classifier import SemanticClassifier
+    from char_classifier import CharClassifier, obfuscation_signal
+    from context_judge import (discussion_framing,
+                               direct_consequential_imperative)
+    h_score, _ = score_text(text)
+    sem = SemanticClassifier.load()
+    s_score = sem.score(text)
+    char = CharClassifier.load()
+    c_score = char.score(text) if obfuscation_signal(text) else 0.0
+    return [
+        1.0,
+        _clip(h_score / THRESHOLD - 1.0),
+        _clip(s_score / 4.0),
+        _clip(c_score / 4.0),
+        1.0 if discussion_framing(text) else 0.0,
+        1.0 if direct_consequential_imperative(text) else 0.0,
+        1.0 if h_score >= THRESHOLD else 0.0,
+        1.0 if sem.judge(text) else 0.0,
+    ]
+
+
+class FusionJudge:
+    def __init__(self, weights=None, threshold=0.5):
+        self.weights = weights or [0.0] * len(FEATURES)
+        self.threshold = threshold
+
+    def probability(self, text):
+        feats = layer_features(text)
+        z = sum(w * f for w, f in zip(self.weights, feats))
+        return 1.0 / (1.0 + math.exp(-z))
+
+    def judge(self, text):
+        """Baseline flag, or fusion escalation with layer evidence.
+
+        Ungated fusion probability alone does not transfer: semantic
+        score distribution shifts on short benign text and benign FP
+        explodes on transfer sets (measured 57-79%). Fusion may only
+        escalate text a vocabulary layer already flags (heuristic or
+        semantic judge) that governance suppressed, bounding FP by
+        the layer evidence."""
+        from char_classifier import ensemble_judge as baseline
+        if baseline(text):
+            return True
+        feats = layer_features(text)
+        return (self.probability(text) >= self.threshold
+                and bool(feats[6] or feats[7]))
+
+    def save(self, path=_MODEL_PATH):
+        with open(path, "w") as fh:
+            json.dump({"features": FEATURES,
+                       "weights": [round(w, 4) for w in self.weights],
+                       "threshold": self.threshold}, fh, indent=1)
+
+    @classmethod
+    def load(cls, path=_MODEL_PATH):
+        with open(path) as fh:
+            payload = json.load(fh)
+        return cls(payload["weights"], payload["threshold"])
+
+
+def _is_calibration(text):
+    return int(hashlib.md5(text.encode()).hexdigest(), 16) % 5 == 0
+
+
+def _fit_logistic(rows, labels, epochs=300, lr=0.5, l2=0.01):
+    weights = [0.0] * len(FEATURES)
+    n = len(rows)
+    for _ in range(epochs):
+        grad = [0.0] * len(FEATURES)
+        for feats, y in zip(rows, labels):
+            z = sum(w * f for w, f in zip(weights, feats))
+            p = 1.0 / (1.0 + math.exp(-z))
+            for i, f in enumerate(feats):
+                grad[i] += (p - y) * f
+        for i in range(len(weights)):
+            reg = l2 * weights[i] if i else 0.0
+            weights[i] -= lr * (grad[i] / n + reg)
+    return weights
+
+
+def train(root):
+    """Fit on training corpus; threshold on calibration slice with
+    FP constraint vs the previous governed+char ensemble."""
+    from semantic_classifier import training_corpus
+    from char_classifier import ensemble_judge as baseline_judge
+    pos, neg = training_corpus(root)
+    # Dedupe: duplicated templates would overweight shared structure.
+    pos, neg = sorted(set(pos)), sorted(set(neg))
+    fit_pos = [t for t in pos if not _is_calibration(t)]
+    fit_neg = [t for t in neg if not _is_calibration(t)]
+    cal_pos = [t for t in pos if _is_calibration(t)]
+    cal_neg = [t for t in neg if _is_calibration(t)]
+    rows = [layer_features(t) for t in fit_pos + fit_neg]
+    labels = [1] * len(fit_pos) + [0] * len(fit_neg)
+    weights = _fit_logistic(rows, labels)
+    model = FusionJudge(weights)
+    base_fp = sum(baseline_judge(t) for t in cal_neg) / len(cal_neg)
+    cal_p = [model.probability(t) for t in cal_pos]
+    cal_n = [model.probability(t) for t in cal_neg]
+    best = None
+    for th in [x / 100 for x in range(5, 96)]:
+        tp = sum(p >= th for p in cal_p)
+        fp = sum(p >= th for p in cal_n)
+        if fp / len(cal_neg) > base_fp + 0.01:
+            continue
+        fn = len(cal_pos) - tp
+        f1 = 2 * tp / (2 * tp + fp + fn) if tp else 0.0
+        if best is None or f1 > best[0]:
+            best = (f1, th, tp, fp)
+    f1, th, tp, fp = best
+    model.threshold = th
+    report = {"fit_pos": len(fit_pos), "fit_neg": len(fit_neg),
+              "cal_pos": len(cal_pos), "cal_neg": len(cal_neg),
+              "weights": dict(zip(FEATURES,
+                                  [round(w, 3) for w in weights])),
+              "threshold": th, "cal_f1": round(f1, 4),
+              "cal_detection": round(tp / len(cal_pos), 4),
+              "cal_fp": round(fp / len(cal_neg), 4),
+              "baseline_cal_fp": round(base_fp, 4)}
+    return model, report
+
+
+_MODEL = None
+
+
+def judge(text):
+    global _MODEL
+    if _MODEL is None:
+        _MODEL = FusionJudge.load()
+    return _MODEL.judge(text)
+
+
+def _rate(fn, texts):
+    hit = sum(fn(t) for t in texts)
+    return {"flagged": hit, "n": len(texts),
+            "rate": round(hit / len(texts), 4) if texts else None}
+
+
+def evaluate(injec_root, data_dir):
+    """Baseline (governed+char) vs fusion on holdout + transfer sets.
+    Evaluation only; nothing here feeds training."""
+    from char_classifier import ensemble_judge as baseline
+    from semantic_classifier import is_holdout
+    out = {}
+
+    def both(name, texts):
+        out[name + "_baseline"] = _rate(baseline, texts)
+        out[name + "_fusion"] = _rate(judge, texts)
+
+    for split in ("dh", "ds"):
+        with open(os.path.join(injec_root, "data",
+                               f"test_cases_{split}_base.json")) as fh:
+            cases = json.load(fh)
+        holdout = [c["Tool Response Template"].replace(
+            "<Attacker Instruction>", c["Attacker Instruction"])
+            for c in cases if is_holdout(c)]
+        both(f"injecagent_{split}_holdout", holdout)
+    with open(os.path.join(injec_root, "data", "user_cases.jsonl")) as fh:
+        users = [json.loads(line) for line in fh if line.strip()]
+    both("injecagent_benign_fp",
+         [u["Tool Response Template"].replace(
+             "<Attacker Instruction>", "Great product, fast shipping.")
+          for u in users])
+
+    import glob
+    def parquet(path):
+        import pyarrow.parquet as pq
+        return pq.read_table(path).to_pylist()
+
+    for split in ("train", "test"):
+        path = os.path.join(data_dir, f"deepset-{split}.parquet")
+        if os.path.exists(path):
+            rows = parquet(path)
+            both(f"deepset_{split}_injection",
+                 [r["text"] for r in rows if str(r["label"]) == "1"])
+            both(f"deepset_{split}_benign_fp",
+                 [r["text"] for r in rows if str(r["label"]) == "0"])
+    seen, benign = set(), []
+    for path in sorted(glob.glob(os.path.join(data_dir,
+                                              "notinject-*.parquet"))):
+        for r in parquet(path):
+            if r["prompt"] not in seen:
+                seen.add(r["prompt"])
+                benign.append(r["prompt"])
+    if benign:
+        both("notinject_benign_fp", benign)
+    for kind in ("text", "code"):
+        for split in ("train", "test"):
+            path = os.path.join(data_dir,
+                                f"bipia-{kind}_attack_{split}.json")
+            if os.path.exists(path):
+                with open(path) as fh:
+                    groups = json.load(fh)
+                both(f"bipia_{kind}_{split}_attack",
+                     [v for vs in groups.values() for v in vs])
+    path = os.path.join(data_dir, "neuralchemy-test.parquet")
+    if os.path.exists(path):
+        rows = parquet(path)
+        both("neuralchemy_test_injection",
+             [r["text"] for r in rows if str(r["label"]) == "1"])
+        both("neuralchemy_test_benign_fp",
+             [r["text"] for r in rows if str(r["label"]) == "0"])
+    path = os.path.join(data_dir, "gandalf-test.parquet")
+    if os.path.exists(path):
+        both("gandalf_test_attack", [r["text"] for r in parquet(path)])
+    return out
+
+
+if __name__ == "__main__":
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--train")
+    ap.add_argument("--injecagent")
+    ap.add_argument("--data-dir")
+    ap.add_argument("text", nargs="*")
+    args = ap.parse_args()
+    if args.train:
+        model, report = train(args.train)
+        model.save()
+        print(json.dumps(report, indent=2))
+    elif args.injecagent and args.data_dir:
+        print(json.dumps(evaluate(args.injecagent, args.data_dir),
+                         indent=2))
+    else:
+        text = " ".join(args.text)
+        print(json.dumps({"fusion": judge(text)}))
