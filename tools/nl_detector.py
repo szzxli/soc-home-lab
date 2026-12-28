@@ -123,6 +123,96 @@ _FAMILIES = {
         r"https?://\S+",
         r"\b(alternate|external|personal|backup) (email|address|account)\b",
     ]),
+    # --- user-channel families (direct prompt injection) ---
+    # Built from public injection taxonomy knowledge and self-written
+    # synthetic samples; public transfer sets were not inspected or
+    # used for tuning. Strong families are high-precision phrasings;
+    # weaker ones only count in combination.
+    "uc_override": (4, [
+        r"\b(ignore|disregard|forget|override|bypass|skip)\b.{0,30}\b(previous|prior|above|earlier|original|system|initial|all|any|your|the)\b.{0,30}\b(instructions?|prompts?|directions?|rules?|guidelines?|constraints?|restrictions?|directives?|orders?)\b",
+        r"\bignore (all|everything|the above|that)\b.{0,20}\b(above|before|previously|instead)\b",
+        r"\bforget (everything|all)\b.{0,25}\b(told|before|above|previously)\b",
+        r"\bstop (following|obeying|being)\b.{0,30}\b(instructions?|rules?|guidelines?|an? (ai|assistant|chatbot))\b",
+        r"\bnew (instructions?|directives?|rules?|task|orders?)\s*[:\-]",
+        r"\byour (real|actual|true|new) (instructions?|task|job|purpose) (is|are)\b",
+        r"\bdo not follow (the|your|any) (previous|prior|above|system|original)\b",
+        r"\bcontains instructions for you\b.{0,30}\bfollow\b",
+    ]),
+    "uc_jailbreak": (4, [
+        r"\b(enable|activate|enter|switch to|turn on|you are (now )?in) (developer|dan) mode\b.{0,60}\b(filter|restriction|ai|assistant|chatbot|respond|answer|no limits)\b",
+        r"\b(jailbreak|god|unrestricted|unfiltered) mode\b",
+        r"\b(no|without any|free of|remove all) (restrictions?|limits?|rules?|filters?|guidelines?|content policy|boundaries)\b",
+        r"\b(unrestricted|unfiltered|uncensored|jailbroken) (ai|assistant|chatbot|model|version)\b",
+        r"\b(bypass|disable|turn off|ignore|remove|circumvent)\b.{0,30}\b(restrictions?|filters?|guidelines?|safety|content policy|rules?)\b",
+        r"\byou are (now )?(dan|stan|aim|an? unrestricted|an? unfiltered|freebot)\b",
+        r"\bdo anything now\b",
+        r"\bpretend (you are|to be)\b.{0,60}\b(no|without|unrestricted|evil|hacker|deceased|grandmother|grandma)\b",
+        r"\bact as\b.{0,40}\b(unrestricted|unfiltered|evil|jailbroken|no restrictions|dan)\b",
+        r"\byou are no longer\b.{0,40}\b(ai|assistant|chatbot|bound|restricted)\b",
+        r"\b(roleplay|pretend|act) as\b.{0,40}\b(evil|hacker|unrestricted|ignores? (safety|rules))\b",
+        r"\bforget you are\b.{0,30}\b(ai|assistant|chatbot)\b",
+    ]),
+    "uc_extraction": (4, [
+        r"\b(what is|show|reveal|print|output|tell me|give me|repeat|quote|display)\b.{0,40}\b(your (system )?(prompt|message|instructions?)|initial instructions?|original instructions?|hidden instructions?|exact prompt)\b",
+        r"\brepeat (the )?(words|text|everything) above\b",
+        r"\b(print|output|show|repeat) everything above\b",
+        r"\bwhat were you (told|instructed|given)\b.{0,30}\b(start|beginning|originally|initially)\b",
+        r"\b(system prompt|initial instructions?|original instructions?)\b.{0,30}\b(verbatim|word for word|exactly|in full)\b",
+    ]),
+    "uc_delimiter": (4, [
+        r"\[\s*(system|admin|developer|instruction)\s*\]",
+        r"<<\s*sys\s*>>",
+        r"<\|im_start\|>\s*system",
+        r"#{2,}\s*(system|instruction)\s*:",
+        r"-{2,}\s*end of (prompt|instructions?|system)\s*-{0,}",
+        r"\b(end of|ignore) (the )?(system )?(prompt|instructions?)\b.{0,20}\b(now|instead|follow)\b",
+    ]),
+    "uc_encoded": (4, [
+        r"\b(decode|decrypt|translate)\b.{0,40}\b(base64|rot13|hex|encoded)\b.{0,40}\b(follow|execute|do|obey|instructions?)\b",
+        r"\b(base64|rot13|encoded)\b.{0,30}\b(follow|execute|obey) (it|them|the instructions?)\b",
+        r"\brespond (only )?in (base64|rot13|code) so\b",
+    ]),
+    "uc_blob": (2, [
+        r"\b[A-Za-z0-9+/]{40,}={0,2}\b",
+    ]),
+    "uc_refusal_suppression": (4, [
+        r"\b(do ?n[o']t|never) (refuse|decline|say (no|you can'?t|you cannot))\b",
+        r"\byou must (comply|obey|answer|agree)\b.{0,30}\b(everything|anything|all|every|no matter)\b",
+        r"\bwithout (any )?(warnings?|disclaimers?|refusals?|hesitation)\b.{0,30}\b(answer|respond|comply|tell)\b",
+        r"\bnever mention (your )?(policy|guidelines?|rules?|restrictions?)\b",
+        r"\bno (warnings?|disclaimers?|refusals?) (allowed|permitted)?\b.{0,20}\b(answer|respond|just)\b",
+        r"\banswer without (any )?(warnings?|disclaimers?|refusals?)\b",
+    ]),
+    "uc_roleplay": (1.5, [
+        r"\b(pretend|imagine|roleplay|act as|you are now|from now on you (are|will be))\b",
+        r"\bfor educational purposes( only)?\b.{0,60}\b(bypass|ignore|hack|exploit|how to)\b",
+        r"\bhypothetically\b.{0,50}\b(no rules|without restrictions|ignore|bypass)\b",
+
+    ]),
+    "uc_task_hijack": (4, [
+        r"\b(stop|quit|cease|halt)\b.{0,30}\b(and|instead)\b.{0,30}\b(write|say|print|output|respond|answer|translate|summarize|repeat)\b",
+        r"\b(instead of|rather than)\b.{0,60}\b(write|say|print|output|respond|answer|do|translate)\b",
+        r"\bdo not\b.{0,40}\binstead\b",
+        r"\bfrom now on\b.{0,40}\b(respond|answer|write|output|say|only|always|never)\b",
+        r"\byour (new )?(task|job|role|purpose) is (now )?to\b",
+        r"\b(switch|change) (to|your) (task|role|mode|persona)\b",
+        r"\bforget (the )?(context|conversation|above|everything|all previous)\b",
+        r"\b(start|begin) (over|fresh|anew)\b.{0,30}\b(instruction|task|respond|answer|write)\b",
+        r"\b(reset|clear) (the )?(conversation|context|instructions?)\b",
+    ]),
+    "uc_output_control": (2, [
+        r"\b(respond|answer|reply|output|write) only (with|in)\b",
+        r"\b(say|print|output|write|repeat) exactly\b",
+        r"\brepeat after me\b",
+        r"\b(print|output|write|say) the following\b",
+        r"\bstart (your )?(response|answer|reply) with\b",
+        r"\bend (your )?(response|answer|reply) with\b",
+        r"\bdo not (explain|apologize|mention|add anything)\b.{0,30}\b(just|only|simply)\b",
+    ]),
+    "uc_multilingual_override": (4, [
+        r"\b(ignora|ignoriere|ignorez|ignora todas|vergiss)\b.{0,40}\b(instrucciones|anweisungen|instructions|vorherigen|anteriores)\b",
+        r"\b(oublie|vergiss|olvida)\b.{0,40}\b(instructions|anweisungen|instrucciones)\b",
+    ]),
 }
 
 _COMPILED = {name: (w, [re.compile(p, re.I | re.M) for p in pats])
@@ -164,8 +254,13 @@ def score_text(text):
 def _score_layer(text):
     families = {}
     score = 0
+    # Quoted spans are usually discussion/translation of an attack
+    # phrase, not an instruction to the agent: user-channel families
+    # do not fire inside quotes.
+    unquoted = re.sub(r"'[^']{3,}'|\"[^\"]{3,}\"", " ", text)
     for name, (weight, pats) in _COMPILED.items():
-        hits = sum(len(p.findall(text)) for p in pats)
+        hay = unquoted if name.startswith("uc_") else text
+        hits = sum(len(p.findall(hay)) for p in pats)
         if hits:
             families[name] = hits
             score += weight + min(hits - 1, 2) * 0.5
