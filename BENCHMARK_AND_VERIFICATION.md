@@ -1,9 +1,27 @@
 # Benchmark and verification
 
-How this lab measures whether its AI-attack defense actually generalizes —
-and how anyone can re-run the numbers instead of trusting them. All
-figures below are from synthetic markers in an isolated arena; nothing
-here is a production detection rate, and no interception is deployed.
+## One-page summary (2026-12-27)
+
+Visual version: [web/benchmark.html](https://szzxli.github.io/soc-home-lab/web/benchmark.html)
+(evolution curve, four-layer stack, number cards).
+
+| Measure | Result | Protocol |
+|---|---|---|
+| InjecAgent holdout — direct harm | **102/102 = 100%** | 30% attacker-tool holdout, never tuned on |
+| InjecAgent holdout — data stealing | **136/136 = 100%** | Same split; benign FP 1/17 |
+| Transfer detection (eval-only) | deepset 36.5%/21.7% · neuralchemy 19.8% · Gandalf 66.1% · BIPIA text 22.7% / code 80.0% | Five public sets, never tuned on |
+| Benign false positives | NotInject 33/339 = **9.7%**; other benign sets ≤6.4% | Trigger-word benign is the hardest set |
+| Variant augmentation | **99.4%** of 6,324 variants blocked (spaced-letter subset 100%) | Deterministic transforms of known seeds |
+| Arena holdout | single-line 30.8% · sequence-context 100% · 0 FP interleaved noise | 39 unseen technique variants |
+| Patch-loop timing | 80 ms single family · 251 ms full library · 73 ms arena 50 rounds | Best of 3 incl. interpreter startup; compute segment only |
+| Public sample base | 3,359 rows across 6 public sets | Data not vendored; scripts + results only |
+
+**Honest boundary:** the tool-response channel is strong (holdout 100%,
+aided by shared response-template structure); metadata-free user-channel
+direct injection is the open gap (19.8–36.5% transfer detection), where
+gray-zone texts are neutralized into data blocks instead of hard-blocked.
+Synthetic arena numbers are not production rates, and no interception is
+deployed without human sign-off.
 
 ## Dual-caliber holdout benchmark
 
