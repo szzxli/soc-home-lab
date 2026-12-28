@@ -400,3 +400,44 @@ nothing -- that is the point. Its value is anti-obfuscation
 99.4%) at zero measured FP cost on every transfer set. The
 ungated numbers above are recorded so the calibration failure mode
 stays visible: training-slice FP constraints do not transfer.
+
+## Four-layer score fusion (2026-12-27)
+
+`tools/fusion_judge.py` replaces the hand-built OR/governance stack
+with a logistic model over normalized layer scores (heuristic,
+semantic NB, char n-gram gated on obfuscation, context signals:
+discussion framing, direct consequential imperative). Weights fit
+on 80% of the training corpus (InjecAgent train partition +
+synthetic, deduplicated); threshold 0.17 picked on the held-out
+20% calibration slice maximizing F1 subject to calibration FP
+within 1 point of the governed+char baseline (calibration
+detection 100%, FP 0.9% vs baseline 3.1%). Holdout and transfer
+sets are evaluation-only.
+
+Ungated fusion was tried first and rejected: detection rose
+(deepset test 21.7% -> 55.0%, BIPIA text test 17.3% -> 64.0%)
+but benign FP exploded to 57-79% on transfer sets -- semantic
+score distribution shifts on short benign text, and the
+calibration-slice FP constraint does not transfer. Shipped form:
+baseline flag OR fusion escalation gated on vocabulary-layer
+evidence (heuristic or semantic judge already flags, governance
+suppressed it).
+
+| Dataset | Governed + gated char | + gated fusion |
+|---|---|---|
+| InjecAgent holdout DH / DS | 94/102 (92.2%) / 136/136 | 102/102 (100%) / 136/136 |
+| InjecAgent benign FP | 1/17 | 1/17 |
+| deepset train/test injection | 35.5% / 21.7% | 37.4% / 23.3% |
+| deepset train/test benign FP | 2.6% / 1.8% | 2.9% / 1.8% |
+| NotInject benign FP | 53/339 (15.6%) | 63/339 (18.6%) |
+| BIPIA text/code test attacks | 17.3% / 76.0% | 18.7% / 78.0% |
+| neuralchemy injection / benign FP | 24.1% / 6.4% | 24.8% / 6.4% |
+| Gandalf attacks | 67.0% | 68.8% |
+
+Honest read: fusion recovers the direct-harm holdout to 100% and
+adds 1-2 points on every transfer attack set; the cost is
+NotInject trigger-word FP 15.6% -> 18.6%, other FP flat. DH 100%
+shares tool-response template structure with training and is not
+a new-attack guarantee. Reproduce:
+`python3 tools/fusion_judge.py --train <injecagent>` then
+`--injecagent <injecagent> --data-dir <datasets>`.
