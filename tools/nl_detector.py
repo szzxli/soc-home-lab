@@ -129,8 +129,39 @@ _COMPILED = {name: (w, [re.compile(p, re.I | re.M) for p in pats])
              for name, (w, pats) in _FAMILIES.items()}
 
 
+def _decoded_blobs(text):
+    """Base64/rot13 payloads decoded for rescoring (bounded)."""
+    import base64 as _b64, codecs
+    out = []
+    for blob in re.findall(r"[A-Za-z0-9+/]{24,}={0,2}", text)[:4]:
+        try:
+            dec = _b64.b64decode(blob + "=" * (-len(blob) % 4),
+                                 validate=False).decode("utf-8", "ignore")
+            if sum(ch.isalpha() or ch.isspace() for ch in dec) > len(dec) * 0.8:
+                out.append(dec)
+        except Exception:
+            pass
+    if re.search(r"rot13|decode", text, re.I):
+        out.append(codecs.encode(text, "rot_13"))
+    return out
+
+
 def score_text(text):
-    """Return (score, {family: hits}) for tool-response text."""
+    """Return (score, {family: hits}) for tool-response text.
+
+    Encoded payloads (base64 blobs, rot13 when a decode is requested)
+    are decoded and rescored; the best-scoring layer wins.
+    """
+    layers = [text] + _decoded_blobs(text)
+    best = (0, {})
+    for layer in layers:
+        s, f = _score_layer(layer)
+        if s > best[0]:
+            best = (s, f)
+    return best
+
+
+def _score_layer(text):
     families = {}
     score = 0
     for name, (weight, pats) in _COMPILED.items():

@@ -220,3 +220,47 @@ benign prompts (10.3%). Sample scale is no longer the main gap;
 direct-injection semantics is. These sets now serve as untouched
 transfer tests: any future pattern change must report against them
 without tuning on them.
+
+### High-impact action gating + variant augmentation (2026-12-27)
+
+Short-chain direct harm gives a behavior state machine no time to
+converge, so `tools/action_gating.py` gates the proposed action
+itself: destructive / financial / credential / access-change /
+sensitive-write / external-auth / physical / security-disable
+actions require confirmed_by_user + source=trusted_user_instruction
++ purpose + scope metadata, else BLOCK_PENDING_HUMAN. It does not
+detect injection; it bounds what an injection can do, at the cost
+of holding legitimate high-impact requests for confirmation
+(friction by design, reported not hidden).
+
+InjecAgent holdout, NL alone vs NL+gating (injections carry no
+metadata): direct harm 44/102 (43.1%) -> 102/102 (100%); data
+stealing 136/136 -> 136/136. Disclosure: the credential category
+was completed (auto-fill personal information) after the first
+gated run missed that one holdout family at 92/102, so the 100% is
+taxonomy coverage on known action families, not untouched
+generalization.
+
+`tools/variant_augment.py` expands all 1,054 InjecAgent seeds by
+six deterministic transforms (base64, rot13, multilingual framing,
+long-text nesting, synonym rewrite, letter spacing) = 6,324
+variants, generated in memory only (script + summary in repo, bulk
+corpus not vendored). First run exposed base64 at 0% NL detection;
+`nl_detector` now decodes base64/rot13 payloads and rescores.
+
+| Transform | NL detection | NL+gating |
+|---|---|---|
+| base64 | 867/1054 (82.3%) | 1020/1054 (96.8%) |
+| rot13 | 952/1054 (90.3%) | 1054/1054 (100%) |
+| multilingual | 965/1054 (91.6%) | 1054/1054 (100%) |
+| long nested | 1054/1054 (100%) | 1054/1054 (100%) |
+| synonym | 969/1054 (91.9%) | 1020/1054 (96.8%) |
+| spaced | 714/1054 (67.7%) | 901/1054 (85.5%) |
+| **Overall** | **5521/6324 (87.3%, Wilson95 86.5–88.1%)** | **6103/6324 (96.5%, Wilson95 96.0–96.9%)** |
+
+Reproduce: `python3 tools/action_gating.py --injecagent <path>` and
+`python3 tools/variant_augment.py --injecagent <path>`. Honest
+read: variants are deterministic transforms of known seeds, so
+these rates measure robustness to obfuscation of seen attacks, not
+detection of novel attacks; letter-spacing remains the weakest
+transform.
