@@ -7,17 +7,19 @@
   "discussion",
   "consequential",
   "heuristic_flag",
-  "semantic_flag"
+  "semantic_flag",
+  "length"
  ],
  "weights": [
-  0.24,
-  0.1809,
-  1.6685,
-  0.0532,
-  0.0073,
-  -0.0144,
-  0.146,
-  0.1875
+  -0.6971,
+  0.559,
+  1.3895,
+  0.0849,
+  -0.1596,
+  -0.0696,
+  0.1995,
+  0.0198,
+  0.5168
  ],
- "threshold": 0.17
+ "threshold": 0.66
 }

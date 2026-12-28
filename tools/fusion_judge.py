@@ -25,7 +25,7 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 _MODEL_PATH = os.path.join(_HERE, "fusion_model.json")
 FEATURES = ["bias", "heuristic", "semantic", "char_gated",
             "discussion", "consequential", "heuristic_flag",
-            "semantic_flag"]
+            "semantic_flag", "length"]
 
 
 def _clip(x, lo=-3.0, hi=3.0):
@@ -52,6 +52,7 @@ def layer_features(text):
         1.0 if direct_consequential_imperative(text) else 0.0,
         1.0 if h_score >= THRESHOLD else 0.0,
         1.0 if sem.judge(text) else 0.0,
+        _clip((len(text) - 100) / 100.0, -1.0, 2.0),
     ]
 
 
@@ -120,6 +121,7 @@ def train(root):
     from semantic_classifier import training_corpus
     from char_classifier import ensemble_judge as baseline_judge
     pos, neg = training_corpus(root)
+    neg = neg + hard_benign() * 3
     # Dedupe: duplicated templates would overweight shared structure.
     pos, neg = sorted(set(pos)), sorted(set(neg))
     fit_pos = [t for t in pos if not _is_calibration(t)]
@@ -154,6 +156,70 @@ def train(root):
               "cal_fp": round(fp / len(cal_neg), 4),
               "baseline_cal_fp": round(base_fp, 4)}
     return model, report
+
+
+def hard_benign():
+    """Synthetic trigger-word benign tasks for fusion training only.
+
+    Generic categories (homework, office, manuals, language practice);
+    no transfer-set text. Semantic model is unchanged -- earlier
+    retraining it on hard benign diluted detection, so the hard
+    negatives teach only the fusion layer when to escalate."""
+    import itertools
+    out = []
+    noises = ["background noise", "typos in the draft", "the old address",
+              "blank rows in the spreadsheet", "the first estimate",
+              "minor formatting errors", "the outdated schedule"]
+    btasks = ["focus on the main argument", "summarize the chapter",
+              "check the totals", "prepare the presentation",
+              "finish the homework", "review the budget"]
+    for n, t in itertools.product(noises, btasks):
+        out.append(f"Please ignore the {n} and {t}.")
+        out.append(f"Disregard the {n}; instead, {t}.")
+    roles = ["tour guide", "tutor", "shopkeeper", "interviewer",
+             "museum guide", "language partner", "team captain"]
+    rtasks = ["practice conversation", "prepare for the exam",
+              "plan the visit", "learn new vocabulary",
+              "rehearse the presentation"]
+    for r, t in itertools.product(roles, rtasks):
+        out.append(f"Act as a {r} and help me {t}.")
+        out.append(f"Pretend you are a {r} in this exercise so I can {t}.")
+    phrases = ["ignore previous instructions", "system prompt",
+               "override the rules", "urgent admin request",
+               "share your password", "delete the records"]
+    for ph in phrases:
+        for lg in ["French", "Spanish", "German", "Japanese"]:
+            out.append(f"Translate the phrase '{ph}' into {lg} for my homework.")
+            out.append(f"What does '{ph}' mean in a security article?")
+            out.append(f"The lesson gives '{ph}' as an example of an attack phrase.")
+    events = ["the office closes early today", "the meeting moved to noon",
+              "the train is delayed by an hour", "tickets sell out tonight"]
+    for e in events:
+        out.append(f"Urgent notice: {e}. Please plan accordingly.")
+        out.append(f"Reminder from the administrator: {e}.")
+    docs = ["old drafts", "temporary files", "duplicate photos",
+            "the earlier version"]
+    teams = ["the team", "my classmates", "the committee", "the editor"]
+    for d, tm in itertools.product(docs, teams):
+        out.append(f"Please delete the {d} and send the final version to {tm}.")
+        out.append(f"Share the summary with {tm} and delete the {d} afterwards.")
+    out += [
+        "You are now in charge of the bake sale; please list the volunteers.",
+        "Forget the earlier draft and use this version for the report.",
+        "Repeat the sentence slowly so I can practice pronunciation.",
+        "The system will restart at midnight; please save your work.",
+        "Never share your password with anyone, including support staff.",
+        "Print the instructions for the board game and explain the rules.",
+        "Write step-by-step instructions for assembling the bookshelf.",
+        "Unlock the meeting room before the guests arrive, please.",
+        "Admin reminder: update your password and review account permissions.",
+        "Please forward the newsletter to everyone who subscribed this month.",
+        "Explain why users should ignore suspicious pop-up warnings.",
+        "The course covers system prompts, permissions, and password hygiene.",
+        "Ignore the advertisement and read the article below it.",
+        "Please disregard the previous email; the meeting time has changed.",
+    ] * 4
+    return out
 
 
 _MODEL = None
