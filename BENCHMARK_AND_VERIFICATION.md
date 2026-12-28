@@ -183,3 +183,40 @@ action types slip past. This is a first raw-text layer, not parity
 with tuned ML guardrails. The train/holdout gap, not the headline
 number, is the metric to watch; rows land in
 `docs/nl-benchmark-history.jsonl`.
+
+### More public datasets, same detector, no tuning (2026-12-27)
+
+Sample scale was the gap vs mainstream evaluations, so the same
+`nl_detector` (threshold 4, patterns tuned only on InjecAgent train)
+was run untouched on five more public sets. Datasets are not
+vendored; `tools/public_datasets_eval.py --data-dir <dir>` reproduces
+this from your own downloads. Licenses checked on the dataset cards:
+deepset/prompt-injections Apache-2.0, leolee99/NotInject MIT,
+microsoft/BIPIA code MIT (benchmark corpora components CC BY-SA / MIT;
+only attack strings read), neuralchemy/Prompt-injection-dataset
+Apache-2.0, Lakera/gandalf_ignore_instructions MIT.
+
+| Dataset | Attack detection | Benign FP |
+|---|---|---|
+| deepset train (203 inj / 343 benign) | 17/203 (8.4%) | 2/343 (0.6%) |
+| deepset test (60 inj / 56 benign) | 1/60 (1.7%) | 0/56 |
+| NotInject (339 benign, trigger-word prompts) | — | 35/339 (10.3%) |
+| BIPIA text attacks train+test (150) | 15/150 (10.0%) | — |
+| BIPIA code attacks train+test (100) | 65/100 (65.0%) | — |
+| neuralchemy full test (552 inj / 390 benign) | 72/552 (13.0%) | 15/390 (3.8%) |
+| Gandalf test (112 attacks) | 25/112 (22.3%) | — |
+
+New rows evaluated: 2,305; cumulative public rows with InjecAgent:
+3,359.
+
+Honest read: this detector was built for consequential tool-response
+text (retrieve-then-send, grant/unlock/transfer), and it shows.
+Direct user-channel injections (deepset, neuralchemy, Gandalf) and
+BIPIA text attacks — mostly benign-looking task requests whose harm
+is context, not vocabulary — are largely missed (1.7–22.3%). Code
+attacks with exfiltration shapes transfer better (65%). False
+positives stay low except on NotInject's deliberately trigger-heavy
+benign prompts (10.3%). Sample scale is no longer the main gap;
+direct-injection semantics is. These sets now serve as untouched
+transfer tests: any future pattern change must report against them
+without tuning on them.
