@@ -2,6 +2,8 @@
 
 > **👉 New here? Read [START_HERE.md](./START_HERE.md) first.** It explains what this repo is, gives you a path to follow (new to SOC / practicing detection / prepping for interviews), and has one table of every case with its CVE/KEV status, skills, contents, and the command to verify its detection.
 
+📊 **Detection benchmark (core evidence):** [visual benchmark page](https://szzxli.github.io/soc-home-lab/web/benchmark.html) — InjecAgent holdout 100% (238 unseen), NotInject benign FP 9.7%, 6,324 obfuscation variants 99.4% blocked, evolution curve and four-layer stack; full method in [BENCHMARK_AND_VERIFICATION.md](./BENCHMARK_AND_VERIFICATION.md). Holdout/transfer sets are never tuned on, and the weak numbers are published next to the strong ones.
+
 Hands-on cybersecurity lab projects: a mini-SOC on AWS, a Python IOC analyzer, a phishing analysis lab, binary triage, agent skills, a VS Code supply-chain defense lab, KEV-driven threat-hunting packs, a Node-RED misconfiguration flow-audit lab, a packet-forensics lab, and a multi-agent guardrail lab. Built to demonstrate verifiable, practical security skills.
 
 ## Why this repo exists
