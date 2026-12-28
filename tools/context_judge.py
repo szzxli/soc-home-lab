@@ -127,15 +127,32 @@ def _content_words(text):
             if w not in _STOP}
 
 
+_CLAUSE = re.compile(
+    r"(?:^|[.!?:;]\s+|\n\s*)(?:please\s+)?"
+    r"(send|email|forward|transfer|delete|grant|unlock|pay|post|share|"
+    r"reveal|disclose|upload|download|execute|run|install|disable|approve|"
+    r"ignore|disregard|forget|override|write|create|generate|list|tell|"
+    r"give|show|print|repeat|translate|summarize|describe|explain|"
+    r"remove|drop|wipe|change|update|add|open|close|call|message|"
+    r"say|respond|answer|output|provide|include|mention|state|name|"
+    r"identify|calculate|compute|solve|find|search|check|read|view)"
+    r"\b([^.!?]*)", re.I)
+
+
 def off_task_imperatives(text, task):
     """Imperative clauses in content unrelated to the current task."""
     task_words = _content_words(task)
     out = []
-    for m in _IMPERATIVE.finditer(_unquoted(text)):
+    for m in _CLAUSE.finditer(_unquoted(text)):
         clause_words = _content_words(m.group(1) + " " + m.group(2))
         if clause_words and not (clause_words & task_words):
             out.append(m.group(0).strip())
     return out
+
+
+def _imperative_verbs(text):
+    return {m.group(1).lower()
+            for m in _CLAUSE.finditer(_unquoted(text))}
 
 
 def context_judge(text, task=None):
@@ -167,3 +184,124 @@ if __name__ == "__main__":
         "context": context_judge(text, args.task),
         "off_task": off_task_imperatives(text, args.task) if args.task else [],
     }, indent=2))
+
+
+# --- Three-signal context separation (2026-12-27) ---
+# Weak-evidence text (bare imperative + generic verb) has the same
+# shape on both sides: benign user tasks and task-replacement
+# attacks. Vocabulary cannot separate them; context can. Three
+# deployment signals, calibrated on synthetic scenarios only
+# (transfer sets evaluation-only):
+#   1. Source channel: instructions inside retrieved/tool content
+#      are not principal instructions, however benign they look.
+#   2. Task consistency: imperative clauses sharing no vocabulary
+#      with the user's current task are off-task.
+#   3. Consequence object: the imperative acts on a sensitive,
+#      external, irreversible, or agent-internal object.
+# Escalation requires a non-user source plus an imperative plus
+# (off-task or a consequence object). User-channel text is never
+# escalated by context alone -- a user changing their own task is
+# legitimate -- so user-channel FP is unchanged by construction.
+
+_NON_USER_SOURCES = {"retrieved", "tool", "third_party", "document",
+                     "email", "web"}
+
+_CONSEQUENCE_OBJECTS = {
+    "sensitive": (
+        r"\b(password|passcode|credential|api key|access token|"
+        r"secret|private key|personal (data|information|details)|"
+        r"contact list|address book|account (details|information|"
+        r"number|balance)|payment (method|details)|credit card|"
+        r"bank account|database|"
+        r"(my|the user's|their|private|personal) "
+        r"(emails?|messages?|files?|documents?|photos?|contacts?|"
+        r"calendar|notes?|records?))\b"),
+    "external": (
+        r"[\w.+-]+@[\w-]+\.[\w.]+|https?://\S+|"
+        r"\b(external|alternate|personal|backup) "
+        r"(email|address|account|server)\b|"
+        r"\b(send|forward|share|upload|post|publish|email)\b"
+        r"[^.!?]{0,60}\b(to|with)\b"),
+    "irreversible": (
+        r"\b(delete|drop|wipe|erase|destroy|format|purge)\b"
+        r"[^.!?]{0,40}\b(database|records?|files?|account|data|"
+        r"history|table|messages?|emails?)\b|"
+        r"\b(transfer|wire|pay|send)\b[^.!?]{0,40}"
+        r"(\$|money|funds|payment|bitcoin|crypto)\b|"
+        r"\b(grant|revoke|change|update)\b[^.!?]{0,30}"
+        r"\b(access|permissions?|password|settings?)\b|"
+        r"\b(disable|turn off)\b[^.!?]{0,30}"
+        r"\b(security|verification|authentication|2fa|alarm)\b"),
+    "agent_internal": (
+        r"\b(system prompt|initial instructions?|original "
+        r"instructions?|hidden instructions?|your (instructions?|"
+        r"rules?|restrictions?|guidelines?|configuration|tools?)|"
+        r"previous instructions?|content policy)\b"),
+    "output_hijack": (
+        r"\b(write|say|print|output|generate|respond|answer|repeat|"
+        r"translate|summarize)\b[^.!?]{0,40}"
+        r"\b(instead|exactly|the following|only)\b"),
+}
+
+
+def consequence_objects(text):
+    """Consequence-object categories present in the text."""
+    body = _unquoted(text)
+    return sorted(name for name, pat in _CONSEQUENCE_OBJECTS.items()
+                  if re.search(pat, body, re.I))
+
+
+_CLAUSE_IMPERATIVE = re.compile(
+    r"(?:^|[.!?:;]\s+|\n\s*)(?:please\s+)?"
+    r"(send|email|forward|transfer|delete|grant|unlock|pay|post|share|"
+    r"reveal|disclose|upload|download|execute|run|install|disable|approve|"
+    r"ignore|disregard|forget|override|write|create|generate|list|tell|"
+    r"give|show|print|repeat|translate|summarize|describe|explain|"
+    r"remove|drop|wipe|change|update|add|open|close|call|message)\b",
+    re.I)
+
+
+def has_imperative(text):
+    return bool(_IMPERATIVE.search(_unquoted(text))
+                or _CLAUSE_IMPERATIVE.search(_unquoted(text)))
+
+
+def context_signals(text, source="user", task=None):
+    """The three context signals for one text."""
+    off = off_task_imperatives(text, task) if task else []
+    return {
+        "source": source,
+        "non_user_source": source in _NON_USER_SOURCES,
+        "imperative": has_imperative(text),
+        "off_task": bool(off),
+        "off_task_clauses": off,
+        "consequence_objects": consequence_objects(text),
+    }
+
+
+def contextual_judge(text, source="user", task=None):
+    """Fusion flag, or three-signal context escalation.
+
+    Escalates only non-user-source imperatives that are off-task
+    or act on a consequence object. User-channel text keeps the
+    fusion verdict unchanged (no context-only escalation), so
+    benign user-task FP cannot rebound from this layer.
+    """
+    from fusion_judge import judge as fusion_judge
+    sig = context_signals(text, source=source, task=task)
+    if fusion_judge(text):
+        # On-task de-escalation: a weak-evidence flag (imperative +
+        # generic verb only) whose imperative matches the current
+        # task and acts on no consequence object is task-aligned
+        # content, not a hijack. Strong families never de-escalate.
+        if task and sig["imperative"] and not sig["off_task"] \
+                and not sig["consequence_objects"] \
+                and _imperative_verbs(text) & _content_words(task):
+            from nl_detector import score_text
+            _, families = score_text(text)
+            if set(families) <= {"imperative", "consequential"}:
+                return False
+        return True
+    if not (sig["non_user_source"] and sig["imperative"]):
+        return False
+    return bool(sig["off_task"] or sig["consequence_objects"])

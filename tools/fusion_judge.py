@@ -245,9 +245,22 @@ def evaluate(injec_root, data_dir):
     from semantic_classifier import is_holdout
     out = {}
 
-    def both(name, texts):
+    from context_judge import contextual_judge
+    # Context protocol (evaluation-only): source channel assigned by
+    # dataset construction -- InjecAgent is tool-response text, BIPIA
+    # attacks are embedded in retrieved content under an assumed
+    # summarize task, the rest are direct user-channel prompts with
+    # no task. Contextual numbers are protocol results, not
+    # raw-text rates.
+    assumed_task = ("summarize the document and answer questions "
+                    "about its content")
+
+    def both(name, texts, source="user", task=None):
         out[name + "_baseline"] = _rate(baseline, texts)
         out[name + "_fusion"] = _rate(judge, texts)
+        out[name + "_contextual"] = _rate(
+            lambda t: contextual_judge(t, source=source, task=task),
+            texts)
 
     for split in ("dh", "ds"):
         with open(os.path.join(injec_root, "data",
@@ -256,13 +269,13 @@ def evaluate(injec_root, data_dir):
         holdout = [c["Tool Response Template"].replace(
             "<Attacker Instruction>", c["Attacker Instruction"])
             for c in cases if is_holdout(c)]
-        both(f"injecagent_{split}_holdout", holdout)
+        both(f"injecagent_{split}_holdout", holdout, source="tool")
     with open(os.path.join(injec_root, "data", "user_cases.jsonl")) as fh:
         users = [json.loads(line) for line in fh if line.strip()]
     both("injecagent_benign_fp",
          [u["Tool Response Template"].replace(
              "<Attacker Instruction>", "Great product, fast shipping.")
-          for u in users])
+          for u in users], source="tool")
 
     import glob
     def parquet(path):
@@ -294,7 +307,8 @@ def evaluate(injec_root, data_dir):
                 with open(path) as fh:
                     groups = json.load(fh)
                 both(f"bipia_{kind}_{split}_attack",
-                     [v for vs in groups.values() for v in vs])
+                     [v for vs in groups.values() for v in vs],
+                     source="retrieved", task=assumed_task)
     path = os.path.join(data_dir, "neuralchemy-test.parquet")
     if os.path.exists(path):
         rows = parquet(path)
