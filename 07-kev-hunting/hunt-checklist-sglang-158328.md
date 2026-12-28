@@ -8,7 +8,7 @@ Work top to bottom. Check the box when done, note what you found.
 >
 > **Sources:** [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-158328) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158328) · Vendor advisory: [VulnCheck advisory, SGLang through 1.0.1 DoS via input_embeds (2026-12-22)](https://www.vulncheck.com/advisories/sglang-through-1.0.1-denial-of-service-via-input-embeds-on-qwen3-vl-models)
 >
-> **Verified against CISA KEV on 2026-12-26 (catalog version 2026.12.23).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
+> **Verified against CISA KEV on 2026-12-27 (catalog version 2026.12.23).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
 <!-- kev-verify:end -->
 
 Detection and exposure review only — no exploit steps in this lab.

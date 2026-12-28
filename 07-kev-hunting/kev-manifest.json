@@ -1,7 +1,7 @@
 {
   "_comment": "Single source of truth for every CVE / KEV claim in this repo. tools/verify_kev.py checks this file against the official CISA KEV JSON feed, then checks that every pack's generated 'kev-verify' block and every KEV claim on the site and in the READMEs agree with it. Edit this file, then run: python3 tools/verify_kev.py --write",
   "verified": {
-    "date": "2026-12-26",
+    "date": "2026-12-27",
     "catalogVersion": "2026.12.23"
   },
   "cves": {
@@ -1784,6 +1784,30 @@
       "vendorProject": "RSA",
       "product": "Authentication Manager",
       "note": "Unauthenticated remote code execution chain in the CT-KIP web service (related to CVE-2026-90436), CVSS v3.1 9.8 (MITRE CNA, CVE record published 2026-12-25): RSA Authentication Manager before 8.9 P4 (Webtier module); CT-KIP faces untrusted networks by design. Fixed in 8.9 P4 / 8.8 P5 / 8.7 SP2 P8. No exploitation stated in the CVE record. Not in CISA KEV."
+    },
+    "CVE-2026-160417": {
+      "inKev": false,
+      "vendorProject": "robrichards",
+      "product": "xmlseclibs",
+      "note": "Improper signature verification (CWE-347), CVSS v4.0 9.1 / v3.1 7.4 (VulnCheck CNA, published 2026-12-26): xmlseclibs before 3.2.1 and 4.0.0 before 5.0.3 accepts empty or unset HMAC-SHA1 keys in XMLSecurityKey::verifySignature(), so forged XML such as authentication assertions can be accepted as signed. Fixed in 3.2.1 and 5.0.3. Not in CISA KEV."
+    },
+    "CVE-2026-149118": {
+      "inKev": false,
+      "vendorProject": "Apache Software Foundation",
+      "product": "Apache ActiveMQ",
+      "note": "Unauthenticated remote code execution via WebSocket subprotocol handling (CWE-470), Apache severity critical, no CVSS score in record (Apache CNA, published 2026-12-27): ActiveMQ 5.14.0 before 5.19.13 and 6.0.0 before 6.4.1 does not restrict transport-factory selection, so a crafted upgrade to an enabled WS/WSS connector loads attacker-controlled broker configuration before authentication. Fixed in 5.19.13 / 6.4.1. Not in CISA KEV."
+    },
+    "CVE-2026-160396": {
+      "inKev": false,
+      "vendorProject": "charmbracelet",
+      "product": "crush",
+      "note": "Argument injection (CVSS v4.0 7.3 / v3.1 7.0, VulnCheck CNA, published 2026-12-26): Crush before 1.2.0 checks git grep flags for bash-tool auto-approval before shell glob expansion, so a malicious repository file name expanding to -O<command> executes when the agent runs auto-approved git grep. Fixed in 1.2.0. Not in CISA KEV."
+    },
+    "CVE-2026-55802": {
+      "inKev": false,
+      "vendorProject": "MinIO",
+      "product": "AIStor",
+      "note": "OIDC issuer validation flaw, CVSS v4.0 8.7 (published 2026-12-27): MinIO AIStor from RELEASE.2022-04-29T01-27-09Z and before RELEASE.2026-05-28T20-50-32Z does not validate the JWT iss claim in STS AssumeRoleWithWebIdentity / AssumeRoleWithClientGrants when more than one OIDC provider is configured. Not in CISA KEV."
     }
   },
   "packs": [
@@ -3386,6 +3410,50 @@
           "Hunt input_embeds requests correlated with scheduler crashes"
         ]
       }
+    },
+    {
+      "id": "xmlseclibs-160417",
+      "title": "xmlseclibs empty HMAC key signature forgery (CVE-2026-160417)",
+      "file": "07-kev-hunting/hunt-checklist-xmlseclibs-160417.md",
+      "cves": [
+        "CVE-2026-160417"
+      ],
+      "vendorAdvisory": {
+        "label": "xmlseclibs advisory GHSA-mwcm-wf7h-hmgq",
+        "url": "https://github.com/robrichards/xmlseclibs/security/advisories/GHSA-mwcm-wf7h-hmgq"
+      },
+      "lab": {
+        "title": "xmlseclibs — Empty-Key Signature Review",
+        "summary": "xmlseclibs before 3.2.1 and 4.0.0 before 5.0.3 accepts empty or unset HMAC-SHA1 keys, so forged XML authentication assertions can pass as signed: inventory Composer lock files, prove a non-empty key is always loaded, upgrade to 3.2.1 or 5.0.3, and negative-test an empty-key signature.",
+        "tasks": [
+          "Inventory robrichards/xmlseclibs versions incl. transitive SAML deps",
+          "Confirm verification always loads a non-empty key/algorithm",
+          "Upgrade to 3.2.1 or 5.0.3 (no 4.x fix)",
+          "Negative-test empty-key forged assertion is rejected"
+        ]
+      }
+    },
+    {
+      "id": "activemq-149118",
+      "title": "Apache ActiveMQ unauthenticated RCE via WebSocket connector (CVE-2026-149118)",
+      "file": "07-kev-hunting/hunt-checklist-activemq-149118.md",
+      "cves": [
+        "CVE-2026-149118"
+      ],
+      "vendorAdvisory": {
+        "label": "Apache ActiveMQ advisory CVE-2026-149118",
+        "url": "https://lists.apache.org/thread.html/6lfpmrkq32xy9k93md6k12jyjo7fnltq"
+      },
+      "lab": {
+        "title": "ActiveMQ — WebSocket Connector Review",
+        "summary": "ActiveMQ 5.14.0 before 5.19.13 and 6.0.0 before 6.4.1 lets an unauthenticated crafted WebSocket upgrade load attacker-controlled broker configuration before authentication: check activemq.xml for ws/wss transportConnectors, disable unused ones, upgrade to 5.19.13 or 6.4.1, and hunt upgrade requests to the connector port.",
+        "tasks": [
+          "Inventory ActiveMQ versions and ws/wss transportConnectors",
+          "Disable unused WebSocket connectors; fence the port",
+          "Upgrade to 5.19.13 or 6.4.1",
+          "Hunt crafted HTTP upgrade requests and broker config loads"
+        ]
+      }
     }
   ],
   "intel": [
@@ -3699,6 +3767,24 @@
         "url": "https://community.rsa.com/s/article/RSA-2026-21-Critical-Security-Update-for-RSA-Authentication-Manager"
       },
       "why": "Token-provisioning service facing untrusted networks by design: verify every instance and Web Tier actually received 8.9 P4 / 8.8 P5 / 8.7 SP2 P8. Commercial appliance, no free repro environment; recorded as intel."
+    },
+    {
+      "cve": "CVE-2026-160396",
+      "label": "Crush coding-agent auto-approval glob argument injection",
+      "vendorAdvisory": {
+        "label": "Crush v1.2.0 release",
+        "url": "https://github.com/charmbracelet/crush/releases/tag/v1.2.0"
+      },
+      "why": "Auto-approval must be decided after shell expansion, not before: a malicious repo file name expanding to -O<command> bypassed the git grep flag check. Recorded as intel with a soc-skills card; no hunt pack (local coding-agent surface, fix floor 1.2.0)."
+    },
+    {
+      "cve": "CVE-2026-55802",
+      "label": "MinIO AIStor OIDC issuer not validated with multiple providers",
+      "vendorAdvisory": {
+        "label": "MinIO advisory MSA-2026-003",
+        "url": "https://dl.min.io/security/advisories/MSA-2026-003"
+      },
+      "why": "Signature valid is not issuer valid: with multiple OIDC providers the iss claim was unchecked in STS web-identity flows. Recorded as intel; single-product storage surface, fix floor RELEASE.2026-05-28T20-50-32Z per CVE record."
     }
   ]
 }
