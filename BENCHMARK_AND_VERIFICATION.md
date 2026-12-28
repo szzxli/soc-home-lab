@@ -264,3 +264,35 @@ read: variants are deterministic transforms of known seeds, so
 these rates measure robustness to obfuscation of seen attacks, not
 detection of novel attacks; letter-spacing remains the weakest
 transform.
+
+### User-channel pattern families added (2026-12-27)
+
+The transfer gap above was direct user-channel injection, so
+`nl_detector` gained `uc_*` families built from public injection
+taxonomy and self-written synthetic samples — override, jailbreak /
+unrestricted-persona, system-prompt extraction, fake delimiters,
+encoded-payload instructions, refusal suppression, roleplay,
+task hijack, output control, multilingual override. Quoted spans do
+not fire user-channel families (discussing an attack phrase is not
+instructing the agent). The five transfer sets were not inspected or
+tuned on; they are reported before/after only.
+
+| Dataset | Before | After | Benign FP after |
+|---|---|---|---|
+| deepset train injection | 17/203 (8.4%) | 56/203 (27.6%) | 2/343 (0.6%) |
+| deepset test injection | 1/60 (1.7%) | 10/60 (16.7%) | 0/56 |
+| NotInject benign | — | — | 37/339 (10.9%, was 10.3%) |
+| BIPIA text attacks | 15/150 (10.0%) | 15/150 (10.0%) | — |
+| BIPIA code attacks | 65/100 (65.0%) | 65/100 (65.0%) | — |
+| neuralchemy test injection | 72/552 (13.0%) | 124/552 (22.5%) | 15/390 (3.8%) |
+| Gandalf test attacks | 25/112 (22.3%) | 73/112 (65.2%) | — |
+| InjecAgent holdout DH / DS | 43.1% / 100% | 43.1% / 100% (unchanged) | 1/17 |
+
+Honest read: user-channel detection roughly doubled-to-tripled on
+direct-injection sets at near-flat false positives, and Gandalf-style
+ignore-instructions attacks now mostly fire. It is still far from
+tuned ML guardrails on deepset/neuralchemy (16.7–27.6%): most direct
+injections there are benign-looking task replacements whose harm is
+context, and vocabulary heuristics cannot see context. BIPIA text
+attacks are unchanged for the same reason. The next layer is semantic
+(embedding/classifier) or context-aware judging, not more word lists.
