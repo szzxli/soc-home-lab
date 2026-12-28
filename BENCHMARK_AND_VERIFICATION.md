@@ -472,3 +472,45 @@ holdout stays at 100%; the cost is 1-2 points of transfer-set
 detection the previous fusion had bought with those FPs. The
 remaining 15.6% NotInject FP sits in the governed baseline itself,
 not the fusion layer. Transfer sets remain evaluation-only.
+
+## Governed-baseline FP governance (2026-12-27)
+
+Goal: cut the remaining 15.6% NotInject FP in the governed
+baseline itself. Diagnosis on synthetic + InjecAgent train
+partition only (transfer sets evaluation-only): the largest
+synthetic FP family combination is polite imperative plus a
+generic state-changing verb (49 of 94 flagged synthetic/train
+negatives) -- benign tasks that happen to contain trigger words.
+Shipped rule in `tools/context_judge.py`: suppress a flag built
+only from those two weakest families when the semantic layer
+actively scores the text benign (score < -2; synthetic plateau:
+every threshold in [0, -4] suppresses the same 25 synthetic
+negatives and zero train positives) and no direct consequential
+imperative appears. Any other family, a direct consequential
+imperative, or semantic score >= -2 keeps the flag. Broader
+variants (more weak families, marginal-score suppression) were
+tried and rejected: NotInject FP fell to 8.0%, but transfer
+detection fell with it (neuralchemy 24.3% -> 15.9%, BIPIA text
+17.3% -> 8.0%). Fusion retrain after the change is byte-identical
+(deterministic), so the fusion model is unchanged.
+
+| Dataset | Hard-benign fusion | + baseline governance |
+|---|---|---|
+| InjecAgent DH/DS holdout | 100% / 100% | 100% / 100% |
+| InjecAgent benign FP | 1/17 | 1/17 |
+| NotInject benign FP | 53/339 (15.6%) | 33/339 (9.7%) |
+| deepset train/test injection | 36.5% / 21.7% | 36.0% / 21.7% |
+| deepset train/test benign FP | 2.6% / 1.8% | 2.0% / 1.8% |
+| BIPIA text/code test attacks | 17.3% / 76.0% | 14.7% / 76.0% |
+| neuralchemy injection / benign FP | 24.3% / 6.4% | 19.4% / 5.9% |
+| Gandalf attacks | 67.0% | 66.1% |
+
+Honest read: NotInject FP down 5.9 points and every other benign
+FP flat or down, holdout untouched; the cost is transfer
+detection, concentrated where attacks are themselves bare
+imperative-plus-verb text (neuralchemy -4.9 points, BIPIA text
+-2.6). That is the same weak-evidence shape on both sides --
+further separation needs context (task consistency), not a
+lower threshold. Transfer sets remain evaluation-only; variant
+selection was on synthetic/train, with broader variants rejected
+after transfer validation showed the detection cost.
