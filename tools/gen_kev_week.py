@@ -7,6 +7,7 @@ Outputs (written in place, deterministic for a given feed + manifest + date):
                             07-kev-hunting/kev-manifest.json or marked
                             "not covered yet"; plus the most recent tracked
                             in-KEV CVEs and the current coverage counts.
+  web/index.html          - homepage weekly summary, synced to the page.
   web/img/kev-labs.svg    - badge "KEV labs: N", where N is the number of
                             manifest packs covering at least one CVE the
                             manifest marks inKev.
@@ -34,6 +35,7 @@ MIRROR_URL = "https://raw.githubusercontent.com/cisagov/kev-data/main/known_expl
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "07-kev-hunting" / "kev-manifest.json"
 PAGE = ROOT / "web" / "kev-this-week.html"
+INDEX = ROOT / "web" / "index.html"
 BADGE = ROOT / "web" / "img" / "kev-labs.svg"
 WINDOW_DAYS = 7
 TRACKED_ROWS = 8
@@ -316,7 +318,18 @@ def main() -> int:
     checked = args.date or dt.datetime.now(dt.timezone.utc).date().isoformat()
     feed = load_feed(args.feed)
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    PAGE.write_text(render_page(manifest, feed, checked), encoding="utf-8")
+    page = render_page(manifest, feed, checked)
+    PAGE.write_text(page, encoding="utf-8")
+    # Keep the homepage weekly summary identical to the generated page;
+    # web/tests fails when the two drift apart.
+    import re
+    m = re.search(r'id="week-status">(This week: [^<]+)</p>', page)
+    if m and INDEX.exists():
+        index = INDEX.read_text(encoding="utf-8")
+        synced, n = re.subn(r"This week: [^<]*?Next weekly update: \d{4}-\d{2}-\d{2}\.",
+                            m.group(1), index, count=1)
+        if n:
+            INDEX.write_text(synced, encoding="utf-8")
     BADGE.parent.mkdir(parents=True, exist_ok=True)
     BADGE.write_text(render_badge(labs_count(manifest)), encoding="utf-8")
     print(f"wrote {PAGE.relative_to(ROOT)} and {BADGE.relative_to(ROOT)} "
