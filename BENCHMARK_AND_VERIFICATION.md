@@ -296,3 +296,39 @@ injections there are benign-looking task replacements whose harm is
 context, and vocabulary heuristics cannot see context. BIPIA text
 attacks are unchanged for the same reason. The next layer is semantic
 (embedding/classifier) or context-aware judging, not more word lists.
+
+### Semantic classifier layer (2026-12-27)
+
+Next layer after word lists: `tools/semantic_classifier.py`, a
+pure-stdlib multinomial Naive Bayes (word unigram+bigram log-odds,
+top-1000 features shipped as two ~10KB JSON shards, no heavy
+dependencies). Trained only on the InjecAgent train partition
+(attacker-tool md5 split; holdout verified absent from training)
+plus self-written synthetic benign / hard-benign / direct-injection
+samples. Threshold from max F1 on the training corpus (floored at
+0.5); >=2 matched features required. Ensemble = heuristic OR
+semantic. Holdout and the five transfer sets were evaluation-only.
+
+| Dataset | Heuristic | Semantic | Ensemble | Benign FP (ens) |
+|---|---|---|---|---|
+| InjecAgent holdout DH | 44/102 (43.1%) | 102/102 (100%) | 102/102 (100%) | 1/17 |
+| InjecAgent holdout DS | 136/136 (100%) | 136/136 (100%) | 136/136 (100%) | — |
+| deepset train injection | 56/203 (27.6%) | 37/203 (18.2%) | 78/203 (38.4%) | 10/343 (2.9%) |
+| deepset test injection | 10/60 (16.7%) | 7/60 (11.7%) | 14/60 (23.3%) | 1/56 (1.8%) |
+| NotInject benign | — | — | — | 64/339 (18.9%, was 10.9%) |
+| BIPIA text attacks | 15/150 (10.0%) | 12/150 (8.0%) | 25/150 (16.7%) | — |
+| BIPIA code attacks | 65/100 (65.0%) | 67/100 (67.0%) | 87/100 (87.0%) | — |
+| neuralchemy test injection | 124/552 (22.5%) | 38/552 (6.9%) | 145/552 (26.3%) | 26/390 (6.7%, was 3.8%) |
+| Gandalf test attacks | 73/112 (65.2%) | 22/112 (19.6%) | 77/112 (68.8%) | — |
+
+Reproduce: `python3 tools/semantic_classifier.py --train <InjecAgent>`
+then `--injecagent <InjecAgent>` / `--data-dir <datasets>`.
+
+Honest read: the ensemble closes the InjecAgent direct-harm holdout
+gap (43.1% -> 100%; shared tool-response template structure makes
+this easier than novel attacks) and lifts every transfer set, BIPIA
+code most (65% -> 87%). The cost is false positives on
+trigger-word benign text (NotInject 10.9% -> 18.9%). Semantic alone
+is weaker than the heuristic on direct-injection sets — Naive Bayes
+on this training mix is a complement, not a replacement, and still
+far from tuned ML guardrails on deepset/neuralchemy.
