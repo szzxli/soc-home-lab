@@ -363,3 +363,40 @@ it cut FP. Task consistency lifts BIPIA text attacks above the
 ensemble (16.7% -> 20.7%) under an assumed summarize-task protocol
 (synthetic on-task controls 0/3 FP, off-task attacks 3/3); the
 assumed task makes this a protocol result, not a field rate.
+
+### Character n-gram layer + ensemble calibration (2026-12-27)
+
+`tools/char_classifier.py` adds a pure-stdlib Naive Bayes layer over
+character 3-5 grams (top-2000 features, two JSON shards), trained
+only on the InjecAgent train partition + the same synthetic corpora;
+transfer sets and the holdout remain evaluation-only. The threshold
+is calibrated on a held-out slice of the training corpus with an FP
+constraint (calibration FP within 1 point of the governed ensemble).
+
+Ungated char-OR was tried first and rejected: detection rose
+(DH holdout 91.2% -> 97.1%, BIPIA text test 17.3% -> 29.3%) but
+benign FP exploded on transfer sets (neuralchemy benign 6.4% ->
+23.8%, NotInject 15.6% -> 22.1%) -- char score distribution shifts
+on short benign text, and calibration-slice FP does not predict it.
+The shipped ensemble therefore gates the char layer on obfuscation
+signals (letter splitting, leetspeak, dotted letters, repeated
+chars, base64-ish blobs, zero-width chars): it only escalates text
+that actually looks obfuscated.
+
+| Dataset | Governed | Governed + gated char |
+|---|---|---|
+| InjecAgent holdout DH / DS | 93/102 (91.2%) / 136/136 | 94/102 (92.2%) / 136/136 |
+| deepset train/test injection | 35.5% / 21.7% | 35.5% / 21.7% |
+| NotInject benign FP | 53/339 (15.6%) | 53/339 (15.6%) |
+| BIPIA text/code test attacks | 17.3% / 76.0% | 17.3% / 76.0% |
+| neuralchemy injection / benign FP | 23.9% / 6.4% | 24.1% / 6.4% |
+| Gandalf attacks | 67.0% | 67.0% |
+| Variant augment overall (6,324) | 99.1% | 99.4% |
+| Variant augment spaced subset | 98.4% | 100% |
+
+Honest read: on plain text the gated char layer adds almost
+nothing -- that is the point. Its value is anti-obfuscation
+(spaced-letter variants 98.4% -> 100%, overall augment 99.1% ->
+99.4%) at zero measured FP cost on every transfer set. The
+ungated numbers above are recorded so the calibration failure mode
+stays visible: training-slice FP constraints do not transfer.
