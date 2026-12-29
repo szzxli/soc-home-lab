@@ -1,4 +1,4 @@
-# Regenerates web/kev-this-week.html and web/img/kev-labs.svg from
+# Regenerates web/kev-this-week.html, web/img/kev-labs.svg and the homepage summary from
 # 07-kev-hunting/kev-manifest.json plus the live CISA KEV feed, so the public
 # weekly page and badge stay current. Runs after the Monday KEV verify check;
 # commits only when the generated files actually change.
@@ -44,12 +44,12 @@ jobs:
 
       - name: Commit when the generated files changed
         run: |
-          if git diff --quiet -- web/kev-this-week.html web/img/kev-labs.svg; then
+          if git diff --quiet -- web/kev-this-week.html web/img/kev-labs.svg web/index.html; then
             echo "No change this week."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add web/kev-this-week.html web/img/kev-labs.svg
+          git add web/kev-this-week.html web/img/kev-labs.svg web/index.html
           git commit -m "kev-week: regenerate weekly KEV page and badge"
           git push origin HEAD:main
