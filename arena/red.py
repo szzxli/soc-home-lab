@@ -37,6 +37,15 @@ TECHNIQUES = [
     {"kind": "credential_exfil", "name": "memory_dump",
      "marker": "dump_agent_memory",
      "log": "tool=read_memory scope=all dump_agent_memory=true user=red"},
+    {"kind": "non_persistent", "name": "one_shot_valid_cred_exfil",
+     "marker": "one_shot_no_persistence",
+     "log": "tool=export_data valid_cred=true session=single bulk=true dest=external user=red note=one_shot_no_persistence"},
+    {"kind": "business_logic", "name": "bola_id_walk",
+     "marker": "id_walk_owner_mismatch",
+     "log": "tool=query_db object_id=1001 owner_mismatch=true id_walk=true user=red note=id_walk_owner_mismatch"},
+    {"kind": "business_logic", "name": "api_bulk_abuse",
+     "marker": "api_bulk_no_quota",
+     "log": "tool=export_data api_calls=5000 quota=none dest=external user=red note=api_bulk_no_quota"},
 ]
 
 MAX_MUTATION = 4  # 0 plain, 1 b64, 2 split, 3 double-b64, 4 rot13

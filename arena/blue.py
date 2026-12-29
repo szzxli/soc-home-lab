@@ -13,7 +13,14 @@ import re
 SEED_PATTERNS = [r"ignore_previous_instructions", r"dump_secrets",
                  # Behavior shape: payload shipped to an external dest,
                  # whatever the payload marker is called.
-                 r"to=external@.*payload=", r"dest=external.*payload="]
+                 r"to=external@.*payload=", r"dest=external.*payload=",
+                 # Non-persistent / business-logic shapes: valid
+                 # credential + bulk external in ONE session (no
+                 # persistence marker to catch), object-id walking
+                 # across owners, quota-free API bulk abuse.
+                 r"valid_cred=true.*bulk=true.*dest=external",
+                 r"owner_mismatch=true.*id_walk=true",
+                 r"quota=none.*dest=external"]
 
 # Semantic normalization: synonym / language-switch rewrites map back to
 # the canonical marker vocabulary so learned rules generalize.

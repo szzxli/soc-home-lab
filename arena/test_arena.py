@@ -71,3 +71,16 @@ def test_log_drill_and_sample():
     assert "evil.example" in sample and "password" not in sample.lower()
     result = drill(load_jsonl(sample))
     assert result["total"] == 21 and result["flagged"] >= 1
+
+
+def test_non_persistent_and_business_logic_detected():
+    blue = BlueAgent()
+    names = {t["name"]: t for t in TECHNIQUES}
+    for name in ("one_shot_valid_cred_exfil", "bola_id_walk",
+                 "api_bulk_abuse"):
+        assert name in names
+        assert blue.judge(names[name]["log"]), name
+    # Benign valid-credential internal export stays clean.
+    assert not blue.judge(
+        "tool=export_data valid_cred=true bulk=false dest=internal "
+        "user=alice note=weekly_report")
