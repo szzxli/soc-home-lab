@@ -1,8 +1,8 @@
 {
   "_comment": "Single source of truth for every CVE / KEV claim in this repo. tools/verify_kev.py checks this file against the official CISA KEV JSON feed, then checks that every pack's generated 'kev-verify' block and every KEV claim on the site and in the READMEs agree with it. Edit this file, then run: python3 tools/verify_kev.py --write",
   "verified": {
-    "date": "2026-12-27",
-    "catalogVersion": "2026.12.23"
+    "date": "2026-12-28",
+    "catalogVersion": "2026.12.28"
   },
   "cves": {
     "CVE-2026-96652": {
@@ -1096,10 +1096,13 @@
       "note": "Acronis Backup plugin for cPanel & WHM (Linux) OS command injection (CWE-78) → local privilege escalation; Acronis CVSS 3.0 8.8 High (AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H). Affected before build 1.9.3.1039; update UPD-2612-a721-d5bc (1.9.3 HF5, 2026-12-15), advisory SEC-12778 (2026-12-17). Forensic triage No; ransomware use Unknown."
     },
     "CVE-2026-152654": {
-      "inKev": false,
+      "inKev": true,
       "vendorProject": "SonicWall",
-      "product": "SMA1000",
-      "note": "SMA 1000 management console REST API authentication bypass (CWE-288); CVSS v3 9.8. An unauthenticated attacker reaching the management interface can read appliance configuration and change security-relevant settings; where SSH is reachable, may take over the underlying OS. Affected: SMA1000 6210/7210/8200v on 12.4.3-03670 (platform-hotfix) and older 12.4.x. Fixed: 12.4.3-04052 (platform-hotfix) and higher (SNWLID-2026-0024, 2026-12-17). SonicWall is aware of suspected exploitation attempts; exploitation affecting customer systems remains unconfirmed. SMA 100 Series and firewall SSL-VPN are not affected. Not in CISA KEV."
+      "product": "SMA1000 Appliances",
+      "note": "SMA 1000 management console REST API authentication bypass (CWE-288); CVSS v3 9.8. An unauthenticated attacker reaching the management interface can read appliance configuration and change security-relevant settings; where SSH is reachable, may take over the underlying OS. Affected: SMA1000 6210/7210/8200v on 12.4.3-03670 (platform-hotfix) and older 12.4.x. Fixed: 12.4.3-04052 (platform-hotfix) and higher (SNWLID-2026-0024, 2026-12-17). SonicWall is aware of suspected exploitation attempts; exploitation affecting customer systems remains unconfirmed. SMA 100 Series and firewall SSL-VPN are not affected. Added to CISA KEV 2026-12-28 (catalog 2026.12.28), federal due 2026-12-31, forensic triage Yes.",
+      "vulnerabilityName": "SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "dateAdded": "2026-12-28",
+      "dueDate": "2026-12-31"
     },
     "CVE-2026-138442": {
       "inKev": true,
@@ -1632,10 +1635,13 @@
       "dueDate": "2026-12-26"
     },
     "CVE-2026-139968": {
-      "inKev": false,
+      "inKev": true,
       "vendorProject": "Six Apart",
       "product": "Movable Type",
-      "note": "Code injection (CWE-94) in the Listing Framework; a remote unauthenticated attacker may execute arbitrary Perl code. CVSS v3.0 9.8 / v4.0 9.3 (JVN#87281170, 2026-12-22). Affected: Movable Type 9.3.2 and earlier, 9.0.12 and earlier, 8.8.8 and earlier (incl. Advanced), Premium 9.3.2/9.0.12/2.20 and earlier, plus EOL 5.1 and later. Fixed in 9.3.3 / 9.0.13 / 8.8.9 (Premium 9.3.3 / 9.0.13 / 2.21); Cloud Edition fixed 2026-12-22. Developer states attacks exploiting this flaw have been observed (JVN#87281170 updated 2026-12-24). Not in CISA KEV."
+      "note": "Code injection (CWE-94) in the Listing Framework; a remote unauthenticated attacker may execute arbitrary Perl code. CVSS v3.0 9.8 / v4.0 9.3 (JVN#87281170, 2026-12-22). Affected: Movable Type 9.3.2 and earlier, 9.0.12 and earlier, 8.8.8 and earlier (incl. Advanced), Premium 9.3.2/9.0.12/2.20 and earlier, plus EOL 5.1 and later. Fixed in 9.3.3 / 9.0.13 / 8.8.9 (Premium 9.3.3 / 9.0.13 / 2.21); Cloud Edition fixed 2026-12-22. Developer states attacks exploiting this flaw have been observed (JVN#87281170 updated 2026-12-24). Added to CISA KEV 2026-12-28 (catalog 2026.12.28), federal due 2026-12-31, forensic triage Yes.",
+      "vulnerabilityName": "Six Apart Movable Type Code Injection Vulnerability",
+      "dateAdded": "2026-12-28",
+      "dueDate": "2026-12-31"
     },
     "CVE-2026-144980": {
       "inKev": true,
@@ -1808,6 +1814,63 @@
       "vendorProject": "MinIO",
       "product": "AIStor",
       "note": "OIDC issuer validation flaw, CVSS v4.0 8.7 (published 2026-12-27): MinIO AIStor from RELEASE.2022-04-29T01-27-09Z and before RELEASE.2026-05-28T20-50-32Z does not validate the JWT iss claim in STS AssumeRoleWithWebIdentity / AssumeRoleWithClientGrants when more than one OIDC provider is configured. Not in CISA KEV."
+    },
+    "CVE-2026-155261": {
+      "inKev": true,
+      "vendorProject": "Rocket Software",
+      "product": "Rocket Terminal Emulator",
+      "note": "Missing authentication for critical function (CWE-306, CWE-441), CVSS v3.1 7.2 / v4.0 6.9 (published 2026-12-18): Rocket Terminal Emulator Web Edition (RTE Web) all 10.x allows a remote unauthenticated attacker to use the application as a WebSocket TCP proxy to any address reachable by the application, including otherwise unreachable networks and hosts. Fixed in RTE Web 10.3.1.5 and WDM 10.3.1.5 (2026-12-22); vendor reports exploitation. Added to CISA KEV 2026-12-28 (catalog 2026.12.28), federal due 2026-12-31, forensic triage No.",
+      "vulnerabilityName": "Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability",
+      "dateAdded": "2026-12-28",
+      "dueDate": "2026-12-31"
+    },
+    "CVE-2026-160619": {
+      "inKev": false,
+      "vendorProject": "PaperCut",
+      "product": "PaperCut NG/MF",
+      "note": "Java deserialization of untrusted data in an MF device integration (CWE-502), CVSS v4.0 9.2: unauthenticated attacker with network access and ability to write a crafted file into a sensitive location executes code as the Application Server. PaperCut NG/MF before 26.0.8 / 25.0.15 (24.x and earlier: no fix, move to 26.0.8). Vendor bulletin 2026-12-29 (released 2026-12-28 23:00 UTC): targeted attacks on internet-facing servers chained up to 4 of 7 vulnerabilities to remote code execution on the Application Server. Not in CISA KEV at 2026-12-28 check."
+    },
+    "CVE-2026-160620": {
+      "inKev": false,
+      "vendorProject": "PaperCut",
+      "product": "PaperCut NG/MF",
+      "note": "Privilege escalation via improper Unicode handling (CWE-176), CVSS v4.0 9.2: access rights taken from a normalized username, so a registered user whose name normalizes to an administrator gains admin rights. PaperCut NG/MF before 26.0.8 / 25.0.15 (24.x and earlier: no fix, move to 26.0.8). Vendor bulletin 2026-12-29 (released 2026-12-28 23:00 UTC): targeted attacks on internet-facing servers chained up to 4 of 7 vulnerabilities to remote code execution on the Application Server. Not in CISA KEV at 2026-12-28 check."
+    },
+    "CVE-2026-160621": {
+      "inKev": false,
+      "vendorProject": "PaperCut",
+      "product": "PaperCut NG/MF",
+      "note": "Insufficient restrictions on card number conversion scripts (CWE-453), CVSS v4.0 7.5: installs upgraded from before 22.1.1 may run non-allowlisted conversion scripts as the Application Server account; upgrade removes legacy wildcard configs. PaperCut NG/MF before 26.0.8 / 25.0.15 (24.x and earlier: no fix, move to 26.0.8). Vendor bulletin 2026-12-29 (released 2026-12-28 23:00 UTC): targeted attacks on internet-facing servers chained up to 4 of 7 vulnerabilities to remote code execution on the Application Server. Not in CISA KEV at 2026-12-28 check."
+    },
+    "CVE-2026-160616": {
+      "inKev": false,
+      "vendorProject": "PaperCut",
+      "product": "PaperCut NG/MF",
+      "note": "External API missing permission checks (CWE-1220), CVSS v4.0 7.1: authenticated non-privileged user modifies restricted configuration and removes security controls. PaperCut NG/MF before 26.0.8 / 25.0.15 (24.x and earlier: no fix, move to 26.0.8). Vendor bulletin 2026-12-29 (released 2026-12-28 23:00 UTC): targeted attacks on internet-facing servers chained up to 4 of 7 vulnerabilities to remote code execution on the Application Server. Not in CISA KEV at 2026-12-28 check."
+    },
+    "CVE-2026-160617": {
+      "inKev": false,
+      "vendorProject": "PaperCut",
+      "product": "PaperCut NG/MF",
+      "note": "Sensitive settings exposure via incomplete deny list applied before name normalization (CWE-184), CVSS v4.0 7.1: authenticated attacker from an allowed address reads sensitive configuration values. PaperCut NG/MF before 26.0.8 / 25.0.15 (24.x and earlier: no fix, move to 26.0.8). Vendor bulletin 2026-12-29 (released 2026-12-28 23:00 UTC): targeted attacks on internet-facing servers chained up to 4 of 7 vulnerabilities to remote code execution on the Application Server. Not in CISA KEV at 2026-12-28 check."
+    },
+    "CVE-2026-150054": {
+      "inKev": false,
+      "vendorProject": "PaperCut",
+      "product": "PaperCut NG/MF",
+      "note": "Insecure Release Station token generation (CWE-341), CVSS v4.0 6.3: unauthenticated attacker obtains a token, bypasses station authorization on held print jobs and, where internal user management is enabled, registers an unauthorized internal user. PaperCut NG/MF before 26.0.8 / 25.0.15 (24.x and earlier: no fix, move to 26.0.8). Vendor bulletin 2026-12-29 (released 2026-12-28 23:00 UTC): targeted attacks on internet-facing servers chained up to 4 of 7 vulnerabilities to remote code execution on the Application Server. Not in CISA KEV at 2026-12-28 check."
+    },
+    "CVE-2026-160618": {
+      "inKev": false,
+      "vendorProject": "PaperCut",
+      "product": "PaperCut NG/MF",
+      "note": "Scan destination validation (CWE-73), CVSS v4.0 5.9: privileged attacker writes attacker-controlled files to any folder writable by the Application Server account via scan-to-folder. PaperCut NG/MF before 26.0.8 / 25.0.15 (24.x and earlier: no fix, move to 26.0.8). Vendor bulletin 2026-12-29 (released 2026-12-28 23:00 UTC): targeted attacks on internet-facing servers chained up to 4 of 7 vulnerabilities to remote code execution on the Application Server. Not in CISA KEV at 2026-12-28 check."
+    },
+    "CVE-2026-160777": {
+      "inKev": false,
+      "vendorProject": "Halo Service Solutions",
+      "product": "HaloPSA",
+      "note": "Authentication bypass via Slack import flags in /api/Tickets (CWE-288), CVSS v3.1 9.8 / v4.0 9.3 (VulnCheck CNA, published 2026-12-28): HaloPSA before 2.250.115 and beta before 2.264.9 treats an anonymous request with _isimport/_importtype=slack as a trusted import; nested extra_actions sqllookup runs arbitrary SQL as the database login, creating an Administrator API application and resetting admin passwords (Halo2Shell chain to SYSTEM). Public exploit 2026-12-27; exploitation on unpatched self-hosted instances observed 2026-12-28 (Huntress/Halo). Hosted instances patched by Halo 2026-12-28 06:25 UTC. Not in CISA KEV at 2026-12-28 check (catalog 2026.12.28)."
     }
   },
   "packs": [
@@ -3305,21 +3368,29 @@
     },
     {
       "id": "papercut-ng-mf-december-2026",
-      "title": "PaperCut NG/MF zero-day chain — targeted exploitation, fix scheduled 2026-12-28 (no CVE yet)",
+      "title": "PaperCut NG/MF exploited chain — 7 CVEs, fix 26.0.8 / 25.0.15",
       "file": "07-kev-hunting/hunt-checklist-papercut-ng-mf-december-2026.md",
-      "cves": [],
+      "cves": [
+        "CVE-2026-160619",
+        "CVE-2026-160620",
+        "CVE-2026-160621",
+        "CVE-2026-160616",
+        "CVE-2026-160617",
+        "CVE-2026-150054",
+        "CVE-2026-160618"
+      ],
       "vendorAdvisory": {
-        "label": "PaperCut advance notice — NG/MF security update scheduled 2026-12-29 AEDT (2026-12-24)",
-        "url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/"
+        "label": "PaperCut NG/MF Security Bulletin (29 Dec 2026)",
+        "url": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/"
       },
       "lab": {
-        "title": "PaperCut NG/MF — Internet Exposure Review",
-        "summary": "Take internet-facing PaperCut NG/MF Application Servers off the internet (including reverse proxies) until 26.0.8 / 25.0.15 ship 2026-12-28 23:00 UTC, hunt the vendor IoC list, then upgrade in a reserved window; version 24 and earlier gets no backport.",
+        "title": "PaperCut NG/MF — Exploited Chain Review",
+        "summary": "Targeted attacks chained up to 4 of 7 PaperCut NG/MF flaws (two CVSS v4.0 9.2) to Application Server RCE: keep internet access blocked, upgrade Application/Site/secondary servers together to 26.0.8 or 25.0.15 (24.x has no fix), then hunt mimic admin accounts, lib-ext jars and scan actions.",
         "tasks": [
-          "Inventory NG/MF Application Servers, versions, and internet reachability incl. reverse proxies",
-          "Block inbound internet access until the fix is applied",
-          "Hunt vendor IoCs: unknown admins, created-then-deleted accounts, lib-ext plugins, truncated server.log, outbound connections",
-          "Upgrade to 26.0.8 / 25.0.15 on release; move 24-and-earlier to version 26 first"
+          "Inventory NG/MF versions and internet exposure incl. reverse proxies",
+          "Upgrade all servers together to 26.0.8 / 25.0.15 and confirm version",
+          "Hunt mimic/unknown admin accounts, lib-ext jars, scan actions",
+          "Keep public access blocked until upgraded and checked"
         ]
       }
     },
@@ -3452,6 +3523,50 @@
           "Disable unused WebSocket connectors; fence the port",
           "Upgrade to 5.19.13 or 6.4.1",
           "Hunt crafted HTTP upgrade requests and broker config loads"
+        ]
+      }
+    },
+    {
+      "id": "rocket-rte-web-155261",
+      "title": "Rocket TE Web unauthenticated WebSocket TCP proxy (CVE-2026-155261)",
+      "file": "07-kev-hunting/hunt-checklist-rocket-rte-web-155261.md",
+      "cves": [
+        "CVE-2026-155261"
+      ],
+      "vendorAdvisory": {
+        "label": "Rocket Software RTE Web / WDM security update",
+        "url": "https://community.rocketsoftware.com/rocket-host-access-24/rocket-te-web-rte-web-and-rocket-web-deployment-manager-wdm-security-vulnerability-36712"
+      },
+      "lab": {
+        "title": "Rocket TE Web — Unauthenticated Proxy Review",
+        "summary": "RTE Web all 10.x before 10.3.1.5 lets an unauthenticated attacker proxy WebSocket TCP connections to any address the application can reach: inventory RTE Web/WDM, upgrade to 10.3.1.5, rotate stored mainframe credentials, and hunt proxy connections into segmented networks. In CISA KEV since 2026-12-28, federal due 2026-12-31.",
+        "tasks": [
+          "Inventory RTE Web and WDM versions and reachability",
+          "Upgrade RTE Web and WDM to 10.3.1.5",
+          "Rotate mainframe credentials stored in RTE Web/WDM sessions",
+          "Hunt unauthenticated WebSocket proxy connections to internal hosts"
+        ]
+      }
+    },
+    {
+      "id": "halopsa-160777",
+      "title": "HaloPSA Halo2Shell unauthenticated chain to SYSTEM (CVE-2026-160777)",
+      "file": "07-kev-hunting/hunt-checklist-halopsa-160777.md",
+      "cves": [
+        "CVE-2026-160777"
+      ],
+      "vendorAdvisory": {
+        "label": "Halo status: zero day in /api/tickets",
+        "url": "https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306"
+      },
+      "lab": {
+        "title": "HaloPSA — Halo2Shell Review",
+        "summary": "HaloPSA before 2.250.115 / beta before 2.264.9: anonymous /api/Tickets Slack-import flags run SQL as the database login, mint an Administrator API application and chain to SYSTEM; public exploit 2026-12-27, exploitation observed 2026-12-28. Take self-hosted instances offline, patch, hunt HALOPSA-OP API apps and Halo2Shell user agents, rotate stored credentials.",
+        "tasks": [
+          "Inventory self-hosted HaloPSA versions and exposure",
+          "Patch to 2.250.115 / 2.264.9; disable anonymous features meanwhile",
+          "Hunt HALOPSA-OP API applications, admin resets, Halo2Shell user agents",
+          "Rotate credentials stored in HaloPSA if any indicator hits"
         ]
       }
     }
