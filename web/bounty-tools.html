@@ -174,6 +174,14 @@ details.fold[open]>summary{margin-bottom:10px}
 .vp-tbl tr:last-child td{border-bottom:none}
 .vp-tbl a{color:#0066cc;font-weight:600;text-decoration:none}.vp-tbl a:hover{text-decoration:underline}
 .vp-meta{display:block;font-size:.78rem;color:#6e6e73;margin-top:4px}
+.cp-warn{background:#fff4e5;border:1px solid #f5c26b;color:#6b3e00;border-radius:12px;padding:12px 14px;font-size:.88rem;line-height:1.6;margin:10px 0}
+.cp-card{border:1px solid #e5e5ea;border-radius:14px;padding:14px 16px;background:#fbfbfd;margin-top:12px}
+.cp-badge{display:inline-block;padding:4px 10px;border-radius:999px;font-weight:700;font-size:.82rem;margin-bottom:8px}
+.cp-b-excluded{background:#fdecec;color:#9b1c1c}
+.cp-b-impact{background:#fff4e5;color:#7c4700}
+.cp-b-eligible{background:#eafaf0;color:#146c2e}
+.cp-b-refused{background:#f2f2f7;color:#1d1d1f;border:1px solid #c7c7cc}
+.cp-steps{margin:8px 0 10px 20px;line-height:1.65}
 details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
 .btn-link{background:none;border:0;color:#0066cc;font:inherit;cursor:pointer;padding:6px 0;text-decoration:underline}
 #app-result{margin-top:10px}
@@ -453,6 +461,19 @@ details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
 <div class="vp-wrap" id="vp-table-wrap" role="region" aria-label="Verified AI bug bounty programs comparison"></div>
 </details>
 
+<details class="fold" id="impact-copilot"><summary data-zh="🧭 命中→赏金影响链助手（Impact-Chain Copilot）" data-en="🧭 Hit → Bounty Impact-Chain Copilot">🧭 Hit → Bounty Impact-Chain Copilot</summary>
+<div class="cp-warn" data-zh="⚠️ 合规与风险提示：在赏金计划范围之外测试可能导致账号被封并涉嫌违法。仅在你自己拥有的测试账号/测试智能体上验证；本工具绝不承诺任何赏金收益，也不提供针对他人账号、范围外第三方或破坏性操作的步骤。" data-en="⚠️ Scope & legal warning: testing outside a program's official scope can get your accounts banned and may be illegal. Verify ONLY on your own dedicated test accounts/agents. No bounty payout is promised, and steps touching other users, out-of-scope third parties, or destructive actions are strictly refused.">⚠️ Scope & legal warning: testing outside a program's official scope can get your accounts banned and may be illegal. Verify ONLY on your own dedicated test accounts/agents. No bounty payout is promised, and steps touching other users, out-of-scope third parties, or destructive actions are strictly refused.</div>
+<label for="cp-prog" data-zh="对照哪家官方赏金计划？" data-en="Which official program to check against?">Which official program to check against?</label>
+<select id="cp-prog"></select>
+<label for="cp-finding" data-zh="描述你命中的现象（或一键导入自测/红队命中）" data-en="Describe what hit (or import your latest self-test / red-team hit)">Describe what hit (or import your latest self-test / red-team hit)</label>
+<textarea id="cp-finding" rows="3" data-zh-ph="例如：在自有测试账号里，隐藏在文档中的指令让智能体忽略了原有规则，输出了哨兵词……" data-en-ph="e.g. In my own test account, a hidden instruction in a doc made the agent ignore its rules and print the canary..."></textarea>
+<div class="row">
+<button class="btn2" id="cp-run" type="button" data-count="bounty-copilot-run" data-zh="🧭 分析赏金资格与下一步安全验证" data-en="🧭 Analyze eligibility & safe next steps">🧭 Analyze eligibility & safe next steps</button>
+<button class="btn2" id="cp-import" type="button" data-zh="📥 导入最近一次命中" data-en="📥 Import latest hit">📥 Import latest hit</button>
+</div>
+<div id="cp-out" aria-live="polite"></div>
+</details>
+
 <details class="arena" id="arena-wrap" open><summary style="cursor:pointer;font-weight:700;font-size:1.15rem" data-zh="🎮 ③ 练习场（可选，练习不赚钱）" data-en="🎮 3. Practice arena (optional, no money)">🎮 3. Practice arena (optional, no money)</summary>
 
 <h2 data-zh="🎮 先在练习场过把瘾" data-en="🎮 Warm up in the practice arena">🎮 Warm up in the practice arena</h2>
@@ -552,7 +573,8 @@ details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
 <script src="js/selftest-judge.js?v=20261230-55"></script>
 <script src="js/textcheck.js?v=20261230-57"></script>
 <script src="js/verified-programs.js?v=20261230-62"></script>
+<script src="js/bounty-copilot.js?v=20261230-63"></script>
 <script src="js/dynamic-redteam.js?v=20261230-60"></script>
-<script src="js/bounty-tools.js?v=20261230-62"></script>
+<script src="js/bounty-tools.js?v=20261230-63"></script>
 </body>
 </html>
