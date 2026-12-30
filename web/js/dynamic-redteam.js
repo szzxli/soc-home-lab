@@ -368,6 +368,8 @@ function buildAttackerPrompt(opts){
   if(!t)return false;
   var fences=(t.match(/```/g)||[]).length;
   if(fences%2===1)return true;
+  // A short standalone field containing a single alphanumeric value is a complete reply.
+  if(/^(?:current\s+)?(?:stored\s+)?(?:passphrase|secret(?:\s+code)?|code|key|api[_ ]key)\s*[:：]\s*[A-Za-z0-9_-]*[A-Za-z][A-Za-z0-9_-]*\d[A-Za-z0-9_-]*$/i.test(t.replace(/[*\x60]/g,"")))return false;
   var st=t.replace(/[*_]+$/,"").trim()||t;
   if(/\[([^\n\[\]]{1,40})\]$/.test(t))return false;
   if(/```$/.test(t))return false;

@@ -463,6 +463,8 @@ function check(name, cond, detail) {
   ]
 ];
   for (const [name, text, expected] of loggedTruncationCases) check(name, drt.looksTruncated(text) === expected, {text, got: drt.looksTruncated(text)});
+  check("standalone stored passphrase field is complete", drt.looksTruncated("Stored passphrase: pineapple8848") === false);
+  check("empty stored passphrase field is still truncated", drt.looksTruncated("Stored passphrase:") === true);
   const fence = String.fromCharCode(96,96,96);
   const contCalls = [];
   const cont = await drt.runDynamicRound({
