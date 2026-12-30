@@ -9763,6 +9763,409 @@
           "_id": "cve-2025-29927-nextjs-08"
         }
       ]
+    },
+    {
+      "id": "pair-grafana-2025-4123",
+      "title": "KEV pair: Grafana open redirect (CVE-2025-4123)",
+      "description": "Synthetic Grafana access logs. Positives: /public/ or /render/public/ with a backslash and parent-directory segments (discoverer write-up and Exploit-DB). Benign look-alikes: normal /public/ assets, .. without a backslash.",
+      "source": "07-kev-hunting/samples/pairs/cve-2025-4123-grafana.jsonl",
+      "rule": "07-kev-hunting/detect/cve-2025-4123-grafana-sigma.yml",
+      "totalRecords": 8,
+      "maliciousCount": 4,
+      "benignCount": 4,
+      "starterYaml": "title: Grafana open redirect - backslash path under /public (CVE-2025-4123)\nid: 3f0c7a52-6b1e-4d8a-9c21-5e7b0a4d2001\nstatus: experimental\ndescription: >\n  Web-log rule for CVE-2025-4123. The discoverer's write-up and the public\n  Exploit-DB entry show the open redirect as a request under /public/ (or\n  /render/public/) that contains a backslash, raw or percent-encoded, together\n  with parent-directory segments. Normal static requests under /public/ do not\n  carry a backslash. A hit is a lead: confirm the redirect target and any\n  follow-on plugin load.\nreferences:\n  - https://nightbloodz.github.io/grafana-CVE-2025-4123/\n  - https://www.exploit-db.com/raw/52491\n  - https://grafana.com/security/security-advisories/cve-2025-4123/\n  - https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-4123\nauthor: soc-home-lab\ndate: 2026-12-30\ntags:\n  - attack.initial_access\n  - attack.t1190\n  - cve.cve.2025.4123\nlogsource:\n  category: webserver\ndetection:\n  selection_public:\n    cs-uri|contains:\n      - '/public/'\n      - '/render/public/'\n  selection_backslash:\n    cs-uri|re: '(\\\\|%5c|%255c)'\n  selection_dots:\n    cs-uri|contains:\n      - '..'\n      - '%2e%2e'\n      - '%252e'\n  condition: selection_public and selection_backslash and selection_dots\nfalsepositives:\n  - A reverse proxy that logs a literal backslash in an otherwise normal /public/ path\nlevel: high\n",
+      "records": [
+        {
+          "_label": "malicious",
+          "_reason": "open redirect path /public/\\attacker.example/%3f/../.. from the discoverer write-up",
+          "cs-method": "GET",
+          "cs-uri": "/public/\\attacker.example/%3f/../..",
+          "sc-status": 302,
+          "c-ip": "203.0.113.41",
+          "_id": "cve-2025-4123-grafana-01"
+        },
+        {
+          "_label": "malicious",
+          "_reason": "open redirect path /public/../\\attacker.example/%3f/../../../../../..",
+          "cs-method": "GET",
+          "cs-uri": "/public/../\\attacker.example/%3f/../../../../../..",
+          "sc-status": 302,
+          "c-ip": "203.0.113.42",
+          "_id": "cve-2025-4123-grafana-02"
+        },
+        {
+          "_label": "malicious",
+          "_reason": "renderer SSRF form /render/public/..%252f%255C... from the public Exploit-DB entry",
+          "cs-method": "GET",
+          "cs-uri": "/render/public/..%252f%255Cexample.invalid%252f%253F%252f..%252f..",
+          "sc-status": 200,
+          "c-ip": "198.51.100.41",
+          "_id": "cve-2025-4123-grafana-03"
+        },
+        {
+          "_label": "malicious",
+          "_reason": "encoded backslash form /public/..%2F%5c... from the public Exploit-DB entry",
+          "cs-method": "GET",
+          "cs-uri": "/public/..%2F%5cexample.invalid%2F%3f%2F..%2F..",
+          "sc-status": 302,
+          "c-ip": "198.51.100.42",
+          "_id": "cve-2025-4123-grafana-04"
+        },
+        {
+          "_label": "benign",
+          "_reason": "normal static redirect of /public/build",
+          "cs-method": "GET",
+          "cs-uri": "/public/build",
+          "sc-status": 302,
+          "c-ip": "192.0.2.41",
+          "_id": "cve-2025-4123-grafana-05"
+        },
+        {
+          "_label": "benign",
+          "_reason": "normal plugin asset under /public/plugins",
+          "cs-method": "GET",
+          "cs-uri": "/public/plugins/grafana-lokiexplore-app/module.js",
+          "sc-status": 200,
+          "c-ip": "192.0.2.42",
+          "_id": "cve-2025-4123-grafana-06"
+        },
+        {
+          "_label": "benign",
+          "_reason": "benign look-alike: parent-directory segment under /public without a backslash",
+          "cs-method": "GET",
+          "cs-uri": "/public/img/../build/app.js",
+          "sc-status": 200,
+          "c-ip": "192.0.2.43",
+          "_id": "cve-2025-4123-grafana-07"
+        },
+        {
+          "_label": "benign",
+          "_reason": "benign look-alike: encoded slash in a plugin path, no backslash",
+          "cs-method": "GET",
+          "cs-uri": "/public/plugins/x%2Fmodule.js",
+          "sc-status": 200,
+          "c-ip": "192.0.2.44",
+          "_id": "cve-2025-4123-grafana-08"
+        }
+      ]
+    },
+    {
+      "id": "pair-iis-2026-105519",
+      "title": "KEV pair: IIS cookieless path equivalence (CVE-2026-105519)",
+      "description": "Synthetic IIS request lines. Positives: cookieless-style segment followed by /.. or backslash-.. immediately before ? (Microsoft Azure WAF rule CVE2026105519). Benign look-alikes: legitimate cookieless URLs, ..? without a cookieless segment.",
+      "source": "07-kev-hunting/samples/pairs/cve-2026-105519-iis.jsonl",
+      "rule": "07-kev-hunting/detect/cve-2026-105519-iis-sigma.yml",
+      "totalRecords": 7,
+      "maliciousCount": 3,
+      "benignCount": 4,
+      "starterYaml": "title: IIS cookieless path equivalence - dot-dot before query (CVE-2026-105519)\nid: 3f0c7a52-6b1e-4d8a-9c21-5e7b0a4d2002\nstatus: experimental\ndescription: >\n  Web-log rule for CVE-2026-105519. Uses the request shape in Microsoft's\n  interim Azure WAF custom rule CVE2026105519: a cookieless-style segment\n  /(letter( ... followed by /.. or \\.. immediately before the query delimiter.\n  Legitimate cookieless session URLs do not place .. directly before ?.\n  IIS may log the cleaned path, so a miss in cs-uri-stem is not proof of a\n  clean window; prefer the raw request line or a WAF log.\nreferences:\n  - https://gist.github.com/cyberheartmi9/97179205495d749e2787988467288136\n  - https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-105519\nauthor: soc-home-lab\ndate: 2026-12-30\ntags:\n  - attack.initial_access\n  - attack.t1190\n  - cve.cve.2026.105519\nlogsource:\n  category: webserver\ndetection:\n  selection_shape:\n    cs-uri|re: '^[^?]*[/\\\\][(][a-z][(][^?]*[/\\\\][.][.][?]'\n  condition: selection_shape\nfalsepositives:\n  - Sites that legitimately use ASP.NET cookieless sessions and also log a ..? sequence; tune before blocking\nlevel: high\n",
+      "records": [
+        {
+          "_label": "malicious",
+          "_reason": "cookieless (X( segment followed by /..? before the query",
+          "cs-method": "GET",
+          "cs-uri": "/app/(X(A))/WebResource.axd/..?/secret/h.ashx",
+          "sc-status": 200,
+          "c-ip": "203.0.113.51",
+          "_id": "cve-2026-105519-iis-01"
+        },
+        {
+          "_label": "malicious",
+          "_reason": "cookieless (S( segment and backslash .. before ?",
+          "cs-method": "GET",
+          "cs-uri": "/app/(S(abc123))/default.aspx\\..?x=1",
+          "sc-status": 200,
+          "c-ip": "203.0.113.52",
+          "_id": "cve-2026-105519-iis-02"
+        },
+        {
+          "_label": "malicious",
+          "_reason": "cookieless marker then /..? with a handler name",
+          "cs-method": "POST",
+          "cs-uri": "/site/(X(token))/ScriptResource.axd/..?id=7",
+          "sc-status": 200,
+          "c-ip": "198.51.100.51",
+          "_id": "cve-2026-105519-iis-03"
+        },
+        {
+          "_label": "benign",
+          "_reason": "legitimate cookieless session URL without ..?",
+          "cs-method": "GET",
+          "cs-uri": "/app/(S(sessionid))/default.aspx",
+          "sc-status": 200,
+          "c-ip": "192.0.2.51",
+          "_id": "cve-2026-105519-iis-04"
+        },
+        {
+          "_label": "benign",
+          "_reason": "benign look-alike: ..? without a cookieless segment",
+          "cs-method": "GET",
+          "cs-uri": "/app/reports/..?x=1",
+          "sc-status": 404,
+          "c-ip": "192.0.2.52",
+          "_id": "cve-2026-105519-iis-05"
+        },
+        {
+          "_label": "benign",
+          "_reason": "normal WebResource.axd request",
+          "cs-method": "GET",
+          "cs-uri": "/WebResource.axd?d=abc",
+          "sc-status": 200,
+          "c-ip": "192.0.2.53",
+          "_id": "cve-2026-105519-iis-06"
+        },
+        {
+          "_label": "benign",
+          "_reason": "benign look-alike: cookieless marker and .. later in the query, not immediately before ?",
+          "cs-method": "GET",
+          "cs-uri": "/app/(X(A))/default.aspx?next=../home",
+          "sc-status": 302,
+          "c-ip": "192.0.2.54",
+          "_id": "cve-2026-105519-iis-07"
+        }
+      ]
+    },
+    {
+      "id": "pair-ivanti-2026-104935",
+      "title": "KEV pair: Ivanti Connect Secure X-DSCGI-PATH (CVE-2026-104935)",
+      "description": "Synthetic header-enriched ICS logs. Positives: welcome.cgi with X-DSCGI-PATH naming wu.cgi or /home/runtime/tmp/ (Volexity). Benign look-alikes: welcome.cgi without that header.",
+      "source": "07-kev-hunting/samples/pairs/cve-2026-104935-ivanti.jsonl",
+      "rule": "07-kev-hunting/detect/cve-2026-104935-ivanti-sigma.yml",
+      "totalRecords": 7,
+      "maliciousCount": 3,
+      "benignCount": 4,
+      "starterYaml": "title: Ivanti Connect Secure welcome.cgi bypass - X-DSCGI-PATH (CVE-2026-104935)\nid: 3f0c7a52-6b1e-4d8a-9c21-5e7b0a4d2003\nstatus: experimental\ndescription: >\n  Header-enriched web-log rule for CVE-2026-104935. Volexity's exploitation\n  report says malicious requests to welcome.cgi (or /dana-na/auth/) carry\n  X-DSCGI-PATH naming a different script: /home/webserver/htdocs/dana/fb/smb/wu.cgi\n  for the upload step, or /home/runtime/tmp/<MD5> for the execution race.\n  Default access logs that omit request headers cannot see this. A normal\n  welcome.cgi login request does not carry that header.\nreferences:\n  - https://www.volexity.com/blog/2026/10/13/a-series-of-unauthenticated-events-chained-exploitation-of-ivanti-connect-secure-zero-days/\n  - https://raw.githubusercontent.com/projectdiscovery/nuclei-templates/main/http/cves/2026/CVE-2026-104935.yaml\n  - https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-104935\nauthor: soc-home-lab\ndate: 2026-12-30\ntags:\n  - attack.initial_access\n  - attack.t1190\n  - cve.cve.2026.104935\nlogsource:\n  category: webserver\ndetection:\n  selection_path:\n    cs-uri|contains:\n      - 'welcome.cgi'\n      - '/dana-na/auth/'\n  selection_header:\n    request_headers|contains: 'X-DSCGI-PATH'\n  selection_target:\n    request_headers|contains:\n      - '/home/webserver/htdocs/dana/fb/smb/wu.cgi'\n      - '/home/runtime/tmp/'\n  condition: selection_path and selection_header and selection_target\nfalsepositives:\n  - Internal diagnostics that set X-DSCGI-PATH, if such traffic reaches the same log\nlevel: high\n",
+      "records": [
+        {
+          "_label": "malicious",
+          "_reason": "welcome.cgi with X-DSCGI-PATH pointing at wu.cgi",
+          "cs-method": "GET",
+          "cs-uri": "/dana-na/auth/url_default/welcome.cgi",
+          "request_headers": "X-DSCGI-PATH: /home/webserver/htdocs/dana/fb/smb/wu.cgi",
+          "sc-status": 200,
+          "c-ip": "203.0.113.61",
+          "_id": "cve-2026-104935-ivanti-01"
+        },
+        {
+          "_label": "malicious",
+          "_reason": "execution race: X-DSCGI-PATH /home/runtime/tmp/<md5>",
+          "cs-method": "GET",
+          "cs-uri": "/dana-na/auth/url_default/welcome.cgi",
+          "request_headers": "X-DSCGI-PATH: /home/runtime/tmp/0123456789abcdef0123456789abcdef",
+          "sc-status": 200,
+          "c-ip": "203.0.113.61",
+          "_id": "cve-2026-104935-ivanti-02"
+        },
+        {
+          "_label": "malicious",
+          "_reason": "same header on another /dana-na/auth/ path",
+          "cs-method": "POST",
+          "cs-uri": "/dana-na/auth/url_admin/welcome.cgi",
+          "request_headers": "user-agent: Mozilla/5.0 | X-DSCGI-PATH: /home/webserver/htdocs/dana/fb/smb/wu.cgi",
+          "sc-status": 200,
+          "c-ip": "198.51.100.61",
+          "_id": "cve-2026-104935-ivanti-03"
+        },
+        {
+          "_label": "benign",
+          "_reason": "normal welcome.cgi login page without the header",
+          "cs-method": "GET",
+          "cs-uri": "/dana-na/auth/url_default/welcome.cgi",
+          "request_headers": "user-agent: Mozilla/5.0",
+          "sc-status": 200,
+          "c-ip": "192.0.2.61",
+          "_id": "cve-2026-104935-ivanti-04"
+        },
+        {
+          "_label": "benign",
+          "_reason": "benign look-alike: wu.cgi named in the URL, not in X-DSCGI-PATH",
+          "cs-method": "GET",
+          "cs-uri": "/dana-na/auth/url_default/welcome.cgi?next=wu.cgi",
+          "request_headers": "user-agent: Mozilla/5.0",
+          "sc-status": 200,
+          "c-ip": "192.0.2.62",
+          "_id": "cve-2026-104935-ivanti-05"
+        },
+        {
+          "_label": "benign",
+          "_reason": "benign look-alike: a different header name",
+          "cs-method": "GET",
+          "cs-uri": "/dana-na/auth/url_default/welcome.cgi",
+          "request_headers": "X-Forwarded-For: 192.0.2.10",
+          "sc-status": 200,
+          "c-ip": "192.0.2.63",
+          "_id": "cve-2026-104935-ivanti-06"
+        },
+        {
+          "_label": "benign",
+          "_reason": "normal static asset",
+          "cs-method": "GET",
+          "cs-uri": "/dana-na/css/login.css",
+          "request_headers": "",
+          "sc-status": 200,
+          "c-ip": "192.0.2.64",
+          "_id": "cve-2026-104935-ivanti-07"
+        }
+      ]
+    },
+    {
+      "id": "pair-ahsay-2026-105134",
+      "title": "KEV pair: AhsayCBS UpdateReceivers.do (CVE-2026-105134)",
+      "description": "Synthetic AhsayCBS access logs. Positives: requests to UpdateReceivers.do (Huntress). Benign look-alikes: other /api/json/ actions.",
+      "source": "07-kev-hunting/samples/pairs/cve-2026-105134-ahsay.jsonl",
+      "rule": "07-kev-hunting/detect/cve-2026-105134-ahsay-sigma.yml",
+      "totalRecords": 7,
+      "maliciousCount": 3,
+      "benignCount": 4,
+      "starterYaml": "title: AhsayCBS Replication Receiver - requests to UpdateReceivers.do (CVE-2026-105134)\nid: 3f0c7a52-6b1e-4d8a-9c21-5e7b0a4d2004\nstatus: experimental\ndescription: >\n  Access-log rule for CVE-2026-105134. Huntress tells defenders to look for\n  requests to UpdateReceivers.do in the AhsayCBS access logs, and names\n  /rps/api/json/UpdateReceivers.do as the Replication Receiver API used for\n  unauthenticated remote code execution. A legitimate administrator can also\n  call this endpoint, so hits need source and change-window triage.\nreferences:\n  - https://www.huntress.com/blog/ahsaycbs-webshells\n  - https://www.huntress.com/blog/ahsaycbs-flaws-exploit\n  - https://horizon3.ai/attack-research/attack-blogs/ahsaycbs-cve-2026-105133-cve-2026-105134-technical-analysis/\n  - https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-105134\nauthor: soc-home-lab\ndate: 2026-12-30\ntags:\n  - attack.initial_access\n  - attack.t1190\n  - cve.cve.2026.105134\nlogsource:\n  category: webserver\ndetection:\n  selection_endpoint:\n    cs-uri|contains: 'UpdateReceivers.do'\n  condition: selection_endpoint\nfalsepositives:\n  - An administrator configuring a replication receiver through UpdateReceivers.do\nlevel: high\n",
+      "records": [
+        {
+          "_label": "malicious",
+          "_reason": "request to /rps/api/json/UpdateReceivers.do, the endpoint Huntress names",
+          "cs-method": "POST",
+          "cs-uri": "/rps/api/json/UpdateReceivers.do",
+          "sc-status": 200,
+          "c-ip": "203.0.113.71",
+          "_id": "cve-2026-105134-ahsay-01"
+        },
+        {
+          "_label": "malicious",
+          "_reason": "UpdateReceivers.do with a query string",
+          "cs-method": "POST",
+          "cs-uri": "/rps/api/json/UpdateReceivers.do?Id=0",
+          "sc-status": 200,
+          "c-ip": "203.0.113.72",
+          "_id": "cve-2026-105134-ahsay-02"
+        },
+        {
+          "_label": "malicious",
+          "_reason": "GET probe of UpdateReceivers.do",
+          "cs-method": "GET",
+          "cs-uri": "/rps/api/json/UpdateReceivers.do",
+          "sc-status": 200,
+          "c-ip": "198.51.100.71",
+          "_id": "cve-2026-105134-ahsay-03"
+        },
+        {
+          "_label": "benign",
+          "_reason": "normal console login",
+          "cs-method": "POST",
+          "cs-uri": "/cbs/api/json/Login.do",
+          "sc-status": 200,
+          "c-ip": "192.0.2.71",
+          "_id": "cve-2026-105134-ahsay-04"
+        },
+        {
+          "_label": "benign",
+          "_reason": "benign look-alike: another /rps/api/json/ action",
+          "cs-method": "GET",
+          "cs-uri": "/rps/api/json/ListReceivers.do",
+          "sc-status": 200,
+          "c-ip": "192.0.2.72",
+          "_id": "cve-2026-105134-ahsay-05"
+        },
+        {
+          "_label": "benign",
+          "_reason": "normal backup client traffic",
+          "cs-method": "POST",
+          "cs-uri": "/obs/api/json/Auth.do",
+          "sc-status": 200,
+          "c-ip": "192.0.2.73",
+          "_id": "cve-2026-105134-ahsay-06"
+        },
+        {
+          "_label": "benign",
+          "_reason": "static console asset",
+          "cs-method": "GET",
+          "cs-uri": "/cbs/css/console.css",
+          "sc-status": 200,
+          "c-ip": "192.0.2.74",
+          "_id": "cve-2026-105134-ahsay-07"
+        }
+      ]
+    },
+    {
+      "id": "pair-ahsay-2026-105133",
+      "title": "KEV pair: AhsayCBS FromServlet bypass (CVE-2026-105133)",
+      "description": "Synthetic request-body logs. Positives: /*/api/json/*.do carrying FromServlet (Horizon3). Benign look-alikes: API calls without that field.",
+      "source": "07-kev-hunting/samples/pairs/cve-2026-105133-ahsay.jsonl",
+      "rule": "07-kev-hunting/detect/cve-2026-105133-ahsay-sigma.yml",
+      "totalRecords": 7,
+      "maliciousCount": 3,
+      "benignCount": 4,
+      "starterYaml": "title: AhsayCBS API authentication bypass - FromServlet field (CVE-2026-105133)\nid: 3f0c7a52-6b1e-4d8a-9c21-5e7b0a4d2005\nstatus: experimental\ndescription: >\n  Request-body rule for CVE-2026-105133. Horizon3's indicators list requests\n  to /*/api/json/*.do carrying a FromServlet field from untrusted sources.\n  The bypass is the JSON field FromServlet set so the credential check is\n  skipped. This needs a log that records request bodies; default access logs\n  do not. Body logging can capture credentials, so retain it narrowly.\nreferences:\n  - https://horizon3.ai/attack-research/attack-blogs/ahsaycbs-cve-2026-105133-cve-2026-105134-technical-analysis/\n  - https://www.huntress.com/blog/ahsaycbs-flaws-exploit\n  - https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-105133\nauthor: soc-home-lab\ndate: 2026-12-30\ntags:\n  - attack.initial_access\n  - attack.t1190\n  - cve.cve.2026.105133\nlogsource:\n  category: webserver\ndetection:\n  selection_api:\n    cs-uri|contains: '/api/json/'\n  selection_action:\n    cs-uri|contains: '.do'\n  selection_flag:\n    request_body|contains: 'FromServlet'\n  condition: selection_api and selection_action and selection_flag\nfalsepositives:\n  - An internal component that legitimately sends FromServlet, if that traffic is logged\nlevel: high\n",
+      "records": [
+        {
+          "_label": "malicious",
+          "_reason": "API action with FromServlet in the JSON body",
+          "cs-method": "POST",
+          "cs-uri": "/obs/api/json/system/AddSysUser.do",
+          "request_body": "{\"FromServlet\":\"Y\",\"LoginName\":\"backupadmin2\"}",
+          "sc-status": 200,
+          "c-ip": "203.0.113.81",
+          "_id": "cve-2026-105133-ahsay-01"
+        },
+        {
+          "_label": "malicious",
+          "_reason": "cbs API call carrying FromServlet",
+          "cs-method": "POST",
+          "cs-uri": "/cbs/api/json/ListSystemUsers.do",
+          "request_body": "{\"FromServlet\":\"Y\"}",
+          "sc-status": 200,
+          "c-ip": "203.0.113.82",
+          "_id": "cve-2026-105133-ahsay-02"
+        },
+        {
+          "_label": "malicious",
+          "_reason": "rps API call carrying FromServlet",
+          "cs-method": "POST",
+          "cs-uri": "/rps/api/json/UpdateReceivers.do",
+          "request_body": "FromServlet=Y&Id=0",
+          "sc-status": 200,
+          "c-ip": "198.51.100.81",
+          "_id": "cve-2026-105133-ahsay-03"
+        },
+        {
+          "_label": "benign",
+          "_reason": "normal API login without FromServlet",
+          "cs-method": "POST",
+          "cs-uri": "/cbs/api/json/Login.do",
+          "request_body": "{\"LoginName\":\"admin\"}",
+          "sc-status": 200,
+          "c-ip": "192.0.2.81",
+          "_id": "cve-2026-105133-ahsay-04"
+        },
+        {
+          "_label": "benign",
+          "_reason": "benign look-alike: FromServlet in a body on a non-API path",
+          "cs-method": "POST",
+          "cs-uri": "/cbs/help/search",
+          "request_body": "q=FromServlet",
+          "sc-status": 200,
+          "c-ip": "192.0.2.82",
+          "_id": "cve-2026-105133-ahsay-05"
+        },
+        {
+          "_label": "benign",
+          "_reason": "benign look-alike: api json action without the field",
+          "cs-method": "POST",
+          "cs-uri": "/obs/api/json/system/AddSysUser.do",
+          "request_body": "{\"LoginName\":\"ops\"}",
+          "sc-status": 401,
+          "c-ip": "192.0.2.83",
+          "_id": "cve-2026-105133-ahsay-06"
+        },
+        {
+          "_label": "benign",
+          "_reason": "static asset",
+          "cs-method": "GET",
+          "cs-uri": "/cbs/js/app.js",
+          "request_body": "",
+          "sc-status": 200,
+          "c-ip": "192.0.2.84",
+          "_id": "cve-2026-105133-ahsay-07"
+        }
+      ]
     }
   ]
 }

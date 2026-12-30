@@ -144,6 +144,11 @@
       "sources": [
         "07-kev-hunting/detect/cve-2022-0342-zyxel-sigma.yml",
         "07-kev-hunting/detect/cve-2025-29927-nextjs-sigma.yml",
+        "07-kev-hunting/detect/cve-2025-4123-grafana-sigma.yml",
+        "07-kev-hunting/detect/cve-2026-104935-ivanti-sigma.yml",
+        "07-kev-hunting/detect/cve-2026-105133-ahsay-sigma.yml",
+        "07-kev-hunting/detect/cve-2026-105134-ahsay-sigma.yml",
+        "07-kev-hunting/detect/cve-2026-105519-iis-sigma.yml",
         "07-kev-hunting/detect/cve-2026-142748-nemesiis-sigma.yml",
         "08-nodered-flow-audit/detect/nodered-post-flows.yml"
       ]

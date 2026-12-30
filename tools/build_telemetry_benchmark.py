@@ -198,6 +198,26 @@ PAIR_PACKS = [
      "cve-2025-29927-nextjs-sigma.yml", "cve-2025-29927-nextjs.jsonl",
      "Synthetic proxy logs that record request headers. Positives: external requests carrying x-middleware-subrequest (Vercel advisory workaround). "
      "Benign look-alikes: /admin without the header, 'middleware' in the URL path, another x-middleware-* header."),
+    ("pair-grafana-2025-4123", "KEV pair: Grafana open redirect (CVE-2025-4123)",
+     "cve-2025-4123-grafana-sigma.yml", "cve-2025-4123-grafana.jsonl",
+     "Synthetic Grafana access logs. Positives: /public/ or /render/public/ with a backslash and parent-directory segments (discoverer write-up and Exploit-DB). "
+     "Benign look-alikes: normal /public/ assets, .. without a backslash."),
+    ("pair-iis-2026-105519", "KEV pair: IIS cookieless path equivalence (CVE-2026-105519)",
+     "cve-2026-105519-iis-sigma.yml", "cve-2026-105519-iis.jsonl",
+     "Synthetic IIS request lines. Positives: cookieless-style segment followed by /.. or backslash-.. immediately before ? (Microsoft Azure WAF rule CVE2026105519). "
+     "Benign look-alikes: legitimate cookieless URLs, ..? without a cookieless segment."),
+    ("pair-ivanti-2026-104935", "KEV pair: Ivanti Connect Secure X-DSCGI-PATH (CVE-2026-104935)",
+     "cve-2026-104935-ivanti-sigma.yml", "cve-2026-104935-ivanti.jsonl",
+     "Synthetic header-enriched ICS logs. Positives: welcome.cgi with X-DSCGI-PATH naming wu.cgi or /home/runtime/tmp/ (Volexity). "
+     "Benign look-alikes: welcome.cgi without that header."),
+    ("pair-ahsay-2026-105134", "KEV pair: AhsayCBS UpdateReceivers.do (CVE-2026-105134)",
+     "cve-2026-105134-ahsay-sigma.yml", "cve-2026-105134-ahsay.jsonl",
+     "Synthetic AhsayCBS access logs. Positives: requests to UpdateReceivers.do (Huntress). "
+     "Benign look-alikes: other /api/json/ actions."),
+    ("pair-ahsay-2026-105133", "KEV pair: AhsayCBS FromServlet bypass (CVE-2026-105133)",
+     "cve-2026-105133-ahsay-sigma.yml", "cve-2026-105133-ahsay.jsonl",
+     "Synthetic request-body logs. Positives: /*/api/json/*.do carrying FromServlet (Horizon3). "
+     "Benign look-alikes: API calls without that field."),
 ]
 
 

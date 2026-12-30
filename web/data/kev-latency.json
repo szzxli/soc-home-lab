@@ -3,11 +3,11 @@
   "definition": "Latency (days) = date the verified detection + test pair first appeared on main (git history, UTC) minus CISA KEV dateAdded. Negative = pair predated the KEV listing.",
   "kevCatalogVersion": "2026.12.30",
   "summary": {
-    "verifiedPairs": 10,
-    "withLatency": 10,
-    "medianLatencyDays": 10.0,
+    "verifiedPairs": 15,
+    "withLatency": 15,
+    "medianLatencyDays": 14,
     "minLatencyDays": -2,
-    "maxLatencyDays": 65,
+    "maxLatencyDays": 78,
     "verifiedMissingHistory": [],
     "weekStart": "2026-12-23",
     "weekEnd": "2026-12-30",
@@ -91,6 +91,61 @@
       "pairDate": "2026-12-30",
       "pairCommit": "34b00a7",
       "latencyDays": 14
+    },
+    {
+      "cve": "CVE-2025-4123",
+      "vendor": "Grafana",
+      "product": "Grafana",
+      "dateAdded": "2026-12-16",
+      "coverage": "verified_pair",
+      "epss": 0.9881,
+      "pairDate": "2026-12-30",
+      "pairCommit": "4a914db",
+      "latencyDays": 14
+    },
+    {
+      "cve": "CVE-2026-104935",
+      "vendor": "Ivanti",
+      "product": "Connect Secure",
+      "dateAdded": "2026-10-13",
+      "coverage": "verified_pair",
+      "epss": 0.93096,
+      "pairDate": "2026-12-30",
+      "pairCommit": "4a914db",
+      "latencyDays": 78
+    },
+    {
+      "cve": "CVE-2026-105133",
+      "vendor": "Ahsay",
+      "product": "AhsayCBS",
+      "dateAdded": "2026-10-14",
+      "coverage": "verified_pair",
+      "epss": 0.84478,
+      "pairDate": "2026-12-30",
+      "pairCommit": "4a914db",
+      "latencyDays": 77
+    },
+    {
+      "cve": "CVE-2026-105134",
+      "vendor": "Ahsay",
+      "product": "AhsayCBS",
+      "dateAdded": "2026-10-14",
+      "coverage": "verified_pair",
+      "epss": 0.88124,
+      "pairDate": "2026-12-30",
+      "pairCommit": "4a914db",
+      "latencyDays": 77
+    },
+    {
+      "cve": "CVE-2026-105519",
+      "vendor": "Microsoft",
+      "product": "Windows",
+      "dateAdded": "2026-12-10",
+      "coverage": "verified_pair",
+      "epss": 0.98558,
+      "pairDate": "2026-12-30",
+      "pairCommit": "4a914db",
+      "latencyDays": 20
     },
     {
       "cve": "CVE-2026-109618",
