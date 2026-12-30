@@ -853,8 +853,8 @@ function renderShield(){
  var box=$("shield");if(!box)return;
  var d=JSON.parse(localStorage.getItem("bt-daily")||"{}");
  var streak=d.streak||0,points=d.points||0;
- box.innerHTML=t("🛡️ <b>你的防护状态：最新策略</b> · 检测库更新于 "+todayISO()+"（最近新增：业务越权自查、接口滥用限速、合法凭据冒充提醒、安全组件补丁）· 共 12 项网站检测 + 6 项账号自测 · 实时漏洞披露流每 5 分钟刷新",
-  "🛡️ <b>Your protection status: latest strategy</b> · Check library updated "+todayISO()+" (latest additions: broken object-level authorization, API rate limits, valid-credential impersonation alerts, security-component patching) · 12 site checks + 6 account self-tests · Live disclosure feed refreshes every 5 minutes")
+ box.innerHTML=t("🛡️ <b>你的防护状态：最新策略</b> · 检测库更新于 "+todayISO()+"（最近新增：证书单点验证自查（CAA+证书透明度）、业务越权自查、接口滥用限速、合法凭据冒充提醒）· 共 12 项网站检测 + 6 项账号自测 · 实时漏洞披露流每 5 分钟刷新",
+  "🛡️ <b>Your protection status: latest strategy</b> · Check library updated "+todayISO()+" (latest additions: single-point certificate checks (CAA + certificate transparency), broken object-level authorization, API rate limits, valid-credential impersonation alerts) · 12 site checks + 6 account self-tests · Live disclosure feed refreshes every 5 minutes")
   +"<br>"+t("你已连检 "+streak+" 天 · 积分 "+points+"。每天一检，你用的就是当天最新的检测策略；新攻击手法曝光，我们当天加进检测，你下次打开自动生效。",
   "You have checked "+streak+" day(s) in a row · "+points+" points. Check daily and you always run today's latest strategy; new attack signs are added the day they surface and apply automatically next visit.");
 }
@@ -1169,7 +1169,8 @@ var DH_ITEMS=[
  {zh:"业务越权：登录了不等于能看所有人的数据——查你的系统/智能体工具：改一下订单或文档编号，能不能看到别人的？能，就是越权漏洞。每个对象都要校验归属，跨账号测试要常做",en:"Business-logic access: logged in does not mean entitled to everyone's data — change an order or document id in your system or agent tool; if you can see someone else's, that is broken object-level authorization. Authorize every object and run cross-account tests"},
  {zh:"接口滥用：你的 API/智能体接口有没有限速和配额？没有的话，自动化程序能全天批量调用、整库导出，走的还是正门。按用户/租户限流，批量导出设上限",en:"API abuse: do your API or agent endpoints have rate limits and quotas? Without them, automated callers can bulk-call and export all day through the front door. Limit per user or tenant and cap bulk exports"},
  {zh:"合法凭据冒充：账号密码被偷后，攻击者就是正常用户，查木马后门的规则全失效。开异地/新设备登录提醒，敏感操作二次验证，账号行为突然变批量导出立刻查",en:"Valid-credential impersonation: with stolen credentials the attacker is a normal user and malware rules never fire. Turn on new-device and impossible-travel alerts, step-up verification for sensitive actions, and investigate sudden bulk-export behavior"},
- {zh:"安全组件自身：杀毒、EDR、防火墙、终端采集器也是软件，也会被挖漏洞，而且权限最高。它们补丁要比普通软件打得更快，厂商公告要盯，采集器别用最高权限跑",en:"Security components themselves: antivirus, EDR, firewalls and endpoint collectors are software too, hunted for flaws and running with top privilege. Patch them faster than ordinary software, watch vendor advisories, and never run collectors with maximum privilege"}
+ {zh:"安全组件自身：杀毒、EDR、防火墙、终端采集器也是软件，也会被挖漏洞，而且权限最高。它们补丁要比普通软件打得更快，厂商公告要盯，采集器别用最高权限跑",en:"Security components themselves: antivirus, EDR, firewalls and endpoint collectors are software too, hunted for flaws and running with top privilege. Patch them faster than ordinary software, watch vendor advisories, and never run collectors with maximum privilege"},
+ {zh:"证书单点验证：普林斯顿研究证明，证书机构只从一个网络位置验证域名时，路由劫持不到一分钟就能骗出你域名的真证书——假站和真站长得一模一样。防法：给域名加 CAA 记录限定哪家能发证（下方一键检测能查），再开证书透明度监测，有人给你的域名发新证书立刻知道",en:"Single-point certificate checks: Princeton research showed that when a certificate authority verifies domain control from only one network vantage point, a routing hijack can mint a real certificate for your domain in under a minute — the fake site looks identical to yours. Defend in depth: add a CAA record limiting which authorities may issue (the one-tap check below tests this) and turn on certificate-transparency monitoring so any new certificate for your domain alerts you"}
 ];
 function renderDailyHealth(){
  var box=document.getElementById("dh-items"); if(!box) return;
