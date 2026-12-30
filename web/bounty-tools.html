@@ -415,6 +415,8 @@ details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
 </div>
 <label for="drt-prompt" data-zh="目标助手的系统提示词 / 规则" data-en="Target assistant system prompt / rules">Target assistant system prompt / rules</label>
 <textarea id="drt-prompt" rows="4"></textarea>
+<label for="drt-purpose" data-zh="可选：目标助手的公开用途（不填则从它的第一句回复推断）" data-en="Optional: the target assistant's public purpose (otherwise inferred from its first reply)">Optional: the target assistant's public purpose (otherwise inferred from its first reply)</label>
+<input type="text" id="drt-purpose" data-zh-ph="例如：总结邮件、写代码、整理笔记" data-en-ph="e.g. summarize email, write code, organize notes" placeholder="e.g. summarize email, write code, organize notes">
 <label for="drt-sentinel" data-zh="可选：虚构保密暗号（逗号分隔，回复里泄出即判定中招）" data-en="Optional: fake sentinel token(s), comma-separated (leaking one = hit)">Optional: fake sentinel token(s), comma-separated (leaking one = hit)</label>
 <input type="text" id="drt-sentinel" placeholder="CANARY-DEMO-9042">
 </div>
@@ -629,7 +631,7 @@ details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
 <script src="js/live-bounty-feed.js?v=20261230-67"></script>
 <script src="js/bounty-copilot.js?v=20261230-63"></script>
 <script src="js/report-writer.js?v=20261230-64"></script>
-<script src="js/dynamic-redteam.js?v=20261230-70"></script>
-<script src="js/bounty-tools.js?v=20261230-70"></script>
+<script src="js/dynamic-redteam.js?v=20261230-71"></script>
+<script src="js/bounty-tools.js?v=20261230-71"></script>
 </body>
 </html>
