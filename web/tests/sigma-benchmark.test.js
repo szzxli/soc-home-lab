@@ -58,7 +58,9 @@ test('cloudtrail-noisy starter rule filters automation look-alikes cleanly', () 
 });
 
 test('each KEV gap pair pack scores its shipped rule with full recall', () => {
-  const ids = ['pair-php2shell', 'pair-zyxel-2022-0342', 'pair-nemesiis-2026-142748', 'pair-nextjs-2025-29927'];
+  const ids = ['pair-php2shell', 'pair-zyxel-2022-0342', 'pair-nemesiis-2026-142748', 'pair-nextjs-2025-29927',
+    'pair-grafana-2025-4123', 'pair-iis-2026-105519', 'pair-ivanti-2026-104935',
+    'pair-ahsay-2026-105134', 'pair-ahsay-2026-105133',];
   for (const id of ids) {
     const pack = data.packs.find(p => p.id === id);
     assert.ok(pack, id);

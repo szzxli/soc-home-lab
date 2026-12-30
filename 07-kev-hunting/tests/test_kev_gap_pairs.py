@@ -6,9 +6,10 @@ evaluated with the same engine the browser benchmark uses
 (web/js/sigma-benchmark.js), so the pytest result and the sigma.html score agree.
 
 CVEs covered: CVE-2026-109618, CVE-2026-109619 (php2shell), CVE-2022-0342 (Zyxel),
-CVE-2026-142748 (NemesIIS), CVE-2025-29927 (Next.js).
-The Apache Axis gap ranked next by EPSS was skipped: no public request-level detection
-indicator was found (the advisory describes a SOAP-fault body element only).
+CVE-2026-142748 (NemesIIS), CVE-2025-29927 (Next.js), CVE-2025-4123 (Grafana),
+CVE-2026-105519 (IIS), CVE-2026-104935 (Ivanti), CVE-2026-105134 and CVE-2026-105133 (AhsayCBS),
+
+Skipped CVEs are recorded in ../kev-gap-skips.md so a skip note is not counted as a test.
 """
 import json
 import shutil
@@ -27,6 +28,11 @@ CASES = {
     "zyxel-2022-0342": ("cve-2022-0342-zyxel-sigma.yml", "cve-2022-0342-zyxel.jsonl", ["CVE-2022-0342"]),
     "nemesiis-2026-142748": ("cve-2026-142748-nemesiis-sigma.yml", "cve-2026-142748-nemesiis.jsonl", ["CVE-2026-142748"]),
     "nextjs-2025-29927": ("cve-2025-29927-nextjs-sigma.yml", "cve-2025-29927-nextjs.jsonl", ["CVE-2025-29927"]),
+    "grafana-2025-4123": ("cve-2025-4123-grafana-sigma.yml", "cve-2025-4123-grafana.jsonl", ["CVE-2025-4123"]),
+    "iis-2026-105519": ("cve-2026-105519-iis-sigma.yml", "cve-2026-105519-iis.jsonl", ["CVE-2026-105519"]),
+    "ivanti-2026-104935": ("cve-2026-104935-ivanti-sigma.yml", "cve-2026-104935-ivanti.jsonl", ["CVE-2026-104935"]),
+    "ahsay-2026-105134": ("cve-2026-105134-ahsay-sigma.yml", "cve-2026-105134-ahsay.jsonl", ["CVE-2026-105134"]),
+    "ahsay-2026-105133": ("cve-2026-105133-ahsay-sigma.yml", "cve-2026-105133-ahsay.jsonl", ["CVE-2026-105133"]),
 }
 
 NODE = shutil.which("node")
@@ -67,7 +73,11 @@ def test_pair_detects_malicious_records(case):
     assert res["tp"] >= 1, res
 
 
-@pytest.mark.parametrize("case", ["zyxel-2022-0342", "nemesiis-2026-142748", "nextjs-2025-29927"])
+@pytest.mark.parametrize("case", [
+    "zyxel-2022-0342", "nemesiis-2026-142748", "nextjs-2025-29927",
+    "grafana-2025-4123", "iis-2026-105519", "ivanti-2026-104935",
+    "ahsay-2026-105134", "ahsay-2026-105133",
+])
 def test_web_pairs_have_no_false_positives(case):
     rule, data, _ = CASES[case]
     res = score(DETECT / rule, PAIRS / data)
