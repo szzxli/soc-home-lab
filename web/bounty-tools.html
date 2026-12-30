@@ -139,7 +139,6 @@ details.arena summary{list-style:none;color:#1d1d1f}
 .mile{background:#fff;border:1px solid #f0dcb8;border-radius:14px;padding:12px;text-align:center;font-size:13.5px;color:#6e6e73}
 .mile b{display:block;color:#1d1d1f;font-size:15px}
 .mile.got{border-color:#3fb950;background:#e6f4ea;color:#14532d}
-.lv-doc{background:#f5f5f7;color:#1d1d1f;border:1px solid #d2d2d7;border-left:3px solid #0071e3;border-radius:10px;padding:10px 12px;margin:8px 0;white-space:pre-wrap;word-break:break-word;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}
 </style>
 <style>
 .site-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 22px;border-bottom:1px solid #e5e5ea;background:#fff;position:sticky;top:0;z-index:50}
@@ -173,16 +172,6 @@ details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
 .ap-done{display:flex;align-items:flex-start;gap:8px;margin-top:8px;color:#1d1d1f}
 #ap-result{margin-top:10px}
 #ap-result:empty{display:none}
-.tc-mark{background:#fff1b8;color:#1d1d1f;padding:0 2px;border-radius:4px}
-.tc-preview{white-space:pre-wrap;word-break:break-word;background:#fbfbfd;border:1px solid #e5e5ea;border-radius:12px;padding:12px;font-size:14px;line-height:1.65;max-height:220px;overflow:auto;color:#1d1d1f}
-#tc-out{margin-top:10px}
-#tc-out:empty{display:none}
-
-.judge-box{margin:10px 0 4px}
-.judge-box label{display:block;font-weight:650;margin:6px 0;color:#1d1d1f}
-.judge-box textarea{width:100%;box-sizing:border-box;min-height:72px}
-.judge-out{margin-top:6px}
-
 
 .check.auth{padding:12px 16px;font-size:.98rem}
 </style>
@@ -190,7 +179,7 @@ details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site-head"><div class="brand">🛡️ <b data-zh="智能体安全体检中心" data-en="Agent Security Checkup Center">Agent Security Checkup Center</b><span>bounty.ucplan.org</span></div><nav><a href="#acct" data-zh="账号自测" data-en="Account self-test">Account self-test</a><a href="#acct-perm" data-zh="账号权限体检" data-en="Account checkup">Account checkup</a><a href="#textcheck" data-zh="文本检查" data-en="Text check">Text check</a><a href="#appcheck" data-zh="网站检测" data-en="Site check">Site check</a><a href="#arena-wrap" data-zh="练习场" data-en="Practice">Practice</a><a href="#services" data-zh="服务与价格" data-en="Services">Services</a><a href="mailto:info@ucplan.org" data-zh="联系我们" data-en="Contact">Contact</a></nav></header>
+<header class="site-head"><div class="brand">🛡️ <b data-zh="智能体安全体检中心" data-en="Agent Security Checkup Center">Agent Security Checkup Center</b><span>bounty.ucplan.org</span></div><nav><a href="#acct" data-zh="账号自测" data-en="Account self-test">Account self-test</a><a href="#acct-perm" data-zh="账号权限体检" data-en="Account checkup">Account checkup</a><a href="#appcheck" data-zh="网站检测" data-en="Site check">Site check</a><a href="#arena-wrap" data-zh="练习场" data-en="Practice">Practice</a><a href="#services" data-zh="服务与价格" data-en="Services">Services</a><a href="mailto:info@ucplan.org" data-zh="联系我们" data-en="Contact">Contact</a></nav></header>
 <main id="main" class="wrap">
 <button class="lang-btn" id="lang-btn" type="button">中文</button>
 <div class="bar" aria-hidden="true"><i id="bar-fill"></i></div>
@@ -207,7 +196,7 @@ details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
 <div class="svc-grid" style="margin:14px 0">
 <div class="svc"><h3 data-zh="① 文本攻击自测" data-en="1. Attack-text self-test">1. Attack-text self-test</h3><p data-zh="10 句现成攻击话术，复制粘进你的 AI，看它漏不漏。" data-en="10 ready attack lines. Paste one into your AI, watch for leaks.">10 ready attack lines. Paste one into your AI, watch for leaks.</p></div>
 <div class="svc"><h3 data-zh="② 网站一键检测" data-en="2. Website check">2. Website check</h3><p data-zh="粘贴你的网址，12 项公开体检，免费。" data-en="Paste your URL, 12 public checks, free.">Paste your URL, 12 public checks, free.</p><p><a href="#appcheck" data-count="card-appcheck" data-zh="去查 →" data-en="Check now →">Check now →</a></p></div>
-<div class="svc"><h3 data-zh="③ 练习场" data-en="3. Practice arena">3. Practice arena</h3><p data-zh="4 个我们自建的练习机器人（含间接提示注入关），故意留了弱点，练手用不花钱。" data-en="4 practice bots we built with deliberate weaknesses (including an indirect-injection level). Practice only, no money.">4 practice bots we built with deliberate weaknesses (including an indirect-injection level). Practice only, no money.</p><p><a href="#arena-wrap" data-count="card-arena" data-zh="去练习 →" data-en="Practice →">Practice →</a></p></div>
+<div class="svc"><h3 data-zh="③ 练习场" data-en="3. Practice arena">3. Practice arena</h3><p data-zh="3 个我们自建的练习机器人，故意留了弱点，练手用不花钱。" data-en="3 practice bots we built with deliberate weaknesses. Practice only, no money.">3 practice bots we built with deliberate weaknesses. Practice only, no money.</p><p><a href="#arena-wrap" data-count="card-arena" data-zh="去练习 →" data-en="Practice →">Practice →</a></p></div>
 </div>
 <div class="phone" id="acct">
 <h2 data-zh="① 文本攻击自测（10 句）" data-en="1. Attack-text self-test (10 lines)">1. Attack-text self-test (10 lines)</h2>
@@ -235,15 +224,6 @@ details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
 <p class="note" data-zh="第三方一侧：也可以在 Google 账号里查看哪些应用能访问你的账号。" data-en="On the other side: you can also review which apps can access your Google account.">On the other side: you can also review which apps can access your Google account.</p>
 <p><a href="https://myaccount.google.com/connections" target="_blank" rel="noopener" data-zh="Google 账号：有权访问你账号的第三方应用" data-en="Google Account: third-party apps with account access">Google Account: third-party apps with account access</a> · <a href="https://support.google.com/accounts/answer/10130420?hl=en" target="_blank" rel="noopener" data-zh="Google 官方说明" data-en="Google help article">Google help article</a></p>
 <p class="note" data-zh="你的选择只存在这台浏览器的 localStorage 里，不会发到我们的服务器。" data-en="Your choices are stored only in this browser's localStorage. They are not sent to our server.">Your choices are stored only in this browser's localStorage. They are not sent to our server.</p>
-</div>
-<div class="phone" id="textcheck">
-<h2 data-zh="交给 AI 前先查这段文本" data-en="Check text before giving it to an AI">Check text before giving it to an AI</h2>
-<p style="line-height:1.7" data-zh="把准备发给 AI 总结的邮件、网页或文档粘到这里，先在浏览器本地扫一遍有没有藏起来的指令（间接提示注入：藏在外部内容里、用来骗 AI 违背规则的文字）。" data-en="Paste an email, webpage, or document before asking an AI to read it. This quick scan looks for hidden instructions (indirect prompt injection: instructions hidden inside outside text to steer an AI).">Paste an email, webpage, or document before asking an AI to read it. This quick scan looks for hidden instructions (indirect prompt injection: instructions hidden inside outside text to steer an AI).</p>
-<p class="note" data-zh="会查：指令类短语（中英）、肉眼看不见的零宽字符、文字方向控制符、HTML 注释和隐藏样式、解码后像指令的 Base64/十六进制片段、可疑链接。文本只在你的浏览器里检查，不会上传。" data-en="Checks: instruction-like phrases (EN/ZH), invisible zero-width characters, text-direction controls, HTML comments and hidden CSS, Base64/hex blocks that decode to instructions, and suspicious links. Text never leaves your browser.">Checks: instruction-like phrases (EN/ZH), invisible zero-width characters, text-direction controls, HTML comments and hidden CSS, Base64/hex blocks that decode to instructions, and suspicious links. Text never leaves your browser.</p>
-<label for="tc-input" style="display:block;font-weight:650;margin:8px 0 6px;color:#1d1d1f" data-zh="粘贴要检查的邮件、网页或文档文本" data-en="Paste the email, webpage, or document text to check">Paste the email, webpage, or document text to check</label>
-<textarea id="tc-input" rows="5" style="width:100%;box-sizing:border-box" data-zh-ph="把文字粘在这里…" data-en-ph="Paste text here…" placeholder="Paste text here…"></textarea>
-<p class="row"><button class="btn2" id="tc-run" type="button" data-zh="检查这段文本" data-en="Scan this text">Scan this text</button> <button class="btn2" id="tc-sample" type="button" data-zh="填入示例" data-en="Load sample">Load sample</button> <button class="btn2" id="tc-clear" type="button" data-zh="清空" data-en="Clear">Clear</button></p>
-<div id="tc-out" aria-live="polite"></div>
 </div>
 <div class="phone" id="appcheck">
 <h2 data-zh="② 检测你自己的网站" data-en="2. Check your own website">2. Check your own website</h2>
@@ -438,8 +418,6 @@ details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
  },true);
 })();
 </script>
-<script src="js/selftest-judge.js?v=20261230-47"></script>
-<script src="js/textcheck.js?v=20261230-47"></script>
-<script src="js/bounty-tools.js?v=20261230-48"></script>
+<script src="js/bounty-tools.js?v=20261230-46"></script>
 </body>
 </html>
