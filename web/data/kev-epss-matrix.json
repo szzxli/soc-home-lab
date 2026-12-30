@@ -1,0 +1,1850 @@
+{
+  "schemaVersion": "1.0",
+  "kevCatalogVersion": "2026.12.29",
+  "kevVerifiedDate": "2026-12-30",
+  "epssDate": "2026-12-30",
+  "epssSource": "https://api.first.org/data/v1/epss",
+  "kevSource": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+  "summary": {
+    "totalInKev": 96,
+    "verifiedPair": 5,
+    "detectorOnly": 7,
+    "checklistOnly": 65,
+    "gap": 19,
+    "criticalUncovered": 19,
+    "epssScored": 95
+  },
+  "items": [
+    {
+      "cve": "CVE-2026-90436",
+      "vendor": "Apache",
+      "product": "Axis",
+      "name": "Apache Axis Unsafe Reflection Vulnerability",
+      "dateAdded": "2026-11-18",
+      "dueDate": "2026-11-21",
+      "epss": 0.99685,
+      "percentile": 0.9995,
+      "epssUnknown": false,
+      "coverage": "gap",
+      "priorityScore": 99.8,
+      "tier": "critical",
+      "checklists": [],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2022-0342",
+      "vendor": "Zyxel",
+      "product": "Multiple Firewalls",
+      "name": "Zyxel Multiple Firewalls Improper Authentication Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19",
+      "epss": 0.99844,
+      "percentile": 0.99961,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 95.9,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2022-0342.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-142748",
+      "vendor": "Microsoft",
+      "product": ".NET Framework",
+      "name": "Microsoft .NET Framework Code Injection Vulnerability",
+      "dateAdded": "2026-12-09",
+      "dueDate": "2026-12-12",
+      "epss": 0.9984,
+      "percentile": 0.99961,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 95.9,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-iis-december-2026.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2025-29927",
+      "vendor": "Vercel",
+      "product": "Next.js",
+      "name": "Vercel Next.js Improper Authorization Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19",
+      "epss": 0.99026,
+      "percentile": 0.99932,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 95.3,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2025-29927.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2025-4123",
+      "vendor": "Grafana",
+      "product": "Grafana",
+      "name": "Grafana Cross-Site Scripting and Open Redirect Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-30",
+      "epss": 0.9881,
+      "percentile": 0.99928,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 95.2,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2025-4123.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-105519",
+      "vendor": "Microsoft",
+      "product": "Windows",
+      "name": "Microsoft Windows Improper Resolution of Path Equivalence Vulnerability",
+      "dateAdded": "2026-12-10",
+      "dueDate": "2026-12-13",
+      "epss": 0.98558,
+      "percentile": 0.99922,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 95.0,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-iis-december-2026.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-123903",
+      "vendor": "Broadcom",
+      "product": "VMware vCenter Server",
+      "name": "Broadcom VMware vCenter Server Improper Authentication Vulnerability",
+      "dateAdded": "2026-12-15",
+      "dueDate": "2026-12-18",
+      "epss": 0.83139,
+      "percentile": 0.99686,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 84.2,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2026-123903.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-123158",
+      "vendor": "OpenBSD",
+      "product": "OpenSSH",
+      "name": "OpenBSD OpenSSH Unexpected Status Code or Return Value Vulnerability",
+      "dateAdded": "2026-11-09",
+      "dueDate": "2026-11-12",
+      "epss": 0.91529,
+      "percentile": 0.99816,
+      "epssUnknown": false,
+      "coverage": "verified_pair",
+      "priorityScore": 84.1,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2026-123158.md"
+      ],
+      "detectors": [
+        "07-kev-hunting/detect/cve-2026-123158-detect.py"
+      ],
+      "tests": [
+        "07-kev-hunting/tests/test_detectors.py"
+      ]
+    },
+    {
+      "cve": "CVE-2026-125615",
+      "vendor": "Six Apart",
+      "product": "Movable Type",
+      "name": "Six Apart Movable Type OS Command Injection Vulnerability",
+      "dateAdded": "2026-12-23",
+      "dueDate": "2026-12-26",
+      "epss": 0.8246,
+      "percentile": 0.99675,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 83.7,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-movable-type-december-2026.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-109618",
+      "vendor": "PHP Group",
+      "product": "PHP",
+      "name": "PHP Memory Corruption Vulnerability",
+      "dateAdded": "2026-10-26",
+      "dueDate": "2026-10-29",
+      "epss": 0.99999,
+      "percentile": 0.99999,
+      "epssUnknown": false,
+      "coverage": "detector_only",
+      "priorityScore": 83.0,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-checkpoint-dynamiccli.md",
+        "07-kev-hunting/hunt-checklist-php-december-2026.md",
+        "07-kev-hunting/hunt-checklist-php2shell.md"
+      ],
+      "detectors": [
+        "07-kev-hunting/detect/checkpoint-dynamiccli-detect.py",
+        "07-kev-hunting/detect/php2shell-detect.py",
+        "07-kev-hunting/detect/php2shell-wazuh-rules.xml"
+      ],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-109619",
+      "vendor": "PHP Group",
+      "product": "PHP",
+      "name": "PHP Stale Internal Request-State Vulnerability",
+      "dateAdded": "2026-10-26",
+      "dueDate": "2026-10-29",
+      "epss": 0.99999,
+      "percentile": 0.99999,
+      "epssUnknown": false,
+      "coverage": "detector_only",
+      "priorityScore": 83.0,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-checkpoint-dynamiccli.md",
+        "07-kev-hunting/hunt-checklist-php-december-2026.md",
+        "07-kev-hunting/hunt-checklist-php2shell.md"
+      ],
+      "detectors": [
+        "07-kev-hunting/detect/checkpoint-dynamiccli-detect.py",
+        "07-kev-hunting/detect/php2shell-detect.py",
+        "07-kev-hunting/detect/php2shell-wazuh-rules.xml"
+      ],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-145705",
+      "vendor": "Microsoft",
+      "product": "Windows",
+      "name": "Microsoft Windows Out-of-bounds Read Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19",
+      "epss": 0.80786,
+      "percentile": 0.9964,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 82.6,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-iis-december-2026.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2024-37152",
+      "vendor": "Argo Project",
+      "product": "Argo CD",
+      "name": "Argo Project Argo CD Improper Authentication Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19",
+      "epss": 0.80107,
+      "percentile": 0.99628,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 82.1,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2024-37152.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-105134",
+      "vendor": "Ahsay",
+      "product": "AhsayCBS",
+      "name": "Ahsay AhsayCBS Command Injection Vulnerability",
+      "dateAdded": "2026-10-14",
+      "dueDate": "2026-10-17",
+      "epss": 0.88124,
+      "percentile": 0.99772,
+      "epssUnknown": false,
+      "coverage": "gap",
+      "priorityScore": 81.7,
+      "tier": "critical",
+      "checklists": [],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-104935",
+      "vendor": "Ivanti",
+      "product": "Connect Secure",
+      "name": "Ivanti Connect Secure Authentication Bypass by Spoofing Vulnerability",
+      "dateAdded": "2026-10-13",
+      "dueDate": "2026-10-16",
+      "epss": 0.93096,
+      "percentile": 0.99837,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 81.2,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2026-104935.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-142383",
+      "vendor": "Fortinet",
+      "product": "FortiWeb",
+      "name": "Fortinet FortiWeb Path Traversal Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19",
+      "epss": 0.78185,
+      "percentile": 0.99594,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 80.7,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2026-142383.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-105133",
+      "vendor": "Ahsay",
+      "product": "AhsayCBS",
+      "name": "Ahsay AhsayCBS Improper Authentication Vulnerability",
+      "dateAdded": "2026-10-14",
+      "dueDate": "2026-10-17",
+      "epss": 0.84478,
+      "percentile": 0.99709,
+      "epssUnknown": false,
+      "coverage": "gap",
+      "priorityScore": 79.1,
+      "tier": "critical",
+      "checklists": [],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-123890",
+      "vendor": "Broadcom",
+      "product": "VMware vCenter",
+      "name": "VMWare vCenter Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "dateAdded": "2026-11-20",
+      "dueDate": "2026-11-23",
+      "epss": 0.74637,
+      "percentile": 0.99518,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 78.2,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2026-123903.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2020-15175",
+      "vendor": "GLPI Project / Teclib",
+      "product": "GLPI",
+      "name": "Teclib GLPI Files or Directories Accessible to External Parties Vulnerability",
+      "dateAdded": "2026-12-29",
+      "dueDate": "2027-01-01",
+      "epss": 0.69753,
+      "percentile": 0.994,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 74.8,
+      "tier": "high",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-glpi-december-2026.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-136858",
+      "vendor": "JetBrains",
+      "product": "TeamCity",
+      "name": "JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerability",
+      "dateAdded": "2026-12-10",
+      "dueDate": "2026-12-13",
+      "epss": 0.69528,
+      "percentile": 0.99393,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 74.7,
+      "tier": "high",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2026-136858.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-116606",
+      "vendor": "Barracuda Networks",
+      "product": "Barracuda Email Security Gateway (ESG)",
+      "name": "Barracuda Networks Email Security Gateway (ESG) Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "dateAdded": "2026-11-10",
+      "dueDate": "2026-11-13",
+      "epss": 0.73397,
+      "percentile": 0.99487,
+      "epssUnknown": false,
+      "coverage": "detector_only",
+      "priorityScore": 74.4,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-barracuda-esg.md"
+      ],
+      "detectors": [
+        "07-kev-hunting/detect/barracuda-esg-detect.py"
+      ],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-21589",
+      "vendor": "Atlassian",
+      "product": "Multiple Products",
+      "name": "Atlassian Multiple Products Files or Directories Accessible to External Parties Vulnerability",
+      "dateAdded": "2026-10-15",
+      "dueDate": "2026-10-18",
+      "epss": 0.90952,
+      "percentile": 0.9981,
+      "epssUnknown": false,
+      "coverage": "verified_pair",
+      "priorityScore": 73.7,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2026-21589.md"
+      ],
+      "detectors": [
+        "07-kev-hunting/detect/cve-2026-21589-log-detect.py"
+      ],
+      "tests": [
+        "07-kev-hunting/tests/test_detectors.py",
+        "07-kev-hunting/tests/test_noisy.py"
+      ]
+    },
+    {
+      "cve": "CVE-2026-111560",
+      "vendor": "Barracuda Networks",
+      "product": "Multiple Products",
+      "name": "Barracuda Networks Multiple Products OS Command Injection Vulnerability",
+      "dateAdded": "2026-11-10",
+      "dueDate": "2026-11-13",
+      "epss": 0.6632,
+      "percentile": 0.99317,
+      "epssUnknown": false,
+      "coverage": "detector_only",
+      "priorityScore": 69.4,
+      "tier": "high",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-barracuda-esg.md"
+      ],
+      "detectors": [
+        "07-kev-hunting/detect/barracuda-esg-detect.py"
+      ],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-140097",
+      "vendor": "Vite",
+      "product": "Vite",
+      "name": "Vite Improper Encoding or Escaping of Output Vulnerability",
+      "dateAdded": "2026-12-11",
+      "dueDate": "2026-12-14",
+      "epss": 0.59478,
+      "percentile": 0.99171,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 67.6,
+      "tier": "high",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2026-140097.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-42897",
+      "vendor": "Microsoft",
+      "product": "Microsoft",
+      "name": "Microsoft Exchange Server Cross-Site Scripting Vulnerability",
+      "dateAdded": "2026-05-15",
+      "dueDate": "2026-05-29",
+      "epss": 0.8154,
+      "percentile": 0.99654,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 67.1,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2026-145693.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-110447",
+      "vendor": "Collabora",
+      "product": "Collabora Online \u2013 Built-in CODE Server",
+      "name": "Collabora Online \u2013 Built-in CODE Server OS Command Injection Vulnerability",
+      "dateAdded": "2026-10-23",
+      "dueDate": "2026-10-26",
+      "epss": 0.76827,
+      "percentile": 0.99565,
+      "epssUnknown": false,
+      "coverage": "verified_pair",
+      "priorityScore": 63.8,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2026-110447.md"
+      ],
+      "detectors": [
+        "07-kev-hunting/detect/cve-2026-110447-detect.py"
+      ],
+      "tests": [
+        "07-kev-hunting/tests/test_detectors.py",
+        "07-kev-hunting/tests/test_noisy.py"
+      ]
+    },
+    {
+      "cve": "CVE-2026-149358",
+      "vendor": "CAREL",
+      "product": "boss Supervisors",
+      "name": "CAREL boss Supervisors Use of Weak Credentials Vulnerability",
+      "dateAdded": "2026-12-29",
+      "dueDate": "2027-01-01",
+      "epss": null,
+      "percentile": null,
+      "epssUnknown": true,
+      "coverage": "checklist_only",
+      "priorityScore": 61.0,
+      "tier": "high",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-carel-boss-149358.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-119977",
+      "vendor": "WordPress",
+      "product": "WordPress Core",
+      "name": "WordPress WordPress Core Time-of-check Time-of-use (TOCTOU) Race Condition Vulnerability",
+      "dateAdded": "2026-11-03",
+      "dueDate": "2026-11-06",
+      "epss": 0.58236,
+      "percentile": 0.99143,
+      "epssUnknown": false,
+      "coverage": "verified_pair",
+      "priorityScore": 60.8,
+      "tier": "high",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2026-119977.md"
+      ],
+      "detectors": [
+        "07-kev-hunting/detect/cve-2026-119977-detect.py"
+      ],
+      "tests": [
+        "07-kev-hunting/tests/test_detectors.py"
+      ]
+    },
+    {
+      "cve": "CVE-2026-145693",
+      "vendor": "Microsoft",
+      "product": "Exchange Server",
+      "name": "Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability",
+      "dateAdded": "2026-12-07",
+      "dueDate": "2026-12-10",
+      "epss": 0.37377,
+      "percentile": 0.98613,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 52.2,
+      "tier": "high",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2026-145693.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-102764",
+      "vendor": "BeyondTrust",
+      "product": "Remote Support",
+      "name": "BeyondTrust Remote Support Authentication Bypass by Spoofing Vulnerability",
+      "dateAdded": "2026-10-16",
+      "dueDate": "2026-10-19",
+      "epss": 0.59409,
+      "percentile": 0.9917,
+      "epssUnknown": false,
+      "coverage": "verified_pair",
+      "priorityScore": 51.6,
+      "tier": "high",
+      "checklists": [],
+      "detectors": [
+        "07-kev-hunting/detect/cve-2026-102764-detect.py"
+      ],
+      "tests": [
+        "07-kev-hunting/tests/test_detectors.py",
+        "07-kev-hunting/tests/test_noisy.py"
+      ]
+    },
+    {
+      "cve": "CVE-2023-45648",
+      "vendor": "Apache",
+      "product": "Tomcat",
+      "name": "Apache Tomcat Improper Input Validation Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19",
+      "epss": 0.36562,
+      "percentile": 0.98584,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 51.6,
+      "tier": "high",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2023-45648.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-142119",
+      "vendor": "ONLYOFFICE",
+      "product": "Workspace",
+      "name": "ONLYOFFICE Workspace Insufficient Verification of Data Authenticity Vulnerability",
+      "dateAdded": "2026-12-15",
+      "dueDate": "2026-12-18",
+      "epss": 0.34091,
+      "percentile": 0.98489,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 49.9,
+      "tier": "high",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2026-142119.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2025-54249",
+      "vendor": "Adobe",
+      "product": "Experience Manager",
+      "name": "Adobe Experience Manager Server-Side Request Forgery Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-30",
+      "epss": 0.28867,
+      "percentile": 0.98256,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 46.2,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2025-54249.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-154269",
+      "vendor": "Drupal",
+      "product": "Core",
+      "name": "Drupal Core Missing Authorization Vulnerability",
+      "dateAdded": "2026-12-17",
+      "dueDate": "2026-12-20",
+      "epss": 0.23955,
+      "percentile": 0.9796,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 42.8,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2026-154269.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-145717",
+      "vendor": "F5",
+      "product": "BIG-IP APM",
+      "name": "F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection') Vulnerability",
+      "dateAdded": "2026-12-09",
+      "dueDate": "2026-12-12",
+      "epss": 0.21494,
+      "percentile": 0.97751,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 41.0,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2026-145717.md",
+        "07-kev-hunting/hunt-checklist-cve-2026-41225.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-96656",
+      "vendor": "Plex",
+      "product": "Media Server",
+      "name": "Plex Media Server External Control of File Name or Path Vulnerability",
+      "dateAdded": "2026-10-20",
+      "dueDate": "2026-10-23",
+      "epss": 0.35508,
+      "percentile": 0.98544,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 40.9,
+      "tier": "high",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2026-96652.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-133323",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "name": "Mitel MiCollab OS Command Injection Vulnerability",
+      "dateAdded": "2026-11-25",
+      "dueDate": "2026-11-28",
+      "epss": 0.14033,
+      "percentile": 0.96773,
+      "epssUnknown": false,
+      "coverage": "gap",
+      "priorityScore": 39.8,
+      "tier": "medium",
+      "checklists": [],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-139934",
+      "vendor": "Microsoft",
+      "product": "Azure API Management (APIM)",
+      "name": "Microsoft Azure API Management Incorrect Authorization Vulnerability",
+      "dateAdded": "2026-12-04",
+      "dueDate": "2026-12-07",
+      "epss": 0.11676,
+      "percentile": 0.96304,
+      "epssUnknown": false,
+      "coverage": "gap",
+      "priorityScore": 38.2,
+      "tier": "medium",
+      "checklists": [],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2025-4388",
+      "vendor": "Liferay",
+      "product": "Portal and DXP",
+      "name": "Liferay Portal and DXP Cross-Site Scripting Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19",
+      "epss": 0.17143,
+      "percentile": 0.97268,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 38.0,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2025-4576.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-96652",
+      "vendor": "Plex",
+      "product": "Media Server",
+      "name": "Plex Media Server Server-Side Request Forgery (SSRF) Vulnerability",
+      "dateAdded": "2026-10-20",
+      "dueDate": "2026-11-03",
+      "epss": 0.30753,
+      "percentile": 0.98344,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 37.5,
+      "tier": "high",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2026-96652.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-131524",
+      "vendor": "Cisco",
+      "product": "Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software",
+      "name": "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software Heap-based Buffer Overflow Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19",
+      "epss": 0.15465,
+      "percentile": 0.97002,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 36.8,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2026-131524.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-147577",
+      "vendor": "Fortinet",
+      "product": "FortiAnalyzer and FortiManager",
+      "name": "Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability",
+      "dateAdded": "2026-12-10",
+      "dueDate": "2026-12-13",
+      "epss": 0.12421,
+      "percentile": 0.96455,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 34.7,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2026-147577.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-86934",
+      "vendor": "Claris",
+      "product": "FileMaker Server",
+      "name": "Claris FileMaker Server Authorization Bypass Through User-Controlled Key Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19",
+      "epss": 0.10487,
+      "percentile": 0.96024,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 33.3,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2026-86934.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-139968",
+      "vendor": "Six Apart",
+      "product": "Movable Type",
+      "name": "Six Apart Movable Type Code Injection Vulnerability",
+      "dateAdded": "2026-12-28",
+      "dueDate": "2026-12-31",
+      "epss": 0.09362,
+      "percentile": 0.95677,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 32.6,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-movable-type-december-2026.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-156441",
+      "vendor": "Quantum",
+      "product": "CatDV",
+      "name": "Quantum CatDV Server Missing Authentication for Critical Function Vulnerability",
+      "dateAdded": "2026-12-23",
+      "dueDate": "2026-12-26",
+      "epss": 0.03033,
+      "percentile": 0.88307,
+      "epssUnknown": false,
+      "coverage": "gap",
+      "priorityScore": 32.1,
+      "tier": "medium",
+      "checklists": [],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-23871",
+      "vendor": "Meta Platforms",
+      "product": "WhatsApp",
+      "name": "Meta Platforms WhatsApp Improper Input Validation Vulnerability",
+      "dateAdded": "2026-12-09",
+      "dueDate": "2026-12-23",
+      "epss": 0.02656,
+      "percentile": 0.86616,
+      "epssUnknown": false,
+      "coverage": "gap",
+      "priorityScore": 31.9,
+      "tier": "medium",
+      "checklists": [],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-156442",
+      "vendor": "Quantum",
+      "product": "CatDV",
+      "name": "Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability",
+      "dateAdded": "2026-12-23",
+      "dueDate": "2026-12-26",
+      "epss": 0.02174,
+      "percentile": 0.8344,
+      "epssUnknown": false,
+      "coverage": "gap",
+      "priorityScore": 31.5,
+      "tier": "medium",
+      "checklists": [],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-131530",
+      "vendor": "Cisco",
+      "product": "Secure Email Gateway",
+      "name": "Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerability",
+      "dateAdded": "2026-12-09",
+      "dueDate": "2026-12-12",
+      "epss": 0.11921,
+      "percentile": 0.96354,
+      "epssUnknown": false,
+      "coverage": "detector_only",
+      "priorityScore": 31.3,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2026-131530.md"
+      ],
+      "detectors": [
+        "07-kev-hunting/detect/cisco-esa-detect.py",
+        "07-kev-hunting/detect/cisco-esa-compromise.yml"
+      ],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-133303",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "name": "Mitel MiCollab XML Injection Vulnerability",
+      "dateAdded": "2026-11-25",
+      "dueDate": "2026-11-28",
+      "epss": 0.01864,
+      "percentile": 0.80602,
+      "epssUnknown": false,
+      "coverage": "gap",
+      "priorityScore": 31.3,
+      "tier": "medium",
+      "checklists": [],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-145459",
+      "vendor": "Apple",
+      "product": "iOS and iPadOS",
+      "name": "Apple iOS and iPadOS SQL Injection Vulnerability",
+      "dateAdded": "2026-12-22",
+      "dueDate": "2026-12-25",
+      "epss": 0.01835,
+      "percentile": 0.80265,
+      "epssUnknown": false,
+      "coverage": "gap",
+      "priorityScore": 31.3,
+      "tier": "medium",
+      "checklists": [],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-96654",
+      "vendor": "Plex",
+      "product": "Media Server",
+      "name": "Plex Media Server Improper Neutralization of Encoded URI Schemes in a Web Page Vulnerability",
+      "dateAdded": "2026-10-20",
+      "dueDate": "2026-10-23",
+      "epss": 0.21748,
+      "percentile": 0.97771,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 31.2,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2026-96652.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-151754",
+      "vendor": "Barracuda Networks",
+      "product": "Email Security Gateway (ESG)",
+      "name": "Barracuda Email Security Gateway OS Command Injection Vulnerability",
+      "dateAdded": "2026-12-17",
+      "dueDate": "2026-12-20",
+      "epss": 0.07256,
+      "percentile": 0.94683,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 31.1,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-barracuda-esg.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-133311",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "name": "Mitel MiCollab Weak Authentication Vulnerability",
+      "dateAdded": "2026-11-25",
+      "dueDate": "2026-12-09",
+      "epss": 0.01275,
+      "percentile": 0.71693,
+      "epssUnknown": false,
+      "coverage": "gap",
+      "priorityScore": 30.9,
+      "tier": "medium",
+      "checklists": [],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-133324",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "name": "Mitel MiCollab Not Failing Securely Vulnerability",
+      "dateAdded": "2026-11-25",
+      "dueDate": "2026-11-28",
+      "epss": 0.01101,
+      "percentile": 0.67595,
+      "epssUnknown": false,
+      "coverage": "gap",
+      "priorityScore": 30.8,
+      "tier": "medium",
+      "checklists": [],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-133275",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "name": "Mitel MiCollab Unrestricted Upload of File with Dangerous Type Vulnerability",
+      "dateAdded": "2026-11-25",
+      "dueDate": "2026-11-28",
+      "epss": 0.01021,
+      "percentile": 0.65346,
+      "epssUnknown": false,
+      "coverage": "gap",
+      "priorityScore": 30.7,
+      "tier": "medium",
+      "checklists": [],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-52910",
+      "vendor": "Linux",
+      "product": "Kernel",
+      "name": "Linux Kernel BPF Reuseport Race Condition Vulnerability",
+      "dateAdded": "2026-12-09",
+      "dueDate": "2026-12-12",
+      "epss": 0.00668,
+      "percentile": 0.535,
+      "epssUnknown": false,
+      "coverage": "gap",
+      "priorityScore": 30.5,
+      "tier": "medium",
+      "checklists": [],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-161211",
+      "vendor": "Validator",
+      "product": "Nu.Validator",
+      "name": "Validator Nu.Validator Improper Control of Generation of Code Vulnerability",
+      "dateAdded": "2026-12-29",
+      "dueDate": "2027-01-01",
+      "epss": 0.06258,
+      "percentile": 0.9396,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 30.4,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-nu-validator-161211.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-96951",
+      "vendor": "Microsoft",
+      "product": "Windows",
+      "name": "Microsoft Windows Command Injection Vulnerability",
+      "dateAdded": "2026-10-13",
+      "dueDate": "2026-10-16",
+      "epss": 0.14472,
+      "percentile": 0.96841,
+      "epssUnknown": false,
+      "coverage": "gap",
+      "priorityScore": 30.1,
+      "tier": "medium",
+      "checklists": [],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-146859",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "name": "Mitel MiCollab OS Command Injection Vulnerability",
+      "dateAdded": "2026-12-18",
+      "dueDate": "2026-12-21",
+      "epss": 0.0556,
+      "percentile": 0.93304,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 29.9,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-mitel-misa-2026-0015.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-144435",
+      "vendor": "F5",
+      "product": "AI Guardrails and Red Team",
+      "name": "F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability",
+      "dateAdded": "2026-12-09",
+      "dueDate": "2026-12-23",
+      "epss": 0.05105,
+      "percentile": 0.9285,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 29.6,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2026-145717.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-0342",
+      "vendor": "Palo Alto Networks",
+      "product": "PAN-OS",
+      "name": "Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability",
+      "dateAdded": "2026-12-10",
+      "dueDate": "2026-12-24",
+      "epss": 0.05104,
+      "percentile": 0.92848,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 29.6,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2026-0342.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2024-38474",
+      "vendor": "Apache",
+      "product": "HTTP Server",
+      "name": "Apache HTTP Server Improper Encoding or Escaping of Output Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19",
+      "epss": 0.05016,
+      "percentile": 0.92733,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 29.5,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2024-38474.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-87887",
+      "vendor": "Acronis",
+      "product": "Acronis Backup",
+      "name": "Acronis Acronis Backup Incorrect Authorization Vulnerability",
+      "dateAdded": "2026-12-03",
+      "dueDate": "2026-12-17",
+      "epss": 0.04853,
+      "percentile": 0.92525,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 29.4,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-acronis-cpanel-whm.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-146888",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "name": "Mitel MiCollab OS Command Injection Vulnerability",
+      "dateAdded": "2026-12-18",
+      "dueDate": "2026-12-21",
+      "epss": 0.03843,
+      "percentile": 0.90757,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 28.7,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-mitel-misa-2026-0015.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-96655",
+      "vendor": "Plex",
+      "product": "Media Server",
+      "name": "Plex Media Server Server-Side Request Forgery (SSRF) Vulnerability",
+      "dateAdded": "2026-10-20",
+      "dueDate": "2026-11-03",
+      "epss": 0.17936,
+      "percentile": 0.97358,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 28.6,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2026-96652.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2025-4576",
+      "vendor": "Liferay",
+      "product": "Portal and DXP",
+      "name": "Liferay Portal and DXP Cross-Site Scripting Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19",
+      "epss": 0.03507,
+      "percentile": 0.89875,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 28.5,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2025-4576.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-138442",
+      "vendor": "ServiceNow",
+      "product": "ServiceNow AI Platform",
+      "name": "ServiceNow AI Platform Unsafe Reflection Vulnerability",
+      "dateAdded": "2026-12-22",
+      "dueDate": "2026-12-25",
+      "epss": 0.03327,
+      "percentile": 0.89343,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 28.3,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-servicenow-138442.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-152079",
+      "vendor": "Acronis",
+      "product": "Acronis Backup",
+      "name": "Acronis Backup OS Command Injection Vulnerability",
+      "dateAdded": "2026-12-18",
+      "dueDate": "2027-01-01",
+      "epss": 0.03171,
+      "percentile": 0.88812,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 28.2,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-acronis-cpanel-whm.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-155112",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "name": "Mitel MiCollab OS Command Injection Vulnerability",
+      "dateAdded": "2026-12-18",
+      "dueDate": "2026-12-21",
+      "epss": 0.03128,
+      "percentile": 0.88652,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 28.2,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-mitel-misa-2026-0015.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-133146",
+      "vendor": "Ping Identity",
+      "product": "PingAM",
+      "name": "Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability",
+      "dateAdded": "2026-12-17",
+      "dueDate": "2026-12-20",
+      "epss": 0.02874,
+      "percentile": 0.87665,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 28.0,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2026-133146.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2022-26771",
+      "vendor": "Apple",
+      "product": "Multiple Products",
+      "name": "Apple Multiple Products Out-of-Bounds Write Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19",
+      "epss": 0.028,
+      "percentile": 0.87324,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 28.0,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2022-32793.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-152654",
+      "vendor": "SonicWall",
+      "product": "SMA1000 Appliances",
+      "name": "SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "dateAdded": "2026-12-28",
+      "dueDate": "2026-12-31",
+      "epss": 0.02702,
+      "percentile": 0.86853,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 27.9,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-sonicwall-sma1000-152654.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-146868",
+      "vendor": "Mitel",
+      "product": "MiCollab and MiVoice",
+      "name": "Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability",
+      "dateAdded": "2026-12-18",
+      "dueDate": "2026-12-21",
+      "epss": 0.02451,
+      "percentile": 0.85381,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 27.7,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-mitel-misa-2026-0015.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2022-32793",
+      "vendor": "Apple",
+      "product": "Multiple Products",
+      "name": "Apple Multiple Products Out-of-Bounds Write Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19",
+      "epss": 0.02247,
+      "percentile": 0.83977,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 27.6,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2022-32793.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-52728",
+      "vendor": "pluginsGLPI",
+      "product": "GenericObject",
+      "name": "pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability",
+      "dateAdded": "2026-12-29",
+      "dueDate": "2027-01-01",
+      "epss": 0.02113,
+      "percentile": 0.82953,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 27.5,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-glpi-december-2026.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2024-25608",
+      "vendor": "Liferay",
+      "product": "Portal and DXP",
+      "name": "Liferay Portal and DXP Open Redirect Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-30",
+      "epss": 0.02058,
+      "percentile": 0.82482,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 27.4,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2025-4576.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2024-3157",
+      "vendor": "Google",
+      "product": "Chromium",
+      "name": "Google Chromium Out-of-Bounds Write Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-30",
+      "epss": 0.01891,
+      "percentile": 0.80873,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 27.3,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2024-3157.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-155111",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "name": "Mitel MiCollab Initialization of a Resource with an Insecure Default Vulnerability",
+      "dateAdded": "2026-12-18",
+      "dueDate": "2026-12-21",
+      "epss": 0.01739,
+      "percentile": 0.79144,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 27.2,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-mitel-misa-2026-0015.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-146857",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "name": "Mitel MiCollab SQL Injection Vulnerability",
+      "dateAdded": "2026-12-18",
+      "dueDate": "2026-12-21",
+      "epss": 0.01634,
+      "percentile": 0.7782,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 27.1,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-mitel-misa-2026-0015.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-58073",
+      "vendor": "Veeam",
+      "product": "Service Provider Console",
+      "name": "Veeam Service Provider Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19",
+      "epss": 0.0163,
+      "percentile": 0.77742,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 27.1,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2026-58072.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2025-46337",
+      "vendor": "ADOdb",
+      "product": "ADOdb",
+      "name": "ADOdb SQL Injection Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19",
+      "epss": 0.01602,
+      "percentile": 0.77345,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 27.1,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2025-46337.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-155261",
+      "vendor": "Rocket Software",
+      "product": "Rocket Terminal Emulator",
+      "name": "Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability",
+      "dateAdded": "2026-12-28",
+      "dueDate": "2026-12-31",
+      "epss": 0.01601,
+      "percentile": 0.77337,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 27.1,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-rocket-rte-web-155261.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-58072",
+      "vendor": "Veeam",
+      "product": "Service Provider Console",
+      "name": "Veeam Service Provider Console Path Traversal Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19",
+      "epss": 0.01444,
+      "percentile": 0.74903,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 27.0,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2026-58072.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-146879",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "name": "Mitel MiCollab Use of Hard-coded Credentials Vulnerability",
+      "dateAdded": "2026-12-18",
+      "dueDate": "2026-12-21",
+      "epss": 0.01376,
+      "percentile": 0.73752,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 27.0,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-mitel-misa-2026-0015.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-144980",
+      "vendor": "Six Apart",
+      "product": "Movable Type",
+      "name": "Six Apart Movable Type Observable Discrepancy Vulnerability",
+      "dateAdded": "2026-12-23",
+      "dueDate": "2026-12-26",
+      "epss": 0.01298,
+      "percentile": 0.72168,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 26.9,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-movable-type-december-2026.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-120017",
+      "vendor": "SAP",
+      "product": "NetWeaver AS ABAP and ABAP Platform",
+      "name": "SAP NetWeaver AS ABAP and ABAP Platform Improper Verification of Cryptographic Signature Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19",
+      "epss": 0.01286,
+      "percentile": 0.71913,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 26.9,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2026-120017.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-152070",
+      "vendor": "Acronis",
+      "product": "Acronis Backup",
+      "name": "Acronis Backup Improper Authorization Vulnerability",
+      "dateAdded": "2026-12-18",
+      "dueDate": "2027-01-01",
+      "epss": 0.00916,
+      "percentile": 0.62127,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 26.6,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-acronis-cpanel-whm.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-41225",
+      "vendor": "F5",
+      "product": "BIG-IP",
+      "name": "F5 BIG-IP Incorrect Use of Privileged APIs Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19",
+      "epss": 0.00879,
+      "percentile": 0.61004,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 26.6,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2026-41225.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-155117",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "name": "Mitel MiCollab Untrusted Search Path Vulnerability",
+      "dateAdded": "2026-12-18",
+      "dueDate": "2026-12-21",
+      "epss": 0.0057,
+      "percentile": 0.48447,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 26.4,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-mitel-misa-2026-0015.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2024-10441",
+      "vendor": "Synology",
+      "product": "DiskStation Manager (DSM)",
+      "name": "Synology DiskStation Manager (DSM) Improper Encoding or Escaping of Output Vulnerability",
+      "dateAdded": "2026-11-18",
+      "dueDate": "2026-11-21",
+      "epss": 0.0327,
+      "percentile": 0.89159,
+      "epssUnknown": false,
+      "coverage": "detector_only",
+      "priorityScore": 25.3,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2024-10441.md"
+      ],
+      "detectors": [
+        "07-kev-hunting/detect/synology-dsm-detect.py"
+      ],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-123039",
+      "vendor": "Check Point",
+      "product": "Multiple Products",
+      "name": "Check Point Multiple Products Incorrect Permission Assignment for Critical Resource Vulnerability",
+      "dateAdded": "2026-11-13",
+      "dueDate": "2026-11-16",
+      "epss": 0.03269,
+      "percentile": 0.89155,
+      "epssUnknown": false,
+      "coverage": "detector_only",
+      "priorityScore": 25.3,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-checkpoint-dynamiccli.md"
+      ],
+      "detectors": [
+        "07-kev-hunting/detect/checkpoint-dynamiccli-detect.py"
+      ],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-76519",
+      "vendor": "Cisco",
+      "product": "Secure Email Gateway",
+      "name": "Cisco Secure Email Gateway Relative Path Traversal Vulnerability",
+      "dateAdded": "2026-10-14",
+      "dueDate": "2026-10-17",
+      "epss": 0.06512,
+      "percentile": 0.94156,
+      "epssUnknown": false,
+      "coverage": "gap",
+      "priorityScore": 24.6,
+      "tier": "medium",
+      "checklists": [],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-0322",
+      "vendor": "Palo Alto Networks",
+      "product": "PAN-OS",
+      "name": "Palo Alto Networks PAN-OS Code Injection Vulnerability",
+      "dateAdded": "2026-10-14",
+      "dueDate": "2026-10-17",
+      "epss": 0.02937,
+      "percentile": 0.87933,
+      "epssUnknown": false,
+      "coverage": "gap",
+      "priorityScore": 22.1,
+      "tier": "medium",
+      "checklists": [],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-106931",
+      "vendor": "EG Secure Solutions",
+      "product": "SiteGuard Server Edition",
+      "name": "EG Secure Solutions SiteGuard Server Edition OS Command Injection Vulnerability",
+      "dateAdded": "2026-10-20",
+      "dueDate": "2026-10-23",
+      "epss": 0.02528,
+      "percentile": 0.85863,
+      "epssUnknown": false,
+      "coverage": "gap",
+      "priorityScore": 21.8,
+      "tier": "medium",
+      "checklists": [],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2025-61624",
+      "vendor": "Fortinet",
+      "product": "Multiple Products",
+      "name": "Fortinet Multiple Products Path Traversal Vulnerability",
+      "dateAdded": "2026-10-16",
+      "dueDate": "2026-10-19",
+      "epss": 0.01365,
+      "percentile": 0.73545,
+      "epssUnknown": false,
+      "coverage": "gap",
+      "priorityScore": 21.0,
+      "tier": "medium",
+      "checklists": [],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-110936",
+      "vendor": "Siemens",
+      "product": "Software Center",
+      "name": "Siemens Software Center Uncontrolled Search Path Element Vulnerability",
+      "dateAdded": "2026-10-20",
+      "dueDate": "2026-11-03",
+      "epss": 0.00459,
+      "percentile": 0.4112,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 16.3,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2026-110936.md"
+      ],
+      "detectors": [],
+      "tests": []
+    }
+  ]
+}

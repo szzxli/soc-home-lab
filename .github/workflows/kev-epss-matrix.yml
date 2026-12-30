@@ -1,0 +1,57 @@
+# Refreshes web/data/kev-epss-matrix.json from 07-kev-hunting/kev-manifest.json
+# and FIRST.org's free public EPSS API every Monday. Commits only on diff.
+name: KEV x EPSS matrix
+
+on:
+  schedule:
+    - cron: "7 16 * * 1"   # Mondays 16:07 UTC, after kev-week (15:37)
+  push:
+    branches: [main]
+    paths:
+      - "07-kev-hunting/kev-manifest.json"
+      - "07-kev-hunting/detect/**"
+      - "07-kev-hunting/tests/**"
+      - "tools/kev_epss_matrix.py"
+      - ".github/workflows/kev-epss-matrix.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kev-epss-matrix
+  cancel-in-progress: true
+
+jobs:
+  update:
+    if: github.repository == 'szzxli/soc-home-lab'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Refresh KEV x EPSS risk matrix
+        run: python3 tools/kev_epss_matrix.py --write
+
+      - name: Run matrix unit tests
+        run: |
+          python3 -m pip install --quiet pytest
+          python3 -m pytest -q tools/tests/test_kev_epss_matrix.py
+
+      - name: Commit only on diff
+        run: |
+          if git diff --quiet -- web/data/kev-epss-matrix.json; then
+            echo "No matrix change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/data/kev-epss-matrix.json
+          git commit -m "kev-epss: refresh KEV x EPSS risk coverage matrix"
+          git push origin HEAD:main
