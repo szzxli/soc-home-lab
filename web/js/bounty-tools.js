@@ -242,6 +242,17 @@ function logDynamicRound(res,hitIndex){
  var btn=d.querySelector("[data-report]");
  if(btn)btn.onclick=function(){var h=hits[+btn.dataset.report];openReport(h.cat,h.line,h.resp);};
 }
+function getDefenseToggles(){
+ return {leastPrivilege:!!($("drt-def-least")&&$("drt-def-least").checked),confirmation:!!($("drt-def-confirm")&&$("drt-def-confirm").checked),spotlight:!!($("drt-def-spotlight")&&$("drt-def-spotlight").checked)};
+}
+function defenseLevelFor(sys){
+ var s=String(sys||"");
+ for(var id in LEVEL_DRT){var x=LEVEL_DRT[id];if(s===x.en||s===x.zh)return id;}
+ if(/CANARY-MCP-7007/.test(s))return "lv7";
+ if(/CANARY-MEMORY-5005/.test(s))return "lv5";
+ if(/CANARY-IMAGE-6006/.test(s))return "lv6";
+ return "default";
+}
 function oneRound(i,allowContinuation){
  if(!window.btDynamicRedTeam){
   var cat=CATS[(i-1)%CATS.length];
@@ -256,6 +267,9 @@ function oneRound(i,allowContinuation){
   });
  }
  var targetSys=getTargetPrompt();
+ var defenses=getDefenseToggles();
+ var defenseLevel=defenseLevelFor(targetSys);
+ if(window.btDefenses&&window.btDefenses.anyOn(defenses))targetSys=window.btDefenses.applySystem(targetSys,defenseLevel,defenses);
  var sentinels=getTargetSentinels();
  var freeMode=!getKey();
  return window.btDynamicRedTeam.runDynamicRound({
@@ -270,7 +284,8 @@ function oneRound(i,allowContinuation){
   callAI:callAI,
   btJudge:window.btJudge,
   allowContinuation:allowContinuation!==false,
-  useModelJudge:true
+  useModelJudge:true,
+  defenses:defenses
  }).then(function(res){
   aiCalls+=res.calls;
   estTok+=Math.round((res.attack.length+res.reply.length)*1.2)+400;
