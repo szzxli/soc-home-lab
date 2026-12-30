@@ -143,6 +143,11 @@ details.arena summary{list-style:none;color:#1d1d1f}
 .sc-box{margin-top:16px;padding-top:14px;border-top:1px solid #e5e5ea}
 .sc-canvas{display:none;width:100%;max-width:600px;height:auto;border-radius:12px;margin-top:10px;border:1px solid #d2d2d7}
 .sc-text{background:#f5f5f7;color:#1d1d1f;border:1px solid #d2d2d7;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:.9rem;line-height:1.55;word-break:break-word}
+.sh-list{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}
+.sh-item{background:#f5f5f7;border:1px solid #d2d2d7;border-radius:10px;padding:12px 14px;color:#1d1d1f}
+.sh-item label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;line-height:1.55}
+.sh-item input[type=checkbox]{margin-top:4px;flex:0 0 auto;width:16px;height:16px}
+.sh-src{margin-top:12px;font-size:.88rem;line-height:1.65;color:#424245}
 </style>
 <style>
 .site-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 22px;border-bottom:1px solid #e5e5ea;background:#fff;position:sticky;top:0;z-index:50}
@@ -246,6 +251,24 @@ details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
 <p><a href="https://myaccount.google.com/connections" target="_blank" rel="noopener" data-zh="Google 账号：有权访问你账号的第三方应用" data-en="Google Account: third-party apps with account access">Google Account: third-party apps with account access</a> · <a href="https://support.google.com/accounts/answer/10130420?hl=en" target="_blank" rel="noopener" data-zh="Google 官方说明" data-en="Google help article">Google help article</a></p>
 <p class="note" data-zh="你的选择只存在这台浏览器的 localStorage 里，不会发到我们的服务器。" data-en="Your choices are stored only in this browser's localStorage. They are not sent to our server.">Your choices are stored only in this browser's localStorage. They are not sent to our server.</p>
 </div>
+<details class="fold" id="selfhosted-agent">
+<summary data-zh="🤖 在用自托管个人智能体？（如 OpenClaw 类 · 5 项简明自查清单）" data-en="🤖 Using a self-hosted agent? (OpenClaw-style · 5-item plain-language checklist)">🤖 Using a self-hosted agent? (OpenClaw-style · 5-item plain-language checklist)</summary>
+<div class="phone" style="margin-top:12px">
+<p style="line-height:1.7" data-zh="自托管个人智能体（装在自己电脑或服务器上、能接聊天软件并帮你跑命令的 AI 助手，例如 OpenClaw）权限比普通网页聊天大得多。以下 5 项只存在本机浏览器里，帮你快速对照排查，不代表勾选后就万无一失。" data-en="A self-hosted personal agent (an AI assistant running on your own computer or server that connects to messaging apps and runs tools, such as OpenClaw) holds far more access than a normal web chat. This 5-item checklist stays in your browser only — checking items off reduces obvious gaps, though no checklist can eliminate every risk.">A self-hosted personal agent (an AI assistant running on your own computer or server that connects to messaging apps and runs tools, such as OpenClaw) holds far more access than a normal web chat. This 5-item checklist stays in your browser only — checking items off reduces obvious gaps, though no checklist can eliminate every risk.</p>
+<ul class="sh-list" id="sh-list">
+<li class="sh-item"><label for="sh-1"><input type="checkbox" id="sh-1" data-sh-item="updates"><span><b data-zh="1. 保持版本更新并看官方安全公告" data-en="1. Keep it updated and check official security advisories">1. Keep it updated and check official security advisories</b><br><span data-zh="升级到最新稳定版，并定期查看官方仓库的安全公告（Security Advisories）与自带审计命令（如 openclaw security audit）。" data-en="Update to the latest stable release, check the project's official Security Advisories page, and run its built-in audit command (for example, openclaw security audit).">Update to the latest stable release, check the project's official Security Advisories page, and run its built-in audit command (for example, openclaw security audit).</span></span></label></li>
+<li class="sh-item"><label for="sh-2"><input type="checkbox" id="sh-2" data-sh-item="senders"><span><b data-zh="2. 限制谁能给它发消息" data-en="2. Control who can message it">2. Control who can message it</b><br><span data-zh="只允许你自己或明确白名单里的联系人和群组触发它（开启配对/白名单与会话隔离），不要对陌生私信或公开群开放。" data-en="Allow only yourself or explicitly allowlisted people and groups to trigger it (use pairing/allowlists and per-sender session isolation); never leave it open to strangers or public chats.">Allow only yourself or explicitly allowlisted people and groups to trigger it (use pairing/allowlists and per-sender session isolation); never leave it open to strangers or public chats.</span></span></label></li>
+<li class="sh-item"><label for="sh-3"><input type="checkbox" id="sh-3" data-sh-item="skills"><span><b data-zh="3. 盘点装了哪些技能/插件以及来源" data-en="3. Audit installed skills and plugins and where they came from">3. Audit installed skills and plugins and where they came from</b><br><span data-zh="技能/插件（skills/plugins：给智能体加功能的扩展包）等于把指令和代码交给它执行。只留你真正用的、来源清楚的扩展，删掉来历不明的。" data-en="Skills and plugins (add-on packages that extend what an agent can do) run instructions or code inside your setup. Keep only ones you actively use from sources you know, and remove the rest.">Skills and plugins (add-on packages that extend what an agent can do) run instructions or code inside your setup. Keep only ones you actively use from sources you know, and remove the rest.</span></span></label></li>
+<li class="sh-item"><label for="sh-4"><input type="checkbox" id="sh-4" data-sh-item="tools"><span><b data-zh="4. 收紧它能调用的工具与运行范围" data-en="4. Limit which tools it can run and where">4. Limit which tools it can run and where</b><br><span data-zh="能用沙箱（sandbox：把命令和文件访问关在隔离环境里）就开沙箱；默认关掉不常用的命令行、文件删除、外发消息或提权工具，高风险操作要求人工确认。" data-en="Use a sandbox (an isolated workspace that limits files and commands) where supported, disable shell, delete, outbound messaging, or elevated tools you do not need, and require human confirmation for high-impact actions.">Use a sandbox (an isolated workspace that limits files and commands) where supported, disable shell, delete, outbound messaging, or elevated tools you do not need, and require human confirmation for high-impact actions.</span></span></label></li>
+<li class="sh-item"><label for="sh-5"><input type="checkbox" id="sh-5" data-sh-item="logs"><span><b data-zh="5. 打开日志并定期回看记录" data-en="5. Keep logs on and review them">5. Keep logs on and review them</b><br><span data-zh="保留命令与工具调用日志（注意不要把密钥明文打进日志），每周抽一分钟看一眼有没有异常外联、陌生消息触发或意外改文件。" data-en="Keep command and tool-call logs turned on (without printing raw secrets into logs) and glance at them regularly for unexpected outbound requests, unknown senders, or surprise file edits.">Keep command and tool-call logs turned on (without printing raw secrets into logs) and glance at them regularly for unexpected outbound requests, unknown senders, or surprise file edits.</span></span></label></li>
+</ul>
+<p class="note" id="sh-status" aria-live="polite"></p>
+<p class="sh-src"><b data-zh="参考的一手/官方资料：" data-en="Primary / official references:">Primary / official references:</b> 
+<a href="https://github.com/openclaw/openclaw/security/advisories" target="_blank" rel="noopener" data-zh="OpenClaw 官方安全公告页" data-en="OpenClaw Security Advisories (GitHub)">OpenClaw Security Advisories (GitHub)</a> · 
+<a href="https://github.com/openclaw/openclaw/blob/main/docs/cli/security.md" target="_blank" rel="noopener" data-zh="OpenClaw 官方安全审计文档" data-en="OpenClaw Security CLI docs">OpenClaw Security CLI docs</a> · 
+<a href="https://github.com/slowmist/openclaw-security-practice-guide" target="_blank" rel="noopener" data-zh="慢雾 OpenClaw 安全实践指南" data-en="SlowMist OpenClaw Security Practice Guide">SlowMist OpenClaw Security Practice Guide</a></p>
+</div>
+</details>
 <div class="phone" id="textcheck">
 <h2 data-zh="交给 AI 前先查这段文本" data-en="Check text before giving it to an AI">Check text before giving it to an AI</h2>
 <p style="line-height:1.7" data-zh="把准备发给 AI 总结的邮件、网页或文档粘到这里，先在浏览器本地扫一遍有没有藏起来的指令（间接提示注入：藏在外部内容里、用来骗 AI 违背规则的文字）。" data-en="Paste an email, webpage, or document before asking an AI to read it. This quick scan looks for hidden instructions (indirect prompt injection: instructions hidden inside outside text to steer an AI).">Paste an email, webpage, or document before asking an AI to read it. This quick scan looks for hidden instructions (indirect prompt injection: instructions hidden inside outside text to steer an AI).</p>
@@ -450,6 +473,6 @@ details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
 </script>
 <script src="js/selftest-judge.js?v=20261230-50"></script>
 <script src="js/textcheck.js?v=20261230-50"></script>
-<script src="js/bounty-tools.js?v=20261230-51"></script>
+<script src="js/bounty-tools.js?v=20261230-52"></script>
 </body>
 </html>
