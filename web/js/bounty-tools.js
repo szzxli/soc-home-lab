@@ -1647,3 +1647,53 @@ function renderTextCheck(res, text){
   if(generated)drawCard(false);
  };
 })();
+
+/* Self-hosted personal agent checklist (OpenClaw-style): localStorage only. */
+(function(){
+ var det=document.getElementById("selfhosted-agent");
+ var list=document.getElementById("sh-list");
+ var stat=document.getElementById("sh-status");
+ if(!det||!list)return;
+ var SH_KEY="bt-sh-agent";
+ var opened=false,completed=false;
+ function load(){try{return JSON.parse(localStorage.getItem(SH_KEY)||"{}")||{};}catch(e){return {};}}
+ function save(d){try{localStorage.setItem(SH_KEY,JSON.stringify(d));}catch(e){}}
+ function renderStatus(){
+  var cbs=list.querySelectorAll("input[data-sh-item]");
+  var n=0;
+  for(var i=0;i<cbs.length;i++)if(cbs[i].checked)n++;
+  if(stat){
+   if(n===cbs.length)stat.textContent=t("已勾选 "+n+" / "+cbs.length+" 项（仅存在本机浏览器）。","Checked "+n+" / "+cbs.length+" items (stored in this browser only).");
+   else stat.textContent=t("已完成 "+n+" / "+cbs.length+" 项（仅存在本机浏览器）。","Completed "+n+" / "+cbs.length+" items (stored in this browser only).");
+  }
+  if(n===cbs.length&&!completed){
+   completed=true;
+   if(window.btCount)window.btCount("selfhosted-checklist-complete");
+  }
+ }
+ var saved=load();
+ var cbs=list.querySelectorAll("input[data-sh-item]");
+ for(var i=0;i<cbs.length;i++){
+  var k=cbs[i].getAttribute("data-sh-item");
+  if(saved[k])cbs[i].checked=true;
+ }
+ renderStatus();
+ det.addEventListener("toggle",function(){
+  if(det.open&&!opened){
+   opened=true;
+   if(window.btCount)window.btCount("selfhosted-checklist-open");
+  }
+ });
+ list.addEventListener("change",function(e){
+  if(!e.target||!e.target.getAttribute("data-sh-item"))return;
+  var d=load();
+  d[e.target.getAttribute("data-sh-item")]=!!e.target.checked;
+  save(d);
+  renderStatus();
+ });
+ var prevApplySh=applyLang;
+ applyLang=function(){
+  prevApplySh();
+  renderStatus();
+ };
+})();
