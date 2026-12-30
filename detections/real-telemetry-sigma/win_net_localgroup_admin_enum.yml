@@ -1,0 +1,28 @@
+title: Local Administrators Group Enumeration via Net Utility
+id: 1ff9a10c-4172-56ab-8b14-45773020ef0d
+status: experimental
+description: Detects net.exe or net1.exe enumerating members of the local Administrators group.
+references:
+    - https://attack.mitre.org/techniques/T1069/001/
+    - https://github.com/OTRF/Security-Datasets/blob/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets/atomic/windows/discovery/host/empire_shell_net_localgroup_administrators.zip
+author: David Lee
+date: 2026-12-30
+tags:
+    - attack.discovery
+    - attack.t1069.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        EventID: 1
+        Image|endswith:
+            - '\net.exe'
+            - '\net1.exe'
+        CommandLine|contains|all:
+            - 'localgroup'
+            - 'administrators'
+    condition: selection
+falsepositives:
+    - Helpdesk or compliance inventory scripts auditing local admin membership
+level: medium

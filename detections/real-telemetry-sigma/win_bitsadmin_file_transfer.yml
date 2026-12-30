@@ -1,0 +1,29 @@
+title: Bitsadmin File Transfer or Download Job
+id: 27f43264-9b53-57fe-948f-d289371acf2e
+status: experimental
+description: Detects bitsadmin.exe used with /transfer or /download to fetch remote payloads.
+references:
+    - https://attack.mitre.org/techniques/T1197/
+    - https://github.com/OTRF/Security-Datasets/blob/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets/atomic/windows/defense_evasion/host/cmd_bitsadmin_download_psh_script.zip
+author: David Lee
+date: 2026-12-30
+tags:
+    - attack.defense_evasion
+    - attack.t1197
+    - attack.command_and_control
+    - attack.t1105
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        EventID: 1
+        Image|endswith: '\bitsadmin.exe'
+        CommandLine|contains:
+            - '/transfer'
+            - '/download'
+            - '/addfile'
+    condition: selection
+falsepositives:
+    - Legacy admin scripts using bitsadmin instead of BITS PowerShell cmdlets
+level: high

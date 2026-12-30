@@ -74,6 +74,11 @@ table.matrix th { background: var(--panel-2); color: var(--dim); font-weight: 60
 <p class="meta-line" id="meta-line">Loading live matrix data…</p>
 </header>
 
+<div style="margin:14px 0 6px;padding:12px 14px;border:1px solid rgba(74,222,128,.35);border-radius:10px;background:rgba(74,222,128,.07);font-size:14px;">
+<span class="badge b-verified_pair" style="margin-right:8px;">Validated on public real telemetry</span>
+Across the repository: <strong>44 verified detection + test pairs</strong> (<strong>20/103</strong> CISA KEV pairs tracked below + <strong>24 new Sigma pairs</strong> grounded in 27 public captures from OTRF/Security-Datasets &amp; Splunk attack_data, 27 rules validated on public real telemetry across 28 ATT&amp;CK techniques, pooled F1 0.856; lab captures, not enterprise production telemetry). 
+<a href="sigma.html#real-telemetry-validation">See per-rule TP/FP table</a> · <a href="https://github.com/szzxli/soc-home-lab/blob/main/docs/reports/real-telemetry-validation.md">Full report</a>
+</div>
 <section class="kpi-grid" aria-label="Coverage summary" id="kpi-grid"></section>
 
 <section aria-label="KEV-to-detection latency" id="latency" style="margin:22px 0;">

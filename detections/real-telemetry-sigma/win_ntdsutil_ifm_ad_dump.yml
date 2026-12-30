@@ -1,0 +1,27 @@
+title: Active Directory Database Dump via Ntdsutil IFM
+id: 8cfb700c-27c3-5707-8b7f-fbf276839576
+status: experimental
+description: Detects ntdsutil.exe invoked with IFM / create full to dump NTDS.dit for offline credential extraction.
+references:
+    - https://attack.mitre.org/techniques/T1003/003/
+    - https://github.com/OTRF/Security-Datasets/blob/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets/atomic/windows/credential_access/host/cmd_dumping_ntds_dit_file_ntdsutil.zip
+author: David Lee
+date: 2026-12-30
+tags:
+    - attack.credential_access
+    - attack.t1003.003
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        EventID: 1
+        Image|endswith: '\ntdsutil.exe'
+        CommandLine|contains:
+            - 'ifm'
+            - 'create full'
+            - 'ac i ntds'
+    condition: selection
+falsepositives:
+    - Authorized domain controller Install From Media (IFM) provisioning
+level: critical

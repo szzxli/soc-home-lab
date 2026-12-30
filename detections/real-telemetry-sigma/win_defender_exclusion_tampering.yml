@@ -1,0 +1,33 @@
+title: Windows Defender Exclusion Added via PowerShell or Registry
+id: 38337361-48e2-55fa-a8c7-6ec24b7284b6
+status: experimental
+description: Detects PowerShell Add-MpPreference/Set-MpPreference adding Defender exclusions, or direct writes under Windows Defender\Exclusions registry keys.
+references:
+    - https://attack.mitre.org/techniques/T1562/001/
+    - https://github.com/splunk/attack_data/blob/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1562.001/defender_exclusion_sysmon/sysmon.log
+author: David Lee
+date: 2026-12-30
+tags:
+    - attack.defense_evasion
+    - attack.t1562.001
+logsource:
+    product: windows
+    service: sysmon
+detection:
+    selection_ps_cmd:
+        EventID: 1
+        CommandLine|contains:
+            - 'Add-MpPreference'
+            - 'Set-MpPreference'
+    selection_ps_flag:
+        CommandLine|contains:
+            - '-ExclusionPath'
+            - '-ExclusionProcess'
+            - '-ExclusionExtension'
+    selection_reg:
+        EventID: 13
+        TargetObject|contains: '\Windows Defender\Exclusions\'
+    condition: (selection_ps_cmd and selection_ps_flag) or selection_reg
+falsepositives:
+    - Authorized endpoint management configuring AV exclusions for build servers or databases
+level: high

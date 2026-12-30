@@ -1,0 +1,34 @@
+title: Mshta Inline Script or PowerShell Child Process Execution
+id: 437c0f08-38cc-582e-a8eb-7cc36fd3b47a
+status: experimental
+description: Detects mshta.exe executing inline VBScript/JavaScript payloads or spawning PowerShell.
+references:
+    - https://attack.mitre.org/techniques/T1218/005/
+    - https://github.com/OTRF/Security-Datasets/blob/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets/atomic/windows/defense_evasion/host/cmd_mshta_vbscript_execute_psh.zip
+author: David Lee
+date: 2026-12-30
+tags:
+    - attack.defense_evasion
+    - attack.t1218.005
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_inline:
+        EventID: 1
+        Image|endswith: '\mshta.exe'
+        CommandLine|contains:
+            - 'vbscript:'
+            - 'javascript:'
+            - 'http://'
+            - 'https://'
+    selection_child:
+        EventID: 1
+        ParentImage|endswith: '\mshta.exe'
+        Image|endswith:
+            - '\powershell.exe'
+            - '\cmd.exe'
+    condition: selection_inline or selection_child
+falsepositives:
+    - Rare legacy HTA installers
+level: high

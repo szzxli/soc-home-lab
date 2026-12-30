@@ -1,0 +1,32 @@
+title: Windows Event Log Clearing or Path Redirection via Wevtutil or Registry
+id: a308fcb2-8dfc-52ec-85c5-29d4579f6d56
+status: experimental
+description: Detects wevtutil.exe clearing or redirecting Windows event logs, or direct registry modification of the Security EventLog File path.
+references:
+    - https://attack.mitre.org/techniques/T1562/002/
+    - https://github.com/OTRF/Security-Datasets/blob/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets/atomic/windows/defense_evasion/host/cmd_wevtutil_modify_security_eventlog_path.zip
+author: David Lee
+date: 2026-12-30
+tags:
+    - attack.defense_evasion
+    - attack.t1562.002
+    - attack.t1070.001
+logsource:
+    product: windows
+    service: sysmon
+detection:
+    selection_wevtutil:
+        EventID: 1
+        Image|endswith: '\wevtutil.exe'
+        CommandLine|contains:
+            - 'cl '
+            - 'clear-log'
+            - 'set-log'
+            - '/logfilename:'
+    selection_reg:
+        EventID: 13
+        TargetObject|contains: '\Services\EventLog\Security\File'
+    condition: selection_wevtutil or selection_reg
+falsepositives:
+    - Authorized log rotation or centralized SIEM re-pathing during server provisioning
+level: high

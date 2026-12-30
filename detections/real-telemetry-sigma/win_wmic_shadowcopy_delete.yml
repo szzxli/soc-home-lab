@@ -1,0 +1,26 @@
+title: Volume Shadow Copy Deletion via WMIC
+id: f3858d60-52ab-5a5d-bbc0-d7b66c253e7e
+status: experimental
+description: Detects wmic.exe deleting Volume Shadow Copies, a high-confidence ransomware pre-encryption indicator.
+references:
+    - https://attack.mitre.org/techniques/T1490/
+    - https://github.com/splunk/attack_data/blob/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1490/shadowcopy_del/wmicshadowcopydelete_sysmon.log
+author: David Lee
+date: 2026-12-30
+tags:
+    - attack.impact
+    - attack.t1490
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        EventID: 1
+        Image|endswith: '\wmic.exe'
+        CommandLine|contains|all:
+            - 'shadowcopy'
+            - 'delete'
+    condition: selection
+falsepositives:
+    - Backup or disk cleanup scripts explicitly purging shadow copies
+level: critical

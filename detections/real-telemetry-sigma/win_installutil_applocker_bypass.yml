@@ -1,0 +1,26 @@
+title: InstallUtil Uninstall Switch AppLocker Bypass Execution
+id: 45ae1e14-fd82-5faa-a9e6-98fc24bcc016
+status: experimental
+description: Detects InstallUtil.exe executed with /u and /logfile= or /LogToConsole=false, a classic .NET AppLocker bypass pattern.
+references:
+    - https://attack.mitre.org/techniques/T1218/004/
+    - https://github.com/OTRF/Security-Datasets/blob/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets/atomic/windows/defense_evasion/host/covenant_installutil.zip
+author: David Lee
+date: 2026-12-30
+tags:
+    - attack.defense_evasion
+    - attack.t1218.004
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        EventID: 1
+        Image|endswith: '\InstallUtil.exe'
+        CommandLine|contains:
+            - '/logfile='
+            - '/logtoconsole=false'
+    condition: selection
+falsepositives:
+    - Rare .NET Windows service installation scripts suppressing console output
+level: high

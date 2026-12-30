@@ -149,6 +149,33 @@ make all        # optional: capture, parse, and evaluate again</code></pre>
 <p class="lab-links"><a href="https://github.com/szzxli/soc-home-lab/blob/main/docs/reports/traffic-lab-report.md">Full report</a><a href="https://github.com/szzxli/soc-home-lab/tree/main/labs/traffic-lab">Source code</a><a href="https://github.com/szzxli/soc-home-lab/actions/workflows/tests.yml">CI (automated tests)</a></p>
 </section>
 
+<section id="real-telemetry-lab" style="border-top:1px solid var(--border);padding-top:28px;margin-top:28px;">
+<p class="eyebrow"><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;background:rgba(74,222,128,.15);color:#86efac;border:1px solid rgba(74,222,128,.4);">Validated on public real telemetry</span></p>
+<h2>Lab 3 · Public Real-Telemetry Detection Validation</h2>
+<p class="lab-problem"><b>Problem:</b> Synthetic log fixtures prove rule syntax, not real-world telemetry behavior. We normalized 27 public attack captures from OTRF/Security-Datasets (MIT) and Splunk attack_data (Apache-2.0) into Sigma fields, tested existing rules honestly, and expanded verified detection pairs from 20 to 44.</p>
+<div class="table-wrap">
+<table class="sum">
+<caption>Key results (pinned commits: OTRF d9d40ef, Splunk 5950536)</caption>
+<thead><tr><th scope="col">Measure</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><th scope="row">Public datasets normalized</th><td>27 captures (16 OTRF Windows Sysmon + 7 Splunk Windows Sysmon + 4 Splunk AWS CloudTrail)</td></tr>
+<tr><th scope="row">Sigma rules validated with real TP</th><td class="good">27 rules (3 existing + 24 new), covering 28 MITRE ATT&amp;CK techniques</td></tr>
+<tr><th scope="row">Total verified detection + test pairs</th><td class="good">44 pairs (20 CISA KEV + 24 real-telemetry Sigma pairs)</td></tr>
+<tr><th scope="row">Benign baseline evaluated</th><td>1,000 real Windows background Sysmon events + 2,829 benign CloudTrail events</td></tr>
+<tr><th scope="row">Pooled TP / FN / FP (27 validated rules)</th><td>TP 110 · FN 5 · FP 32 (Precision 0.7746 · Recall 0.9565 · F1 0.8560)</td></tr>
+<tr><th scope="row">New 24 Sigma rules only</th><td class="good">TP 87 · FN 4 · FP 0 (Precision 1.0000 · Recall 0.9560 · F1 0.9775)</td></tr>
+</tbody>
+</table>
+</div>
+<p class="limit"><b>Limitations:</b> Public captures come from Windows lab VMs and AWS test accounts, not enterprise production telemetry. Notable real findings: single-event AWS failed-login alerts hit 31 FPs on benign typos (needs aggregation), and filename-only <code>regsvr32.exe</code> matching missed 2 renamed <code>notregsvr32.exe</code> events.</p>
+<h3 class="repro">Reproduce</h3>
+<p class="repro-note">Run from the repository root (offline; uses committed verbatim slices in <code>data/real-telemetry/</code>).</p>
+<pre><code>python3 tools/real_telemetry_eval.py --check
+python3 -m pytest -q tools/tests/test_real_telemetry.py</code></pre>
+<p class="lab-links"><a href="https://github.com/szzxli/soc-home-lab/blob/main/docs/reports/real-telemetry-validation.md">Full report</a><a href="sigma.html#real-telemetry-validation">Interactive per-rule table</a><a href="https://github.com/szzxli/soc-home-lab/tree/main/detections/real-telemetry-sigma">24 Sigma rules</a></p>
+</section>
+
+
 <section id="vuln-evidence" aria-labelledby="vuln-evidence-h">
 <h2 id="vuln-evidence-h">Vulnerability capability evidence</h2>
 <p class="lab-problem">Current evidence across controlled fuzzing, upstream continuous-fuzzing preparation, and ongoing local fuzzing. No real-world CVE or zero-day is claimed.</p>

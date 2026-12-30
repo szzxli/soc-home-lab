@@ -1,0 +1,31 @@
+title: Scheduled Task Created to Execute PowerShell or Script Host
+id: 72be27b7-eefa-5156-963d-44c6fa59c72d
+status: experimental
+description: Detects schtasks.exe /Create configuring a scheduled task that invokes PowerShell, cmd, wscript, or mshta.
+references:
+    - https://attack.mitre.org/techniques/T1053/005/
+    - https://github.com/OTRF/Security-Datasets/blob/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets/atomic/windows/persistence/host/empire_schtasks_creation_standard_user.zip
+author: David Lee
+date: 2026-12-30
+tags:
+    - attack.persistence
+    - attack.t1053.005
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_create:
+        EventID: 1
+        Image|endswith: '\schtasks.exe'
+        CommandLine|contains: '/create'
+    selection_payload:
+        CommandLine|contains:
+            - 'powershell'
+            - 'pwsh'
+            - 'mshta'
+            - 'wscript'
+            - 'cmd.exe'
+    condition: selection_create and selection_payload
+falsepositives:
+    - IT automation scheduling administrative PowerShell maintenance jobs
+level: high

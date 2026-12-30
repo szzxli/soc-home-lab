@@ -1,0 +1,29 @@
+title: Credential Hive Copy via Esentutl Volume Shadow Copy
+id: 043c2e5f-59be-52ee-8311-fc3dcad1f1fc
+status: experimental
+description: Detects esentutl.exe using /vss to copy locked Windows SAM, SYSTEM, or NTDS.dit files.
+references:
+    - https://attack.mitre.org/techniques/T1003/002/
+    - https://github.com/OTRF/Security-Datasets/blob/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets/atomic/windows/credential_access/host/cmd_sam_copy_esentutl.zip
+author: David Lee
+date: 2026-12-30
+tags:
+    - attack.credential_access
+    - attack.t1003.002
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_vss:
+        EventID: 1
+        Image|endswith: '\esentutl.exe'
+        CommandLine|contains: '/vss'
+    selection_hive:
+        CommandLine|contains:
+            - 'SAM'
+            - 'ntds.dit'
+            - 'SYSTEM'
+    condition: selection_vss and selection_hive
+falsepositives:
+    - Authorized Exchange or AD database maintenance scripts
+level: critical

@@ -150,6 +150,18 @@ pip install -r requirements.txt &amp;&amp; python -m pytest tests/ -v</code></pr
 <p class="links"><a href="demo.html">→ Back to the IOC demo</a> · <a href="./#kev">→ Then try a KEV hunt pack</a> · <a href="./">← back to all projects</a></p>
 </div>
 </details>
+
+<div class="card" id="real-telemetry-validation">
+<p class="eyebrow" style="margin-bottom:6px;"><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;background:rgba(74,222,128,.15);color:#86efac;border:1px solid rgba(74,222,128,.4);">Validated on public real telemetry</span></p>
+<h2>Real public telemetry validation (OTRF &amp; Splunk attack_data)</h2>
+<p style="font-size:14px;color:var(--dim);">In addition to the synthetic browser playground above, <strong>27 Sigma rules</strong> (3 existing + 24 new in <a href="https://github.com/szzxli/soc-home-lab/tree/main/detections/real-telemetry-sigma">detections/real-telemetry-sigma</a>) are validated offline against <strong>27 public lab captures</strong> from <a href="https://github.com/OTRF/Security-Datasets">OTRF/Security-Datasets</a> (MIT) and <a href="https://github.com/splunk/attack_data">splunk/attack_data</a> (Apache-2.0) plus 1,000 real Windows background Sysmon events. Public lab VMs and AWS test accounts — not enterprise production telemetry.</p>
+<p id="rtMeta" style="font-size:13px;color:var(--dim);">Loading real telemetry validation results…</p>
+<details>
+<summary style="cursor:pointer;font-weight:600;">Per-rule TP / FN / FP table (30 evaluated rules)</summary>
+<div id="rtHost" style="overflow-x:auto;margin-top:10px;"></div>
+</details>
+<p style="font-size:13px;margin-top:10px;"><a href="https://github.com/szzxli/soc-home-lab/blob/main/docs/reports/real-telemetry-validation.md">Full validation report &amp; error analysis</a> · <a href="https://github.com/szzxli/soc-home-lab/blob/main/tools/real_telemetry_eval.py">Evaluation script</a></p>
+</div>
 </main>
 
 <footer>
@@ -354,6 +366,28 @@ pip install -r requirements.txt &amp;&amp; python -m pytest tests/ -v</code></pr
   }
   openDefense();
   window.addEventListener("hashchange", openDefense);
+})();
+</script>
+
+<script>
+(function () {
+  var meta = document.getElementById('rtMeta');
+  var host = document.getElementById('rtHost');
+  if (!meta || !host) return;
+  fetch('data/real-telemetry-validation.json').then(function (r) { return r.json(); }).then(function (d) {
+    var s = d.summary;
+    meta.textContent = s.datasetsUsed + ' public captures · ' + s.totalRealTelemetryValidatedRules + ' rules with real TP (' + s.techniquesCoveredAfter + ' ATT&CK techniques) · '
+      + 'Pooled TP=' + s.pooledTP + ', FN=' + s.pooledFN + ', FP=' + s.pooledFP + ' (Precision ' + s.pooledPrecision + ', Recall ' + s.pooledRecall + ', F1 ' + s.pooledF1 + ') · '
+      + 'Total verified pairs: ' + s.totalVerifiedDetectionPairsAfter + ' (' + s.kevVerifiedPairsBefore + ' KEV + ' + s.newRealTelemetryRules + ' real-telemetry).';
+    var h = '<table class="sum" style="width:100%;font-size:13px;"><thead><tr><th>Rule</th><th>Group</th><th>Platform</th><th>Techniques</th><th>TP</th><th>FN</th><th>FP</th><th>F1</th></tr></thead><tbody>';
+    d.rules.forEach(function (r) {
+      var name = r.rule_path.split('/').pop().replace(/\.yml$/, '');
+      h += '<tr><td><code>' + name + '</code></td><td>' + r.rule_group + '</td><td>' + r.platform + '</td><td>' + (r.techniques || []).join(', ')
+        + '</td><td>' + r.tp + '/' + r.target_events + '</td><td>' + r.fn + '</td><td>' + r.fp + '/' + r.benign_total + '</td><td>' + (r.f1 == null ? '—' : r.f1) + '</td></tr>';
+    });
+    h += '</tbody></table>';
+    host.innerHTML = h;
+  }).catch(function () { meta.textContent = 'Real telemetry validation results could not be loaded.'; });
 })();
 </script>
 </body>
