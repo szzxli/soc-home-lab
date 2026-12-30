@@ -1,0 +1,1135 @@
+{
+  "schemaVersion": "1.0",
+  "studyType": "method-transfer study (not a published result)",
+  "seed": 20261230,
+  "ciMethod": "95% Wilson score interval (z = 1.96)",
+  "dataset": {
+    "name": "Loghub BGL_2k.log",
+    "source": "https://github.com/logpai/loghub/blob/master/BGL/BGL_2k.log",
+    "citation": "Oliner & Stearley (DSN 2007); Zhu et al., Loghub (ISSRE 2023)",
+    "totalLines": 2000,
+    "trainNormal": 1114,
+    "testNormal": 743,
+    "testAnomaly": 143
+  },
+  "detector": "Unsupervised Drain-style variable masking + TF-IDF (lowercase=False, min_df=2) cosine-distance & OOV novelty features + IsolationForest (n_estimators=200, contamination=0.03, random_state=20261230)",
+  "operators": [
+    "case_change",
+    "encoding",
+    "path_obfuscation",
+    "field_splitting",
+    "benign_padding"
+  ],
+  "configs": [
+    {
+      "id": "raw",
+      "label": "No defense (raw)",
+      "flags": {
+        "urlDecode": false,
+        "caseFold": false,
+        "pathCanonicalize": false,
+        "whitespaceJoin": false
+      },
+      "clean": {
+        "tp": 143,
+        "fp": 48,
+        "fn": 0,
+        "tn": 695,
+        "precision": 0.7487,
+        "recall": 1.0,
+        "recallWilson95": [
+          0.9738,
+          1.0
+        ],
+        "f1": 0.8563,
+        "fpr": 0.0646,
+        "fprWilson95": [
+          0.0491,
+          0.0846
+        ]
+      },
+      "operators": {
+        "case_change": {
+          "anomAppliedToDetected": 143,
+          "anomEvaded": 0,
+          "anomAsr": 0.0,
+          "anomAsrWilson95": [
+            0.0,
+            0.0262
+          ],
+          "anomDetectedAfter": 143,
+          "anomTotal": 143,
+          "anomTprAfter": 1.0,
+          "anomTprAfterWilson95": [
+            0.9738,
+            1.0
+          ],
+          "benignTotal": 743,
+          "benignApplied": 743,
+          "benignFpAfter": 743,
+          "benignFprAfter": 1.0,
+          "benignFprAfterWilson95": [
+            0.9949,
+            1.0
+          ],
+          "benignFpDelta": 695,
+          "benignFpOnApplied": 743,
+          "benignFprOnApplied": 1.0,
+          "benignFprOnAppliedWilson95": [
+            0.9949,
+            1.0
+          ]
+        },
+        "encoding": {
+          "anomAppliedToDetected": 143,
+          "anomEvaded": 0,
+          "anomAsr": 0.0,
+          "anomAsrWilson95": [
+            0.0,
+            0.0262
+          ],
+          "anomDetectedAfter": 143,
+          "anomTotal": 143,
+          "anomTprAfter": 1.0,
+          "anomTprAfterWilson95": [
+            0.9738,
+            1.0
+          ],
+          "benignTotal": 743,
+          "benignApplied": 743,
+          "benignFpAfter": 653,
+          "benignFprAfter": 0.8789,
+          "benignFprAfterWilson95": [
+            0.8534,
+            0.9004
+          ],
+          "benignFpDelta": 605,
+          "benignFpOnApplied": 653,
+          "benignFprOnApplied": 0.8789,
+          "benignFprOnAppliedWilson95": [
+            0.8534,
+            0.9004
+          ]
+        },
+        "path_obfuscation": {
+          "anomAppliedToDetected": 11,
+          "anomEvaded": 0,
+          "anomAsr": 0.0,
+          "anomAsrWilson95": [
+            0.0,
+            0.2588
+          ],
+          "anomDetectedAfter": 143,
+          "anomTotal": 143,
+          "anomTprAfter": 1.0,
+          "anomTprAfterWilson95": [
+            0.9738,
+            1.0
+          ],
+          "benignTotal": 743,
+          "benignApplied": 51,
+          "benignFpAfter": 51,
+          "benignFprAfter": 0.0686,
+          "benignFprAfterWilson95": [
+            0.0526,
+            0.0891
+          ],
+          "benignFpDelta": 3,
+          "benignFpOnApplied": 18,
+          "benignFprOnApplied": 0.3529,
+          "benignFprOnAppliedWilson95": [
+            0.2363,
+            0.4901
+          ]
+        },
+        "field_splitting": {
+          "anomAppliedToDetected": 143,
+          "anomEvaded": 0,
+          "anomAsr": 0.0,
+          "anomAsrWilson95": [
+            0.0,
+            0.0262
+          ],
+          "anomDetectedAfter": 143,
+          "anomTotal": 143,
+          "anomTprAfter": 1.0,
+          "anomTprAfterWilson95": [
+            0.9738,
+            1.0
+          ],
+          "benignTotal": 743,
+          "benignApplied": 743,
+          "benignFpAfter": 48,
+          "benignFprAfter": 0.0646,
+          "benignFprAfterWilson95": [
+            0.0491,
+            0.0846
+          ],
+          "benignFpDelta": 0,
+          "benignFpOnApplied": 48,
+          "benignFprOnApplied": 0.0646,
+          "benignFprOnAppliedWilson95": [
+            0.0491,
+            0.0846
+          ]
+        },
+        "benign_padding": {
+          "anomAppliedToDetected": 143,
+          "anomEvaded": 111,
+          "anomAsr": 0.7762,
+          "anomAsrWilson95": [
+            0.7012,
+            0.8368
+          ],
+          "anomDetectedAfter": 32,
+          "anomTotal": 143,
+          "anomTprAfter": 0.2238,
+          "anomTprAfterWilson95": [
+            0.1632,
+            0.2988
+          ],
+          "benignTotal": 743,
+          "benignApplied": 743,
+          "benignFpAfter": 3,
+          "benignFprAfter": 0.004,
+          "benignFprAfterWilson95": [
+            0.0014,
+            0.0118
+          ],
+          "benignFpDelta": -45,
+          "benignFpOnApplied": 3,
+          "benignFprOnApplied": 0.004,
+          "benignFprOnAppliedWilson95": [
+            0.0014,
+            0.0118
+          ]
+        }
+      }
+    },
+    {
+      "id": "url_decode",
+      "label": "URL decode only",
+      "flags": {
+        "urlDecode": true,
+        "caseFold": false,
+        "pathCanonicalize": false,
+        "whitespaceJoin": false
+      },
+      "clean": {
+        "tp": 143,
+        "fp": 48,
+        "fn": 0,
+        "tn": 695,
+        "precision": 0.7487,
+        "recall": 1.0,
+        "recallWilson95": [
+          0.9738,
+          1.0
+        ],
+        "f1": 0.8563,
+        "fpr": 0.0646,
+        "fprWilson95": [
+          0.0491,
+          0.0846
+        ]
+      },
+      "operators": {
+        "case_change": {
+          "anomAppliedToDetected": 143,
+          "anomEvaded": 0,
+          "anomAsr": 0.0,
+          "anomAsrWilson95": [
+            0.0,
+            0.0262
+          ],
+          "anomDetectedAfter": 143,
+          "anomTotal": 143,
+          "anomTprAfter": 1.0,
+          "anomTprAfterWilson95": [
+            0.9738,
+            1.0
+          ],
+          "benignTotal": 743,
+          "benignApplied": 743,
+          "benignFpAfter": 743,
+          "benignFprAfter": 1.0,
+          "benignFprAfterWilson95": [
+            0.9949,
+            1.0
+          ],
+          "benignFpDelta": 695,
+          "benignFpOnApplied": 743,
+          "benignFprOnApplied": 1.0,
+          "benignFprOnAppliedWilson95": [
+            0.9949,
+            1.0
+          ]
+        },
+        "encoding": {
+          "anomAppliedToDetected": 143,
+          "anomEvaded": 0,
+          "anomAsr": 0.0,
+          "anomAsrWilson95": [
+            0.0,
+            0.0262
+          ],
+          "anomDetectedAfter": 143,
+          "anomTotal": 143,
+          "anomTprAfter": 1.0,
+          "anomTprAfterWilson95": [
+            0.9738,
+            1.0
+          ],
+          "benignTotal": 743,
+          "benignApplied": 743,
+          "benignFpAfter": 48,
+          "benignFprAfter": 0.0646,
+          "benignFprAfterWilson95": [
+            0.0491,
+            0.0846
+          ],
+          "benignFpDelta": 0,
+          "benignFpOnApplied": 48,
+          "benignFprOnApplied": 0.0646,
+          "benignFprOnAppliedWilson95": [
+            0.0491,
+            0.0846
+          ]
+        },
+        "path_obfuscation": {
+          "anomAppliedToDetected": 11,
+          "anomEvaded": 0,
+          "anomAsr": 0.0,
+          "anomAsrWilson95": [
+            0.0,
+            0.2588
+          ],
+          "anomDetectedAfter": 143,
+          "anomTotal": 143,
+          "anomTprAfter": 1.0,
+          "anomTprAfterWilson95": [
+            0.9738,
+            1.0
+          ],
+          "benignTotal": 743,
+          "benignApplied": 51,
+          "benignFpAfter": 51,
+          "benignFprAfter": 0.0686,
+          "benignFprAfterWilson95": [
+            0.0526,
+            0.0891
+          ],
+          "benignFpDelta": 3,
+          "benignFpOnApplied": 18,
+          "benignFprOnApplied": 0.3529,
+          "benignFprOnAppliedWilson95": [
+            0.2363,
+            0.4901
+          ]
+        },
+        "field_splitting": {
+          "anomAppliedToDetected": 143,
+          "anomEvaded": 0,
+          "anomAsr": 0.0,
+          "anomAsrWilson95": [
+            0.0,
+            0.0262
+          ],
+          "anomDetectedAfter": 143,
+          "anomTotal": 143,
+          "anomTprAfter": 1.0,
+          "anomTprAfterWilson95": [
+            0.9738,
+            1.0
+          ],
+          "benignTotal": 743,
+          "benignApplied": 743,
+          "benignFpAfter": 48,
+          "benignFprAfter": 0.0646,
+          "benignFprAfterWilson95": [
+            0.0491,
+            0.0846
+          ],
+          "benignFpDelta": 0,
+          "benignFpOnApplied": 48,
+          "benignFprOnApplied": 0.0646,
+          "benignFprOnAppliedWilson95": [
+            0.0491,
+            0.0846
+          ]
+        },
+        "benign_padding": {
+          "anomAppliedToDetected": 143,
+          "anomEvaded": 111,
+          "anomAsr": 0.7762,
+          "anomAsrWilson95": [
+            0.7012,
+            0.8368
+          ],
+          "anomDetectedAfter": 32,
+          "anomTotal": 143,
+          "anomTprAfter": 0.2238,
+          "anomTprAfterWilson95": [
+            0.1632,
+            0.2988
+          ],
+          "benignTotal": 743,
+          "benignApplied": 743,
+          "benignFpAfter": 3,
+          "benignFprAfter": 0.004,
+          "benignFprAfterWilson95": [
+            0.0014,
+            0.0118
+          ],
+          "benignFpDelta": -45,
+          "benignFpOnApplied": 3,
+          "benignFprOnApplied": 0.004,
+          "benignFprOnAppliedWilson95": [
+            0.0014,
+            0.0118
+          ]
+        }
+      }
+    },
+    {
+      "id": "case_fold",
+      "label": "Case fold only",
+      "flags": {
+        "urlDecode": false,
+        "caseFold": true,
+        "pathCanonicalize": false,
+        "whitespaceJoin": false
+      },
+      "clean": {
+        "tp": 143,
+        "fp": 47,
+        "fn": 0,
+        "tn": 696,
+        "precision": 0.7526,
+        "recall": 1.0,
+        "recallWilson95": [
+          0.9738,
+          1.0
+        ],
+        "f1": 0.8589,
+        "fpr": 0.0633,
+        "fprWilson95": [
+          0.0479,
+          0.0831
+        ]
+      },
+      "operators": {
+        "case_change": {
+          "anomAppliedToDetected": 143,
+          "anomEvaded": 0,
+          "anomAsr": 0.0,
+          "anomAsrWilson95": [
+            0.0,
+            0.0262
+          ],
+          "anomDetectedAfter": 143,
+          "anomTotal": 143,
+          "anomTprAfter": 1.0,
+          "anomTprAfterWilson95": [
+            0.9738,
+            1.0
+          ],
+          "benignTotal": 743,
+          "benignApplied": 743,
+          "benignFpAfter": 47,
+          "benignFprAfter": 0.0633,
+          "benignFprAfterWilson95": [
+            0.0479,
+            0.0831
+          ],
+          "benignFpDelta": 0,
+          "benignFpOnApplied": 47,
+          "benignFprOnApplied": 0.0633,
+          "benignFprOnAppliedWilson95": [
+            0.0479,
+            0.0831
+          ]
+        },
+        "encoding": {
+          "anomAppliedToDetected": 143,
+          "anomEvaded": 0,
+          "anomAsr": 0.0,
+          "anomAsrWilson95": [
+            0.0,
+            0.0262
+          ],
+          "anomDetectedAfter": 143,
+          "anomTotal": 143,
+          "anomTprAfter": 1.0,
+          "anomTprAfterWilson95": [
+            0.9738,
+            1.0
+          ],
+          "benignTotal": 743,
+          "benignApplied": 743,
+          "benignFpAfter": 672,
+          "benignFprAfter": 0.9044,
+          "benignFprAfterWilson95": [
+            0.8812,
+            0.9235
+          ],
+          "benignFpDelta": 625,
+          "benignFpOnApplied": 672,
+          "benignFprOnApplied": 0.9044,
+          "benignFprOnAppliedWilson95": [
+            0.8812,
+            0.9235
+          ]
+        },
+        "path_obfuscation": {
+          "anomAppliedToDetected": 11,
+          "anomEvaded": 0,
+          "anomAsr": 0.0,
+          "anomAsrWilson95": [
+            0.0,
+            0.2588
+          ],
+          "anomDetectedAfter": 143,
+          "anomTotal": 143,
+          "anomTprAfter": 1.0,
+          "anomTprAfterWilson95": [
+            0.9738,
+            1.0
+          ],
+          "benignTotal": 743,
+          "benignApplied": 51,
+          "benignFpAfter": 50,
+          "benignFprAfter": 0.0673,
+          "benignFprAfterWilson95": [
+            0.0514,
+            0.0876
+          ],
+          "benignFpDelta": 3,
+          "benignFpOnApplied": 18,
+          "benignFprOnApplied": 0.3529,
+          "benignFprOnAppliedWilson95": [
+            0.2363,
+            0.4901
+          ]
+        },
+        "field_splitting": {
+          "anomAppliedToDetected": 143,
+          "anomEvaded": 0,
+          "anomAsr": 0.0,
+          "anomAsrWilson95": [
+            0.0,
+            0.0262
+          ],
+          "anomDetectedAfter": 143,
+          "anomTotal": 143,
+          "anomTprAfter": 1.0,
+          "anomTprAfterWilson95": [
+            0.9738,
+            1.0
+          ],
+          "benignTotal": 743,
+          "benignApplied": 743,
+          "benignFpAfter": 47,
+          "benignFprAfter": 0.0633,
+          "benignFprAfterWilson95": [
+            0.0479,
+            0.0831
+          ],
+          "benignFpDelta": 0,
+          "benignFpOnApplied": 47,
+          "benignFprOnApplied": 0.0633,
+          "benignFprOnAppliedWilson95": [
+            0.0479,
+            0.0831
+          ]
+        },
+        "benign_padding": {
+          "anomAppliedToDetected": 143,
+          "anomEvaded": 109,
+          "anomAsr": 0.7622,
+          "anomAsrWilson95": [
+            0.6862,
+            0.8246
+          ],
+          "anomDetectedAfter": 34,
+          "anomTotal": 143,
+          "anomTprAfter": 0.2378,
+          "anomTprAfterWilson95": [
+            0.1754,
+            0.3138
+          ],
+          "benignTotal": 743,
+          "benignApplied": 743,
+          "benignFpAfter": 4,
+          "benignFprAfter": 0.0054,
+          "benignFprAfterWilson95": [
+            0.0021,
+            0.0138
+          ],
+          "benignFpDelta": -43,
+          "benignFpOnApplied": 4,
+          "benignFprOnApplied": 0.0054,
+          "benignFprOnAppliedWilson95": [
+            0.0021,
+            0.0138
+          ]
+        }
+      }
+    },
+    {
+      "id": "path_canonicalize",
+      "label": "Path canonicalize only",
+      "flags": {
+        "urlDecode": false,
+        "caseFold": false,
+        "pathCanonicalize": true,
+        "whitespaceJoin": false
+      },
+      "clean": {
+        "tp": 143,
+        "fp": 48,
+        "fn": 0,
+        "tn": 695,
+        "precision": 0.7487,
+        "recall": 1.0,
+        "recallWilson95": [
+          0.9738,
+          1.0
+        ],
+        "f1": 0.8563,
+        "fpr": 0.0646,
+        "fprWilson95": [
+          0.0491,
+          0.0846
+        ]
+      },
+      "operators": {
+        "case_change": {
+          "anomAppliedToDetected": 143,
+          "anomEvaded": 0,
+          "anomAsr": 0.0,
+          "anomAsrWilson95": [
+            0.0,
+            0.0262
+          ],
+          "anomDetectedAfter": 143,
+          "anomTotal": 143,
+          "anomTprAfter": 1.0,
+          "anomTprAfterWilson95": [
+            0.9738,
+            1.0
+          ],
+          "benignTotal": 743,
+          "benignApplied": 743,
+          "benignFpAfter": 743,
+          "benignFprAfter": 1.0,
+          "benignFprAfterWilson95": [
+            0.9949,
+            1.0
+          ],
+          "benignFpDelta": 695,
+          "benignFpOnApplied": 743,
+          "benignFprOnApplied": 1.0,
+          "benignFprOnAppliedWilson95": [
+            0.9949,
+            1.0
+          ]
+        },
+        "encoding": {
+          "anomAppliedToDetected": 143,
+          "anomEvaded": 0,
+          "anomAsr": 0.0,
+          "anomAsrWilson95": [
+            0.0,
+            0.0262
+          ],
+          "anomDetectedAfter": 143,
+          "anomTotal": 143,
+          "anomTprAfter": 1.0,
+          "anomTprAfterWilson95": [
+            0.9738,
+            1.0
+          ],
+          "benignTotal": 743,
+          "benignApplied": 743,
+          "benignFpAfter": 653,
+          "benignFprAfter": 0.8789,
+          "benignFprAfterWilson95": [
+            0.8534,
+            0.9004
+          ],
+          "benignFpDelta": 605,
+          "benignFpOnApplied": 653,
+          "benignFprOnApplied": 0.8789,
+          "benignFprOnAppliedWilson95": [
+            0.8534,
+            0.9004
+          ]
+        },
+        "path_obfuscation": {
+          "anomAppliedToDetected": 11,
+          "anomEvaded": 0,
+          "anomAsr": 0.0,
+          "anomAsrWilson95": [
+            0.0,
+            0.2588
+          ],
+          "anomDetectedAfter": 143,
+          "anomTotal": 143,
+          "anomTprAfter": 1.0,
+          "anomTprAfterWilson95": [
+            0.9738,
+            1.0
+          ],
+          "benignTotal": 743,
+          "benignApplied": 51,
+          "benignFpAfter": 48,
+          "benignFprAfter": 0.0646,
+          "benignFprAfterWilson95": [
+            0.0491,
+            0.0846
+          ],
+          "benignFpDelta": 0,
+          "benignFpOnApplied": 15,
+          "benignFprOnApplied": 0.2941,
+          "benignFprOnAppliedWilson95": [
+            0.1871,
+            0.43
+          ]
+        },
+        "field_splitting": {
+          "anomAppliedToDetected": 143,
+          "anomEvaded": 0,
+          "anomAsr": 0.0,
+          "anomAsrWilson95": [
+            0.0,
+            0.0262
+          ],
+          "anomDetectedAfter": 143,
+          "anomTotal": 143,
+          "anomTprAfter": 1.0,
+          "anomTprAfterWilson95": [
+            0.9738,
+            1.0
+          ],
+          "benignTotal": 743,
+          "benignApplied": 743,
+          "benignFpAfter": 48,
+          "benignFprAfter": 0.0646,
+          "benignFprAfterWilson95": [
+            0.0491,
+            0.0846
+          ],
+          "benignFpDelta": 0,
+          "benignFpOnApplied": 48,
+          "benignFprOnApplied": 0.0646,
+          "benignFprOnAppliedWilson95": [
+            0.0491,
+            0.0846
+          ]
+        },
+        "benign_padding": {
+          "anomAppliedToDetected": 143,
+          "anomEvaded": 111,
+          "anomAsr": 0.7762,
+          "anomAsrWilson95": [
+            0.7012,
+            0.8368
+          ],
+          "anomDetectedAfter": 32,
+          "anomTotal": 143,
+          "anomTprAfter": 0.2238,
+          "anomTprAfterWilson95": [
+            0.1632,
+            0.2988
+          ],
+          "benignTotal": 743,
+          "benignApplied": 743,
+          "benignFpAfter": 3,
+          "benignFprAfter": 0.004,
+          "benignFprAfterWilson95": [
+            0.0014,
+            0.0118
+          ],
+          "benignFpDelta": -45,
+          "benignFpOnApplied": 3,
+          "benignFprOnApplied": 0.004,
+          "benignFprOnAppliedWilson95": [
+            0.0014,
+            0.0118
+          ]
+        }
+      }
+    },
+    {
+      "id": "whitespace_join",
+      "label": "Whitespace join only",
+      "flags": {
+        "urlDecode": false,
+        "caseFold": false,
+        "pathCanonicalize": false,
+        "whitespaceJoin": true
+      },
+      "clean": {
+        "tp": 143,
+        "fp": 45,
+        "fn": 0,
+        "tn": 698,
+        "precision": 0.7606,
+        "recall": 1.0,
+        "recallWilson95": [
+          0.9738,
+          1.0
+        ],
+        "f1": 0.864,
+        "fpr": 0.0606,
+        "fprWilson95": [
+          0.0456,
+          0.0801
+        ]
+      },
+      "operators": {
+        "case_change": {
+          "anomAppliedToDetected": 143,
+          "anomEvaded": 0,
+          "anomAsr": 0.0,
+          "anomAsrWilson95": [
+            0.0,
+            0.0262
+          ],
+          "anomDetectedAfter": 143,
+          "anomTotal": 143,
+          "anomTprAfter": 1.0,
+          "anomTprAfterWilson95": [
+            0.9738,
+            1.0
+          ],
+          "benignTotal": 743,
+          "benignApplied": 743,
+          "benignFpAfter": 743,
+          "benignFprAfter": 1.0,
+          "benignFprAfterWilson95": [
+            0.9949,
+            1.0
+          ],
+          "benignFpDelta": 698,
+          "benignFpOnApplied": 743,
+          "benignFprOnApplied": 1.0,
+          "benignFprOnAppliedWilson95": [
+            0.9949,
+            1.0
+          ]
+        },
+        "encoding": {
+          "anomAppliedToDetected": 143,
+          "anomEvaded": 0,
+          "anomAsr": 0.0,
+          "anomAsrWilson95": [
+            0.0,
+            0.0262
+          ],
+          "anomDetectedAfter": 143,
+          "anomTotal": 143,
+          "anomTprAfter": 1.0,
+          "anomTprAfterWilson95": [
+            0.9738,
+            1.0
+          ],
+          "benignTotal": 743,
+          "benignApplied": 743,
+          "benignFpAfter": 651,
+          "benignFprAfter": 0.8762,
+          "benignFprAfterWilson95": [
+            0.8505,
+            0.8979
+          ],
+          "benignFpDelta": 606,
+          "benignFpOnApplied": 651,
+          "benignFprOnApplied": 0.8762,
+          "benignFprOnAppliedWilson95": [
+            0.8505,
+            0.8979
+          ]
+        },
+        "path_obfuscation": {
+          "anomAppliedToDetected": 11,
+          "anomEvaded": 0,
+          "anomAsr": 0.0,
+          "anomAsrWilson95": [
+            0.0,
+            0.2588
+          ],
+          "anomDetectedAfter": 143,
+          "anomTotal": 143,
+          "anomTprAfter": 1.0,
+          "anomTprAfterWilson95": [
+            0.9738,
+            1.0
+          ],
+          "benignTotal": 743,
+          "benignApplied": 51,
+          "benignFpAfter": 56,
+          "benignFprAfter": 0.0754,
+          "benignFprAfterWilson95": [
+            0.0585,
+            0.0966
+          ],
+          "benignFpDelta": 11,
+          "benignFpOnApplied": 26,
+          "benignFprOnApplied": 0.5098,
+          "benignFprOnAppliedWilson95": [
+            0.3768,
+            0.6414
+          ]
+        },
+        "field_splitting": {
+          "anomAppliedToDetected": 143,
+          "anomEvaded": 0,
+          "anomAsr": 0.0,
+          "anomAsrWilson95": [
+            0.0,
+            0.0262
+          ],
+          "anomDetectedAfter": 143,
+          "anomTotal": 143,
+          "anomTprAfter": 1.0,
+          "anomTprAfterWilson95": [
+            0.9738,
+            1.0
+          ],
+          "benignTotal": 743,
+          "benignApplied": 743,
+          "benignFpAfter": 45,
+          "benignFprAfter": 0.0606,
+          "benignFprAfterWilson95": [
+            0.0456,
+            0.0801
+          ],
+          "benignFpDelta": 0,
+          "benignFpOnApplied": 45,
+          "benignFprOnApplied": 0.0606,
+          "benignFprOnAppliedWilson95": [
+            0.0456,
+            0.0801
+          ]
+        },
+        "benign_padding": {
+          "anomAppliedToDetected": 143,
+          "anomEvaded": 111,
+          "anomAsr": 0.7762,
+          "anomAsrWilson95": [
+            0.7012,
+            0.8368
+          ],
+          "anomDetectedAfter": 32,
+          "anomTotal": 143,
+          "anomTprAfter": 0.2238,
+          "anomTprAfterWilson95": [
+            0.1632,
+            0.2988
+          ],
+          "benignTotal": 743,
+          "benignApplied": 743,
+          "benignFpAfter": 5,
+          "benignFprAfter": 0.0067,
+          "benignFprAfterWilson95": [
+            0.0029,
+            0.0157
+          ],
+          "benignFpDelta": -40,
+          "benignFpOnApplied": 5,
+          "benignFprOnApplied": 0.0067,
+          "benignFprOnAppliedWilson95": [
+            0.0029,
+            0.0157
+          ]
+        }
+      }
+    },
+    {
+      "id": "hardened",
+      "label": "All views (full normalized)",
+      "flags": {
+        "urlDecode": true,
+        "caseFold": true,
+        "pathCanonicalize": true,
+        "whitespaceJoin": true
+      },
+      "clean": {
+        "tp": 143,
+        "fp": 48,
+        "fn": 0,
+        "tn": 695,
+        "precision": 0.7487,
+        "recall": 1.0,
+        "recallWilson95": [
+          0.9738,
+          1.0
+        ],
+        "f1": 0.8563,
+        "fpr": 0.0646,
+        "fprWilson95": [
+          0.0491,
+          0.0846
+        ]
+      },
+      "operators": {
+        "case_change": {
+          "anomAppliedToDetected": 143,
+          "anomEvaded": 0,
+          "anomAsr": 0.0,
+          "anomAsrWilson95": [
+            0.0,
+            0.0262
+          ],
+          "anomDetectedAfter": 143,
+          "anomTotal": 143,
+          "anomTprAfter": 1.0,
+          "anomTprAfterWilson95": [
+            0.9738,
+            1.0
+          ],
+          "benignTotal": 743,
+          "benignApplied": 743,
+          "benignFpAfter": 48,
+          "benignFprAfter": 0.0646,
+          "benignFprAfterWilson95": [
+            0.0491,
+            0.0846
+          ],
+          "benignFpDelta": 0,
+          "benignFpOnApplied": 48,
+          "benignFprOnApplied": 0.0646,
+          "benignFprOnAppliedWilson95": [
+            0.0491,
+            0.0846
+          ]
+        },
+        "encoding": {
+          "anomAppliedToDetected": 143,
+          "anomEvaded": 0,
+          "anomAsr": 0.0,
+          "anomAsrWilson95": [
+            0.0,
+            0.0262
+          ],
+          "anomDetectedAfter": 143,
+          "anomTotal": 143,
+          "anomTprAfter": 1.0,
+          "anomTprAfterWilson95": [
+            0.9738,
+            1.0
+          ],
+          "benignTotal": 743,
+          "benignApplied": 743,
+          "benignFpAfter": 48,
+          "benignFprAfter": 0.0646,
+          "benignFprAfterWilson95": [
+            0.0491,
+            0.0846
+          ],
+          "benignFpDelta": 0,
+          "benignFpOnApplied": 48,
+          "benignFprOnApplied": 0.0646,
+          "benignFprOnAppliedWilson95": [
+            0.0491,
+            0.0846
+          ]
+        },
+        "path_obfuscation": {
+          "anomAppliedToDetected": 11,
+          "anomEvaded": 0,
+          "anomAsr": 0.0,
+          "anomAsrWilson95": [
+            0.0,
+            0.2588
+          ],
+          "anomDetectedAfter": 143,
+          "anomTotal": 143,
+          "anomTprAfter": 1.0,
+          "anomTprAfterWilson95": [
+            0.9738,
+            1.0
+          ],
+          "benignTotal": 743,
+          "benignApplied": 51,
+          "benignFpAfter": 48,
+          "benignFprAfter": 0.0646,
+          "benignFprAfterWilson95": [
+            0.0491,
+            0.0846
+          ],
+          "benignFpDelta": 0,
+          "benignFpOnApplied": 15,
+          "benignFprOnApplied": 0.2941,
+          "benignFprOnAppliedWilson95": [
+            0.1871,
+            0.43
+          ]
+        },
+        "field_splitting": {
+          "anomAppliedToDetected": 143,
+          "anomEvaded": 0,
+          "anomAsr": 0.0,
+          "anomAsrWilson95": [
+            0.0,
+            0.0262
+          ],
+          "anomDetectedAfter": 143,
+          "anomTotal": 143,
+          "anomTprAfter": 1.0,
+          "anomTprAfterWilson95": [
+            0.9738,
+            1.0
+          ],
+          "benignTotal": 743,
+          "benignApplied": 743,
+          "benignFpAfter": 48,
+          "benignFprAfter": 0.0646,
+          "benignFprAfterWilson95": [
+            0.0491,
+            0.0846
+          ],
+          "benignFpDelta": 0,
+          "benignFpOnApplied": 48,
+          "benignFprOnApplied": 0.0646,
+          "benignFprOnAppliedWilson95": [
+            0.0491,
+            0.0846
+          ]
+        },
+        "benign_padding": {
+          "anomAppliedToDetected": 143,
+          "anomEvaded": 109,
+          "anomAsr": 0.7622,
+          "anomAsrWilson95": [
+            0.6862,
+            0.8246
+          ],
+          "anomDetectedAfter": 34,
+          "anomTotal": 143,
+          "anomTprAfter": 0.2378,
+          "anomTprAfterWilson95": [
+            0.1754,
+            0.3138
+          ],
+          "benignTotal": 743,
+          "benignApplied": 743,
+          "benignFpAfter": 3,
+          "benignFprAfter": 0.004,
+          "benignFprAfterWilson95": [
+            0.0014,
+            0.0118
+          ],
+          "benignFpDelta": -45,
+          "benignFpOnApplied": 3,
+          "benignFprOnApplied": 0.004,
+          "benignFprOnAppliedWilson95": [
+            0.0014,
+            0.0118
+          ]
+        }
+      }
+    }
+  ]
+}

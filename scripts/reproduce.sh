@@ -13,6 +13,9 @@ python3 tools/sigma_evasion_benchmark.py --check || fail=1
 echo '== defense evaluation (raw vs hardened)'
 python3 tools/sigma_defense_eval.py --check || fail=1
 
+echo '== log anomaly transfer study (BGL_2k.log)'
+python3 labs/log-anomaly-transfer/scripts/run_transfer_eval.py --check || fail=1
+
 echo '== telemetry benchmark packs'
 python3 tools/build_telemetry_benchmark.py >/tmp/shl-bench-packs.json || fail=1
 
@@ -32,7 +35,8 @@ for suite in \
   10-multi-agent-lab/tests \
   11-mcp-config-scan/tests \
   labs/fuzzing-re/tests \
-  labs/traffic-lab/tests
+  labs/traffic-lab/tests \
+  labs/log-anomaly-transfer/tests
 do
   echo "== $suite"
   out=$(python3 -m pytest -q -p no:cacheprovider "$suite" 2>&1) || true
@@ -67,6 +71,9 @@ for b in df['budgets']:
 rc = df['modes']['raw']['summary']['cleanPooled']
 hc = df['modes']['hardened']['summary']['cleanPooled']
 print(f"Defense clean pair packs FP/F1 raw {rc['fp']}/{rc['f1']} vs hardened {hc['fp']}/{hc['f1']}")
+lt = json.load(open('labs/log-anomaly-transfer/results/transfer_results.json'))
+lt_by = {c['id']: c for c in lt['configs']}
+print(f"Log anomaly transfer (BGL_2k) clean recall {lt_by['hardened']['clean']['recall']} FPR {lt_by['hardened']['clean']['fpr']}; case_change FPR raw {lt_by['raw']['operators']['case_change']['benignFprAfter']} -> norm {lt_by['hardened']['operators']['case_change']['benignFprAfter']}; benign_padding ASR {lt_by['hardened']['operators']['benign_padding']['anomAsr']}")
 for op, item in ev['operatorTotals'].items():
     print(f"  {op}: evaded {item['evaded']}/{item['appliedToDetected']} ASR {item['attackSuccessRate']} FP delta {item['fpDelta']}")
 PY
