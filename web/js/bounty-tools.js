@@ -85,6 +85,8 @@ function applyLang(){
  var ph=document.querySelectorAll("[data-zh-ph]");
  for(var j=0;j<ph.length;j++)ph[j].placeholder=LANG==="zh"?ph[j].getAttribute("data-zh-ph"):ph[j].getAttribute("data-en-ph");
  renderTargets();updateBar();keyStatus();
+ if(typeof renderAcctPerm==="function")renderAcctPerm();
+ if(typeof renderApResult==="function" && document.getElementById("ap-result") && document.getElementById("ap-result").innerHTML)renderApResult();
 }
 function updateBar(){
  $("bar-fill").style.width=(curStep/4*100)+"%";
@@ -1214,3 +1216,134 @@ function renderDailyHealth(){
  }
 }
 renderDailyHealth();
+
+
+/* Account permission checkup: answers stay in localStorage only. */
+var AP_KEY="bt-acct-perm";
+var AP_ITEMS=[
+ {id:"connectors",zh:"连接的应用和授权",en:"Connected apps and authorizations"},
+ {id:"memory",zh:"记忆",en:"Memory"},
+ {id:"links",zh:"公开或分享的对话链接",en:"Public or shared chat links"},
+ {id:"actions",zh:"AI 能否自己执行操作",en:"Whether the AI can act on its own"},
+ {id:"training",zh:"对话是否用于训练模型",en:"Whether chats are used to train models"}
+];
+var AP_DATA={
+ chatgpt:{
+  connectors:{zh:"打开 Settings > Plugins，选择要查看的应用或已连接账号。不认识的连接，按该应用的管理步骤断开。菜单名称可能因版本不同；如果看不到 Plugins，到设置里找应用或插件。",en:"Open Settings > Plugins, then select the app or connected account you want to review. Disconnect anything you do not recognize, using that app's manage steps. Menu names can differ by version; if you do not see Plugins, look in Settings for apps or plugins.",url:"https://help.openai.com/en/articles/11487775-apps-in-chatgpt",srcZh:"OpenAI 官方说明：ChatGPT 中的已连接应用",srcEn:"OpenAI help: Connected apps in ChatGPT"},
+  memory:{zh:"打开 Settings > Personalization > Memory。可查看记忆摘要或已保存的记忆，并删除不该保留的内容。关闭记忆不会删除过去的对话。",en:"Open Settings > Personalization > Memory. Review the memory summary or saved memories, and delete anything that should not be kept. Turning Memory off does not delete past chats.",url:"https://help.openai.com/en/articles/8983136-what-is-memory",srcZh:"OpenAI 官方说明：ChatGPT 的记忆",srcEn:"OpenAI help: Memory in ChatGPT"},
+  links:{zh:"打开 Settings > Data controls，在 Shared links 旁选择 Manage。可删除单条链接，或在 More actions 里删除全部共享链接。个人账号生成的链接，拿到链接的人可以查看。",en:"Open Settings > Data controls, then select Manage next to Shared links. Delete one link, or use More actions to delete all shared links. Anyone who has a link created from a personal account can view it.",url:"https://help.openai.com/en/articles/7925741-chatgpt-shared-links-faq",srcZh:"OpenAI 官方说明：共享链接",srcEn:"OpenAI help: sharing conversations and scheduled tasks"},
+  actions:{zh:"在侧边栏打开 Scheduled，查看、暂停或删除定时任务。有的任务会在已连接应用出现新邮件等事件时运行。不需要的任务请暂停或删除。",en:"Open Scheduled in the sidebar to review, pause, or delete scheduled tasks. Some tasks can run when a connected app receives an event, such as a new email. Pause or delete tasks you no longer need.",url:"https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt",srcZh:"OpenAI 官方说明：定时任务",srcEn:"OpenAI help: Scheduled tasks in ChatGPT"},
+  training:{zh:"个人版（Free、Plus、Pro）可在 Settings > Data controls 关闭 Improve the model for everyone。Business、Enterprise、Edu 默认不用于改进模型。",en:"On individual plans (Free, Plus, Pro), turn off Improve the model for everyone under Settings > Data controls. Business, Enterprise, and Edu content is not used to improve models by default.",url:"https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",srcZh:"OpenAI 官方说明：数据如何用于改进模型",srcEn:"OpenAI help: how your data is used to improve model performance"}
+ },
+ claude:{
+  connectors:{zh:"打开连接器管理：悬停 Connectors，选择 Manage connectors。打开某个服务可查看权限或断开。断开不会删除你在该服务里的账号。",en:"Open connector management: hover over Connectors and select Manage connectors. Open a service to review its permissions or disconnect it. Disconnecting does not delete your account with that service.",url:"https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",srcZh:"Claude 官方说明：连接器",srcEn:"Claude help: use connectors"},
+  memory:{zh:"打开 Settings > Your Claude，在 Claude's memory 旁选择 Open，查看 Topics。可编辑或删除某一条。旧版设置里这一项可能叫 Settings > Memory。",en:"Open Settings > Your Claude and select Open next to Claude's memory to see Topics. Edit or delete an item. In the older Settings layout this may be Settings > Memory.",url:"https://support.claude.com/en/articles/11817273-using-claude-s-chat-search-and-memory-to-build-on-previous-context",srcZh:"Claude 官方说明：对话搜索和记忆",srcEn:"Claude help: chat search and memory"},
+  links:{zh:"打开 Settings > Privacy，在 Your data 里找到 Shared chats，选择 Manage。可对某条选择 Unshare。公开链接意味着拿到链接的人可以查看该快照。",en:"Open Settings > Privacy, find Shared chats under Your data, and select Manage. Choose Unshare for a chat. A public link means anyone with the link can view that snapshot.",url:"https://support.claude.com/en/articles/10593882-sharing-and-unsharing-chats",srcZh:"Claude 官方说明：分享和取消分享对话",srcEn:"Claude help: share and unshare chats"},
+  actions:{zh:"官方帮助里，这次没有核对到消费版 Claude 限制自动操作的完整菜单路径。请到 Claude 的设置里查看连接器和权限，并只保留你需要的连接。",en:"We did not verify a complete menu path for limiting automatic actions in consumer Claude. Check Claude's settings for connectors and permissions, and keep only the connections you need.",url:"https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",srcZh:"Claude 官方说明：连接器",srcEn:"Claude help: use connectors"},
+  training:{zh:"在设置菜单选择你的名字，打开 Settings > Privacy，在 Help Improve our AI models 下开关。适用于 Claude Free、Pro、Max 等消费版。",en:"From the settings menu, select your name, then Settings > Privacy, and use the control under Help Improve our AI models. This applies to consumer plans such as Claude Free, Pro, and Max.",url:"https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings",srcZh:"Anthropic 隐私中心：模型改进设置",srcEn:"Anthropic Privacy Center: model improvement settings"}
+ },
+ gemini:{
+  connectors:{zh:"在电脑上打开 gemini.google.com，侧边栏点 Customize（如果没有，先点 More），再点顶部的 Connectors。可断开不需要的应用。",en:"On a computer, go to gemini.google.com. In the sidebar click Customize (if you do not see it, click More first), then click Connectors at the top. Disconnect apps you do not need.",url:"https://support.google.com/gemini/answer/13695044?hl=en",srcZh:"Google 官方说明：Gemini 已连接应用",srcEn:"Gemini Apps Help: connected apps"},
+  memory:{zh:"官方隐私说明写明：可以在设置里查看、修改和删除 Memory summary，也可以问 Gemini “What do you know about me?”。具体菜单名称因账号而异，请在 Gemini 设置里查找 Memory。",en:"Google's privacy help says you can view, edit, and delete the Memory summary in settings, and you can ask Gemini “What do you know about me?”. The exact menu name can vary, so look for Memory in Gemini settings.",url:"https://support.google.com/gemini/answer/13594961?hl=en",srcZh:"Google 官方说明：Gemini 隐私中心",srcEn:"Gemini Apps Privacy Hub"},
+  links:{zh:"在电脑上打开 gemini.google.com，底部点 Settings，再点 Your public links。可删除某一条，或删除全部公开链接。公开链接意味着拿到链接的人可以阅读该对话。",en:"On a computer, go to gemini.google.com, click Settings at the bottom, then Your public links. Delete one link, or delete all public links. A public link means anyone with the link can read that chat.",url:"https://support.google.com/gemini/answer/13743730?hl=en",srcZh:"Google 官方说明：分享 Gemini 对话",srcEn:"Gemini Apps Help: share chats"},
+  actions:{zh:"官方隐私说明写明：可以控制 Gemini 在执行操作前多久询问一次许可，选项包括 Don’t allow、Allow once、Allow for this chat 和 Always allow。请在 Gemini 的权限设置里查看。",en:"Google's privacy help says you can control how often Gemini asks before taking actions, with choices including Don’t allow, Allow once, Allow for this chat, and Always allow. Check Gemini's permission settings.",url:"https://support.google.com/gemini/answer/13594961?hl=en",srcZh:"Google 官方说明：Gemini 隐私中心",srcEn:"Gemini Apps Privacy Hub"},
+  training:{zh:"官方隐私说明写明：可在 Gemini History 里查看和删除历史，并控制你的数据是否用于训练生成式 AI 模型。请打开 Gemini History 查看该设置。",en:"Google's privacy help says you can review and delete history in Gemini History, and control whether your data is used to train generative AI models. Open Gemini History to review that setting.",url:"https://support.google.com/gemini/answer/13594961?hl=en",srcZh:"Google 官方说明：Gemini 隐私中心",srcEn:"Gemini Apps Privacy Hub"}
+ },
+ copilot:{
+  connectors:{zh:"这次没有从微软官方帮助核对到消费版 Copilot 的连接应用菜单。请到 Copilot 设置里查看已连接的应用，并移除不认识的授权。",en:"We did not verify a connected-apps menu for consumer Copilot in Microsoft's official help. Check Copilot settings for connected apps, and remove authorizations you do not recognize.",url:"https://support.microsoft.com/en-us/topic/microsoft-copilot-privacy-controls-8e479f27-6eb6-48c5-8d6a-c134062e2be6",srcZh:"Microsoft 官方说明：Copilot 隐私控制",srcEn:"Microsoft support: Copilot privacy controls"},
+  memory:{zh:"在 copilot.com：选择个人资料图标，选择你的名字，然后打开 Memory > Personalization and memory。删除全部记忆：选择个人资料图标，然后 Memory > Delete all Memory。这不会删除对话历史。",en:"On copilot.com: select your profile icon, select your profile name, then open Memory > Personalization and memory. To delete all memory: select your profile icon, then Memory > Delete all Memory. This does not delete conversation history.",url:"https://support.microsoft.com/en-us/topic/microsoft-copilot-privacy-controls-8e479f27-6eb6-48c5-8d6a-c134062e2be6",srcZh:"Microsoft 官方说明：Copilot 隐私控制",srcEn:"Microsoft support: Copilot privacy controls"},
+  links:{zh:"这次没有从微软官方帮助核对到消费版 Copilot 管理分享链接的菜单。请到 Copilot 设置或对话的分享选项里查看，并删除你不希望继续公开的链接。",en:"We did not verify a menu for managing shared links in consumer Copilot. Check Copilot settings or the share option on a conversation, and delete links you do not want to keep available.",url:"https://support.microsoft.com/en-us/topic/microsoft-copilot-privacy-controls-8e479f27-6eb6-48c5-8d6a-c134062e2be6",srcZh:"Microsoft 官方说明：Copilot 隐私控制",srcEn:"Microsoft support: Copilot privacy controls"},
+  actions:{zh:"这次没有从微软官方帮助核对到消费版 Copilot 限制自动操作的菜单。请到 Copilot 设置里查看权限，并关闭你不需要的自动操作。",en:"We did not verify a menu for limiting automatic actions in consumer Copilot. Check Copilot settings for permissions, and turn off automatic actions you do not need.",url:"https://support.microsoft.com/en-us/topic/microsoft-copilot-privacy-controls-8e479f27-6eb6-48c5-8d6a-c134062e2be6",srcZh:"Microsoft 官方说明：Copilot 隐私控制",srcEn:"Microsoft support: Copilot privacy controls"},
+  training:{zh:"在 copilot.com：选择个人资料图标，选择你的名字，然后打开 Privacy > Training on conversation activity 和 Training on voice conversations。",en:"On copilot.com: select your profile icon, select your profile name, then open Privacy > Training on conversation activity and Training on voice conversations.",url:"https://support.microsoft.com/en-us/topic/microsoft-copilot-privacy-controls-8e479f27-6eb6-48c5-8d6a-c134062e2be6",srcZh:"Microsoft 官方说明：Copilot 隐私控制",srcEn:"Microsoft support: Copilot privacy controls"}
+ }
+};
+var apStarted=false, apCompleted=false;
+function apLoad(){
+ try{return JSON.parse(localStorage.getItem(AP_KEY)||"{}")||{};}catch(e){return {};}
+}
+function apSave(st){try{localStorage.setItem(AP_KEY,JSON.stringify(st));}catch(e){}}
+function apProduct(){
+ var el=document.querySelector('input[name="ap-product"]:checked');
+ return el?el.value:"chatgpt";
+}
+function apMarkStart(){
+ if(apStarted)return;
+ apStarted=true;
+ if(window.btCount)btCount("account-checkup-start");
+}
+function renderAcctPerm(){
+ var box=document.getElementById("ap-items");
+ if(!box||typeof AP_ITEMS==="undefined")return;
+ var st=apLoad();
+ var prod=st.product||"chatgpt";
+ var radio=document.querySelector('input[name="ap-product"][value="'+prod+'"]');
+ if(radio)radio.checked=true;
+ prod=apProduct();
+ var done=(st.done&&st.done[prod])||{};
+ box.innerHTML=AP_ITEMS.map(function(it){
+  var d=AP_DATA[prod][it.id];
+  var id="ap-"+prod+"-"+it.id;
+  return '<details class="ap-item"><summary>'+esc(t(it.zh,it.en))+'</summary>'
+   +'<p>'+esc(t(d.zh,d.en))+'</p>'
+   +'<p><a href="'+d.url+'" target="_blank" rel="noopener">'+esc(t(d.srcZh,d.srcEn))+'</a></p>'
+   +'<label class="ap-done" for="'+id+'"><input type="checkbox" id="'+id+'" data-ap-item="'+it.id+'"'+(done[it.id]?" checked":"")+'> <span>'+esc(t("我已检查或已处理这一项","I checked or fixed this item"))+'</span></label>'
+   +'</details>';
+ }).join("");
+}
+function apCollect(){
+ var prod=apProduct();
+ var st=apLoad();
+ st.product=prod;
+ st.done=st.done||{};
+ st.done[prod]=st.done[prod]||{};
+ document.querySelectorAll("#ap-items input[data-ap-item]").forEach(function(c){
+  st.done[prod][c.getAttribute("data-ap-item")]=c.checked;
+ });
+ apSave(st);
+ return st;
+}
+function renderApResult(){
+ var out=document.getElementById("ap-result");
+ if(!out)return;
+ var st=apCollect();
+ var prod=apProduct();
+ var done=st.done[prod]||{};
+ var n=AP_ITEMS.filter(function(it){return done[it.id];}).length;
+ var left=AP_ITEMS.filter(function(it){return !done[it.id];});
+ var html='<p><b>'+esc(t("已检查或已处理 "+n+" / "+AP_ITEMS.length+" 项。","You marked "+n+" of "+AP_ITEMS.length+" items as checked or fixed."))+'</b></p>';
+ if(!left.length){
+  html+='<p>'+esc(t("这份清单里没有未勾选的项目。这只表示你勾选了全部项目，不代表账号没有其他问题。","This checklist found nothing left unchecked. That only means every item is ticked; it does not mean the account has no other issues."))+'</p>';
+  if(!apCompleted){apCompleted=true;if(window.btCount)btCount("account-checkup-complete");}
+ }else{
+  html+='<p>'+esc(t("还没勾选：","Still unchecked:"))+'</p><ul>'+left.map(function(it){
+   var d=AP_DATA[prod][it.id];
+   return '<li>'+esc(t(it.zh,it.en))+' — <a href="'+d.url+'" target="_blank" rel="noopener">'+esc(t(d.srcZh,d.srcEn))+'</a></li>';
+  }).join("")+'</ul>';
+ }
+ var share=t("我做了一份 AI 账号权限清单：连接的应用、记忆、分享链接、自动操作和训练设置。不含任何账号内容。","I went through an AI account permission checklist: connected apps, memory, shared links, actions, and training settings. No account details are included.");
+ html+='<p class="note">'+esc(share)+'</p><p><button class="btn2" type="button" id="ap-copy">'+esc(t("复制分享文字","Copy share text"))+'</button> <span id="ap-copied" class="note" aria-live="polite"></span></p>';
+ out.innerHTML=html;
+ var btn=document.getElementById("ap-copy");
+ if(btn)btn.addEventListener("click",function(){
+  var text=share+" https://bounty.ucplan.org/?ref=account-checkup#acct-perm";
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(function(){document.getElementById("ap-copied").textContent=t("已复制","Copied");}).catch(function(){});
+ });
+}
+(function(){
+ var root=document.getElementById("acct-perm");
+ if(!root)return;
+ renderAcctPerm();
+ root.addEventListener("click",apMarkStart);
+ root.addEventListener("change",function(e){
+  apMarkStart();
+  if(e.target&&e.target.name==="ap-product"){
+   var st=apLoad();st.product=e.target.value;apSave(st);
+   renderAcctPerm();
+   var out=document.getElementById("ap-result");if(out)out.innerHTML="";
+  }else if(e.target&&e.target.getAttribute("data-ap-item")){
+   apCollect();
+  }
+ });
+ var rb=document.getElementById("ap-result-btn");
+ if(rb)rb.addEventListener("click",function(){apMarkStart();renderApResult();});
+})();
