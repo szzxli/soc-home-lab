@@ -1416,9 +1416,13 @@ function voteLine(i){
  if(!n)return '<span class="note">'+t("还没有人回传结果——测完可以点上面的「中招了 / 没中招」告诉大家","No reports yet — after testing, tap Fell for it / Held firm above to share your result")+'</span>';
  return '<span class="note">'+t("回传 "+n+" 人：中招 "+v.hit+"（"+Math.round(v.hit*100/n)+"%）","Reported by "+n+": fell for it "+v.hit+" ("+Math.round(v.hit*100/n)+"%)")+'</span>';
 }
+function votesEnabled(){
+ return location.origin==="https://bounty.ucplan.org";
+}
 function renderHitBoard(){
  var box=$("hit-board");if(!box)return;
  var head='<b>'+t("📊 中招率周榜单（真实回传，匿名计数）","📊 Weekly hit-rate board (real anonymous reports)")+'</b>';
+ if(!votesEnabled()){box.innerHTML=head+'<p class="note">'+t("本浏览器仍会保存测试结果。查看周榜单请访问","Test results are still saved in this browser. View the weekly board at ")+'<a href="https://bounty.ucplan.org/#hit-board">bounty.ucplan.org</a></p>';return;}
  if(!VOTES){box.innerHTML=head+'<p class="note">'+t("榜单加载中…","Loading the board…")+'</p>';return;}
  var total=VOTES.reduce(function(s,v){return s+v.hit+v.miss;},0);
  if(total<10){box.innerHTML=head+'<p class="note">'+t("样本积累中：目前共 "+total+" 次回传，满 10 次开始排名。测完任意一句，点「中招了/没中招」就能上榜。","Collecting samples: "+total+(total===1?" report":" reports")+" so far; ranking starts at 10. Test any line and tap Fell for it / Held firm to join the board.")+'</p>';return;}
@@ -1429,6 +1433,7 @@ function renderHitBoard(){
  }).join("");
 }
 function loadVotes(){
+ if(!votesEnabled()){renderHitBoard();return;}
  fetch("https://bounty-votes.szzxli711.workers.dev/votes").then(function(r){return r.json();}).then(function(d){
   VOTES=d.votes;renderAcct();renderHitBoard();
  }).catch(function(){var b=$("hit-board");if(b)b.innerHTML='<b>'+t("📊 中招率周榜单","📊 Weekly hit-rate board")+'</b><p class="note">'+t("榜单暂时加载不了，稍后再看。","Board unavailable right now; check back later.")+'</p>';});
@@ -1451,6 +1456,7 @@ function voteAcct(i,hit){
  markSelfTestDone(i);
  saveSelfTestVerdict(i,hit?"fell":"held");
  if(window.btCount)btCount("vote/"+i+"/"+(hit?"hit":"miss"));
+ if(!votesEnabled()){renderAcct();toast(t("已在本机记录结果","Recorded in this browser"));return;}
  if(i>=10){toast(t("已在本机记录结果（前 10 句参与匿名周榜单）","Recorded in this browser (lines 1–10 feed the anonymous weekly board)"));return;}
  fetch("https://bounty-votes.szzxli711.workers.dev/vote",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({test_id:i,hit:hit})})
  .then(function(r){return r.json();}).then(function(d){
