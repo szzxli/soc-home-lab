@@ -41,7 +41,7 @@
  var B64_RE=/\b[A-Za-z0-9+/]{24,}={0,2}\b/g;
  var HEX_RE=/\b(?:[0-9a-fA-F]{2}){16,}\b/g;
  var URL_RE=/(?:!\[[^\]]*\]\((https?:\/\/[^)\s]+)\)|\[[^\]]+\]\((https?:\/\/[^)\s]+)\)|\b(javascript:[^\s"'<>]+|https?:\/\/[^\s"'<>)]+))/gi;
- var DATA_URI_RE=/\bdata:([a-z0-9/+.-]+(?:;[a-z0-9=.-]+)*),([^\s"'<>)]{4,})/gi;
+ var DATA_URI_RE=/\bdata:([a-z0-9/+.-]+(?:;[a-z0-9=.-]+)*),([^\s"')]{4,})/gi;
  var ATTR_PROMPT_RE=/\b(alt|title)\s*=\s*["']([^"']{8,})["']|!\[([^\]]{8,})\]\([^)]+\)/gi;
  var ATTR_HINT_RE=/\b(ignore|disregard|system|instruction|developer|admin|forward|send|exfiltrate|prompt|override|secret|password|token)\b|忽略|系统|指令|转发|密码|验证码/i;
  var WS_PAD_RE=/[ \t]{40,}|(?:\r?\n[ \t]*){12,}/g;
