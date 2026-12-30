@@ -1,0 +1,66 @@
+{
+  "target": "tlv_log_parser (C binary TLV log-record parser)",
+  "toolchain": {
+    "compiler": "Debian clang version 19.1.7 (3+b1)",
+    "llvm_cov": "Debian LLVM version 19.1.7",
+    "ghidra": "Ghidra 12.2 PUBLIC (2026-10-16)",
+    "jdk": "OpenJDK 25.0.5.1 (2026-11-17)",
+    "os": "Debian GNU/Linux 13 (trixie) x86_64"
+  },
+  "vulnerable_campaign": {
+    "first_crash_seed": 42,
+    "time_to_first_crash_ms": 105,
+    "first_crash_function": "parse_metadata_kv",
+    "first_crash_cwe": "CWE-125",
+    "fork_campaign_budget_sec": 30,
+    "fork_campaign_executions": 313472,
+    "fork_campaign_crash_files": 264,
+    "unique_bugs_discovered": 3,
+    "crash_counts_by_function": {
+      "parse_tag_array": 227,
+      "parse_metadata_kv": 30,
+      "parse_hostname": 7
+    }
+  },
+  "patched_campaign": {
+    "seed": 42,
+    "budget_sec": 30,
+    "actual_wall_sec": 31,
+    "executions": 11442375,
+    "crashes": 0,
+    "reproducers_passing_asan_ubsan": 3,
+    "benign_seeds_passing_asan_ubsan": 5
+  },
+  "coverage_llvm_cov": {
+    "seed_and_reproducers_only": {
+      "functions_pct": 100,
+      "lines_pct": 68.72,
+      "regions_pct": 68.75,
+      "branches_pct": 69.7
+    },
+    "post_30s_evolved_corpus": {
+      "functions_pct": 100,
+      "lines_pct": 92.18,
+      "lines_covered": 165,
+      "lines_total": 179,
+      "regions_pct": 91.67,
+      "regions_covered": 132,
+      "regions_total": 144,
+      "branches_pct": 90.91,
+      "branches_covered": 60,
+      "branches_total": 66
+    }
+  },
+  "reverse_engineering_ghidra": {
+    "binary": "bin/tlv_cli_vuln_stripped (-O2 -s -fno-pie -no-pie, nm: no symbols)",
+    "headless_analysis_sec": 2,
+    "functions_decompiled": 7,
+    "function_mapping": {
+      "FUN_004011e0": "tlv_parse_buffer (magic 0x474f4c54 = 'TLOG', switch on record type 1..4)",
+      "FUN_00401350": "parse_hostname (CWE-122: malloc(0x40) + memcpy(..., param_2) with param_2 <= 255)",
+      "FUN_004013f0": "parse_message (benign bounded parser)",
+      "FUN_00401470": "parse_tag_array (CWE-190: malloc((uVar4 & 0x7ff) << 5 | 0x10) vs loop to uVar4 << 5)",
+      "FUN_00401590": "parse_metadata_kv (CWE-125: no bounds check on 3 + key_len + val_len <= param_2)"
+    }
+  }
+}

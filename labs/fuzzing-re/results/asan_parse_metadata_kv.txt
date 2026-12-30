@@ -1,0 +1,62 @@
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1779948295
+INFO: Loaded 1 modules   (258 inline 8-bit counters): 258 [0x55997ac3ab20, 0x55997ac3ac22), 
+INFO: Loaded 1 PC tables (258 PCs): 258 [0x55997ac3ac28,0x55997ac3bc48), 
+./bin/fuzz_tlv_vuln: Running 1 inputs 1 time(s) each.
+Running: /tmp/fuzz_runs/campaign/crash-84592ba35b2ee21c1ad1c78c0029548a17150d3d
+=================================================================
+==874854==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x503000000204 at pc 0x55997abf3348 bp 0x7ffeaa6b8400 sp 0x7ffeaa6b83f8
+READ of size 1 at 0x503000000204 thread T0
+    #0 0x55997abf3347 in parse_metadata_kv /workspace/soc-home-lab-bec66/labs/fuzzing-re/src/tlv_parser_vuln.c:118:29
+    #1 0x55997abf1571 in tlv_parse_buffer /workspace/soc-home-lab-bec66/labs/fuzzing-re/src/tlv_parser_vuln.c:179:22
+    #2 0x55997abf3945 in LLVMFuzzerTestOneInput /workspace/soc-home-lab-bec66/labs/fuzzing-re/fuzz/fuzz_tlv.c:7:5
+    #3 0x55997aaf54ba in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) (/workspace/soc-home-lab-bec66/labs/fuzzing-re/bin/fuzz_tlv_vuln+0x514ba) (BuildId: 5aaecfcce9c8bf36678c2163e2484861d3fb0d4e)
+    #4 0x55997aadd3b3 in fuzzer::RunOneTest(fuzzer::Fuzzer*, char const*, unsigned long) (/workspace/soc-home-lab-bec66/labs/fuzzing-re/bin/fuzz_tlv_vuln+0x393b3) (BuildId: 5aaecfcce9c8bf36678c2163e2484861d3fb0d4e)
+    #5 0x55997aae34f1 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) (/workspace/soc-home-lab-bec66/labs/fuzzing-re/bin/fuzz_tlv_vuln+0x3f4f1) (BuildId: 5aaecfcce9c8bf36678c2163e2484861d3fb0d4e)
+    #6 0x55997ab0f9a6 in main (/workspace/soc-home-lab-bec66/labs/fuzzing-re/bin/fuzz_tlv_vuln+0x6b9a6) (BuildId: 5aaecfcce9c8bf36678c2163e2484861d3fb0d4e)
+    #7 0x7f0d92c35ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #8 0x7f0d92c35d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #9 0x55997aad79a0 in _start (/workspace/soc-home-lab-bec66/labs/fuzzing-re/bin/fuzz_tlv_vuln+0x339a0) (BuildId: 5aaecfcce9c8bf36678c2163e2484861d3fb0d4e)
+
+0x503000000204 is located 0 bytes after 20-byte region [0x5030000001f0,0x503000000204)
+allocated by thread T0 here:
+    #0 0x55997abaf713 in malloc (/workspace/soc-home-lab-bec66/labs/fuzzing-re/bin/fuzz_tlv_vuln+0x10b713) (BuildId: 5aaecfcce9c8bf36678c2163e2484861d3fb0d4e)
+    #1 0x7f0d92eb3bab in operator new(unsigned long) (/lib/x86_64-linux-gnu/libstdc++.so.6+0xb3bab) (BuildId: 133b71e0013695cc7832680a74edb51008c4fc4c)
+    #2 0x55997aadd3b3 in fuzzer::RunOneTest(fuzzer::Fuzzer*, char const*, unsigned long) (/workspace/soc-home-lab-bec66/labs/fuzzing-re/bin/fuzz_tlv_vuln+0x393b3) (BuildId: 5aaecfcce9c8bf36678c2163e2484861d3fb0d4e)
+    #3 0x55997aae34f1 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) (/workspace/soc-home-lab-bec66/labs/fuzzing-re/bin/fuzz_tlv_vuln+0x3f4f1) (BuildId: 5aaecfcce9c8bf36678c2163e2484861d3fb0d4e)
+    #4 0x55997ab0f9a6 in main (/workspace/soc-home-lab-bec66/labs/fuzzing-re/bin/fuzz_tlv_vuln+0x6b9a6) (BuildId: 5aaecfcce9c8bf36678c2163e2484861d3fb0d4e)
+    #5 0x7f0d92c35ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow /workspace/soc-home-lab-bec66/labs/fuzzing-re/src/tlv_parser_vuln.c:118:29 in parse_metadata_kv
+Shadow bytes around the buggy address:
+  0x502fffffff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x503000000000: fa fa 00 00 00 fa fa fa 00 00 00 fa fa fa 00 00
+  0x503000000080: 04 fa fa fa 00 00 04 fa fa fa 00 00 00 00 fa fa
+  0x503000000100: 00 00 04 fa fa fa 00 00 00 fa fa fa 00 00 00 00
+  0x503000000180: fa fa 00 00 00 00 fa fa 00 00 04 fa fa fa 00 00
+=>0x503000000200:[04]fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000000280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000000300: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000000380: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000000400: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000000480: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==874854==ABORTING

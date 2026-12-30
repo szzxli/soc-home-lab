@@ -1,0 +1,3 @@
+bin/
+results/*.profraw
+results/*.profdata
