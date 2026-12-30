@@ -2478,3 +2478,42 @@ function renderUpgradeScoreboard(){
   setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
  });
 })();
+/* ---- Near-Real-Time Bounty Activity Feed wiring (PR #6) ---- */
+var LBF_TIMER=null;
+function renderLiveBountyFeed(data){
+ var wrap=$("lbf-wrap"),meta=$("lbf-meta");
+ if(!wrap||!data)return;
+ if(meta){
+  var okSrc=(data.sources||[]).filter(function(s){return s.status==="ok";}).length;
+  meta.textContent=t("快照更新（PT）：","Snapshot updated (PT): ")+(data.updatedAtPt||"unavailable")+" · "+okSrc+"/"+(data.sources||[]).length+t(" 来源可用"," sources ok")+(data.liveClientRefreshed?t(" · 含实时 GitHub 披露"," · + live GitHub advisories"):"");
+ }
+ var items=data.items||[];
+ if(!items.length){
+  wrap.innerHTML='<p class="note" style="padding:10px 12px;margin:0">'+t("公开数据源暂时不可用，请稍后点刷新。","Public sources currently unavailable — tap Refresh later.")+'</p>';
+  return;
+ }
+ var h='<table class="vp-tbl" style="min-width:520px"><thead><tr><th>'+t("来源/计划","Source / Program")+'</th><th>'+t("金额/级别","Amount / Severity")+'</th><th>'+t("动态摘要","Activity")+'</th><th>'+t("时间","Date")+'</th></tr></thead><tbody>';
+ items.slice(0,12).forEach(function(it){
+  h+='<tr><td><a href="'+esc(it.url)+'" target="_blank" rel="noopener">'+esc(it.program)+'</a><span class="vp-meta">'+esc(it.source||"")+'</span></td><td><b>'+esc(it.amount||"-")+'</b></td><td>'+esc(it.summary||"")+'</td><td>'+esc(it.date||"-")+'</td></tr>';
+ });
+ h+='</tbody></table>';
+ wrap.innerHTML=h;
+}
+function refreshLiveBountyFeed(force){
+ if(!window.btLiveFeed)return;
+ var st=null;try{st=localStorage;}catch(e){}
+ window.btLiveFeed.fetchFeed({storage:st,force:!!force}).then(renderLiveBountyFeed).catch(function(){});
+}
+(function initLiveBountyFeed(){
+ var det=$("live-bounty-feed"),btn=$("lbf-refresh");
+ if(det)det.addEventListener("toggle",function(){
+  if(det.open){
+   refreshLiveBountyFeed(false);
+   if(!LBF_TIMER)LBF_TIMER=setInterval(function(){if(det.open)refreshLiveBountyFeed(false);},600000);
+  }
+ });
+ if(btn)btn.addEventListener("click",function(){
+  if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"bounty-live-feed-refresh",event:true});
+  refreshLiveBountyFeed(true);
+ });
+})();

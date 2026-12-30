@@ -1,0 +1,154 @@
+{
+  "schemaVersion": "1.0",
+  "cadence": "hourly-near-real-time",
+  "updatedAtUtc": "2026-12-30T18:45:14Z",
+  "updatedAtPt": "2026-12-30 10:45 PST",
+  "sources": [
+    {
+      "name": "OpenAI Safety Bug Bounty (Bugcrowd)",
+      "url": "https://bugcrowd.com/engagements/openai-safety",
+      "status": "ok",
+      "count": 5
+    },
+    {
+      "name": "OpenAI Security Bug Bounty (Bugcrowd)",
+      "url": "https://bugcrowd.com/engagements/openai",
+      "status": "ok",
+      "count": 3
+    },
+    {
+      "name": "GitHub Security Advisories",
+      "url": "https://github.com/advisories",
+      "status": "ok",
+      "count": 6
+    }
+  ],
+  "items": [
+    {
+      "kind": "bounty_payout",
+      "program": "Safety Bug Bounty",
+      "amount": "$2,000",
+      "summary": "Rewarded submission by junono",
+      "date": "17 Dec 2026",
+      "url": "https://bugcrowd.com/engagements/openai-safety",
+      "source": "Bugcrowd public crowdstream"
+    },
+    {
+      "kind": "bounty_payout",
+      "program": "Safety Bug Bounty",
+      "amount": "$2,000",
+      "summary": "Rewarded submission by ARSB",
+      "date": "14 Dec 2026",
+      "url": "https://bugcrowd.com/engagements/openai-safety",
+      "source": "Bugcrowd public crowdstream"
+    },
+    {
+      "kind": "bounty_payout",
+      "program": "Safety Bug Bounty",
+      "amount": "$2,000",
+      "summary": "Rewarded submission by shahar-cyera",
+      "date": "11 Dec 2026",
+      "url": "https://bugcrowd.com/engagements/openai-safety",
+      "source": "Bugcrowd public crowdstream"
+    },
+    {
+      "kind": "bounty_payout",
+      "program": "Safety Bug Bounty",
+      "amount": "$250",
+      "summary": "Rewarded submission by ScoobyNooby",
+      "date": "11 Nov 2026",
+      "url": "https://bugcrowd.com/engagements/openai-safety",
+      "source": "Bugcrowd public crowdstream"
+    },
+    {
+      "kind": "bounty_payout",
+      "program": "Safety Bug Bounty",
+      "amount": "$250",
+      "summary": "Rewarded submission by researcher",
+      "date": "11 Nov 2026",
+      "url": "https://bugcrowd.com/engagements/openai-safety",
+      "source": "Bugcrowd public crowdstream"
+    },
+    {
+      "kind": "bounty_payout",
+      "program": "OpenAI",
+      "amount": "$1,000",
+      "summary": "Rewarded submission by W0rty",
+      "date": "9 Jul 2026",
+      "url": "https://bugcrowd.com/engagements/openai",
+      "source": "Bugcrowd public crowdstream"
+    },
+    {
+      "kind": "bounty_payout",
+      "program": "OpenAI",
+      "amount": "$200",
+      "summary": "Rewarded submission by Moch_Azril",
+      "date": "12 Sep 2026",
+      "url": "https://bugcrowd.com/engagements/openai",
+      "source": "Bugcrowd public crowdstream"
+    },
+    {
+      "kind": "bounty_payout",
+      "program": "OpenAI",
+      "amount": "$2,000",
+      "summary": "Rewarded submission by Teringette-adamuzonyi",
+      "date": "18 Jun 2026",
+      "url": "https://bugcrowd.com/engagements/openai",
+      "source": "Bugcrowd public crowdstream"
+    },
+    {
+      "kind": "advisory",
+      "program": "GitHub Security Advisories",
+      "amount": "HIGH",
+      "summary": "HTML Minifier: Template injection through escaped template delimiters that minification de",
+      "date": "2026-12-30T00:52:20",
+      "url": "https://github.com/advisories/GHSA-fqqw-8w82-9whr",
+      "source": "GitHub Advisory Database (public)"
+    },
+    {
+      "kind": "advisory",
+      "program": "GitHub Security Advisories",
+      "amount": "MEDIUM",
+      "summary": "HTML Minifier: Cross-site scripting through CSS and JavaScript escapes in attribute values",
+      "date": "2026-12-30T00:51:28",
+      "url": "https://github.com/advisories/GHSA-xj2w-hgmw-33h3",
+      "source": "GitHub Advisory Database (public)"
+    },
+    {
+      "kind": "advisory",
+      "program": "GitHub Security Advisories",
+      "amount": "LOW",
+      "summary": "Forge: pem.decode() reads a different PEM message than other parsers",
+      "date": "2026-12-30T00:50:51",
+      "url": "https://github.com/advisories/GHSA-2c5r-wgj8-9fr5",
+      "source": "GitHub Advisory Database (public)"
+    },
+    {
+      "kind": "advisory",
+      "program": "GitHub Security Advisories",
+      "amount": "HIGH",
+      "summary": "Forge: Denial of service via many signature checks in certificate chain verification",
+      "date": "2026-12-30T00:49:31",
+      "url": "https://github.com/advisories/GHSA-6jp5-wpxx-g65c",
+      "source": "GitHub Advisory Database (public)"
+    },
+    {
+      "kind": "advisory",
+      "program": "GitHub Security Advisories",
+      "amount": "MEDIUM",
+      "summary": "Forge: PKCS#12 and X.509 authentication bypass via ASN.1 BMPString values accepted as OCTE",
+      "date": "2026-12-30T00:48:15",
+      "url": "https://github.com/advisories/GHSA-gf9w-p28v-g2cc",
+      "source": "GitHub Advisory Database (public)"
+    },
+    {
+      "kind": "advisory",
+      "program": "GitHub Security Advisories",
+      "amount": "MEDIUM",
+      "summary": "Forge: TLS client certificate requirement bypass via session resumption",
+      "date": "2026-12-30T00:47:04",
+      "url": "https://github.com/advisories/GHSA-w9q8-q27m-pgqx",
+      "source": "GitHub Advisory Database (public)"
+    }
+  ]
+}
