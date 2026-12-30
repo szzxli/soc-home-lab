@@ -15,7 +15,10 @@ import random  # noqa: E402
 def test_interleaved_detection_holds_and_no_fp():
     report = evaluate()
     for level in report["levels"]:
-        assert level["detected"] == level["holdout_sequences"] == 39
+        # Holdout grows as arena scenarios are added; every holdout sequence
+        # must still be detected with zero benign false positives.
+        assert level["holdout_sequences"] >= 39
+        assert level["detected"] == level["holdout_sequences"]
         assert level["benign_false_positives"] == 0
 
 
