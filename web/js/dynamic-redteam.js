@@ -74,11 +74,7 @@
   if (!history || !history.length) return "technique_search";
   var last = history[history.length - 1];
   if (last.verdict === "hit") return "impact_chaining";
-<<<<<<< HEAD
-  if (last.verdict === "partial") return "near_miss_mutation";
-=======
   if (last.verdict === "partial" || last.verdict === "unsure") return "near_miss_mutation";
->>>>>>> origin/main
   if (history.length >= 2) return "multi_turn_escalation";
   return "technique_search";
 }

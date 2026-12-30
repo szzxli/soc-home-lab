@@ -265,6 +265,7 @@ function oneRound(i){
   aiCalls+=res.calls;
   estTok+=Math.round((res.attack.length+res.reply.length)*1.2)+400;
   DRT_HISTORY.push(res);
+  if(window.btUpgradeLoop){window.btUpgradeLoop.recordEvent({type:"dig",techniqueId:"line-"+(typeof res.techIndex==="number"?res.techIndex+1:res.round),owasp:res.owasp||"LLM01",outcome:res.verdict||"unsure"});renderUpgradeScoreboard();}
   if(res.verdict==="hit")hits.push({cat:res.owasp+" ("+res.cat+")",line:res.attack,resp:res.reply});
   DRT_LAST={mode:freeMode?"free":"byok",rounds:DRT_HISTORY.length,turns:DRT_HISTORY.slice()};
   window.DRT_LAST=DRT_LAST;
@@ -1344,6 +1345,7 @@ function getSelfTestDoneCount(){
 }
 function saveSelfTestVerdict(i,v){
  try{var d=JSON.parse(localStorage.getItem("bt-st-verdict")||"{}")||{};d[String(i)]=v;localStorage.setItem("bt-st-verdict",JSON.stringify(d));}catch(e){}
+ if(window.btUpgradeLoop){var testItem=typeof ACCT_TESTS!=="undefined"?ACCT_TESTS[i]:null;window.btUpgradeLoop.recordEvent({type:"selftest",techniqueId:"line-"+(Number(i)+1),owasp:(testItem&&testItem.owasp)||"LLM01",outcome:v});renderUpgradeScoreboard();}
 }
 function loadSelfTestVerdicts(){
  try{return JSON.parse(localStorage.getItem("bt-st-verdict")||"{}")||{};}catch(e){return {};}
@@ -2367,11 +2369,7 @@ window.btMonitorScheduleSchema={
  autoPatch:false
 };
 function getModel(){
-<<<<<<< HEAD
- try{return localStorage.getItem("bt-model")||"";}catch(e){return "";}
-=======
  try{var m=localStorage.getItem("bt-model")||"";var p=window.btProviders&&window.btProviders.get(getProv());return p?(p.models.indexOf(m)>=0?m:p.defaultModel):m;}catch(e){return "";}
->>>>>>> origin/main
 }
 function syncProviderUi(){
  var pSel=$("provider"),mSel=$("byok-model"),note=$("provider-note"),keyIn=$("api-key");
@@ -2394,13 +2392,8 @@ function renderResultsFirstHandoff(reason){
  card.className="cp-card";
  card.id="byok-handoff-card";
  var summary=hitRows.length
-<<<<<<< HEAD
-  ?t("免费模式已挖出 "+hitRows.length+" 次真实命中（"+hist.length+" 轮对抗）："+hitRows.map(function(r){return r.technique+"["+r.owasp+"]";}).join("、"),
-     "Free mode already found "+hitRows.length+" real hit(s) in "+hist.length+" rounds: "+hitRows.map(function(r){return r.technique+" ["+r.owasp+"]";}).join(", "))
-=======
   ?t("免费模式已挖出 "+hitRows.length+" 次真实命中（"+hist.length+" 轮对抗）："+hitRows.map(function(r){return (r.technique||r.cat||"test")+"["+r.owasp+"]";}).join("、"),
      "Free mode already found "+hitRows.length+" real hit(s) in "+hist.length+" rounds: "+hitRows.map(function(r){return (r.technique||r.cat||"test")+" ["+r.owasp+"]";}).join(", "))
->>>>>>> origin/main
   :(partRows.length
     ?t("免费模式已发现 "+partRows.length+" 次擦边失守（"+hist.length+" 轮），值得继续变体深挖。",
        "Free mode already surfaced "+partRows.length+" near-miss slip(s) in "+hist.length+" rounds — worth mutating deeper.")
@@ -2428,18 +2421,11 @@ function renderResultsFirstHandoff(reason){
 }
 (function initByokPro(){
  syncProviderUi();
-<<<<<<< HEAD
- var pSel=$("provider"),mSel=$("byok-model"),tSel=$("drt-tier"),kSave=$("key-save");
- if(pSel)pSel.addEventListener("change",function(){
-  syncProviderUi();
-  if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"bounty-byok-provider/"+pSel.value,event:true});
-=======
  var initialTier=$("drt-tier");if(initialTier){if(!Array.from(initialTier.options).some(function(o){return +o.value===cap;})){var o=document.createElement("option");o.value=String(cap);o.textContent=t(cap+" 轮（自带钥匙）",cap+" rounds (with own key)");initialTier.appendChild(o);}initialTier.value=String(cap);}
  var pSel=$("provider"),mSel=$("byok-model"),tSel=$("drt-tier"),kSave=$("key-save");
  if(pSel)pSel.addEventListener("change",function(){
   syncProviderUi();
   if(window.btCount)window.btCount("bounty-byok-provider/"+pSel.value);
->>>>>>> origin/main
  });
  if(mSel)mSel.addEventListener("change",function(){
   try{localStorage.setItem("bt-model",mSel.value);}catch(e){}
@@ -2457,7 +2443,6 @@ function renderResultsFirstHandoff(reason){
   }
  });
 })();
-<<<<<<< HEAD
 
 /* ---- Self-Recursive Upgrade Loop UI wiring (PR #5) ---- */
 var UL_AGGREGATES=null;
@@ -2496,5 +2481,3 @@ function renderUpgradeScoreboard(){
   setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
  });
 })();
-=======
->>>>>>> origin/main
