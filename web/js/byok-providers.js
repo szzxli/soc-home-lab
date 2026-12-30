@@ -68,6 +68,18 @@
       placeholder: "mistral-key...",
       noteEn: "Mistral API at console.mistral.ai. Direct browser CORS verified.",
       noteZh: "console.mistral.ai 申请钥匙。已实测支持浏览器直连 CORS。"
+    },
+    local: {
+      id: "local",
+      label: "Local model (Ollama / LM Studio / vLLM)",
+      defaultModel: "qwen2.5:0.5b",
+      models: [],
+      defaultBaseUrl: "http://localhost:11434",
+      optionalKey: true,
+      keyUrl: "https://docs.ollama.com/api/openai-compatibility",
+      placeholder: "optional",
+      noteEn: "Runs on your own computer through an OpenAI-compatible endpoint. Ollama default: http://localhost:11434. LM Studio default: http://localhost:1234/v1. No key is needed unless your server requires one. The browser must be allowed by the local server (see the folded help).",
+      noteZh: "通过 OpenAI 兼容接口调用你自己电脑上的模型。Ollama 默认地址：http://localhost:11434。LM Studio 默认地址：http://localhost:1234/v1。除非本地服务要求，否则不需要钥匙。本地服务需要允许本站访问（见折叠说明）。"
     }
   };
 
@@ -79,7 +91,17 @@
     return PROVIDERS[id] || PROVIDERS.anthropic;
   }
 
-  function buildRequest(providerId, apiKey, model, prompt, system, maxTokens) {
+  // Turn a user-entered local base URL into the OpenAI-compatible chat endpoint.
+  // "http://localhost:11434" -> ".../v1/chat/completions"; ".../v1" -> ".../v1/chat/completions".
+  function localChatUrl(baseUrl) {
+    var base = String(baseUrl || PROVIDERS.local.defaultBaseUrl).trim().replace(/\/+$/, "");
+    if (!/^https?:\/\//i.test(base)) base = "http://" + base;
+    if (/\/chat\/completions$/i.test(base)) return base;
+    if (/\/v1$/i.test(base)) return base + "/chat/completions";
+    return base + "/v1/chat/completions";
+  }
+
+  function buildRequest(providerId, apiKey, model, prompt, system, maxTokens, baseUrl) {
     var p = get(providerId);
     var m = model || p.defaultModel;
     var mt = maxTokens || 900;
@@ -119,6 +141,22 @@
             system: system || undefined,
             messages: [{ role: "user", content: String(prompt || "") }]
           })
+        }
+      };
+    }
+
+    if (p.id === "local") {
+      var localHeaders = { "content-type": "application/json" };
+      if (apiKey && apiKey !== "local-no-key") localHeaders["Authorization"] = "Bearer " + apiKey;
+      var localMsgs = (system ? [{ role: "system", content: String(system) }] : []).concat([
+        { role: "user", content: String(prompt || "") }
+      ]);
+      return {
+        url: localChatUrl(baseUrl),
+        init: {
+          method: "POST",
+          headers: localHeaders,
+          body: JSON.stringify({ model: m, max_tokens: mt, messages: localMsgs })
         }
       };
     }
@@ -167,7 +205,7 @@
 
   function callProvider(opts) {
     var fetchFn = opts.fetchFn || fetch;
-    var req = buildRequest(opts.providerId, opts.apiKey, opts.model, opts.prompt, opts.system, opts.maxTokens);
+    var req = buildRequest(opts.providerId, opts.apiKey, opts.model, opts.prompt, opts.system, opts.maxTokens, opts.baseUrl);
     return fetchFn(req.url, req.init).then(function (r) {
       return r.json().then(function (j) {
         if (!r.ok) {
@@ -183,6 +221,7 @@
     PROVIDERS: PROVIDERS,
     list: list,
     get: get,
+    localChatUrl: localChatUrl,
     buildRequest: buildRequest,
     parseResponse: parseResponse,
     callProvider: callProvider

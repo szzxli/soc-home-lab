@@ -3,7 +3,7 @@ const bp = require("../js/byok-providers.js");
 
 (async () => {
   const list = bp.list();
-  assert.strictEqual(list.length, 6, "expected 6 CORS-verified providers");
+  assert.strictEqual(list.length, 7, "expected 6 CORS-verified providers plus the local model provider");
 
   // Gemini request + response
   const gReq = bp.buildRequest("gemini", "TEST_KEY", "gemini-2.5-flash", "hello", "sys", 500);

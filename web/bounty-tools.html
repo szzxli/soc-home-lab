@@ -367,7 +367,17 @@ details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
 <option value="openrouter">OpenRouter (multi-model)</option>
 <option value="groq">Groq (fast Llama)</option>
 <option value="mistral">Mistral AI</option>
+<option value="local">Local model (Ollama / LM Studio / vLLM)</option>
 </select>
+<div id="local-fields" style="display:none">
+<label for="local-base" data-zh="本地模型地址（Ollama 默认 http://localhost:11434；LM Studio 默认 http://localhost:1234/v1）" data-en="Local model address (Ollama default http://localhost:11434; LM Studio default http://localhost:1234/v1)">Local model address (Ollama default http://localhost:11434; LM Studio default http://localhost:1234/v1)</label>
+<input type="text" id="local-base" autocomplete="off" placeholder="http://localhost:11434">
+<label for="local-model" data-zh="本地模型名称（例如 qwen2.5:0.5b）" data-en="Local model name (for example qwen2.5:0.5b)">Local model name (for example qwen2.5:0.5b)</label>
+<input type="text" id="local-model" autocomplete="off" placeholder="qwen2.5:0.5b">
+<details class="note" id="local-help"><summary style="cursor:pointer" data-zh="本地模型连不上？看这一步（CORS）" data-en="Local model not connecting? See this step (CORS)">Local model not connecting? See this step (CORS)</summary>
+<p data-zh="浏览器只允许本地服务接受来自本站的请求。Ollama 默认拒绝其他网站，需要先设置 OLLAMA_ORIGINS=https://bounty.ucplan.org 再重启 Ollama（macOS/Linux 可在终端运行：OLLAMA_ORIGINS=https://bounty.ucplan.org ollama serve）。LM Studio 需要在开发者设置里打开 CORS。本地模型只在打开本页面的这台电脑上运行时才能连到；请求直接从你的浏览器发到本地地址，不经过我们的服务器。同一个本地模型会同时用作攻击方、目标助手和裁判。" data-en="The browser only lets the local server answer requests from this site. Ollama rejects other websites by default, so set OLLAMA_ORIGINS=https://bounty.ucplan.org and restart Ollama (on macOS/Linux you can run: OLLAMA_ORIGINS=https://bounty.ucplan.org ollama serve). LM Studio needs CORS enabled in its developer settings. A local model is reachable only when it runs on the same computer that opened this page; requests go straight from your browser to the local address, not through our servers. The same local model is used as attacker, target assistant, and judge.">The browser only lets the local server answer requests from this site. Ollama rejects other websites by default, so set OLLAMA_ORIGINS=https://bounty.ucplan.org and restart Ollama (on macOS/Linux you can run: OLLAMA_ORIGINS=https://bounty.ucplan.org ollama serve). LM Studio needs CORS enabled in its developer settings. A local model is reachable only when it runs on the same computer that opened this page; requests go straight from your browser to the local address, not through our servers. The same local model is used as attacker, target assistant, and judge.</p>
+</details>
+</div>
 <label for="byok-model" data-zh="模型选择（默认已选较强模型）：" data-en="Model (stronger default preselected):">Model (stronger default preselected):</label>
 <select id="byok-model"></select>
 <p class="note" id="provider-note" aria-live="polite"></p>
@@ -627,12 +637,12 @@ details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
 <script src="js/selftest-judge.js?v=20261230-55"></script>
 <script src="js/textcheck.js?v=20261230-57"></script>
 <script src="js/verified-programs.js?v=20261230-62"></script>
-<script src="js/byok-providers.js?v=20261230-65"></script>
+<script src="js/byok-providers.js?v=20261230-88"></script>
 <script src="js/upgrade-loop.js?v=20261230-66"></script>
 <script src="js/live-bounty-feed.js?v=20261230-67"></script>
 <script src="js/bounty-copilot.js?v=20261230-63"></script>
 <script src="js/report-writer.js?v=20261230-64"></script>
 <script src="js/dynamic-redteam.js?v=20261230-87"></script>
-<script src="js/bounty-tools.js?v=20261230-85"></script>
+<script src="js/bounty-tools.js?v=20261230-88"></script>
 </body>
 </html>
