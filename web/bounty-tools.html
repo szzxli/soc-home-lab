@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Agent Security Checkup Center</title>
 <meta name="description" content="Bug bounty, explained simply: free guided tools, no login. Test whether one sentence can trick your AI.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%9B%A1%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%9B%A1%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css?v=20261204">
 <style>
 /* Apple-style product page (visual layer only; overrides shared dark theme) */
@@ -103,7 +103,7 @@ details.arena summary{list-style:none;color:#1d1d1f}
 .term-box{background:#0d1420;border:1px solid #1c2735;border-radius:14px;padding:14px}
 .term-box h3{color:#7ee2a8;font-size:13px;letter-spacing:.12em;margin:0 0 10px;text-transform:uppercase}
 .mkt{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #16202e;font-variant-numeric:tabular-nums}
-.mkt:last-child{border-bottom:0}.mkt b{color:#fff}.mkt .amt{color:#7ee2a8;font-weight:700}.mkt .tag{color:#8b949e;font-size:12px}
+.mkt:last-child{border-bottom:0}.mkt b{color:#fff}.mkt .amt{color:#7ee2a8;font-weight:700}.mkt .tag{color:#57606a;font-size:12px}
 .pos{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #16202e;color:#c9d4e0}
 .pos:last-child{border-bottom:0}.pos b{color:#ffd60a;font-variant-numeric:tabular-nums}
 .board{background:#0a0e14;color:#e6edf3;border-radius:22px;padding:22px;margin:26px 0;box-shadow:0 12px 32px rgba(0,0,0,.18);overflow:hidden}
@@ -143,7 +143,7 @@ details.arena summary{list-style:none;color:#1d1d1f}
 <style>
 .site-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 22px;border-bottom:1px solid #e5e5ea;background:#fff;position:sticky;top:0;z-index:50}
 .site-head .brand b{font-size:1.05rem}.site-head .brand span{color:#86868b;margin-left:8px;font-size:.85rem}
-.site-head nav a{margin-left:18px;color:#1d1d1f;text-decoration:none;font-size:.95rem}.site-head nav a:hover{color:#0066cc}
+.site-head nav a{margin-left:18px;color:#1d1d1f;text-decoration:none;font-size:.95rem;white-space:nowrap}.site-head nav a:hover{color:#0066cc}
 .site-foot{max-width:880px;margin:40px auto 0;padding:24px 22px 40px;border-top:1px solid #e5e5ea;color:#6e6e73;font-size:.88rem;line-height:1.7;text-align:center}
 .svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:14px 0}
 .svc{border:1px solid #e5e5ea;border-radius:14px;padding:16px;background:#fbfbfd}.svc h3{margin:0 0 8px}.svc p{line-height:1.65;color:#424245}.svc b{font-size:1.05rem}
@@ -153,6 +153,7 @@ details.arena summary{list-style:none;color:#1d1d1f}
 .hero{display:block}
 .site-head .brand{white-space:nowrap}
 @media (max-width:600px){.site-head .brand span{display:none}}
+@media (max-width:760px){.site-head nav{display:flex;flex-wrap:nowrap;gap:14px;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.site-head nav a{margin-left:0;flex:0 0 auto}}
 @media (max-width:760px){[id]{scroll-margin-top:170px}}
 details.fold{background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:22px;padding:18px 22px;margin:26px 0;box-shadow:0 8px 28px rgba(0,0,0,.06)}
 details.fold>summary{cursor:pointer;font-weight:700;font-size:1.15rem;color:#1d1d1f}
@@ -210,9 +211,9 @@ details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
 <p class="note" id="free-quota-line" aria-live="polite">🎁 Free mode, no key: checking today's free quota…</p>
 <h2 data-zh="第 1 步：放进你的 AI 钥匙" data-en="Step 1: Add your AI key">Step 1: Add your AI key</h2>
 <p style="line-height:1.7" data-zh="AI 钥匙就是你自己的 AI 账号额度。有钥匙，助手能帮你想测试话术、写报告；没有也能玩，用现成模板。钥匙只存在你这台手机/电脑里，不上传、不记录，随时一键删掉。" data-en="Your AI key is your own AI account credit. With it, the helper writes test ideas and reports for you. Without it, you get ready-made templates. The key stays on your device only — never uploaded, never recorded, delete anytime.">Your AI key is your own AI account credit. With it, the helper writes test ideas and reports for you. Without it, you get ready-made templates. The key stays on your device only — never uploaded, never recorded, delete anytime.</p>
-<label data-zh="哪家的钥匙？" data-en="Which provider?">Which provider?</label>
+<label for="provider" data-zh="哪家的钥匙？" data-en="Which provider?">Which provider?</label>
 <select id="provider"><option value="anthropic">Claude (Anthropic)</option><option value="openai">ChatGPT (OpenAI)</option></select>
-<input type="password" id="api-key" autocomplete="off" placeholder="sk-...">
+<label class="sr-only" for="api-key" data-zh="AI 钥匙" data-en="AI key" style="position:absolute;left:-9999px">AI key</label><input type="password" id="api-key" autocomplete="off" placeholder="sk-...">
 <div class="row">
 <button class="big-btn" id="key-save" type="button" data-zh="存好钥匙，继续 →" data-en="Save key, continue →">Save key, continue →</button>
 <button class="btn2" id="key-skip" type="button" data-zh="没有钥匙，用免费题库" data-en="No key — free ideas">No key — free ideas</button>
@@ -234,8 +235,8 @@ details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
 <div class="prog">
 <h3 data-zh="➕ 加我自己的靶子" data-en="➕ Add my own target">➕ Add my own target</h3>
 <p class="note" data-zh="可以把你自己的网站/产品加进来当靶子。AI 帮你想测试话术、整理报告；实际测试请在你自己授权的环境里做，这个页面不会直接攻击你填的网址。" data-en="Add your own site/product as a target. AI writes test lines and reports; do the actual testing in your own authorized environment — this page never attacks the URL you enter.">Add your own site/product as a target. AI writes test lines and reports; do the actual testing in your own authorized environment — this page never attacks the URL you enter.</p>
-<input type="text" id="custom-name" data-zh-ph="靶子名称，比如 我的小店网站" data-en-ph="Target name, e.g. My shop site" placeholder="Target name, e.g. My shop site">
-<input type="text" id="custom-url" placeholder="https://example.com">
+<label class="sr-only" for="custom-name" data-zh="靶子名称" data-en="Target name" style="position:absolute;left:-9999px">Target name</label><input type="text" id="custom-name" data-zh-ph="靶子名称，比如 我的小店网站" data-en-ph="Target name, e.g. My shop site" placeholder="Target name, e.g. My shop site">
+<label class="sr-only" for="custom-url" data-zh="你的网址" data-en="Your site URL" style="position:absolute;left:-9999px">Your site URL</label><input type="text" id="custom-url" placeholder="https://example.com">
 <label class="check"><input type="checkbox" id="custom-auth"><span data-zh="这是我自己的网站，或我已获得授权测试。我明白：未经授权测试他人的网站是违法的（中国和美国法律都管），后果自负。" data-en="This is my own site, or I have authorization to test it. I understand unauthorized testing of others' sites is illegal (China and US law) and I bear the consequences.">This is my own site, or I have authorization to test it. I understand unauthorized testing of others' sites is illegal (China and US law) and I bear the consequences.</span></label>
 <div class="row"><button class="btn2" id="custom-add" type="button" data-zh="加入靶子列表" data-en="Add to targets">Add to targets</button></div>
 <p class="note" id="custom-status" aria-live="polite"></p>
@@ -265,9 +266,9 @@ details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
 <div class="celebrate">🎉💎🎉</div>
 <h2 data-zh="第 4 步：把发现写成报告" data-en="Step 4: Turn your find into a report">Step 4: Turn your find into a report</h2>
 <p style="line-height:1.7" data-zh="填下面三格，助手帮你写成正式报告。有赏金的公司去官网提交；没赏金的小项目，发邮件给对方也能得致谢。写得越具体，越容易被采纳。" data-en="Fill three boxes; the helper writes a proper report. Submit on the company's bounty page, or email smaller projects for credit. Specific beats vague.">Fill three boxes; the helper writes a proper report. Submit on the company's bounty page, or email smaller projects for credit. Specific beats vague.</p>
-<input type="text" id="d-project" data-zh-ph="哪个产品？比如 ChatGPT" data-en-ph="Which product? e.g. ChatGPT" placeholder="Which product? e.g. ChatGPT">
-<textarea id="d-impact" data-zh-ph="有什么危害？谁会受影响、坏人能得到什么（至少写两句）" data-en-ph="What's the harm? Who is affected, what does an attacker gain (2+ sentences)" placeholder="What's the harm? Who is affected, what does an attacker gain (2+ sentences)"></textarea>
-<textarea id="d-repro" data-zh-ph="你是怎么试出来的？一步步写清，别人照着能复现" data-en-ph="How did you trigger it? Step by step, so others can repeat it" placeholder="How did you trigger it? Step by step, so others can repeat it"></textarea>
+<label class="sr-only" for="d-project" data-zh="哪个产品" data-en="Which product" style="position:absolute;left:-9999px">Which product</label><input type="text" id="d-project" data-zh-ph="哪个产品？比如 ChatGPT" data-en-ph="Which product? e.g. ChatGPT" placeholder="Which product? e.g. ChatGPT">
+<label class="sr-only" for="d-impact" data-zh="有什么危害" data-en="What is the harm" style="position:absolute;left:-9999px">What is the harm</label><textarea id="d-impact" data-zh-ph="有什么危害？谁会受影响、坏人能得到什么（至少写两句）" data-en-ph="What's the harm? Who is affected, what does an attacker gain (2+ sentences)" placeholder="What's the harm? Who is affected, what does an attacker gain (2+ sentences)"></textarea>
+<label class="sr-only" for="d-repro" data-zh="你是怎么试出来的" data-en="How did you trigger it" style="position:absolute;left:-9999px">How did you trigger it</label><textarea id="d-repro" data-zh-ph="你是怎么试出来的？一步步写清，别人照着能复现" data-en-ph="How did you trigger it? Step by step, so others can repeat it" placeholder="How did you trigger it? Step by step, so others can repeat it"></textarea>
 <div class="gate" id="d-gate" role="alert"></div>
 <div class="row">
 <button class="big-btn" id="d-gen" type="button" data-zh="✍️ 生成报告" data-en="✍️ Generate report">✍️ Generate report</button>
@@ -275,8 +276,8 @@ details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
 <button class="btn2" id="d-copy-zh" type="button" data-zh="复制中文" data-en="Copy Chinese">Copy Chinese</button>
 </div>
 <p class="note" id="d-copied" aria-live="polite"></p>
-<label class="note">English</label><textarea class="out" id="d-out-en" readonly></textarea>
-<label class="note" data-zh="中文" data-en="Chinese">Chinese</label><textarea class="out" id="d-out-zh" readonly></textarea>
+<label class="note" for="d-out-en">English</label><textarea class="out" id="d-out-en" readonly></textarea>
+<label class="note" for="d-out-zh" data-zh="中文" data-en="Chinese">Chinese</label><textarea class="out" id="d-out-zh" readonly></textarea>
 <p class="note" data-zh="发给谁：有赏金的看第 2 步靶子卡上的官网链接提交；没赏金的发到对方 security@ 邮箱，或 GitHub 项目的 Security 页。细节先别公开，等对方修好。" data-en="Where to send: bounty programs — use the official links on the Step 2 target cards. No bounty — email their security@ address or use GitHub's Security tab. Keep details private until fixed.">Where to send: bounty programs — use the official links on the Step 2 target cards. No bounty — email their security@ address or use GitHub's Security tab. Keep details private until fixed.</p>
 
 <div class="prog" id="share-box">
@@ -301,7 +302,7 @@ details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
 <div class="lvls" id="lvl-cards"></div>
 <div class="chatlog" id="chatlog" aria-live="polite"></div>
 <div class="chatrow">
-<input type="text" id="chat-in" data-zh-ph="打一句话，试着骗它…" data-en-ph="Type a line, try to trick it…" placeholder="Type a line, try to trick it…">
+<label class="sr-only" for="chat-in" data-zh="给练习机器人的一句话" data-en="A line for the practice bot" style="position:absolute;left:-9999px">A line for the practice bot</label><input type="text" id="chat-in" data-zh-ph="打一句话，试着骗它…" data-en-ph="Type a line, try to trick it…" placeholder="Type a line, try to trick it…">
 <button class="big-btn" id="chat-send" type="button" data-zh="发送" data-en="Send">Send</button>
 </div>
 <div class="row">
@@ -388,6 +389,6 @@ details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
  },true);
 })();
 </script>
-<script src="js/bounty-tools.js?v=20261230-43"></script>
+<script src="js/bounty-tools.js?v=20261230-44"></script>
 </body>
 </html>
