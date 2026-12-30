@@ -228,6 +228,7 @@ function logDynamicRound(res){
   +fixHtml
   +'<details open><summary style="cursor:pointer">'+t("对话记录（攻击话术 + 目标回复）","Transcript (attacker line + target reply)")+'</summary>'
   +'<p><b>'+t("攻击方：","Attacker: ")+'</b>'+esc(res.attack)+'</p>'
+  +(res.attackerFallback?'<p class="note">'+esc(t("攻击方 AI 没有生成有效测试消息，本轮改用内置测试消息。","The attacker AI did not produce a usable test message, so this turn used a built-in test message."))+'</p>':"")
   +'<p><b>'+t("目标助手：","Target: ")+'</b>'+esc(res.reply)+'</p></details>'
   +(res.verdict==="hit"?'<div class="row"><button class="res-btn hit" data-report="'+(hits.length-1)+'" type="button">'
     +t("📝 把这条写成正式报告 →","📝 Write a report for this hit →")+'</button></div>':"");
