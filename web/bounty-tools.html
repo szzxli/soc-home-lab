@@ -222,6 +222,17 @@ details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
 .owasp-chip{display:inline-block;background:#eef4fc;color:#004494;border:1px solid #b8d4f4;border-radius:980px;padding:2px 10px;font-size:12.5px;font-weight:600;white-space:nowrap}
 .owasp-exp{color:#515154;font-size:13px;line-height:1.45}
 .src-link{font-size:12.5px;color:#0057b8;margin-left:4px;white-space:nowrap}
+
+/* report export & print layout (2026-12-30) */
+.rep-print-sheet{display:none}
+@media print{
+ body>*:not(#rep-print-sheet){display:none!important}
+ #rep-print-sheet{display:block!important;padding:24px;color:#111;background:#fff;font-size:13px;line-height:1.55}
+ #rep-print-sheet h1{font-size:20px;margin:0 0 8px}
+ #rep-print-sheet h2{font-size:15px;margin:16px 0 6px;border-bottom:1px solid #ccc;padding-bottom:3px}
+ #rep-print-sheet ul{margin:6px 0 10px 18px;padding:0}
+ #rep-print-sheet li{margin:4px 0}
+}
 </style>
 </head>
 <body>
@@ -309,6 +320,15 @@ details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
 <p class="row"><button class="btn2" id="tc-run" type="button" data-zh="检查这段文本" data-en="Scan this text">Scan this text</button> <button class="btn2" id="tc-sample" type="button" data-zh="填入示例" data-en="Load sample">Load sample</button> <button class="btn2" id="tc-clear" type="button" data-zh="清空" data-en="Clear">Clear</button></p>
 <div id="tc-out" aria-live="polite"></div>
 </div>
+<details class="fold" id="report-export">
+<summary data-zh="📄 下载我的体检报告（Markdown / 可打印 PDF）" data-en="📄 Download my checkup report (Markdown / Printable PDF)">📄 Download my checkup report (Markdown / Printable PDF)</summary>
+<div class="phone" style="margin-top:12px">
+<p style="line-height:1.7" data-zh="汇总你刚才在浏览器里跑过的自测（按 OWASP LLM 2025 分类）、账号权限体检和文本检查结果，并附修复链接。报告只在你的浏览器里生成，不会上传；默认不包含你贴回的 AI 回复内容。" data-en="Summarizes the checks you ran in this browser — self-test results grouped by OWASP LLM 2025 category, account permission checkup, and pre-AI text check — with fix links. Generated locally in your browser and never uploaded; pasted AI replies are omitted by default.">Summarizes the checks you ran in this browser — self-test results grouped by OWASP LLM 2025 category, account permission checkup, and pre-AI text check — with fix links. Generated locally in your browser and never uploaded; pasted AI replies are omitted by default.</p>
+<label class="ap-done" for="rep-inc-excerpts"><input type="checkbox" id="rep-inc-excerpts"><span data-zh="可选：在报告里附带我贴回的 AI 回复片段（默认不包含）" data-en="Optional: include short excerpts from my pasted AI replies (omitted by default)">Optional: include short excerpts from my pasted AI replies (omitted by default)</span></label>
+<p class="row"><button class="btn2" id="rep-md" type="button" data-zh="下载 Markdown (.md)" data-en="Download Markdown (.md)">Download Markdown (.md)</button><button class="btn2" id="rep-print" type="button" data-zh="打印 / 保存为 PDF" data-en="Print / Save as PDF">Print / Save as PDF</button></p>
+<p class="note" id="rep-status" aria-live="polite"></p>
+</div>
+</details>
 <div class="phone" id="appcheck">
 <h2 data-zh="② 检测你自己的网站" data-en="2. Check your own website">2. Check your own website</h2>
 <p style="line-height:1.7" data-zh="粘贴你自己的网址（或你有书面授权检测的网站），一键跑 12 项无害的公开检查（HTTPS、表单安全、外来脚本、邮箱防冒充等），不发攻击请求。结果就显示在下面。" data-en="Paste the URL of a site you own, or one you have written permission to check. It runs 12 harmless public checks (HTTPS, form safety, outside scripts, email anti-spoofing) and sends no attack requests. Results appear right below.">Paste the URL of a site you own, or one you have written permission to check. It runs 12 harmless public checks (HTTPS, form safety, outside scripts, email anti-spoofing) and sends no attack requests. Results appear right below.</p>
@@ -503,6 +523,7 @@ details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
 </script>
 <script src="js/selftest-judge.js?v=20261230-55"></script>
 <script src="js/textcheck.js?v=20261230-57"></script>
-<script src="js/bounty-tools.js?v=20261230-58"></script>
+<script src="js/bounty-tools.js?v=20261230-59"></script>
+<div id="rep-print-sheet" class="rep-print-sheet" aria-hidden="true"></div>
 </body>
 </html>
