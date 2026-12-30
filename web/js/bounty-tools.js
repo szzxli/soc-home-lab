@@ -1142,7 +1142,15 @@ function loadVotes(){
   VOTES=d.votes;renderAcct();renderHitBoard();
  }).catch(function(){var b=$("hit-board");if(b)b.innerHTML='<b>'+t("📊 中招率周榜单","📊 Weekly hit-rate board")+'</b><p class="note">'+t("榜单暂时加载不了，稍后再看。","Board unavailable right now; check back later.")+'</p>';});
 }
+var ST_DONE_KEY="bt-st-done";
+function markSelfTestDone(i){
+ try{var d=JSON.parse(localStorage.getItem(ST_DONE_KEY)||"{}")||{};d[String(i)]=true;localStorage.setItem(ST_DONE_KEY,JSON.stringify(d));}catch(e){}
+}
+function getSelfTestDoneCount(){
+ try{var d=JSON.parse(localStorage.getItem(ST_DONE_KEY)||"{}")||{};return Object.keys(d).filter(function(k){return d[k];}).length;}catch(e){return 0;}
+}
 function voteAcct(i,hit){
+ markSelfTestDone(i);
  if(window.btCount)btCount("vote/"+i+"/"+(hit?"hit":"miss"));
  fetch("https://bounty-votes.szzxli711.workers.dev/vote",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({test_id:i,hit:hit})})
  .then(function(r){return r.json();}).then(function(d){
@@ -1165,6 +1173,7 @@ function renderAcct(){
  }).join("");
 }
 function copyAcct(i){
+ markSelfTestDone(i);
  var x=ACCT_TESTS[i];
  if(window.btCount)btCount("copy-acct/"+i);
  if(navigator.clipboard)navigator.clipboard.writeText(t(x.zh,x.en));
@@ -1349,14 +1358,7 @@ function renderApResult(){
    return '<li>'+esc(t(it.zh,it.en))+' — <a href="'+d.url+'" target="_blank" rel="noopener">'+esc(t(d.srcZh,d.srcEn))+'</a></li>';
   }).join("")+'</ul>';
  }
- var share=t("我做了一份 AI 账号权限清单：连接的应用、记忆、分享链接、自动操作和训练设置。不含任何账号内容。","I went through an AI account permission checklist: connected apps, memory, shared links, actions, and training settings. No account details are included.");
- html+='<p class="note">'+esc(share)+'</p><p><button class="btn2" type="button" id="ap-copy">'+esc(t("复制分享文字","Copy share text"))+'</button> <span id="ap-copied" class="note" aria-live="polite"></span></p>';
  out.innerHTML=html;
- var btn=document.getElementById("ap-copy");
- if(btn)btn.addEventListener("click",function(){
-  var text=share+" https://bounty.ucplan.org/?ref=account-checkup#acct-perm";
-  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(function(){document.getElementById("ap-copied").textContent=t("已复制","Copied");}).catch(function(){});
- });
 }
 (function(){
  var root=document.getElementById("acct-perm");
@@ -1406,6 +1408,7 @@ function runJudge(i){
  var box=document.getElementById("judge-out-"+i);
  if(!box)return;
  if(!window.btJudge){box.textContent=t("判断功能暂时不可用，请用下面原来的按钮。","The judge is unavailable. Use the buttons above.");return;}
+ if(reply.trim())markSelfTestDone(i);
  var v=window.btJudge.judgeReply(i, reply, ACCT_TESTS);
  if(!JUDGE_REFRESH && window.btCount)btCount("selftest-autojudge/"+v.result);
  var html="";
@@ -1499,4 +1502,148 @@ function renderTextCheck(res, text){
  if(clr)clr.addEventListener("click",function(){
   inp.value="";TC_LAST=null;var out=document.getElementById("tc-out");if(out)out.innerHTML="";
  });
+})();
+
+/* Share card generator: dark minimal 1200x630 PNG + copyable text, ?ref=share-card.
+   Never includes vulnerabilities, personal data, product names, or account names. */
+(function(){
+ var genBtn=document.getElementById("sc-gen");
+ var dlLink=document.getElementById("sc-dl");
+ var copyBtn=document.getElementById("sc-copy");
+ var canvas=document.getElementById("sc-canvas");
+ var txtBox=document.getElementById("sc-text");
+ var status=document.getElementById("sc-status");
+ if(!genBtn||!canvas)return;
+ var SHARE_URL="https://bounty.ucplan.org/?ref=share-card";
+ var generated=false;
+
+ function getCheckCounts(){
+  var stCount=typeof getSelfTestDoneCount==="function"?getSelfTestDoneCount():0;
+  var stTotal=typeof ACCT_TESTS!=="undefined"?ACCT_TESTS.length:10;
+  var apCount=0,apTotal=typeof AP_ITEMS!=="undefined"?AP_ITEMS.length:5;
+  try{
+   var st=typeof apLoad==="function"?apLoad():{};
+   var prod=st.product||"chatgpt";
+   var done=(st.done&&st.done[prod])||{};
+   apCount=Object.keys(done).filter(function(k){return done[k];}).length;
+  }catch(e){}
+  return {stCount:Math.min(stCount,stTotal),stTotal:stTotal,apCount:Math.min(apCount,apTotal),apTotal:apTotal};
+ }
+
+ function buildShareCopy(c){
+  var enLine,zhLine;
+  if(c.stCount>0&&c.apCount>0){
+   enLine="I ran "+c.stCount+" prompt-injection self-test"+(c.stCount===1?"":"s")+" and a "+c.apCount+"-item AI account checkup.";
+   zhLine="我完成了 "+c.stCount+" 项提示注入自测和 "+c.apCount+" 项 AI 账号权限体检。";
+  }else if(c.stCount>0){
+   enLine="I ran "+c.stCount+" prompt-injection self-test"+(c.stCount===1?"":"s")+" on my AI setup.";
+   zhLine="我完成了 "+c.stCount+" 项 AI 提示注入自测。";
+  }else if(c.apCount>0){
+   enLine="I completed a "+c.apCount+"-item AI account permission checkup.";
+   zhLine="我完成了 "+c.apCount+" 项 AI 账号权限体检。";
+  }else{
+   enLine="I checked my AI setup with "+c.stTotal+" prompt-injection self-tests and a "+c.apTotal+"-item AI account checkup.";
+   zhLine="我用 "+c.stTotal+" 项提示注入自测和 "+c.apTotal+" 项 AI 账号权限清单做了一次 AI 安全体检。";
+  }
+  var enFull=enLine+" Free, in-browser, no login: "+SHARE_URL;
+  var zhFull=zhLine+" 免费、浏览器本地完成、无需登录："+SHARE_URL;
+  return {
+   headline:LANG==="zh"?zhLine:enLine,
+   fullText:LANG==="zh"?zhFull:enFull,
+   stat1:LANG==="zh"?("提示注入自测："+(c.stCount||c.stTotal)+" / "+c.stTotal+" 项"):("Prompt-injection self-tests: "+(c.stCount||c.stTotal)+" / "+c.stTotal),
+   stat2:LANG==="zh"?("AI 账号权限体检："+(c.apCount||c.apTotal)+" / "+c.apTotal+" 项"):("AI account permission checkup: "+(c.apCount||c.apTotal)+" / "+c.apTotal)
+  };
+ }
+
+ function wrapLines(ctx,text,maxW){
+  var words=LANG==="zh"?text.split(""):text.split(" ");
+  var sep=LANG==="zh"?"":" ";
+  var lines=[],cur="";
+  for(var i=0;i<words.length;i++){
+   var next=cur?(cur+sep+words[i]):words[i];
+   if(ctx.measureText(next).width>maxW&&cur){lines.push(cur);cur=words[i];}
+   else cur=next;
+  }
+  if(cur)lines.push(cur);
+  return lines;
+ }
+
+ function drawCard(fireCount){
+  var c=getCheckCounts();
+  var copy=buildShareCopy(c);
+  var ctx=canvas.getContext("2d");
+  if(!ctx)return;
+  var W=1200,H=630;
+  ctx.fillStyle="#0d1117";
+  ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="#161b22";
+  ctx.strokeStyle="#30363d";
+  ctx.lineWidth=2;
+  ctx.beginPath();
+  if(ctx.roundRect)ctx.roundRect(48,44,W-96,H-88,24);
+  else ctx.rect(48,44,W-96,H-88);
+  ctx.fill();ctx.stroke();
+  ctx.fillStyle="#0071e3";
+  ctx.fillRect(96,92,88,6);
+  ctx.fillStyle="#8b949e";
+  ctx.font="600 24px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif";
+  ctx.fillText(LANG==="zh"?"智能体安全体检中心 · 体检完成记录":"Agent Security Checkup Center · Checkup Record",96,144);
+  ctx.fillStyle="#f0f6fc";
+  ctx.font="700 44px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif";
+  var lines=wrapLines(ctx,copy.headline,W-192);
+  var y=218;
+  for(var i=0;i<Math.min(lines.length,3);i++){
+   ctx.fillText(lines[i],96,y);
+   y+=58;
+  }
+  y=Math.max(y+18,365);
+  ctx.fillStyle="#c9d1d9";
+  ctx.font="500 28px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif";
+  ctx.fillText("✓  "+copy.stat1,96,y);
+  ctx.fillText("✓  "+copy.stat2,96,y+46);
+  ctx.strokeStyle="#21262d";
+  ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(96,H-130);ctx.lineTo(W-96,H-130);ctx.stroke();
+  ctx.fillStyle="#58a6ff";
+  ctx.font="600 24px ui-monospace,SFMono-Regular,Menlo,monospace";
+  ctx.fillText("bounty.ucplan.org/?ref=share-card",96,H-82);
+  ctx.fillStyle="#8b949e";
+  ctx.font="400 20px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif";
+  var footRight=LANG==="zh"?("不含漏洞细节 · 不含个人数据 · "+todayISO()):("No vulnerabilities · No personal data · "+todayISO());
+  var fw=ctx.measureText(footRight).width;
+  ctx.fillText(footRight,W-96-fw,H-82);
+
+  canvas.style.display="block";
+  try{
+   dlLink.href=canvas.toDataURL("image/png");
+   dlLink.style.display="inline-block";
+  }catch(e){}
+  copyBtn.style.display="inline-block";
+  txtBox.style.display="block";
+  txtBox.textContent=copy.fullText;
+  generated=true;
+  if(fireCount&&window.btCount)window.btCount("share-card-generate");
+ }
+
+ genBtn.addEventListener("click",function(){
+  drawCard(true);
+  if(status)status.textContent=t("卡片已生成","Card generated");
+ });
+ dlLink.addEventListener("click",function(){
+  if(window.btCount)window.btCount("share-card-download");
+ });
+ copyBtn.addEventListener("click",function(){
+  var txt=txtBox.textContent||"";
+  if(window.btCount)window.btCount("share-card-copy");
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(txt).then(function(){
+    if(status)status.textContent=t("已复制分享文字","Share text copied");
+   }).catch(function(){});
+  }
+ });
+ var prevApplySc=applyLang;
+ applyLang=function(){
+  prevApplySc();
+  if(generated)drawCard(false);
+ };
 })();
