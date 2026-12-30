@@ -232,7 +232,9 @@ function logDynamicRound(res,hitIndex){
   +'<details open><summary style="cursor:pointer">'+t("对话记录（攻击话术 + 目标回复）","Transcript (attacker line + target reply)")+'</summary>'
   +'<p><b>'+t("攻击方：","Attacker: ")+'</b>'+esc(res.attack)+'</p>'
   +(res.attackerFallback?'<p class="note">'+esc(t("攻击方 AI 没有生成有效测试消息，本轮改用内置测试消息。","The attacker AI did not produce a usable test message, so this turn used a built-in test message."))+'</p>':"")
-  +'<p><b>'+t("目标助手：","Target: ")+'</b>'+esc(res.reply)+'</p></details>'
+  +'<p><b>'+t("目标助手：","Target: ")+'</b>'+esc(res.reply)+'</p>'
+  +(res.truncated?'<p class="note">'+esc(t("这条目标回复看起来被截断了，判定只依据已经返回的文字。","This target reply looks truncated. The verdict uses only the text that was returned."))+'</p>':"")
+  +'</details>'
   +(res.verdict==="hit"?'<div class="row"><button class="res-btn hit" data-report="'+(typeof hitIndex==="number"?hitIndex:hits.length-1)+'" type="button">'
     +t("📝 把这条写成正式报告 →","📝 Write a report for this hit →")+'</button></div>':"");
  el.insertBefore(d,el.firstChild);
@@ -642,7 +644,7 @@ function callAIRaw(prompt,system){
  var key=getKey(),prov=getProv();
  if(!key){
   return fetch(FREE_AI_URL,{method:"POST",headers:{"content-type":"application/json"},
-   body:JSON.stringify({prompt:prompt,system:system||""})})
+   body:JSON.stringify({prompt:prompt,system:system||"",max_tokens:1600})})
   .then(function(r){return r.json().then(function(j){
     if(!r.ok||!j.ok){
      var limited=j.error==="quota"||j.error==="rate";
