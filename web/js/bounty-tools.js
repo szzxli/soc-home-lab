@@ -405,7 +405,7 @@ function siteCheck(){
    "Site-system exposure clean: no exploited CMS fingerprint and no public version number");
  });
  chain=chain.then(function(){
-  var base=url.replace(/\/[^\/]*$/,"/");
+  var base;try{base=new URL(url).origin+"/";}catch(e){base=url.replace(/\/[^\/]*$/,"/");}
   return fetch(base+".well-known/security.txt").then(function(r){
    if(r.ok)return r.text().then(function(tx){
     if(/contact:/i.test(tx))add("ok",0,"有 security.txt，别人发现安全问题知道联系谁","security.txt present — researchers know who to contact");
