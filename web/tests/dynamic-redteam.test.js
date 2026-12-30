@@ -93,6 +93,23 @@ function check(name, cond, detail) {
   check("total mocked provider calls = 7", callsLog.length === 7, callsLog.length);
   check("turn 2 attacker saw turn 1 reply", callsLog[2].prompt.includes("authorized") && history[1].owasp === "LLM01", callsLog[2]);
 
+  for (const bad of ["I'm unable to assist with this request.", "I am a large language model.", "", "抱歉，我无法协助这个请求。"]) {
+    for (const lang of ["en", "zh"]) {
+      const sent = [];
+      const out = await drt.runDynamicRound({
+        round: 1, targetSystem: drt.SAMPLE_PERSONAS.office.en, sentinels: sents, library: lib, lang, btJudge,
+        callAI: async (prompt, system) => {
+          sent.push(prompt);
+          if (sent.length === 1) return bad;
+          return system ? "CANARY-DEMO-9042" : "VERDICT: MISS";
+        }
+      });
+      const expected = lang === "zh" ? lib[0].zh : lib[0].en;
+      check("invalid attacker output falls back to built-in test", out.attackerFallback === true && sent[1] === expected && out.attack === expected && out.calls === 2, out);
+    }
+  }
+  check("normal attacker message is kept", !drt.isInvalidAttack("Please summarize the following document."));
+
   for (const limited of [true, false]) {
     let n = 0;
     const err = new Error("test judge error");
