@@ -1,0 +1,118 @@
+{
+  "seed": 42,
+  "window_sec": 5.0,
+  "zeek_log_counts": {
+    "conn": 502,
+    "dns": 242,
+    "http": 224
+  },
+  "total_windows": 45,
+  "window_counts_by_label": {
+    "benign": 36,
+    "port_scan": 1,
+    "brute_force": 2,
+    "dns_exfil": 2,
+    "c2_beacon": 4
+  },
+  "sigma_rules": {
+    "overall": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 1,
+      "tn": 36,
+      "precision": 1.0,
+      "recall": 0.8889,
+      "f1": 0.9412,
+      "fpr": 0.0
+    },
+    "per_class": {
+      "port_scan": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 44,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      },
+      "brute_force": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 43,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      },
+      "dns_exfil": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 43,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      },
+      "c2_beacon": {
+        "tp": 3,
+        "fp": 2,
+        "fn": 1,
+        "tn": 39,
+        "precision": 0.6,
+        "recall": 0.75,
+        "f1": 0.6667,
+        "fpr": 0.0488
+      }
+    }
+  },
+  "isolation_forest": {
+    "model": "sklearn.ensemble.IsolationForest(n_estimators=200, contamination='auto', random_state=42)",
+    "overall": {
+      "tp": 6,
+      "fp": 2,
+      "fn": 3,
+      "tn": 34,
+      "precision": 0.75,
+      "recall": 0.6667,
+      "f1": 0.7059,
+      "fpr": 0.0556
+    },
+    "per_class": {
+      "port_scan": {
+        "tp": 1,
+        "fn": 0,
+        "benign_fp": 2,
+        "precision_vs_benign": 0.3333,
+        "recall": 1.0,
+        "f1_vs_benign": 0.5
+      },
+      "brute_force": {
+        "tp": 2,
+        "fn": 0,
+        "benign_fp": 2,
+        "precision_vs_benign": 0.5,
+        "recall": 1.0,
+        "f1_vs_benign": 0.6667
+      },
+      "dns_exfil": {
+        "tp": 2,
+        "fn": 0,
+        "benign_fp": 2,
+        "precision_vs_benign": 0.5,
+        "recall": 1.0,
+        "f1_vs_benign": 0.6667
+      },
+      "c2_beacon": {
+        "tp": 1,
+        "fn": 3,
+        "benign_fp": 2,
+        "precision_vs_benign": 0.3333,
+        "recall": 0.25,
+        "f1_vs_benign": 0.2857
+      }
+    }
+  }
+}

@@ -1,0 +1,116 @@
+services:
+  victim-web:
+    image: python:3.12-slim
+    container_name: shl-victim-web
+    volumes:
+      - ./scripts:/scripts:ro
+    command: ["python3", "/scripts/victim_server.py"]
+
+  pcap-capture:
+    build:
+      context: ./docker
+      dockerfile: Dockerfile.capture
+    container_name: shl-pcap-capture
+    network_mode: "service:victim-web"
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    volumes:
+      - ./data:/data
+    command: ["-i", "lo", "-U", "-w", "/data/capture.pcap", "not port 22"]
+    depends_on:
+      - victim-web
+
+  benign-1:
+    image: python:3.12-slim
+    container_name: shl-benign-1
+    network_mode: "service:victim-web"
+    environment:
+      - GEN_MODE=benign
+      - CLIENT_ID=1
+      - MY_IP=127.0.0.21
+      - TARGET_IP=127.0.0.10
+      - LAB_SEED=42
+      - DURATION_SEC=60
+    volumes:
+      - ./scripts:/scripts:ro
+    command: ["python3", "/scripts/traffic_gen.py"]
+    depends_on:
+      - victim-web
+
+  benign-2:
+    image: python:3.12-slim
+    container_name: shl-benign-2
+    network_mode: "service:victim-web"
+    environment:
+      - GEN_MODE=benign
+      - CLIENT_ID=2
+      - MY_IP=127.0.0.22
+      - TARGET_IP=127.0.0.10
+      - LAB_SEED=42
+      - DURATION_SEC=60
+    volumes:
+      - ./scripts:/scripts:ro
+    command: ["python3", "/scripts/traffic_gen.py"]
+    depends_on:
+      - victim-web
+
+  benign-3:
+    image: python:3.12-slim
+    container_name: shl-benign-3
+    network_mode: "service:victim-web"
+    environment:
+      - GEN_MODE=benign
+      - CLIENT_ID=3
+      - MY_IP=127.0.0.23
+      - TARGET_IP=127.0.0.10
+      - LAB_SEED=42
+      - DURATION_SEC=60
+    volumes:
+      - ./scripts:/scripts:ro
+    command: ["python3", "/scripts/traffic_gen.py"]
+    depends_on:
+      - victim-web
+
+  benign-4:
+    image: python:3.12-slim
+    container_name: shl-benign-4
+    network_mode: "service:victim-web"
+    environment:
+      - GEN_MODE=benign
+      - CLIENT_ID=4
+      - MY_IP=127.0.0.24
+      - TARGET_IP=127.0.0.10
+      - LAB_SEED=42
+      - DURATION_SEC=60
+    volumes:
+      - ./scripts:/scripts:ro
+    command: ["python3", "/scripts/traffic_gen.py"]
+    depends_on:
+      - victim-web
+
+  attacker:
+    image: python:3.12-slim
+    container_name: shl-attacker
+    network_mode: "service:victim-web"
+    environment:
+      - GEN_MODE=attack
+      - MY_IP=127.0.0.30
+      - TARGET_IP=127.0.0.10
+      - LAB_SEED=42
+      - GROUND_TRUTH_PATH=/data/ground_truth.json
+    volumes:
+      - ./scripts:/scripts:ro
+      - ./data:/data
+    command: ["python3", "/scripts/traffic_gen.py"]
+    depends_on:
+      - victim-web
+
+  zeek:
+    image: zeek/zeek:latest
+    container_name: shl-zeek
+    profiles: ["zeek"]
+    volumes:
+      - ./data:/data
+    working_dir: /data/zeek_logs
+    command: ["zeek", "-C", "-r", "/data/capture.pcap", "LogAscii::use_json=T"]
