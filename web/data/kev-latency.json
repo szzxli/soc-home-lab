@@ -100,7 +100,7 @@
       "coverage": "verified_pair",
       "epss": 0.9881,
       "pairDate": "2026-12-30",
-      "pairCommit": "4a914db",
+      "pairCommit": "453d21d",
       "latencyDays": 14
     },
     {
@@ -111,7 +111,7 @@
       "coverage": "verified_pair",
       "epss": 0.93096,
       "pairDate": "2026-12-30",
-      "pairCommit": "4a914db",
+      "pairCommit": "453d21d",
       "latencyDays": 78
     },
     {
@@ -122,7 +122,7 @@
       "coverage": "verified_pair",
       "epss": 0.84478,
       "pairDate": "2026-12-30",
-      "pairCommit": "4a914db",
+      "pairCommit": "453d21d",
       "latencyDays": 77
     },
     {
@@ -133,7 +133,7 @@
       "coverage": "verified_pair",
       "epss": 0.88124,
       "pairDate": "2026-12-30",
-      "pairCommit": "4a914db",
+      "pairCommit": "453d21d",
       "latencyDays": 77
     },
     {
@@ -144,7 +144,7 @@
       "coverage": "verified_pair",
       "epss": 0.98558,
       "pairDate": "2026-12-30",
-      "pairCommit": "4a914db",
+      "pairCommit": "453d21d",
       "latencyDays": 20
     },
     {
