@@ -1,5 +1,9 @@
 # Refreshes web/data/kev-epss-matrix.json from 07-kev-hunting/kev-manifest.json
-# and FIRST.org's free public EPSS API every Monday. Commits only on diff.
+# and FIRST.org's free public EPSS API every Monday, and web/data/kev-latency.json
+# (KEV-to-detection latency + new-KEVs-this-week board). Commits only on diff.
+# Also opens ONE draft PR with scaffolded (unverified) detection+test skeletons
+# for KEV entries added in the last 7 days that lack a verified pair. Draft only;
+# never merges. Scaffolds use placeholder indicators and need human review.
 name: KEV x EPSS matrix
 
 on:
@@ -12,11 +16,13 @@ on:
       - "07-kev-hunting/detect/**"
       - "07-kev-hunting/tests/**"
       - "tools/kev_epss_matrix.py"
+      - "tools/kev_latency.py"
       - ".github/workflows/kev-epss-matrix.yml"
   workflow_dispatch:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: kev-epss-matrix
@@ -31,6 +37,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
@@ -39,19 +46,75 @@ jobs:
       - name: Refresh KEV x EPSS risk matrix
         run: python3 tools/kev_epss_matrix.py --write
 
+      - name: Refresh KEV-to-detection latency
+        run: python3 tools/kev_latency.py --write
+
       - name: Run matrix unit tests
         run: |
           python3 -m pip install --quiet pytest
-          python3 -m pytest -q tools/tests/test_kev_epss_matrix.py
+          python3 -m pytest -q tools/tests/test_kev_epss_matrix.py tools/tests/test_kev_latency.py
 
       - name: Commit only on diff
         run: |
-          if git diff --quiet -- web/data/kev-epss-matrix.json; then
+          if git diff --quiet -- web/data/kev-epss-matrix.json web/data/kev-latency.json; then
             echo "No matrix change."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add web/data/kev-epss-matrix.json
-          git commit -m "kev-epss: refresh KEV x EPSS risk coverage matrix"
+          git add web/data/kev-epss-matrix.json web/data/kev-latency.json
+          git commit -m "kev-epss: refresh KEV x EPSS risk coverage matrix and latency"
           git push origin HEAD:main
+
+      - name: Open a draft PR with scaffolds for new KEVs lacking a verified pair
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          WEEK=$(python3 -c "import json;print(json.load(open('web/data/kev-latency.json'))['summary']['weekEnd'])")
+          BRANCH="kev-scaffold/week-$WEEK"
+          if [ -n "$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --json headRefName --jq '.[] | select(.headRefName | startswith("kev-scaffold/")) | .headRefName')" ]; then
+            echo "A scaffold draft PR is already open; leaving it alone."
+            exit 0
+          fi
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
+            echo "Branch $BRANCH already exists (draft already handled this week)."
+            exit 0
+          fi
+          rm -rf /tmp/scaffolds
+          python3 tools/kev_latency.py --scaffold-new /tmp/scaffolds
+          if [ ! -d /tmp/scaffolds ] || [ -z "$(ls -A /tmp/scaffolds)" ]; then
+            echo "No new KEV needs a scaffold."
+            exit 0
+          fi
+          git fetch origin main
+          git checkout -B "$BRANCH" origin/main
+          DEST="07-kev-hunting/scaffolds"
+          rm -rf "$DEST"
+          mkdir -p "$DEST"
+          cp -r /tmp/scaffolds/. "$DEST/"
+          cat > "$DEST/README.md" <<'MD'
+          # Auto-scaffolded detection + test skeletons (NOT verified)
+
+          Opened as a draft by the weekly KEV x EPSS workflow for KEV entries added in
+          the last 7 days that do not yet have a verified detection + test pair.
+
+          The indicators in these Sigma skeletons are placeholders. Replace them with
+          indicators from the vendor advisory, CISA, or a public write-up, cite that
+          source in the rule references, and move the reviewed rule into
+          07-kev-hunting/detect/ with its test in 07-kev-hunting/tests/. Do not merge
+          placeholder rules as detections.
+          MD
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$DEST"
+          if git diff --cached --quiet; then
+            echo "Scaffold content unchanged."
+            exit 0
+          fi
+          git commit -m "kev-scaffold: draft skeletons for new KEVs without a verified pair"
+          git push origin "$BRANCH"
+          gh pr create --repo "$GITHUB_REPOSITORY" --draft --base main --head "$BRANCH" \
+            --title "Draft: scaffold detection + test skeletons for new KEVs" \
+            --body "Automated draft. Placeholder indicators only; review against vendor/CISA sources before promoting to 07-kev-hunting/detect/. Not auto-merged."

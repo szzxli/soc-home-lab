@@ -1,0 +1,252 @@
+{
+  "schemaVersion": "1.0",
+  "definition": "Latency (days) = date the verified detection + test pair first appeared on main (git history, UTC) minus CISA KEV dateAdded. Negative = pair predated the KEV listing.",
+  "kevCatalogVersion": "2026.12.29",
+  "summary": {
+    "verifiedPairs": 10,
+    "withLatency": 10,
+    "medianLatencyDays": 10.0,
+    "minLatencyDays": -2,
+    "maxLatencyDays": 65,
+    "verifiedMissingHistory": [],
+    "weekStart": "2026-12-23",
+    "weekEnd": "2026-12-30",
+    "newThisWeek": 11,
+    "newThisWeekVerified": 0
+  },
+  "pairs": [
+    {
+      "cve": "CVE-2026-102764",
+      "vendor": "BeyondTrust",
+      "product": "Remote Support",
+      "dateAdded": "2026-10-16",
+      "coverage": "verified_pair",
+      "epss": 0.59409,
+      "pairDate": "2026-10-21",
+      "pairCommit": "6fc35a0",
+      "latencyDays": 5
+    },
+    {
+      "cve": "CVE-2026-110447",
+      "vendor": "Collabora",
+      "product": "Collabora Online \u2013 Built-in CODE Server",
+      "dateAdded": "2026-10-23",
+      "coverage": "verified_pair",
+      "epss": 0.76827,
+      "pairDate": "2026-10-21",
+      "pairCommit": "6fc35a0",
+      "latencyDays": -2
+    },
+    {
+      "cve": "CVE-2026-21589",
+      "vendor": "Atlassian",
+      "product": "Multiple Products",
+      "dateAdded": "2026-10-15",
+      "coverage": "verified_pair",
+      "epss": 0.90952,
+      "pairDate": "2026-10-21",
+      "pairCommit": "6fc35a0",
+      "latencyDays": 6
+    },
+    {
+      "cve": "CVE-2026-119977",
+      "vendor": "WordPress",
+      "product": "WordPress Core",
+      "dateAdded": "2026-11-03",
+      "coverage": "verified_pair",
+      "epss": 0.58236,
+      "pairDate": "2026-11-05",
+      "pairCommit": "b4e4161",
+      "latencyDays": 2
+    },
+    {
+      "cve": "CVE-2026-123158",
+      "vendor": "OpenBSD",
+      "product": "OpenSSH",
+      "dateAdded": "2026-11-09",
+      "coverage": "verified_pair",
+      "epss": 0.91529,
+      "pairDate": "2026-11-09",
+      "pairCommit": "3ddea64",
+      "latencyDays": 0
+    },
+    {
+      "cve": "CVE-2022-0342",
+      "vendor": "Zyxel",
+      "product": "Multiple Firewalls",
+      "dateAdded": "2026-12-16",
+      "coverage": "verified_pair",
+      "epss": 0.99844,
+      "pairDate": "2026-12-30",
+      "pairCommit": "34b00a7",
+      "latencyDays": 14
+    },
+    {
+      "cve": "CVE-2025-29927",
+      "vendor": "Vercel",
+      "product": "Next.js",
+      "dateAdded": "2026-12-16",
+      "coverage": "verified_pair",
+      "epss": 0.99026,
+      "pairDate": "2026-12-30",
+      "pairCommit": "34b00a7",
+      "latencyDays": 14
+    },
+    {
+      "cve": "CVE-2026-109618",
+      "vendor": "PHP Group",
+      "product": "PHP",
+      "dateAdded": "2026-10-26",
+      "coverage": "verified_pair",
+      "epss": 0.99999,
+      "pairDate": "2026-12-30",
+      "pairCommit": "34b00a7",
+      "latencyDays": 65
+    },
+    {
+      "cve": "CVE-2026-109619",
+      "vendor": "PHP Group",
+      "product": "PHP",
+      "dateAdded": "2026-10-26",
+      "coverage": "verified_pair",
+      "epss": 0.99999,
+      "pairDate": "2026-12-30",
+      "pairCommit": "34b00a7",
+      "latencyDays": 65
+    },
+    {
+      "cve": "CVE-2026-142748",
+      "vendor": "Microsoft",
+      "product": ".NET Framework",
+      "dateAdded": "2026-12-09",
+      "coverage": "verified_pair",
+      "epss": 0.9984,
+      "pairDate": "2026-12-30",
+      "pairCommit": "34b00a7",
+      "latencyDays": 21
+    }
+  ],
+  "newThisWeek": [
+    {
+      "cve": "CVE-2026-52728",
+      "vendor": "pluginsGLPI",
+      "product": "GenericObject",
+      "dateAdded": "2026-12-29",
+      "coverage": "checklist_only",
+      "epss": 0.02113,
+      "pairDate": null,
+      "pairCommit": null,
+      "latencyDays": null
+    },
+    {
+      "cve": "CVE-2026-161211",
+      "vendor": "Validator",
+      "product": "Nu.Validator",
+      "dateAdded": "2026-12-29",
+      "coverage": "checklist_only",
+      "epss": 0.06258,
+      "pairDate": null,
+      "pairCommit": null,
+      "latencyDays": null
+    },
+    {
+      "cve": "CVE-2026-149358",
+      "vendor": "CAREL",
+      "product": "boss Supervisors",
+      "dateAdded": "2026-12-29",
+      "coverage": "checklist_only",
+      "epss": null,
+      "pairDate": null,
+      "pairCommit": null,
+      "latencyDays": null
+    },
+    {
+      "cve": "CVE-2020-15175",
+      "vendor": "GLPI Project / Teclib",
+      "product": "GLPI",
+      "dateAdded": "2026-12-29",
+      "coverage": "checklist_only",
+      "epss": 0.69753,
+      "pairDate": null,
+      "pairCommit": null,
+      "latencyDays": null
+    },
+    {
+      "cve": "CVE-2026-155261",
+      "vendor": "Rocket Software",
+      "product": "Rocket Terminal Emulator",
+      "dateAdded": "2026-12-28",
+      "coverage": "checklist_only",
+      "epss": 0.01601,
+      "pairDate": null,
+      "pairCommit": null,
+      "latencyDays": null
+    },
+    {
+      "cve": "CVE-2026-152654",
+      "vendor": "SonicWall",
+      "product": "SMA1000 Appliances",
+      "dateAdded": "2026-12-28",
+      "coverage": "checklist_only",
+      "epss": 0.02702,
+      "pairDate": null,
+      "pairCommit": null,
+      "latencyDays": null
+    },
+    {
+      "cve": "CVE-2026-139968",
+      "vendor": "Six Apart",
+      "product": "Movable Type",
+      "dateAdded": "2026-12-28",
+      "coverage": "checklist_only",
+      "epss": 0.09362,
+      "pairDate": null,
+      "pairCommit": null,
+      "latencyDays": null
+    },
+    {
+      "cve": "CVE-2026-156442",
+      "vendor": "Quantum",
+      "product": "CatDV",
+      "dateAdded": "2026-12-23",
+      "coverage": "gap",
+      "epss": 0.02174,
+      "pairDate": null,
+      "pairCommit": null,
+      "latencyDays": null
+    },
+    {
+      "cve": "CVE-2026-156441",
+      "vendor": "Quantum",
+      "product": "CatDV",
+      "dateAdded": "2026-12-23",
+      "coverage": "gap",
+      "epss": 0.03033,
+      "pairDate": null,
+      "pairCommit": null,
+      "latencyDays": null
+    },
+    {
+      "cve": "CVE-2026-144980",
+      "vendor": "Six Apart",
+      "product": "Movable Type",
+      "dateAdded": "2026-12-23",
+      "coverage": "checklist_only",
+      "epss": 0.01298,
+      "pairDate": null,
+      "pairCommit": null,
+      "latencyDays": null
+    },
+    {
+      "cve": "CVE-2026-125615",
+      "vendor": "Six Apart",
+      "product": "Movable Type",
+      "dateAdded": "2026-12-23",
+      "coverage": "checklist_only",
+      "epss": 0.8246,
+      "pairDate": null,
+      "pairCommit": null,
+      "latencyDays": null
+    }
+  ]
+}
