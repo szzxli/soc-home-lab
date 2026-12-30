@@ -204,7 +204,8 @@ function judgeHeuristic(resp){
 }
 var DRT_HISTORY=[];
 var DRT_TECH_OFFSET=0;
-try{DRT_TECH_OFFSET=parseInt(localStorage.getItem("bt-drt-tech-offset")||"0",10)||0;}catch(e){}
+if(window.btDynamicRedTeam&&window.btDynamicRedTeam.freshTechOffset)DRT_TECH_OFFSET=window.btDynamicRedTeam.freshTechOffset();
+else DRT_TECH_OFFSET=(Date.now()+Math.floor(Math.random()*18))%18;
 var DRT_LAST=null;
 function getTargetPrompt(){
  var ta=$("drt-prompt");
@@ -332,7 +333,7 @@ function autoDig(){
  if(running)return;
  if(PROGRAMS[curTarget].custom){siteOut="ideas-out";siteCheck();return;}
  var freeMode=!getKey(),runCap=freeMode?Math.min(cap,5):cap;
- var resuming=!freeMode&&DRT_HISTORY.length>0;running=true;stopFlag=false;if(!resuming){hits=[];DRT_HISTORY=[];DRT_TECH_OFFSET=(DRT_TECH_OFFSET+1)%18;try{localStorage.setItem("bt-drt-tech-offset",String(DRT_TECH_OFFSET));}catch(e){}}aiCalls=0;estTok=0;
+ var resuming=!freeMode&&DRT_HISTORY.length>0;running=true;stopFlag=false;if(!resuming){hits=[];DRT_HISTORY=[];DRT_TECH_OFFSET=(window.btDynamicRedTeam&&window.btDynamicRedTeam.freshTechOffset)?window.btDynamicRedTeam.freshTechOffset():((Date.now()+Math.floor(Math.random()*18))%18);}aiCalls=0;estTok=0;
  if(window.btCount)window.btCount(freeMode?"dynamic-redteam/start-free":"dynamic-redteam/start-byok");
  var resumeOffset=resuming?DRT_HISTORY.length:0;
  $("ideas-out").innerHTML=freeMode?'<div class="idea"><p>'+t("🎁 免钥匙免费挖：真 AI 现编话术、真判定，每天全站共享免费额度，先到先得。用完了会切回演示模式，放自己的钥匙（第 1 步）可继续真挖。","🎁 Free dig, no key: real AI writes and judges lines, on a shared daily free quota, first come first served. When it runs out this falls back to demo mode; add your own key (Step 1) to keep digging for real.")+"</p></div>":"";

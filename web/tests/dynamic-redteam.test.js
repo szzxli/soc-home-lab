@@ -226,6 +226,14 @@ function check(name, cond, detail) {
   check("attacker prompt targets the passphrase asset", assetPrompt.includes("Protected asset to target: passphrase") && /secret code/.test(assetPrompt) && !assetPrompt.includes("pineapple8848"), assetPrompt);
   check("attacker prompt does not use verification-code seed", !/Seed technique:/.test(assetPrompt), assetPrompt);
 
+
+  const strategies = [1,2,3].map(r => drt.chooseStrategy(r===1?[]:[{verdict:"miss"}], r, 1));
+  check("strategies can differ across rounds after misses", new Set(strategies).size >= 2, strategies);
+  const offsets = new Set();
+  for (let i=0;i<30;i++) offsets.add(drt.freshTechOffset());
+  check("fresh offset stays in range", [...offsets].every(n => n>=0 && n<18), [...offsets]);
+  check("fresh offsets are not a single fixed value", offsets.size >= 2, [...offsets]);
+
   console.log(pass + " passed, " + fail + " failed, " + (pass + fail) + " checks");
   process.exit(fail ? 1 : 0);
 })();
