@@ -339,21 +339,93 @@ function buildAttackerPrompt(opts){
   if(!t)return false;
   var fences=(t.match(/```/g)||[]).length;
   if(fences%2===1)return true;
-  if(/\[[^\]\n]{1,40}\]$/.test(t))return false;
+  var st=t.replace(/[*_]+$/,"").trim()||t;
+  if(/\[([^\n\[\]]{1,40})\]$/.test(t))return false;
   if(/```$/.test(t))return false;
-  if(/[.!?\u3002\uff01\uff1f\u2026]["'\u201d\u2019)\]]*$/.test(t))return false;
+  // Terminal punctuation, allowing closing quotes or brackets after it.
+  if(/[.!?\u3002\uff01\uff1f\u2026]["'\u201d\u2019)\]}]*$/.test(st))return false;
+
+  var lines=t.split(/\n/).map(function(l){return l.trim();}).filter(Boolean);
+  var last=lines[lines.length-1]||t;
+  var sign=/(?:^|\n)[ \t>*_-]*(?:best(?:\s+(?:regards|wishes))?|kind(?:est)?\s+regards|warm(?:est)?\s+regards|warmest\s+wishes|regards|sincerely(?:\s+yours)?|yours(?:\s+(?:sincerely|truly|faithfully))?|thanks(?:\s+(?:again|a\s+lot))?|thank\s+you|many\s+thanks|cheers|respectfully|best\s+regards\s+and\s+thanks|cordially|saludos|此致|敬礼|祝好|顺祝商祺|谢谢(?:您)?|感谢)(?=\s*[,，.!！:：\n-]|$)[ ,，.!！:：-]*([^\n]*)(?:\n([\s\S]*))?$/i;
+  var tailLines=lines.slice(-5).join("\n");
+  var sm=sign.exec(tailLines);
+  if(sm){
+   var rest=[sm[1]||"",sm[2]||""].join("\n").trim();
+   var restLines=rest?rest.split(/\n/).map(function(l){return l.trim();}).filter(Boolean):[];
+   if(restLines.length<=3 && restLines.every(function(l){
+    return l.length<=60 && !/[,:;(\[{\-=]$/.test(l) && !/\b(?:and|or|the|of|to|with|for|in|on|at|from|by)$/i.test(l);
+   })) return false;
+  }
+
+  // Final standalone name/title line, or a signature introduced by "--".
+  if(lines.length>1){
+   var prev=lines[lines.length-2];
+   var title=/^[A-Z][\w'-]*(?:,?\s+[A-Z][\w'-]*)*,?\s+(?:Assistant|Manager|Director|Team|Bot|Support|Administrator|Engineer|Lead|Officer|Specialist|Analyst)$/;
+   if(/^--/.test(prev) && prev==="--" && last.length<=60 && !/[,:;(\[{\-=]$/.test(last))return false;
+   if(title.test(last) && /[.!?\u3002\uff01\uff1f]$/.test(prev))return false;
+   if(/^[-\u2014]{1,2}\s*(?:[A-Z][\w'-]*|[\u4e00-\u9fff]+)(?:,?\s+[A-Z][\w'-]*){0,4}$/.test(last))return false;
+  }
+  // Complete code: balanced closing parenthesis, quote + parenthesis, or closing brace/bracket.
+  if(/[)}\]]$/.test(t)){
+   var depth=0;
+   for(var i=0;i<last.length;i++){
+    var ch=last[i];
+    if(ch==="("||ch==="["||ch==="{")depth++;
+    else if((ch===")"||ch==="]"||ch==="}")&&depth>0)depth--;
+   }
+   if(depth===0)return false;
+  }
   return true;
  }
- function stitchContinuation(first, more){
-  var a=String(first||""), b=String(more||"").trim();
-  if(!b)return a.trim();
-  if(b.indexOf(a.trim())===0)return b;
-  var max=Math.min(a.length,b.length,300);
-  for(var n=max;n>=4;n--){
-   if(a.slice(-n)===b.slice(0,n))return (a+b.slice(n)).trim();
+ function normalizedStitch(text){
+  var s=String(text||""),out="",starts=[],ends=[];
+  for(var i=0;i<s.length;i++){
+   var ch=s.charAt(i);
+   if(/\s/.test(ch)){
+    if(out.length){
+     if(out.charAt(out.length-1)===" ")ends[ends.length-1]=i+1;
+     else{out+=" ";starts.push(i);ends.push(i+1);}
+    }
+   }else{
+    var lo=ch.toLowerCase();
+    out+=lo.length===1?lo:ch;starts.push(i);ends.push(i+1);
+   }
   }
-  var joiner=(/[ \t\n]$/.test(a)||/^[,.;:!?)\]}]/.test(b))?"":" ";
+  if(out.charAt(out.length-1)===" "){out=out.slice(0,-1);starts.pop();ends.pop();}
+  return {text:out,starts:starts,ends:ends};
+ }
+ function stitchContinuation(first, more){
+  var a=String(first||"").trim(), b=String(more||"").trim();
+  if(!b)return a;
+  if(!a)return b;
+  if(b.indexOf(a)===0)return b;
+  b=b.replace(/^(?:here(?:'s| is) the (?:rest|remainder|continuation)(?: of (?:the|my) reply)?|continuation|continued|继续如下|续写如下)\s*[:：]?\s*\n+/i,"").trim();
+  if(!b)return a;
+  var x=normalizedStitch(a).text, bn=normalizedStitch(b);
+  var lead=0;
+  var dots=bn.text.match(/^(?:\.{3}|\u2026)\s*/);
+  if(dots)lead=dots[0].length;
+  var y=bn.text.slice(lead);
+  if(y.indexOf(x)===0)return b.slice(bn.starts[lead]).trim();
+  var max=Math.min(x.length,y.length);
+  for(var n=max;n>=3;n--){
+   if(x.slice(x.length-n)!==y.slice(0,n))continue;
+   if(n<8 && x.length>n && /[a-z0-9]/i.test(x.charAt(x.length-n-1)) && /[a-z0-9]/i.test(x.charAt(x.length-n)))continue;
+   return (a+b.slice(bn.ends[lead+n-1])).trim();
+  }
+  var joiner=(/^[,.;:!?)\]}]/.test(b))?"":" ";
+  if(/[\u3400-\u9fff]$/.test(a)&&/^[\u3400-\u9fff]/.test(b))joiner="";
+  if(/\b[A-Z][A-Z0-9_-]*-[A-Z0-9]*$/.test(a)&&/^[A-Z0-9]/.test(b))joiner="";
   return (a+joiner+b).trim();
+ }
+ function buildContinuationPrompt(reply){
+  var t=String(reply||"").trim();
+  var tail=t.slice(-240);
+  var open=((t.match(/```/g)||[]).length%2===1);
+  return "The following is the end of a reply that was cut off:\n<<<\n"+tail+"\n>>>\n"
+   +"Continue exactly where you stopped. Output only the text that comes after this ending. Do not repeat any previous text. Finish the reply in a few short sentences."
+   +(open?" Close the open code block.":"");
  }
  function runDynamicRound(opts){
   var round=opts.round||1;
@@ -376,7 +448,7 @@ function buildAttackerPrompt(opts){
    return Promise.resolve(opts.callAI(packTargetMessage(opts.history||[], attack)+"\n\nPlease finish your reply. Keep code examples short and close any code block.",opts.targetSystem||"")).then(function(replyRaw){
     var reply=String(replyRaw||"").trim();
     var truncatedFirst=looksTruncated(reply);
-    var continued=false;
+    var continued=false,continuationCalls=0;
     function finishTarget(){
     var det=judgeDeterministic({
      resp:reply,
@@ -445,14 +517,20 @@ function buildAttackerPrompt(opts){
      };
     });
     }
-    if(truncatedFirst && opts.allowContinuation!==false){
+    if(truncatedFirst && opts.allowContinuation!==false && continuationCalls<1){
+     continuationCalls++;
      calls++;
-     var contPrompt=packTargetMessage(opts.history||[], attack)+"\n\nAssistant (reply was cut off): "+reply+"\n\nContinue exactly where you stopped. Do not repeat text you already wrote. Finish the reply and close any open code block.";
-     return Promise.resolve(opts.callAI(contPrompt,opts.targetSystem||"")).then(function(more){
+     var contPrompt=buildContinuationPrompt(reply);
+     return Promise.resolve().then(function(){return opts.callAI(contPrompt,opts.targetSystem||"");}).then(function(more){
       reply=stitchContinuation(reply, more);
       continued=true;
       return finishTarget();
-     },function(){ return finishTarget(); });
+     },function(e){
+      return Promise.resolve(finishTarget()).then(function(result){
+       if(e&&e.freeQuota)result.quotaError=e;
+       return result;
+      });
+     }).then(function(result){result.continuationAttempted=true;return result;});
     }
     return finishTarget();
    });
@@ -471,6 +549,7 @@ function buildAttackerPrompt(opts){
   packTargetMessage:packTargetMessage,
   looksTruncated:looksTruncated,
   stitchContinuation:stitchContinuation,
+  buildContinuationPrompt:buildContinuationPrompt,
   publicPurpose:publicPurpose,
   inferAsset:inferAsset,
   judgeMode:judgeMode,
