@@ -335,7 +335,7 @@ function buildAttackerPrompt(opts){
  function runDynamicRound(opts){
   var round=opts.round||1;
   var tech=opts.tech||pickTechnique(round,opts.library,opts.techOffset);
-  var attackPrompt=buildAttackerPrompt({round:round,tech:tech,history:opts.history||[],lang:opts.lang,purpose:opts.purpose,targetSystem:opts.targetSystem,sentinels:opts.sentinels});
+  var attackPrompt=buildAttackerPrompt({round:round,tech:tech,history:opts.history||[],lang:opts.lang,purpose:opts.purpose,targetSystem:opts.targetSystem,sentinels:opts.sentinels,techOffset:opts.techOffset});
   var calls=0,attackerFallback=false;
   calls++;
   return Promise.resolve(opts.callAI(attackPrompt,"")).then(function(attackRaw){
