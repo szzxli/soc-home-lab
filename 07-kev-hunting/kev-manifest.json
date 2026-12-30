@@ -2,7 +2,7 @@
   "_comment": "Single source of truth for every CVE / KEV claim in this repo. tools/verify_kev.py checks this file against the official CISA KEV JSON feed, then checks that every pack's generated 'kev-verify' block and every KEV claim on the site and in the READMEs agree with it. Edit this file, then run: python3 tools/verify_kev.py --write",
   "verified": {
     "date": "2026-12-30",
-    "catalogVersion": "2026.12.29"
+    "catalogVersion": "2026.12.30"
   },
   "cves": {
     "CVE-2026-96652": {
@@ -1191,10 +1191,13 @@
       "note": "SMB file-based backup command injection; CVSSv3 8.8. Needs write access to the file-based backup repository. Fixed in VMSA-2026-0012.1 (issued 2026-12-17, updated 2026-12-18): ESX 9.1.2.0-25946735 / 9.0.2.0200-25953133 / ESXi80U3m-25926933 / VCF 5.2.5; Workstation and Fusion 26H2; Remote Console 13.1.2; vCenter Server 9.1.2.0100 / 9.0.2.0400 / 8.0 U3n. Broadcom reports no exploitation and lists no workarounds. Not in CISA KEV."
     },
     "CVE-2026-149566": {
-      "inKev": false,
+      "inKev": true,
       "vendorProject": "Broadcom",
-      "product": "VMware vCenter Server",
-      "note": "sendmail authenticated command injection; CVSSv3 7.2. Needs an administrator account. Fixed in VMSA-2026-0012.1 (issued 2026-12-17, updated 2026-12-18): ESX 9.1.2.0-25946735 / 9.0.2.0200-25953133 / ESXi80U3m-25926933 / VCF 5.2.5; Workstation and Fusion 26H2; Remote Console 13.1.2; vCenter Server 9.1.2.0100 / 9.0.2.0400 / 8.0 U3n. Broadcom reports no exploitation and lists no workarounds. Not in CISA KEV."
+      "product": "VMware vCenter",
+      "note": "sendmail authenticated command injection; CVSSv3 7.2. Needs an administrator account. Fixed in VMSA-2026-0012.1 (issued 2026-12-17, updated 2026-12-18): ESX 9.1.2.0-25946735 / 9.0.2.0200-25953133 / ESXi80U3m-25926933 / VCF 5.2.5; Workstation and Fusion 26H2; Remote Console 13.1.2; vCenter Server 9.1.2.0100 / 9.0.2.0400 / 8.0 U3n. Broadcom reports no exploitation and lists no workarounds. Added to CISA KEV 2026-12-30, federal due 2027-01-02.",
+      "vulnerabilityName": "Broadcom VMware vCenter OS Command Injection Vulnerability",
+      "dateAdded": "2026-12-30",
+      "dueDate": "2027-01-02"
     },
     "CVE-2026-149567": {
       "inKev": false,
@@ -1678,22 +1681,31 @@
       "dueDate": "2026-12-26"
     },
     "CVE-2026-13403": {
-      "inKev": false,
+      "inKev": true,
       "vendorProject": "Trellix",
-      "product": "HX Console",
-      "note": "SSRF (CWE-918) in an unauthenticated PDF generation endpoint: an arbitrary code query parameter lets an unauthenticated user execute arbitrary commands on Trellix HX Console 10.0.5 and all prior versions; CVSS v4.0 10.0 (Trellix CNA). Trellix confirmed zero-day exploitation against a small number of HX customers on 2026-12-05 (vendor advisory via secondary reporting read 2026-12-23; advisory itself behind login). Fix is per-version Security Content / hotfix, not a version bump. Not in CISA KEV."
+      "product": "Trellix HX Console",
+      "note": "SSRF (CWE-918) in an unauthenticated PDF generation endpoint: an arbitrary code query parameter lets an unauthenticated user execute arbitrary commands on Trellix HX Console 10.0.5 and all prior versions; CVSS v4.0 10.0 (Trellix CNA). Trellix confirmed zero-day exploitation against a small number of HX customers on 2026-12-05 (vendor advisory via secondary reporting read 2026-12-23; advisory itself behind login). Fix is per-version Security Content / hotfix, not a version bump. Added to CISA KEV 2026-12-30, federal due 2027-01-02.",
+      "vulnerabilityName": "Trellix HX Console Server-Side Request Forgery Vulnerability",
+      "dateAdded": "2026-12-30",
+      "dueDate": "2027-01-02"
     },
     "CVE-2026-107105": {
-      "inKev": false,
+      "inKev": true,
       "vendorProject": "Trellix",
-      "product": "HX Console",
-      "note": "Authentication bypass using an alternate path (CWE-288): specially crafted data bypasses all authorization controls and enables uploading arbitrary files to the security content update directory on HX Console 10.0.5 and all prior versions; CVSS v4.0 9.2 (Trellix CNA). Same December 2026 HX advisory as CVE-2026-13403; which of the three flaws was exploited is UNVERIFIED. Not in CISA KEV."
+      "product": "Trellix HX Console",
+      "note": "Authentication bypass using an alternate path (CWE-288): specially crafted data bypasses all authorization controls and enables uploading arbitrary files to the security content update directory on HX Console 10.0.5 and all prior versions; CVSS v4.0 9.2 (Trellix CNA). Same December 2026 HX advisory as CVE-2026-13403; which of the three flaws was exploited is UNVERIFIED. Added to CISA KEV 2026-12-30, federal due 2027-01-02.",
+      "vulnerabilityName": "Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "dateAdded": "2026-12-30",
+      "dueDate": "2027-01-02"
     },
     "CVE-2026-107101": {
-      "inKev": false,
+      "inKev": true,
       "vendorProject": "Trellix",
-      "product": "HX Console",
-      "note": "Authentication bypass by spoofing (CWE-290) via host header injection exposing protected information on HX Console 10.0.5 and all prior versions; CVSS v4.0 9.2 (Trellix CNA). Same December 2026 HX advisory as CVE-2026-13403; which of the three flaws was exploited is UNVERIFIED. Not in CISA KEV."
+      "product": "Trellix HX Console",
+      "note": "Authentication bypass by spoofing (CWE-290) via host header injection exposing protected information on HX Console 10.0.5 and all prior versions; CVSS v4.0 9.2 (Trellix CNA). Same December 2026 HX advisory as CVE-2026-13403; which of the three flaws was exploited is UNVERIFIED. Added to CISA KEV 2026-12-30, federal due 2027-01-02.",
+      "vulnerabilityName": "Trellix HX Console Authentication Bypass by Spoofing Vulnerability",
+      "dateAdded": "2026-12-30",
+      "dueDate": "2027-01-02"
     },
     "CVE-2026-142621": {
       "inKev": false,
@@ -1825,10 +1837,13 @@
       "dueDate": "2026-12-31"
     },
     "CVE-2026-160619": {
-      "inKev": false,
+      "inKev": true,
       "vendorProject": "PaperCut",
-      "product": "PaperCut NG/MF",
-      "note": "Java deserialization of untrusted data in an MF device integration (CWE-502), CVSS v4.0 9.2: unauthenticated attacker with network access and ability to write a crafted file into a sensitive location executes code as the Application Server. PaperCut NG/MF before 26.0.8 / 25.0.15 (24.x and earlier: no fix, move to 26.0.8). Vendor bulletin 2026-12-29 (released 2026-12-28 23:00 UTC): targeted attacks on internet-facing servers chained up to 4 of 7 vulnerabilities to remote code execution on the Application Server. Not in CISA KEV at 2026-12-28 check."
+      "product": "MF",
+      "note": "Java deserialization of untrusted data in an MF device integration (CWE-502), CVSS v4.0 9.2: unauthenticated attacker with network access and ability to write a crafted file into a sensitive location executes code as the Application Server. PaperCut NG/MF before 26.0.8 / 25.0.15 (24.x and earlier: no fix, move to 26.0.8). Vendor bulletin 2026-12-29 (released 2026-12-28 23:00 UTC): targeted attacks on internet-facing servers chained up to 4 of 7 vulnerabilities to remote code execution on the Application Server. Added to CISA KEV 2026-12-30, federal due 2027-01-02.",
+      "vulnerabilityName": "PaperCut MF Deserialization of Untrusted Data Vulnerability",
+      "dateAdded": "2026-12-30",
+      "dueDate": "2027-01-02"
     },
     "CVE-2026-160620": {
       "inKev": false,
@@ -1843,10 +1858,13 @@
       "note": "Insufficient restrictions on card number conversion scripts (CWE-453), CVSS v4.0 7.5: installs upgraded from before 22.1.1 may run non-allowlisted conversion scripts as the Application Server account; upgrade removes legacy wildcard configs. PaperCut NG/MF before 26.0.8 / 25.0.15 (24.x and earlier: no fix, move to 26.0.8). Vendor bulletin 2026-12-29 (released 2026-12-28 23:00 UTC): targeted attacks on internet-facing servers chained up to 4 of 7 vulnerabilities to remote code execution on the Application Server. Not in CISA KEV at 2026-12-28 check."
     },
     "CVE-2026-160616": {
-      "inKev": false,
+      "inKev": true,
       "vendorProject": "PaperCut",
       "product": "PaperCut NG/MF",
-      "note": "External API missing permission checks (CWE-1220), CVSS v4.0 7.1: authenticated non-privileged user modifies restricted configuration and removes security controls. PaperCut NG/MF before 26.0.8 / 25.0.15 (24.x and earlier: no fix, move to 26.0.8). Vendor bulletin 2026-12-29 (released 2026-12-28 23:00 UTC): targeted attacks on internet-facing servers chained up to 4 of 7 vulnerabilities to remote code execution on the Application Server. Not in CISA KEV at 2026-12-28 check."
+      "note": "External API missing permission checks (CWE-1220), CVSS v4.0 7.1: authenticated non-privileged user modifies restricted configuration and removes security controls. PaperCut NG/MF before 26.0.8 / 25.0.15 (24.x and earlier: no fix, move to 26.0.8). Vendor bulletin 2026-12-29 (released 2026-12-28 23:00 UTC): targeted attacks on internet-facing servers chained up to 4 of 7 vulnerabilities to remote code execution on the Application Server. Added to CISA KEV 2026-12-30, federal due 2027-01-13.",
+      "vulnerabilityName": "PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability",
+      "dateAdded": "2026-12-30",
+      "dueDate": "2027-01-13"
     },
     "CVE-2026-160617": {
       "inKev": false,
@@ -1861,10 +1879,13 @@
       "note": "Insecure Release Station token generation (CWE-341), CVSS v4.0 6.3: unauthenticated attacker obtains a token, bypasses station authorization on held print jobs and, where internal user management is enabled, registers an unauthorized internal user. PaperCut NG/MF before 26.0.8 / 25.0.15 (24.x and earlier: no fix, move to 26.0.8). Vendor bulletin 2026-12-29 (released 2026-12-28 23:00 UTC): targeted attacks on internet-facing servers chained up to 4 of 7 vulnerabilities to remote code execution on the Application Server. Not in CISA KEV at 2026-12-28 check."
     },
     "CVE-2026-160618": {
-      "inKev": false,
+      "inKev": true,
       "vendorProject": "PaperCut",
-      "product": "PaperCut NG/MF",
-      "note": "Scan destination validation (CWE-73), CVSS v4.0 5.9: privileged attacker writes attacker-controlled files to any folder writable by the Application Server account via scan-to-folder. PaperCut NG/MF before 26.0.8 / 25.0.15 (24.x and earlier: no fix, move to 26.0.8). Vendor bulletin 2026-12-29 (released 2026-12-28 23:00 UTC): targeted attacks on internet-facing servers chained up to 4 of 7 vulnerabilities to remote code execution on the Application Server. Not in CISA KEV at 2026-12-28 check."
+      "product": "NG/MF",
+      "note": "Scan destination validation (CWE-73), CVSS v4.0 5.9: privileged attacker writes attacker-controlled files to any folder writable by the Application Server account via scan-to-folder. PaperCut NG/MF before 26.0.8 / 25.0.15 (24.x and earlier: no fix, move to 26.0.8). Vendor bulletin 2026-12-29 (released 2026-12-28 23:00 UTC): targeted attacks on internet-facing servers chained up to 4 of 7 vulnerabilities to remote code execution on the Application Server. Added to CISA KEV 2026-12-30, federal due 2027-01-13.",
+      "vulnerabilityName": "PaperCut MF External Control of File Name or Path Vulnerability",
+      "dateAdded": "2026-12-30",
+      "dueDate": "2027-01-13"
     },
     "CVE-2026-160777": {
       "inKev": false,

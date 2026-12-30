@@ -1,17 +1,20 @@
-# Regenerates web/kev-this-week.html and web/img/kev-labs.svg from
-# 07-kev-hunting/kev-manifest.json plus the live CISA KEV feed, so the public
-# weekly page and badge stay current. Runs after the Monday KEV verify check;
-# commits only when the generated files actually change.
+# Syncs tracked CVEs with the live CISA KEV feed, then regenerates
+# web/kev-this-week.html, web/img/kev-labs.svg and derived coverage data.
+# Monday refreshes the weekly page; other days sync only when tracked CVEs
+# changed. Commits only when files actually change. kev-verify.yml remains an
+# independent report-only check.
 name: KEV week page
 
 on:
   schedule:
     - cron: "37 15 * * 1"   # every Monday 15:37 UTC, after KEV verify (14:17)
+    - cron: "47 17 * * 0,2-6" # other days: catch CISA updates between weekly runs
   push:
     branches: [main]
     paths:
       - "07-kev-hunting/kev-manifest.json"
       - "tools/gen_kev_week.py"
+      - "tools/sync_kev.py"
       - ".github/workflows/kev-week.yml"
   workflow_dispatch:
 
@@ -20,7 +23,7 @@ permissions:
 
 concurrency:
   group: kev-week
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   generate:
@@ -31,25 +34,75 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
+      - name: Sync tracked CVEs with the CISA KEV feed
+        id: sync
+        run: python tools/sync_kev.py --save-feed "$RUNNER_TEMP/kev.json"
+
       - name: Regenerate the weekly page and badge
-        run: python tools/gen_kev_week.py
+        if: github.event_name != 'schedule' || github.event.schedule == '37 15 * * 1' || steps.sync.outputs.changed == 'true'
+        run: python tools/gen_kev_week.py --feed "$RUNNER_TEMP/kev.json"
+
+      - name: Regenerate coverage data after a KEV change
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          python tools/kev_epss_matrix.py --write
+          python tools/kev_latency.py --write
+          python tools/gen_attack_layer.py --write
 
       - name: Keep every KEV claim honest
-        run: python tools/verify_kev.py
+        run: python tools/verify_kev.py --feed "$RUNNER_TEMP/kev.json"
 
       - name: Commit when the generated files changed
         run: |
-          if git diff --quiet -- web/kev-this-week.html web/img/kev-labs.svg; then
-            echo "No change this week."
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+
+          allowed = {
+              "07-kev-hunting/kev-manifest.json", "07-kev-hunting/README.md",
+              "README.md", "START_HERE.md", "NOISY_DATA.md",
+              "web/index.html", "web/kev-this-week.html", "web/ai-agent-attacks.html",
+              "web/img/kev-labs.svg", "web/data/kev-epss-matrix.json",
+              "web/data/kev-latency.json", "web/data/attack-gap-map.json",
+              "web/layers/soc-home-lab.json",
+          }
+          manifest = json.loads(Path("07-kev-hunting/kev-manifest.json").read_text())
+          allowed.update(p["file"] for p in manifest["packs"])
+          changed = subprocess.check_output(["git", "diff", "--name-only", "-z"], text=True).split("\0")
+          files = []
+          for f in filter(None, changed):
+              if "bounty" in f.lower():
+                  raise SystemExit(f"Refusing to commit bounty file: {f}")
+              if f.startswith(".pytest_cache/"):
+                  continue
+              if f not in allowed:
+                  raise SystemExit(f"Unexpected changed file: {f}")
+              files.append(f)
+          if files:
+              subprocess.check_call(["git", "add", "--", *files])
+          PY
+          if git diff --cached --quiet; then
+            echo "No change."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add web/kev-this-week.html web/img/kev-labs.svg
-          git commit -m "kev-week: regenerate weekly KEV page and badge"
-          git push origin HEAD:main
+          git commit -m "kev-week: sync CISA KEV data and regenerate pages"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort
+              echo "Cannot rebase onto main; stopping."
+              exit 1
+            fi
+          done
+          exit 1

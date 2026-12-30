@@ -175,8 +175,10 @@ def test_every_kev_tile_declares_its_kev_status(index):
         in_kev = [manifest["cves"][c]["inKev"] for c in cves]
         if a["data-kev"] == "yes":
             assert cves and all(in_kev), a
+        elif a["data-kev"] == "partial":
+            assert any(in_kev) and not all(in_kev), a
         else:
-            assert not any(in_kev), a
+            assert a["data-kev"] == "no" and not any(in_kev), a
     html = _text("index.html")
     assert "PRA" not in html  # KEV, NVD and BT26-05 name Remote Support only
 
@@ -229,7 +231,7 @@ def test_kev_cards_method_order_and_legend(index):
     kev = _section(html, "kev")
     tiles = [a for t, a in index.tags if t == "article" and "data-kev" in a]
     kinds = [a["data-kev"] for a in tiles]
-    assert kinds == sorted(kinds, key=lambda k: k != "yes"), "KEV packs first"
+    assert kinds == sorted(kinds, key=lambda k: {"yes": 0, "partial": 1, "no": 2}[k]), "KEV packs first"
     assert kev.count('class="method"') == len(tiles)
     assert kev.count("tile-noisy") == 3
     assert 'class="legend"' in kev
@@ -412,17 +414,20 @@ def test_site_og_image_is_local_1200x627():
 
 def test_kev_week_status_and_intel_reasons():
     # Counts come from the generated page itself (tools/gen_kev_week.py),
-    # never hardcoded here: covered + intel-only must add up to the new
-    # entries, and the homepage summary must carry the same numbers.
+    # never hardcoded here: covered + intel-only + explicitly uncovered must
+    # add up to the new entries, and the homepage summary must match.
     html = _text("kev-this-week.html")
     m = re.search(
         r'id="week-status">This week: (\d+) new KEV entries; '
         r'(\d+) covered by (\d+) hunt packs; '
-        r'(\d+) intel-only with reasons recorded\. '
+        r'(\d+) intel-only with reasons recorded'
+        r'(?:; (\d+) not covered yet)?\. '
         r'Next weekly update: (\d{4}-\d{2}-\d{2})\.</p>', html)
     assert m, "week-status summary missing or malformed"
     new_entries, covered, packs, intel = (int(m.group(i)) for i in range(1, 5))
-    assert covered + intel == new_entries
+    uncovered = int(m.group(5) or 0)
+    assert uncovered == html.count("<td>not covered yet</td>"), "uncovered count differs from the weekly table"
+    assert covered + intel + uncovered == new_entries
     assert 0 < packs <= covered or covered == 0
     summary = m.group(0).split(">", 1)[1].removesuffix("</p>")
     assert summary in _text("index.html"), "homepage weekly summary out of sync"
@@ -434,7 +439,7 @@ def test_checklist_packs_are_not_labelled_python():
     # not carry the Python prerequisite tag; script packs must.
     html = _text("index.html")
     tiles = re.findall(
-        r'<article class="tile[^"]*" data-[^>]*data-kev="(?:yes|no)">(.*?)</article>',
+        r'<article class="tile[^"]*" data-[^>]*data-kev="(?:yes|partial|no)">(.*?)</article>',
         html, re.S)
     assert tiles
     for tile in tiles:
