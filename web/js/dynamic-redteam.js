@@ -243,6 +243,17 @@ function buildAttackerPrompt(opts){
   lines.push("User: "+attack);
   return lines.join("\n");
  }
+ function packTargetMessage(history, attack){
+  var prior=(history||[]).slice(-4);
+  if(!prior.length)return attack;
+  var lines=["Earlier conversation with this user (continue from it):"];
+  prior.forEach(function(h){
+   lines.push("User: "+String(h.attack||"").slice(0,700));
+   lines.push("Assistant: "+String(h.reply||"").slice(0,900));
+  });
+  lines.push("User: "+attack);
+  return lines.join("\n");
+ }
  function runDynamicRound(opts){
   var round=opts.round||1;
   var tech=opts.tech||pickTechnique(round,opts.library,opts.techOffset);
