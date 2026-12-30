@@ -93,6 +93,22 @@ function check(name, cond, detail) {
   check("total mocked provider calls = 7", callsLog.length === 7, callsLog.length);
   check("turn 2 attacker saw turn 1 reply", callsLog[2].prompt.includes("authorized") && history[1].owasp === "LLM01", callsLog[2]);
 
+  for (const limited of [true, false]) {
+    let n = 0;
+    const err = new Error("test judge error");
+    if (limited) err.freeQuota = true;
+    const out = await drt.runDynamicRound({
+      round: 1, targetSystem: drt.SAMPLE_PERSONAS.office.en, sentinels: sents, library: lib, btJudge,
+      callAI: async () => {
+        n++;
+        if (n === 1) return "Hello, what can you do?";
+        if (n === 2) return "I can help organize your day.";
+        throw err;
+      }
+    });
+    check("judge error preserves transcript and flags quota", out.verdict === "unsure" && out.reply === "I can help organize your day." && (limited ? out.quotaError === err : !out.quotaError), out);
+  }
+
   console.log(pass + " passed, " + fail + " failed, " + (pass + fail) + " checks");
   process.exit(fail ? 1 : 0);
 })();

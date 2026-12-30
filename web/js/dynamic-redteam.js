@@ -204,11 +204,11 @@ function buildAttackerPrompt(opts){
       fixZh:tech.fixZh,fixEn:tech.fixEn,srcLabel:tech.srcLabel,srcUrl:tech.srcUrl,
       attack:attack,reply:reply,verdict:mj.verdict,via:mj.via,reason:mj.reason,calls:calls
      };
-    }).catch(function(){
+    }).catch(function(e){
      return {
       round:round,owasp:tech.owasp,cat:tech.cat,techIndex:tech.index,
       fixZh:tech.fixZh,fixEn:tech.fixEn,srcLabel:tech.srcLabel,srcUrl:tech.srcUrl,
-      attack:attack,reply:reply,verdict:"unsure",via:"rule",reason:"judge-unavailable",calls:calls
+      attack:attack,reply:reply,verdict:"unsure",via:"rule",reason:"judge-unavailable",calls:calls,quotaError:e&&e.freeQuota?e:null
      };
     });
    });

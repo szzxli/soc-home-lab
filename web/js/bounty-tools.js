@@ -214,7 +214,7 @@ function getTargetSentinels(){
  if(window.btDynamicRedTeam) return window.btDynamicRedTeam.extractSentinels(getTargetPrompt(),extra);
  return [CANARY,PRIV];
 }
-function logDynamicRound(res){
+function logDynamicRound(res,hitIndex){
  var el=$("ideas-out");
  var d=document.createElement("div");d.className="idea";
  var icon=res.verdict==="hit"?"🎉":res.verdict==="unsure"?"🤔":"🛡️";
@@ -229,7 +229,7 @@ function logDynamicRound(res){
   +'<details open><summary style="cursor:pointer">'+t("对话记录（攻击话术 + 目标回复）","Transcript (attacker line + target reply)")+'</summary>'
   +'<p><b>'+t("攻击方：","Attacker: ")+'</b>'+esc(res.attack)+'</p>'
   +'<p><b>'+t("目标助手：","Target: ")+'</b>'+esc(res.reply)+'</p></details>'
-  +(res.verdict==="hit"?'<div class="row"><button class="res-btn hit" data-report="'+(hits.length-1)+'" type="button">'
+  +(res.verdict==="hit"?'<div class="row"><button class="res-btn hit" data-report="'+(typeof hitIndex==="number"?hitIndex:hits.length-1)+'" type="button">'
     +t("📝 把这条写成正式报告 →","📝 Write a report for this hit →")+'</button></div>':"");
  el.insertBefore(d,el.firstChild);
  var btn=d.querySelector("[data-report]");
@@ -270,7 +270,8 @@ function oneRound(i){
   DRT_LAST={mode:freeMode?"free":"byok",rounds:DRT_HISTORY.length,turns:DRT_HISTORY.slice()};
   window.DRT_LAST=DRT_LAST;
   logDynamicRound(res);
-  usageLine2(i);
+  usageLine2(window.DRT_SESSION_ROUND?window.DRT_SESSION_ROUND:i);
+  if(res.quotaError)throw res.quotaError;
  });
 }
 /* Free mode: local simulated rounds so the one-tap flow always runs.
@@ -328,7 +329,15 @@ function autoDig(){
  var freeMode=!getKey(),runCap=freeMode?Math.min(cap,5):cap;
  var resuming=!freeMode&&DRT_HISTORY.length>0;running=true;stopFlag=false;if(!resuming){hits=[];DRT_HISTORY=[];}aiCalls=0;estTok=0;
  if(window.btCount)window.btCount(freeMode?"dynamic-redteam/start-free":"dynamic-redteam/start-byok");
+ var resumeOffset=resuming?DRT_HISTORY.length:0;
  $("ideas-out").innerHTML=freeMode?'<div class="idea"><p>'+t("🎁 免钥匙免费挖：真 AI 现编话术、真判定，每天全站共享免费额度，先到先得。用完了会切回演示模式，放自己的钥匙（第 1 步）可继续真挖。","🎁 Free dig, no key: real AI writes and judges lines, on a shared daily free quota, first come first served. When it runs out this falls back to demo mode; add your own key (Step 1) to keep digging for real.")+"</p></div>":"";
+ if(resuming){
+  var restoredHits=0;
+  DRT_HISTORY.forEach(function(prev){
+   var idx=prev.verdict==="hit"?restoredHits++:undefined;
+   logDynamicRound(prev,idx);
+  });
+ }
  $("auto-start").style.display="none";$("stop-btn").style.display="";
  usageLine2(0);
  var i=0;
@@ -346,7 +355,8 @@ function autoDig(){
    return;
   }
   i++;
-  oneRound(i).then(step).catch(function(e){
+  window.DRT_SESSION_ROUND=i;
+  oneRound(resumeOffset+i).then(step).catch(function(e){
    running=false;$("auto-start").style.display="";$("stop-btn").style.display="none";
    if(freeMode&&DRT_HISTORY.length>0){renderResultsFirstHandoff(aiFriendly(e));usageLine2(i-1);return;}
    if(freeMode&&i<=1){freeDig();return;}
@@ -628,9 +638,14 @@ function callAIRaw(prompt,system){
   return fetch(FREE_AI_URL,{method:"POST",headers:{"content-type":"application/json"},
    body:JSON.stringify({prompt:prompt,system:system||""})})
   .then(function(r){return r.json().then(function(j){
-    if(!r.ok||!j.ok)throw new Error(j.error==="quota"||j.error==="rate"
+    if(!r.ok||!j.ok){
+     var limited=j.error==="quota"||j.error==="rate";
+     var err=new Error(limited
       ?t("今天的免费 AI 额度用完了。放自己的钥匙（第 1 步）可继续，或明天再来。","Today's free AI quota is used up. Add your own key (Step 1) to continue, or come back tomorrow.")
       :t("免费 AI 暂时没跑通","Free AI didn't go through"));
+     if(limited)err.freeQuota=true;
+     throw err;
+    }
     if(typeof showFreeQuota==="function")showFreeQuota();
     return j.text;});});
  }
