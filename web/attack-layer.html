@@ -3,23 +3,40 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ATT&CK Navigator Layer · SOC Home Lab</title>
-<meta name="description" content="Download or open the soc-home-lab ATT&CK Navigator layer built only from technique IDs already cited in shipped lab artifacts.">
+<title>ATT&amp;CK Coverage &amp; Gap Map · SOC Home Lab</title>
+<meta name="description" content="Auto-generated MITRE ATT&CK coverage and priority gap map built from actual shipped detection rules and automated tests in soc-home-lab.">
 <link rel="canonical" href="https://szzxli.github.io/soc-home-lab/web/attack-layer.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="soc-home-lab">
-<meta property="og:title" content="ATT&CK Navigator Layer · SOC Home Lab">
-<meta property="og:description" content="A Navigator layer for techniques cited by ID in shipped soc-home-lab artifacts. Lab coverage only.">
+<meta property="og:title" content="ATT&CK Coverage & Gap Map · SOC Home Lab">
+<meta property="og:description" content="Auto-generated MITRE ATT&CK Navigator layer showing verified detections, static citations, and priority uncovered gaps.">
 <meta property="og:url" content="https://szzxli.github.io/soc-home-lab/web/attack-layer.html">
 <meta property="og:image" content="https://szzxli.github.io/soc-home-lab/web/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ATT&CK Navigator Layer · SOC Home Lab">
-<meta name="twitter:description" content="A Navigator layer for techniques cited by ID in shipped soc-home-lab artifacts. Lab coverage only.">
+<meta name="twitter:title" content="ATT&CK Coverage & Gap Map · SOC Home Lab">
+<meta name="twitter:description" content="Auto-generated MITRE ATT&CK Navigator layer showing verified detections, static citations, and priority uncovered gaps.">
 <meta name="twitter:image" content="https://szzxli.github.io/soc-home-lab/web/img/og.png">
-<link rel="stylesheet" href="css/style.css?v=20261204">
+<link rel="stylesheet" href="css/style.css?v=20261216">
+<style>
+.kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 16px 0; }
+.kpi { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; background: var(--panel-2); }
+.kpi b { display: block; font-size: 24px; }
+.kpi span { font-size: 13px; color: var(--dim); }
+.filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.filter-btn { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); cursor: pointer; font-size: 13px; }
+.filter-btn.active { border-color: #38bdf8; background: rgba(56,189,248,.16); }
+.tactic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 16px 0; }
+.tactic-card { border: 1px solid var(--border); border-radius: 10px; padding: 14px; background: var(--panel); }
+.tactic-card h3 { margin: 0 0 10px; font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--dim); }
+.tech-item { border-left: 3px solid var(--border); padding: 6px 10px; margin-bottom: 8px; border-radius: 0 6px 6px 0; background: var(--panel-2); font-size: 13px; }
+.tech-item.verified { border-left-color: #22c55e; }
+.tech-item.static { border-left-color: #f59e0b; }
+.tech-item.gap { border-left-color: #ef4444; }
+.tech-src { font-size: 12px; color: var(--dim); margin-top: 3px; word-break: break-word; }
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -28,44 +45,104 @@
 <a class="brand" href="./">soc<span>-home-lab</span></a>
 <ul>
 <li class="opt"><a href="./#labs">Labs</a></li>
-<li><a href="./#kev">KEV hunts</a></li>
 <li><a href="kev-this-week.html">KEV this week</a></li>
-<li><a href="ai-bug-bounty-scope.html">Bounty</a></li>
+<li><a href="kev-matrix.html">KEV×EPSS</a></li>
 <li><a href="demo.html">Demo</a></li>
 <li><a href="sigma.html">Sigma</a></li>
-<li><a href="attack-layer.html" aria-current="page">ATT&CK layer</a></li>
+<li><a href="attack-layer.html" aria-current="page">ATT&amp;CK gap</a></li>
+<li><a href="benchmark.html">Benchmark</a></li>
 <li><a href="https://github.com/szzxli/soc-home-lab">GitHub</a></li>
 </ul>
 </div>
 </nav>
 <main id="main" class="wrap">
-<h1>ATT&CK Navigator layer</h1>
-<p>This page publishes a MITRE ATT&CK Navigator layer for soc-home-lab. The layer includes only technique IDs that already appear in shipped lab artifacts. It is a map of cited lab coverage, not a claim of job readiness, professional certification, or complete ATT&CK coverage.</p>
-<p>
+<p class="eyebrow">$ python3 tools/gen_attack_layer.py --write</p>
+<h1>ATT&amp;CK Coverage &amp; Priority Gap Map</h1>
+<p>Auto-generated directly from shipped detection rules, Wazuh XML, and lab verifiers in <code>soc-home-lab</code>. Every green technique has both an explicit technique-ID citation and an automated test; red techniques are high-frequency enterprise/KEV gaps tracked openly as backlog.</p>
+<p style="display:flex;gap:10px;flex-wrap:wrap;">
 <a class="btn btn-primary" href="layers/soc-home-lab.json" download data-count="attack-layer-export">Download layer JSON</a>
-<a class="btn btn-ghost" href="https://mitre-attack.github.io/attack-navigator/enterprise/#layerURL=https%3A%2F%2Fszzxli.github.io%2Fsoc-home-lab%2Fweb%2Flayers%2Fsoc-home-lab.json" target="_blank" rel="noopener" data-count="attack-layer-open">Open in ATT&CK Navigator</a>
+<a class="btn btn-ghost" href="https://mitre-attack.github.io/attack-navigator/enterprise/#layerURL=https%3A%2F%2Fszzxli.github.io%2Fsoc-home-lab%2Fweb%2Flayers%2Fsoc-home-lab.json" target="_blank" rel="noopener" data-count="attack-layer-open">Open in ATT&amp;CK Navigator</a>
+<a class="btn btn-ghost" href="kev-matrix.html">Prioritize Gaps via KEV×EPSS</a>
 </p>
-<h2>What is in the layer</h2>
-<p>Each technique below is cited by ID in the named shipped artifact. Techniques are not added from lab titles, tactic names, or nearby prose.</p>
-<ul>
-<li><strong>T1190</strong> — cited by Sigma tag <code>attack.t1190</code> in <code>08-nodered-flow-audit/detect/nodered-post-flows.yml</code>.</li>
-<li><strong>T1059</strong> — cited by Sigma tag <code>attack.t1059</code> in <code>08-nodered-flow-audit/detect/nodered-exec-tmp-write.yml</code>.</li>
-<li><strong>T1059.004</strong> — cited in <code>07-kev-hunting/detect/php2shell-wazuh-rules.xml</code>, Wazuh rules 100100 and 100110.</li>
-<li><strong>T1105</strong> — cited in <code>07-kev-hunting/detect/php2shell-wazuh-rules.xml</code>, Wazuh rule 100101.</li>
-<li><strong>T1505.003</strong> — cited in <code>07-kev-hunting/detect/php2shell-wazuh-rules.xml</code>, Wazuh rule 100102.</li>
-</ul>
-<h2>What is not in the layer</h2>
-<p>Labs and artifacts that do not cite a technique ID are left out. Tactic-only mentions are not converted into technique IDs, and untagged detection rules are not assigned techniques here. If a shipped artifact later cites a technique ID, the layer can be updated from that citation.</p>
-<h2>Use it</h2>
-<p>Download the JSON and open it with the Navigator's existing-layer loader, or use the open button above. The layer file is served from this site at <code>layers/soc-home-lab.json</code>.</p>
+
+<section class="kpi-row" id="gap-kpis" aria-label="Coverage metrics"></section>
+
+<div class="filter-bar" role="group" aria-label="Filter techniques by status">
+<button class="filter-btn active" data-filter="all" type="button">All Tracked</button>
+<button class="filter-btn" data-filter="verified" type="button">Verified (Rule + Test)</button>
+<button class="filter-btn" data-filter="static" type="button">Static Citation Only</button>
+<button class="filter-btn" data-filter="gap" type="button">Priority Gaps</button>
+</div>
+
+<section class="tactic-grid" id="tactic-grid" aria-live="polite"></section>
+
+<details style="margin:20px 0;">
+<summary style="cursor:pointer;font-weight:600;">Verification policy (no inflated claims)</summary>
+<p style="font-size:14px;color:var(--dim);margin-top:8px;">Techniques are never inferred from lab titles or prose. Only explicit MITRE ATT&amp;CK IDs (<code>T1xxx</code>) inside shipped rules, XML, or verifiers count as covered, and <code>tools/tests/test_attack_layer.py</code> verifies every citation resolves to its named file. This is lab coverage only, not a claim of production readiness.</p>
+</details>
 </main>
 <footer>
 <div class="wrap">
-<p>SOC Home Lab · <a href="https://github.com/szzxli/soc-home-lab">github.com/szzxli/soc-home-lab</a> · MIT License</p>
+<p>SOC Home Lab · Maintained by David Lee · <a href="https://github.com/szzxli/soc-home-lab">github.com/szzxli/soc-home-lab</a> · MIT License</p>
 <p>Privacy: we use <a href="https://www.goatcounter.com" rel="noopener">GoatCounter</a>, a privacy-friendly, cookie-free page-view counter (no personal data, no cookies; its small script loads from gc.zgo.at). The layer file is a static JSON document; no profile or progress data is uploaded.</p>
 </div>
 </footer>
 <script src="js/analytics.js" defer></script>
+<script>
+(function () {
+  var DATA = null;
+  var FILTER = 'all';
+  var REPO = 'https://github.com/szzxli/soc-home-lab/blob/main/';
+  function esc(s) {
+    return String(s || '').replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function render() {
+    if (!DATA) return;
+    var items = DATA.techniques.filter(function (t) { return FILTER === 'all' || t.status === FILTER; });
+    var byTactic = {};
+    items.forEach(function (t) {
+      (byTactic[t.tactic] = byTactic[t.tactic] || []).push(t);
+    });
+    var grid = document.getElementById('tactic-grid');
+    grid.innerHTML = Object.keys(byTactic).map(function (tactic) {
+      var cards = byTactic[tactic].map(function (t) {
+        var srcHtml = t.sources.length
+          ? '<div class="tech-src">' + t.sources.map(function (s) {
+              return '<a href="' + REPO + esc(s) + '" target="_blank" rel="noopener">' + esc(s) + '</a>';
+            }).join(', ') + '</div>'
+          : '<div class="tech-src">Gap — <a href="kev-matrix.html">scaffold a detector+test pair</a></div>';
+        return '<div class="tech-item ' + esc(t.status) + '"><strong>' + esc(t.techniqueID) + '</strong> · ' + esc(t.name) + srcHtml + '</div>';
+      }).join('');
+      return '<div class="tactic-card"><h3>' + esc(tactic.replace(/-/g, ' ')) + '</h3>' + cards + '</div>';
+    }).join('') || '<p style="color:var(--dim);">No techniques match this filter.</p>';
+  }
+  document.querySelectorAll('.filter-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.filter-btn').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      FILTER = btn.getAttribute('data-filter');
+      render();
+    });
+  });
+  fetch('data/attack-gap-map.json')
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      DATA = d;
+      var s = d.summary;
+      document.getElementById('gap-kpis').innerHTML = [
+        { v: s.verified, l: 'Verified (Rule + Test)', c: '#4ade80' },
+        { v: s.static, l: 'Static Citation Only', c: '#fbbf24' },
+        { v: s.gaps, l: 'Priority Gaps', c: '#f87171' },
+        { v: s.coveragePct + '%', l: 'Baseline Covered', c: 'var(--text)' }
+      ].map(function (k) {
+        return '<div class="kpi"><b style="color:' + k.c + '">' + k.v + '</b><span>' + k.l + '</span></div>';
+      }).join('');
+      render();
+    });
+})();
+</script>
 <!-- GoatCounter: privacy-friendly, cookie-free page-view counter (no personal data). -->
 <script>/* GoatCounter loader: test visits are never counted. ?nocount=1 turns counting off in this browser (localStorage skipgc=t, GoatCounter's own flag; ?nocount=0 turns it back on); URLs with v=, cb=, cachebust, _= or nocount are skipped too. */
 (function(w,d,l){var q=l.search,skip=/[?&](v|cb|_|nocount)=|[?&]cachebust/i.test(q);try{var s=w.localStorage;if(/[?&]nocount=1(&|$)/.test(q))s.setItem('skipgc','t');if(/[?&]nocount=0(&|$)/.test(q))s.removeItem('skipgc');if(s.getItem('skipgc')==='t')skip=true}catch(e){}w.gcSkip=skip;if(skip)return;var g=d.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.setAttribute('data-goatcounter','https://szzxli.goatcounter.com/count');(d.head||d.documentElement).appendChild(g)})(window,document,location);</script>
