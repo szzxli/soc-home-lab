@@ -8,7 +8,8 @@ evaluated with the same engine the browser benchmark uses
 CVEs covered: CVE-2026-109618, CVE-2026-109619 (php2shell), CVE-2022-0342 (Zyxel),
 CVE-2026-142748 (NemesIIS), CVE-2025-29927 (Next.js), CVE-2025-4123 (Grafana),
 CVE-2026-105519 (IIS), CVE-2026-104935 (Ivanti), CVE-2026-105134 and CVE-2026-105133 (AhsayCBS),
-
+CVE-2026-123903 (vCenter), CVE-2026-125615 (Movable Type), CVE-2026-42897 (Exchange),
+CVE-2026-145705 (iis2bleed), CVE-2026-142383 (FortiWeb).
 Skipped CVEs are recorded in ../kev-gap-skips.md so a skip note is not counted as a test.
 """
 import json
@@ -33,6 +34,11 @@ CASES = {
     "ivanti-2026-104935": ("cve-2026-104935-ivanti-sigma.yml", "cve-2026-104935-ivanti.jsonl", ["CVE-2026-104935"]),
     "ahsay-2026-105134": ("cve-2026-105134-ahsay-sigma.yml", "cve-2026-105134-ahsay.jsonl", ["CVE-2026-105134"]),
     "ahsay-2026-105133": ("cve-2026-105133-ahsay-sigma.yml", "cve-2026-105133-ahsay.jsonl", ["CVE-2026-105133"]),
+    "vcenter-2026-123903": ("cve-2026-123903-vcenter-sigma.yml", "cve-2026-123903-vcenter.jsonl", ["CVE-2026-123903"]),
+    "movabletype-2026-125615": ("cve-2026-125615-movabletype-sigma.yml", "cve-2026-125615-movabletype.jsonl", ["CVE-2026-125615"]),
+    "exchange-2026-42897": ("cve-2026-42897-exchange-sigma.yml", "cve-2026-42897-exchange.jsonl", ["CVE-2026-42897"]),
+    "iis2bleed-2026-145705": ("cve-2026-145705-iis2bleed-sigma.yml", "cve-2026-145705-iis2bleed.jsonl", ["CVE-2026-145705"]),
+    "fortiweb-2026-142383": ("cve-2026-142383-fortiweb-sigma.yml", "cve-2026-142383-fortiweb.jsonl", ["CVE-2026-142383"]),
 }
 
 NODE = shutil.which("node")
@@ -76,7 +82,9 @@ def test_pair_detects_malicious_records(case):
 @pytest.mark.parametrize("case", [
     "zyxel-2022-0342", "nemesiis-2026-142748", "nextjs-2025-29927",
     "grafana-2025-4123", "iis-2026-105519", "ivanti-2026-104935",
-    "ahsay-2026-105134", "ahsay-2026-105133",
+    "ahsay-2026-105134", "ahsay-2026-105133", "vcenter-2026-123903",
+    "movabletype-2026-125615", "exchange-2026-42897", "iis2bleed-2026-145705",
+    "fortiweb-2026-142383",
 ])
 def test_web_pairs_have_no_false_positives(case):
     rule, data, _ = CASES[case]

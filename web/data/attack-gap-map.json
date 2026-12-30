@@ -2,10 +2,10 @@
   "schemaVersion": "1.0",
   "summary": {
     "totalTracked": 18,
-    "verified": 10,
+    "verified": 11,
     "static": 0,
-    "gaps": 8,
-    "coveragePct": 55.6
+    "gaps": 7,
+    "coveragePct": 61.1
   },
   "techniques": [
     {
@@ -149,7 +149,11 @@
         "07-kev-hunting/detect/cve-2026-105133-ahsay-sigma.yml",
         "07-kev-hunting/detect/cve-2026-105134-ahsay-sigma.yml",
         "07-kev-hunting/detect/cve-2026-105519-iis-sigma.yml",
+        "07-kev-hunting/detect/cve-2026-123903-vcenter-sigma.yml",
+        "07-kev-hunting/detect/cve-2026-125615-movabletype-sigma.yml",
+        "07-kev-hunting/detect/cve-2026-142383-fortiweb-sigma.yml",
         "07-kev-hunting/detect/cve-2026-142748-nemesiis-sigma.yml",
+        "07-kev-hunting/detect/cve-2026-145705-iis2bleed-sigma.yml",
         "08-nodered-flow-audit/detect/nodered-post-flows.yml"
       ]
     },
@@ -187,9 +191,11 @@
       "techniqueID": "T1566.001",
       "name": "Phishing: Spearphishing Attachment",
       "tactic": "initial-access",
-      "status": "gap",
-      "score": 0,
-      "sources": []
+      "status": "verified",
+      "score": 2,
+      "sources": [
+        "07-kev-hunting/detect/cve-2026-42897-exchange-sigma.yml"
+      ]
     }
   ]
 }

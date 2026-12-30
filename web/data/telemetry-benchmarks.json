@@ -10166,6 +10166,372 @@
           "_id": "cve-2026-105133-ahsay-07"
         }
       ]
+    },
+    {
+      "id": "pair-vcenter-2026-123903",
+      "title": "KEV pair: vCenter failed SASL bind (CVE-2026-123903)",
+      "description": "Synthetic vmdird log lines. Positives: SASLSessionStep: sasl error or Method: SASL (log patterns quoted by Ostorlab). Benign look-alikes: successful binds and failed simple binds.",
+      "source": "07-kev-hunting/samples/pairs/cve-2026-123903-vcenter.jsonl",
+      "rule": "07-kev-hunting/detect/cve-2026-123903-vcenter-sigma.yml",
+      "totalRecords": 7,
+      "maliciousCount": 3,
+      "benignCount": 4,
+      "starterYaml": "title: vCenter vmdir failed SASL bind (CVE-2026-123903)\nid: 3f0c7a52-6b1e-4d8a-9c21-5e7b0a4d2006\nstatus: experimental\ndescription: >\n  Directory-log rule for CVE-2026-123903. Ostorlab quotes the log patterns\n  published by the proof-of-concept authors: grep for\n  \"SASLSessionStep: sasl error\" or \"Method: SASL\" in\n  /var/log/vmware/vmdird/vmdird.log. A failed SASL bind that claims an\n  administrative principal, followed by privileged operations on the same\n  connection and no successful bind, is the pattern they describe.\n  Lupovis observed SRP binds claiming an administrator identity.\n  A failed SASL bind can also be a mistyped admin password, so correlate.\nreferences:\n  - https://blog.ostorlab.co/vmware-vcenter-ldap-sasl-auth-bypass-cve-2026-123903.html\n  - https://cloudnews.tech/vcenter-cve-2026-123903-exploited-patch-window/\n  - https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-123903\nauthor: soc-home-lab\ndate: 2026-12-30\ntags:\n  - attack.initial_access\n  - attack.t1190\n  - cve.cve.2026.123903\nlogsource:\n  category: webserver\ndetection:\n  selection_sasl_error:\n    message|contains: 'SASLSessionStep: sasl error'\n  selection_method:\n    message|contains: 'Method: SASL'\n  condition: selection_sasl_error or selection_method\nfalsepositives:\n  - A legitimate administrator SASL bind that fails, including a mistyped password\nlevel: high\n",
+      "records": [
+        {
+          "_label": "malicious",
+          "_reason": "failed SASL bind line named by the public log pattern",
+          "message": "SASLSessionStep: sasl error 49",
+          "source": "203.0.113.91",
+          "logfile": "vmdird.log",
+          "_id": "cve-2026-123903-vcenter-01"
+        },
+        {
+          "_label": "malicious",
+          "_reason": "SASL method line named by the public log pattern, administrator identity claimed",
+          "message": "Bind Request: Method: SASL mechanism SRP user administrator@vsphere.local",
+          "source": "203.0.113.91",
+          "logfile": "vmdird.log",
+          "_id": "cve-2026-123903-vcenter-02"
+        },
+        {
+          "_label": "malicious",
+          "_reason": "second failed SASL step from another source",
+          "message": "SASLSessionStep: sasl error",
+          "source": "198.51.100.91",
+          "logfile": "vmdird.log",
+          "_id": "cve-2026-123903-vcenter-03"
+        },
+        {
+          "_label": "benign",
+          "_reason": "successful simple bind",
+          "message": "Bind Request Succeeded",
+          "source": "192.0.2.91",
+          "logfile": "vmdird.log",
+          "_id": "cve-2026-123903-vcenter-04"
+        },
+        {
+          "_label": "benign",
+          "_reason": "benign look-alike: failed simple bind, not SASL",
+          "message": "Bind Request: Method: simple result 49",
+          "source": "192.0.2.92",
+          "logfile": "vmdird.log",
+          "_id": "cve-2026-123903-vcenter-05"
+        },
+        {
+          "_label": "benign",
+          "_reason": "normal directory search",
+          "message": "Search Request base dc=vsphere,dc=local",
+          "source": "192.0.2.93",
+          "logfile": "vmdird.log",
+          "_id": "cve-2026-123903-vcenter-06"
+        },
+        {
+          "_label": "benign",
+          "_reason": "service startup",
+          "message": "vmdird started",
+          "source": "127.0.0.1",
+          "logfile": "vmdird.log",
+          "_id": "cve-2026-123903-vcenter-07"
+        }
+      ]
+    },
+    {
+      "id": "pair-movabletype-2026-125615",
+      "title": "KEV pair: Movable Type mt-wizard.cgi (CVE-2026-125615)",
+      "description": "Synthetic Movable Type access logs. Positives: requests to mt-wizard.cgi (Ostorlab; installer should not be reachable after setup). Benign look-alikes: mt.cgi and pages whose name merely contains wizard.",
+      "source": "07-kev-hunting/samples/pairs/cve-2026-125615-movabletype.jsonl",
+      "rule": "07-kev-hunting/detect/cve-2026-125615-movabletype-sigma.yml",
+      "totalRecords": 7,
+      "maliciousCount": 3,
+      "benignCount": 4,
+      "starterYaml": "title: Movable Type installer wizard request (CVE-2026-125615)\nid: 3f0c7a52-6b1e-4d8a-9c21-5e7b0a4d2007\nstatus: experimental\ndescription: >\n  Access-log rule for CVE-2026-125615. The installer wizard mt-wizard.cgi\n  runs a program chosen by the request. Ostorlab notes the exploit is a\n  single unauthenticated POST to the wizard, and that a finished install\n  can still reach the optional step. The hunt checklist treats an external\n  request to mt-wizard.cgi as a lead because the installer should not be\n  reachable after setup. Initial setup legitimately requests the wizard.\nreferences:\n  - https://blog.ostorlab.co/movable-type-unauthenticated-rce-cve-2026-125615.html\n  - https://jvn.jp/en/jp/JVN73624238/\n  - https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-125615\nauthor: soc-home-lab\ndate: 2026-12-30\ntags:\n  - attack.initial_access\n  - attack.t1190\n  - cve.cve.2026.125615\nlogsource:\n  category: webserver\ndetection:\n  selection_wizard:\n    cs-uri|contains: 'mt-wizard.cgi'\n  condition: selection_wizard\nfalsepositives:\n  - Initial Movable Type installation, which legitimately uses mt-wizard.cgi\nlevel: high\n",
+      "records": [
+        {
+          "_label": "malicious",
+          "_reason": "POST to mt-wizard.cgi after setup",
+          "cs-method": "POST",
+          "cs-uri": "/cgi-bin/mt/mt-wizard.cgi",
+          "sc-status": 200,
+          "c-ip": "203.0.113.21",
+          "_id": "cve-2026-125615-movabletype-01"
+        },
+        {
+          "_label": "malicious",
+          "_reason": "POST to mt-wizard.cgi with the optional step in the query",
+          "cs-method": "POST",
+          "cs-uri": "/mt/mt-wizard.cgi?step=optional",
+          "sc-status": 200,
+          "c-ip": "203.0.113.22",
+          "_id": "cve-2026-125615-movabletype-02"
+        },
+        {
+          "_label": "malicious",
+          "_reason": "GET probe of mt-wizard.cgi",
+          "cs-method": "GET",
+          "cs-uri": "/mt-wizard.cgi",
+          "sc-status": 200,
+          "c-ip": "198.51.100.21",
+          "_id": "cve-2026-125615-movabletype-03"
+        },
+        {
+          "_label": "benign",
+          "_reason": "normal admin CGI",
+          "cs-method": "GET",
+          "cs-uri": "/mt/mt.cgi",
+          "sc-status": 200,
+          "c-ip": "192.0.2.21",
+          "_id": "cve-2026-125615-movabletype-04"
+        },
+        {
+          "_label": "benign",
+          "_reason": "benign look-alike: mt.cgi, not the wizard",
+          "cs-method": "POST",
+          "cs-uri": "/mt/mt.cgi",
+          "sc-status": 200,
+          "c-ip": "192.0.2.22",
+          "_id": "cve-2026-125615-movabletype-05"
+        },
+        {
+          "_label": "benign",
+          "_reason": "published blog page",
+          "cs-method": "GET",
+          "cs-uri": "/blog/index.html",
+          "sc-status": 200,
+          "c-ip": "192.0.2.23",
+          "_id": "cve-2026-125615-movabletype-06"
+        },
+        {
+          "_label": "benign",
+          "_reason": "benign look-alike: filename contains wizard but is not mt-wizard.cgi",
+          "cs-method": "GET",
+          "cs-uri": "/docs/wizard-guide.html",
+          "sc-status": 200,
+          "c-ip": "192.0.2.24",
+          "_id": "cve-2026-125615-movabletype-07"
+        }
+      ]
+    },
+    {
+      "id": "pair-exchange-2026-42897",
+      "title": "KEV pair: Exchange OWA stored XSS (CVE-2026-42897)",
+      "description": "Synthetic message bodies. Positives: data:image img with onload/onerror, a Base64 fragment, and eval(/atob(/Function( (Sublime Security rule). Benign look-alikes: inline images without script reassembly.",
+      "source": "07-kev-hunting/samples/pairs/cve-2026-42897-exchange.jsonl",
+      "rule": "07-kev-hunting/detect/cve-2026-42897-exchange-sigma.yml",
+      "totalRecords": 7,
+      "maliciousCount": 3,
+      "benignCount": 4,
+      "starterYaml": "title: Exchange OWA stored XSS - data URI image with script reassembly (CVE-2026-42897)\nid: 3f0c7a52-6b1e-4d8a-9c21-5e7b0a4d2008\nstatus: experimental\ndescription: >\n  Message-body rule for CVE-2026-42897, following the public Sublime Security\n  rule \"Body: CVE-2026-42897 Exchange OWA stored XSS\". It looks for an img\n  tag whose src is a data:image URI, an onload or onerror handler, a URL\n  fragment followed by Base64, and eval(, atob( or Function(.\n  Opening the message in the OWA reading pane can trigger execution.\n  This needs message-body telemetry, not IIS access logs.\nreferences:\n  - https://detection.fyi/sublime-security/sublime-rules/body_cve_2026_42897/\n  - https://www.resecurity.com/blog/article/inside-owareaper-how-cve-2026-42897-enables-persistent-exchange-mailbox-compromise\n  - https://portal.msrc.microsoft.com/security-guidance/advisory/CVE-2026-42897\n  - https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-42897\nauthor: soc-home-lab\ndate: 2026-12-30\ntags:\n  - attack.initial_access\n  - attack.t1566.001\n  - cve.cve.2026.42897\nlogsource:\n  category: webserver\ndetection:\n  selection_img:\n    body|contains: 'data:image'\n  selection_handler:\n    body|contains:\n      - 'onload'\n      - 'onerror'\n  selection_fragment:\n    body|re: '#[A-Za-z0-9+/=]{20,}'\n  selection_eval:\n    body|contains:\n      - 'eval('\n      - 'atob('\n      - 'Function('\n  condition: selection_img and selection_handler and selection_fragment and selection_eval\nfalsepositives:\n  - HTML mail that legitimately embeds a data URI image and mentions script function names in visible text\nlevel: high\n",
+      "records": [
+        {
+          "_label": "malicious",
+          "_reason": "data URI img with onload, base64 fragment and eval(atob",
+          "body": "<img src=\"data:image/png;base64,AAAA#QUFBQUFBQUFBQUFBQUFBQUFBQQ==\" onload=\"eval(atob(this.src))\">",
+          "subject": "invoice",
+          "_id": "cve-2026-42897-exchange-01"
+        },
+        {
+          "_label": "malicious",
+          "_reason": "onerror handler with Function( and fragment base64",
+          "body": "<img src='data:image/gif;base64,BBBB#QkJCQkJCQkJCQkJCQkJCQkJCQk=' onerror='Function(atob(1))'>",
+          "subject": "update",
+          "_id": "cve-2026-42897-exchange-02"
+        },
+        {
+          "_label": "malicious",
+          "_reason": "data:image with onload and eval",
+          "body": "<IMG SRC=\"data:image/jpeg;base64,CCCC#Q0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0M=\" ONLOAD=\"eval(atob(x))\">",
+          "subject": "notice",
+          "_id": "cve-2026-42897-exchange-03"
+        },
+        {
+          "_label": "benign",
+          "_reason": "normal inline image without handlers",
+          "body": "<img src=\"data:image/png;base64,iVBORw0KGgo=\">",
+          "subject": "newsletter",
+          "_id": "cve-2026-42897-exchange-04"
+        },
+        {
+          "_label": "benign",
+          "_reason": "benign look-alike: data URI image with onload but no eval/atob and no long fragment",
+          "body": "<img src=\"data:image/png;base64,iVBORw0KGgo=\" onload=\"resize()\">",
+          "subject": "photo",
+          "_id": "cve-2026-42897-exchange-05"
+        },
+        {
+          "_label": "benign",
+          "_reason": "plain text message",
+          "body": "Please review the attached agenda.",
+          "subject": "agenda",
+          "_id": "cve-2026-42897-exchange-06"
+        },
+        {
+          "_label": "benign",
+          "_reason": "benign look-alike: remote image with onerror fallback",
+          "body": "<img src=\"https://cdn.example/logo.png\" onerror=\"this.style.display='none'\">",
+          "subject": "logo",
+          "_id": "cve-2026-42897-exchange-07"
+        }
+      ]
+    },
+    {
+      "id": "pair-iis2bleed-2026-145705",
+      "title": "KEV pair: iis2bleed Range header (CVE-2026-145705)",
+      "description": "Synthetic IIS logs with the Range header recorded. Positives: two open-ended byte ranges (Elastic Security Labs). Benign look-alikes: single ranges and closed ranges. The rule does not compare offsets.",
+      "source": "07-kev-hunting/samples/pairs/cve-2026-145705-iis2bleed.jsonl",
+      "rule": "07-kev-hunting/detect/cve-2026-145705-iis2bleed-sigma.yml",
+      "totalRecords": 7,
+      "maliciousCount": 3,
+      "benignCount": 4,
+      "starterYaml": "title: iis2bleed multi-range header with two open-ended ranges (CVE-2026-145705)\nid: 3f0c7a52-6b1e-4d8a-9c21-5e7b0a4d2009\nstatus: experimental\ndescription: >\n  Range-header rule for CVE-2026-145705. Elastic Security Labs describes the\n  published request as two open-ended byte ranges, bytes=N-,M-, where the\n  first offset is larger than the second. Standard IIS logs do not record\n  Range unless Enhanced Logging is enabled. This rule matches the\n  two-open-ended-range shape. It cannot compare the two offsets, so a\n  two-open-ended range whose first offset is not larger is a look-alike\n  that this rule also flags; triage should compare the offsets.\nreferences:\n  - https://www.elastic.co/security-labs/threat-command/nemesiis-iis2bleed-detection\n  - https://ahmedmemon.io/posts/iis2bleed-cve-2026-145705/\n  - https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-145705\nauthor: soc-home-lab\ndate: 2026-12-30\ntags:\n  - attack.initial_access\n  - attack.t1190\n  - cve.cve.2026.145705\nlogsource:\n  category: webserver\ndetection:\n  selection_range:\n    range_header|re: 'bytes=\\s*[0-9]+-\\s*,\\s*[0-9]+-'\n  condition: selection_range\nfalsepositives:\n  - A client that sends two open-ended byte ranges where the first offset is not larger than the second\nlevel: high\n",
+      "records": [
+        {
+          "_label": "malicious",
+          "_reason": "two open-ended ranges, first offset larger, as in the Elastic hunt",
+          "cs-method": "GET",
+          "cs-uri-stem": "/vehicle.png",
+          "range_header": "bytes=2048-,512-",
+          "sc-status": 206,
+          "c-ip": "203.0.113.31",
+          "_id": "cve-2026-145705-iis2bleed-01"
+        },
+        {
+          "_label": "malicious",
+          "_reason": "same shape with offsets 1024 and 256",
+          "cs-method": "GET",
+          "cs-uri-stem": "/logo.png",
+          "range_header": "bytes=1024-,256-",
+          "sc-status": 206,
+          "c-ip": "203.0.113.32",
+          "_id": "cve-2026-145705-iis2bleed-02"
+        },
+        {
+          "_label": "malicious",
+          "_reason": "spaces in the Range header, normalized by the published hunt",
+          "cs-method": "GET",
+          "cs-uri-stem": "/app.css",
+          "range_header": "bytes=512-, 128-",
+          "sc-status": 206,
+          "c-ip": "198.51.100.31",
+          "_id": "cve-2026-145705-iis2bleed-03"
+        },
+        {
+          "_label": "benign",
+          "_reason": "single open-ended range",
+          "cs-method": "GET",
+          "cs-uri-stem": "/vehicle.png",
+          "range_header": "bytes=0-",
+          "sc-status": 206,
+          "c-ip": "192.0.2.31",
+          "_id": "cve-2026-145705-iis2bleed-04"
+        },
+        {
+          "_label": "benign",
+          "_reason": "closed byte range",
+          "cs-method": "GET",
+          "cs-uri-stem": "/vehicle.png",
+          "range_header": "bytes=0-499",
+          "sc-status": 206,
+          "c-ip": "192.0.2.32",
+          "_id": "cve-2026-145705-iis2bleed-05"
+        },
+        {
+          "_label": "benign",
+          "_reason": "no Range header",
+          "cs-method": "GET",
+          "cs-uri-stem": "/index.html",
+          "range_header": "",
+          "sc-status": 200,
+          "c-ip": "192.0.2.33",
+          "_id": "cve-2026-145705-iis2bleed-06"
+        },
+        {
+          "_label": "benign",
+          "_reason": "benign look-alike: two closed ranges",
+          "cs-method": "GET",
+          "cs-uri-stem": "/vehicle.png",
+          "range_header": "bytes=0-10,20-30",
+          "sc-status": 206,
+          "c-ip": "192.0.2.34",
+          "_id": "cve-2026-145705-iis2bleed-07"
+        }
+      ]
+    },
+    {
+      "id": "pair-fortiweb-2026-142383",
+      "title": "KEV pair: FortiWeb GUI path confusion (CVE-2026-142383)",
+      "description": "Synthetic FortiWeb management logs. Positives: /cgi-bin/fwbcgi with %3f or /../ (public PoC detection note). Benign look-alikes: normal API calls and direct fwbcgi without those strings.",
+      "source": "07-kev-hunting/samples/pairs/cve-2026-142383-fortiweb.jsonl",
+      "rule": "07-kev-hunting/detect/cve-2026-142383-fortiweb-sigma.yml",
+      "totalRecords": 7,
+      "maliciousCount": 3,
+      "benignCount": 4,
+      "starterYaml": "title: FortiWeb GUI path confusion to /cgi-bin/fwbcgi (CVE-2026-142383)\nid: 3f0c7a52-6b1e-4d8a-9c21-5e7b0a4d2010\nstatus: experimental\ndescription: >\n  Management-interface log rule for CVE-2026-142383. The public proof of\n  concept's detection note says: if requests to the management interface\n  are logged, look for URLs to /cgi-bin/fwbcgi that contain %3f or /../.\n  The example bypass path is\n  /api/v2.0/system/status.systemstatus%3f/../../../../cgi-bin/fwbcgi.\nreferences:\n  - https://github.com/pouyadarabi/CVE-2026-142383\n  - https://www.fortiguard.com/psirt/FG-IR-26-280\n  - https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-142383\nauthor: soc-home-lab\ndate: 2026-12-30\ntags:\n  - attack.initial_access\n  - attack.t1190\n  - cve.cve.2026.142383\nlogsource:\n  category: webserver\ndetection:\n  selection_cgi:\n    cs-uri|contains: '/cgi-bin/fwbcgi'\n  selection_confusion:\n    cs-uri|contains:\n      - '%3f'\n      - '/../'\n  condition: selection_cgi and selection_confusion\nfalsepositives:\n  - A management request that legitimately contains those strings, if any such client exists\nlevel: high\n",
+      "records": [
+        {
+          "_label": "malicious",
+          "_reason": "public PoC bypass path with %3f and ../ to cgi-bin/fwbcgi",
+          "cs-method": "GET",
+          "cs-uri": "/api/v2.0/system/status.systemstatus%3f/../../../../cgi-bin/fwbcgi",
+          "sc-status": 200,
+          "c-ip": "203.0.113.11",
+          "_id": "cve-2026-142383-fortiweb-01"
+        },
+        {
+          "_label": "malicious",
+          "_reason": "encoded question mark and parent segments",
+          "cs-method": "POST",
+          "cs-uri": "/api/v2.0/cmdb/system/admin%3f/../../../../cgi-bin/fwbcgi",
+          "sc-status": 200,
+          "c-ip": "203.0.113.12",
+          "_id": "cve-2026-142383-fortiweb-02"
+        },
+        {
+          "_label": "malicious",
+          "_reason": "parent-directory segments before cgi-bin/fwbcgi",
+          "cs-method": "GET",
+          "cs-uri": "/api/v2.0/../../cgi-bin/fwbcgi",
+          "sc-status": 200,
+          "c-ip": "198.51.100.11",
+          "_id": "cve-2026-142383-fortiweb-03"
+        },
+        {
+          "_label": "benign",
+          "_reason": "normal authenticated API status call",
+          "cs-method": "GET",
+          "cs-uri": "/api/v2.0/system/status.systemstatus",
+          "sc-status": 200,
+          "c-ip": "192.0.2.11",
+          "_id": "cve-2026-142383-fortiweb-04"
+        },
+        {
+          "_label": "benign",
+          "_reason": "benign look-alike: direct cgi-bin/fwbcgi without %3f or ../",
+          "cs-method": "GET",
+          "cs-uri": "/cgi-bin/fwbcgi",
+          "sc-status": 403,
+          "c-ip": "192.0.2.12",
+          "_id": "cve-2026-142383-fortiweb-05"
+        },
+        {
+          "_label": "benign",
+          "_reason": "login page",
+          "cs-method": "GET",
+          "cs-uri": "/login",
+          "sc-status": 200,
+          "c-ip": "192.0.2.13",
+          "_id": "cve-2026-142383-fortiweb-06"
+        },
+        {
+          "_label": "benign",
+          "_reason": "benign look-alike: %3f on an API path that does not reach fwbcgi",
+          "cs-method": "GET",
+          "cs-uri": "/api/v2.0/system/status.systemstatus%3f",
+          "sc-status": 401,
+          "c-ip": "192.0.2.14",
+          "_id": "cve-2026-142383-fortiweb-07"
+        }
+      ]
     }
   ]
 }

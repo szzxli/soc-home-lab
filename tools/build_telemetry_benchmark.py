@@ -218,6 +218,26 @@ PAIR_PACKS = [
      "cve-2026-105133-ahsay-sigma.yml", "cve-2026-105133-ahsay.jsonl",
      "Synthetic request-body logs. Positives: /*/api/json/*.do carrying FromServlet (Horizon3). "
      "Benign look-alikes: API calls without that field."),
+    ("pair-vcenter-2026-123903", "KEV pair: vCenter failed SASL bind (CVE-2026-123903)",
+     "cve-2026-123903-vcenter-sigma.yml", "cve-2026-123903-vcenter.jsonl",
+     "Synthetic vmdird log lines. Positives: SASLSessionStep: sasl error or Method: SASL (log patterns quoted by Ostorlab). "
+     "Benign look-alikes: successful binds and failed simple binds."),
+    ("pair-movabletype-2026-125615", "KEV pair: Movable Type mt-wizard.cgi (CVE-2026-125615)",
+     "cve-2026-125615-movabletype-sigma.yml", "cve-2026-125615-movabletype.jsonl",
+     "Synthetic Movable Type access logs. Positives: requests to mt-wizard.cgi (Ostorlab; installer should not be reachable after setup). "
+     "Benign look-alikes: mt.cgi and pages whose name merely contains wizard."),
+    ("pair-exchange-2026-42897", "KEV pair: Exchange OWA stored XSS (CVE-2026-42897)",
+     "cve-2026-42897-exchange-sigma.yml", "cve-2026-42897-exchange.jsonl",
+     "Synthetic message bodies. Positives: data:image img with onload/onerror, a Base64 fragment, and eval(/atob(/Function( (Sublime Security rule). "
+     "Benign look-alikes: inline images without script reassembly."),
+    ("pair-iis2bleed-2026-145705", "KEV pair: iis2bleed Range header (CVE-2026-145705)",
+     "cve-2026-145705-iis2bleed-sigma.yml", "cve-2026-145705-iis2bleed.jsonl",
+     "Synthetic IIS logs with the Range header recorded. Positives: two open-ended byte ranges (Elastic Security Labs). "
+     "Benign look-alikes: single ranges and closed ranges. The rule does not compare offsets."),
+    ("pair-fortiweb-2026-142383", "KEV pair: FortiWeb GUI path confusion (CVE-2026-142383)",
+     "cve-2026-142383-fortiweb-sigma.yml", "cve-2026-142383-fortiweb.jsonl",
+     "Synthetic FortiWeb management logs. Positives: /cgi-bin/fwbcgi with %3f or /../ (public PoC detection note). "
+     "Benign look-alikes: normal API calls and direct fwbcgi without those strings."),
 ]
 
 
