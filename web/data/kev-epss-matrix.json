@@ -7,11 +7,11 @@
   "kevSource": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
   "summary": {
     "totalInKev": 96,
-    "verifiedPair": 5,
-    "detectorOnly": 7,
-    "checklistOnly": 65,
+    "verifiedPair": 10,
+    "detectorOnly": 5,
+    "checklistOnly": 62,
     "gap": 19,
-    "criticalUncovered": 19,
+    "criticalUncovered": 14,
     "epssScored": 95
   },
   "items": [
@@ -29,63 +29,6 @@
       "priorityScore": 99.8,
       "tier": "critical",
       "checklists": [],
-      "detectors": [],
-      "tests": []
-    },
-    {
-      "cve": "CVE-2022-0342",
-      "vendor": "Zyxel",
-      "product": "Multiple Firewalls",
-      "name": "Zyxel Multiple Firewalls Improper Authentication Vulnerability",
-      "dateAdded": "2026-12-16",
-      "dueDate": "2026-12-19",
-      "epss": 0.99844,
-      "percentile": 0.99961,
-      "epssUnknown": false,
-      "coverage": "checklist_only",
-      "priorityScore": 95.9,
-      "tier": "critical",
-      "checklists": [
-        "07-kev-hunting/hunt-checklist-cve-2022-0342.md"
-      ],
-      "detectors": [],
-      "tests": []
-    },
-    {
-      "cve": "CVE-2026-142748",
-      "vendor": "Microsoft",
-      "product": ".NET Framework",
-      "name": "Microsoft .NET Framework Code Injection Vulnerability",
-      "dateAdded": "2026-12-09",
-      "dueDate": "2026-12-12",
-      "epss": 0.9984,
-      "percentile": 0.99961,
-      "epssUnknown": false,
-      "coverage": "checklist_only",
-      "priorityScore": 95.9,
-      "tier": "critical",
-      "checklists": [
-        "07-kev-hunting/hunt-checklist-iis-december-2026.md"
-      ],
-      "detectors": [],
-      "tests": []
-    },
-    {
-      "cve": "CVE-2025-29927",
-      "vendor": "Vercel",
-      "product": "Next.js",
-      "name": "Vercel Next.js Improper Authorization Vulnerability",
-      "dateAdded": "2026-12-16",
-      "dueDate": "2026-12-19",
-      "epss": 0.99026,
-      "percentile": 0.99932,
-      "epssUnknown": false,
-      "coverage": "checklist_only",
-      "priorityScore": 95.3,
-      "tier": "critical",
-      "checklists": [
-        "07-kev-hunting/hunt-checklist-cve-2025-29927.md"
-      ],
       "detectors": [],
       "tests": []
     },
@@ -126,6 +69,75 @@
       ],
       "detectors": [],
       "tests": []
+    },
+    {
+      "cve": "CVE-2022-0342",
+      "vendor": "Zyxel",
+      "product": "Multiple Firewalls",
+      "name": "Zyxel Multiple Firewalls Improper Authentication Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19",
+      "epss": 0.99844,
+      "percentile": 0.99961,
+      "epssUnknown": false,
+      "coverage": "verified_pair",
+      "priorityScore": 89.9,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2022-0342.md"
+      ],
+      "detectors": [
+        "07-kev-hunting/detect/cve-2022-0342-zyxel-sigma.yml"
+      ],
+      "tests": [
+        "07-kev-hunting/tests/test_kev_gap_pairs.py"
+      ]
+    },
+    {
+      "cve": "CVE-2026-142748",
+      "vendor": "Microsoft",
+      "product": ".NET Framework",
+      "name": "Microsoft .NET Framework Code Injection Vulnerability",
+      "dateAdded": "2026-12-09",
+      "dueDate": "2026-12-12",
+      "epss": 0.9984,
+      "percentile": 0.99961,
+      "epssUnknown": false,
+      "coverage": "verified_pair",
+      "priorityScore": 89.9,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-iis-december-2026.md"
+      ],
+      "detectors": [
+        "07-kev-hunting/detect/cve-2026-142748-nemesiis-sigma.yml"
+      ],
+      "tests": [
+        "07-kev-hunting/tests/test_kev_gap_pairs.py"
+      ]
+    },
+    {
+      "cve": "CVE-2025-29927",
+      "vendor": "Vercel",
+      "product": "Next.js",
+      "name": "Vercel Next.js Improper Authorization Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19",
+      "epss": 0.99026,
+      "percentile": 0.99932,
+      "epssUnknown": false,
+      "coverage": "verified_pair",
+      "priorityScore": 89.3,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2025-29927.md"
+      ],
+      "detectors": [
+        "07-kev-hunting/detect/cve-2025-29927-nextjs-sigma.yml"
+      ],
+      "tests": [
+        "07-kev-hunting/tests/test_kev_gap_pairs.py"
+      ]
     },
     {
       "cve": "CVE-2026-123903",
@@ -186,56 +198,6 @@
         "07-kev-hunting/hunt-checklist-movable-type-december-2026.md"
       ],
       "detectors": [],
-      "tests": []
-    },
-    {
-      "cve": "CVE-2026-109618",
-      "vendor": "PHP Group",
-      "product": "PHP",
-      "name": "PHP Memory Corruption Vulnerability",
-      "dateAdded": "2026-10-26",
-      "dueDate": "2026-10-29",
-      "epss": 0.99999,
-      "percentile": 0.99999,
-      "epssUnknown": false,
-      "coverage": "detector_only",
-      "priorityScore": 83.0,
-      "tier": "critical",
-      "checklists": [
-        "07-kev-hunting/hunt-checklist-checkpoint-dynamiccli.md",
-        "07-kev-hunting/hunt-checklist-php-december-2026.md",
-        "07-kev-hunting/hunt-checklist-php2shell.md"
-      ],
-      "detectors": [
-        "07-kev-hunting/detect/checkpoint-dynamiccli-detect.py",
-        "07-kev-hunting/detect/php2shell-detect.py",
-        "07-kev-hunting/detect/php2shell-wazuh-rules.xml"
-      ],
-      "tests": []
-    },
-    {
-      "cve": "CVE-2026-109619",
-      "vendor": "PHP Group",
-      "product": "PHP",
-      "name": "PHP Stale Internal Request-State Vulnerability",
-      "dateAdded": "2026-10-26",
-      "dueDate": "2026-10-29",
-      "epss": 0.99999,
-      "percentile": 0.99999,
-      "epssUnknown": false,
-      "coverage": "detector_only",
-      "priorityScore": 83.0,
-      "tier": "critical",
-      "checklists": [
-        "07-kev-hunting/hunt-checklist-checkpoint-dynamiccli.md",
-        "07-kev-hunting/hunt-checklist-php-december-2026.md",
-        "07-kev-hunting/hunt-checklist-php2shell.md"
-      ],
-      "detectors": [
-        "07-kev-hunting/detect/checkpoint-dynamiccli-detect.py",
-        "07-kev-hunting/detect/php2shell-detect.py",
-        "07-kev-hunting/detect/php2shell-wazuh-rules.xml"
-      ],
       "tests": []
     },
     {
@@ -330,6 +292,62 @@
       ],
       "detectors": [],
       "tests": []
+    },
+    {
+      "cve": "CVE-2026-109618",
+      "vendor": "PHP Group",
+      "product": "PHP",
+      "name": "PHP Memory Corruption Vulnerability",
+      "dateAdded": "2026-10-26",
+      "dueDate": "2026-10-29",
+      "epss": 0.99999,
+      "percentile": 0.99999,
+      "epssUnknown": false,
+      "coverage": "verified_pair",
+      "priorityScore": 80.0,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-checkpoint-dynamiccli.md",
+        "07-kev-hunting/hunt-checklist-php-december-2026.md",
+        "07-kev-hunting/hunt-checklist-php2shell.md"
+      ],
+      "detectors": [
+        "07-kev-hunting/detect/checkpoint-dynamiccli-detect.py",
+        "07-kev-hunting/detect/php2shell-detect.py",
+        "07-kev-hunting/detect/php2shell-sysmon-sigma.yml",
+        "07-kev-hunting/detect/php2shell-wazuh-rules.xml"
+      ],
+      "tests": [
+        "07-kev-hunting/tests/test_kev_gap_pairs.py"
+      ]
+    },
+    {
+      "cve": "CVE-2026-109619",
+      "vendor": "PHP Group",
+      "product": "PHP",
+      "name": "PHP Stale Internal Request-State Vulnerability",
+      "dateAdded": "2026-10-26",
+      "dueDate": "2026-10-29",
+      "epss": 0.99999,
+      "percentile": 0.99999,
+      "epssUnknown": false,
+      "coverage": "verified_pair",
+      "priorityScore": 80.0,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-checkpoint-dynamiccli.md",
+        "07-kev-hunting/hunt-checklist-php-december-2026.md",
+        "07-kev-hunting/hunt-checklist-php2shell.md"
+      ],
+      "detectors": [
+        "07-kev-hunting/detect/checkpoint-dynamiccli-detect.py",
+        "07-kev-hunting/detect/php2shell-detect.py",
+        "07-kev-hunting/detect/php2shell-sysmon-sigma.yml",
+        "07-kev-hunting/detect/php2shell-wazuh-rules.xml"
+      ],
+      "tests": [
+        "07-kev-hunting/tests/test_kev_gap_pairs.py"
+      ]
     },
     {
       "cve": "CVE-2026-105133",

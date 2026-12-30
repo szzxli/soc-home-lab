@@ -180,10 +180,52 @@ detection:
     }
 
 
+
+PAIR_PACKS = [
+    ("pair-php2shell", "KEV pair: PHP2Shell Sysmon process creation (CVE-2026-109618 / CVE-2026-109619)",
+     "php2shell-sysmon-sigma.yml", "php2shell-sysmon.jsonl",
+     "Synthetic Sysmon-for-Linux events from the php2shell lab. Positives: a PHP web worker spawning a shell or curl. "
+     "Benign look-alike: a legitimate application shell-out (pdftotext) from the worker, which this process-creation rule flags (1 FP by design; triage the command line)."),
+    ("pair-zyxel-2022-0342", "KEV pair: Zyxel CGI authentication bypass (CVE-2022-0342)",
+     "cve-2022-0342-zyxel-sigma.yml", "cve-2022-0342-zyxel.jsonl",
+     "Synthetic Zyxel web logs. Positives: POST /cgi-bin/zysh-cgi (CISA Sigma 261471 request branch). "
+     "Benign look-alikes: GET of the same CGI, login POST, config export POST."),
+    ("pair-nemesiis-2026-142748", "KEV pair: NemesIIS ASP.NET path (CVE-2026-142748)",
+     "cve-2026-142748-nemesiis-sigma.yml", "cve-2026-142748-nemesiis.jsonl",
+     "Synthetic IIS logs. Positives: dot-directory segment with three or more dots plus a Unicode double quote (Corelight Suspicious_Path). "
+     "Benign look-alikes: three-dot folder without quote, quote without dots, cookieless session URL, plain ../ probe."),
+    ("pair-nextjs-2025-29927", "KEV pair: Next.js middleware bypass (CVE-2025-29927)",
+     "cve-2025-29927-nextjs-sigma.yml", "cve-2025-29927-nextjs.jsonl",
+     "Synthetic proxy logs that record request headers. Positives: external requests carrying x-middleware-subrequest (Vercel advisory workaround). "
+     "Benign look-alikes: /admin without the header, 'middleware' in the URL path, another x-middleware-* header."),
+]
+
+
+def build_pair_packs() -> list[dict]:
+    packs = []
+    base = ROOT / "07-kev-hunting"
+    for pid, title, rule, data, desc in PAIR_PACKS:
+        rows = [json.loads(l) for l in (base / "samples" / "pairs" / data).read_text(encoding="utf-8").splitlines() if l.strip()]
+        mal = sum(1 for r in rows if r["_label"] == "malicious")
+        packs.append({
+            "id": pid,
+            "title": title,
+            "description": desc,
+            "source": f"07-kev-hunting/samples/pairs/{data}",
+            "rule": f"07-kev-hunting/detect/{rule}",
+            "totalRecords": len(rows),
+            "maliciousCount": mal,
+            "benignCount": len(rows) - mal,
+            "starterYaml": (base / "detect" / rule).read_text(encoding="utf-8"),
+            "records": rows,
+        })
+    return packs
+
+
 def build_all() -> dict:
     return {
         "schemaVersion": "1.0",
-        "packs": [build_cloudtrail_pack(), build_kev_web_pack()],
+        "packs": [build_cloudtrail_pack(), build_kev_web_pack()] + build_pair_packs(),
     }
 
 
