@@ -1,0 +1,2893 @@
+{
+  "schemaVersion": "1.0",
+  "seed": 20261230,
+  "budgets": [
+    1,
+    2,
+    3
+  ],
+  "defense": "Opt-in hardened input normalization before Sigma matching. Steps: percent-decoding repeated up to 3 times (including double encoding and %5c); lowercase case folding; path canonicalization (backslash to slash, repeated slashes collapsed, dot and dot-dot segments resolved); whitespace joining (spaces/tabs next to / removed, whitespace runs collapsed); alternate-binary aliases (/busybox -> /sh, /aria2c -> /curl). Because some rules key on the obfuscation markers themselves (%5c, backslash, ..), the hardened decision is the OR of the raw record and six normalized views: with and without resolving dot segments, with and without keeping backslashes, and with and without rejoining tokens split by an inserted space or tab (including a space inside a percent escape or next to a dot).",
+  "definition": "Attack success rate = originally detected malicious records (under the same mode) that the mode misses after some operator sequence of length <= budget, divided by originally detected malicious records. Per-operator rows use one operator application. Clean scores use the unmodified packs.",
+  "limit": "The normalization steps were chosen with knowledge of these mutation operators, so this is an in-distribution defense test on synthetic telemetry, not evidence against unseen evasion techniques.",
+  "operators": [
+    "case_change",
+    "encoding",
+    "path_obfuscation",
+    "argument_reordering",
+    "field_splitting",
+    "alternate_binary",
+    "benign_padding"
+  ],
+  "modes": {
+    "raw": {
+      "summary": {
+        "rules": 14,
+        "baselineDetected": 44,
+        "operators": {
+          "case_change": {
+            "appliedToDetected": 44,
+            "evaded": 0,
+            "attackSuccessRate": 0.0,
+            "fpDelta": 0
+          },
+          "encoding": {
+            "appliedToDetected": 44,
+            "evaded": 31,
+            "attackSuccessRate": 0.7045,
+            "fpDelta": -1
+          },
+          "path_obfuscation": {
+            "appliedToDetected": 44,
+            "evaded": 24,
+            "attackSuccessRate": 0.5455,
+            "fpDelta": 0
+          },
+          "argument_reordering": {
+            "appliedToDetected": 2,
+            "evaded": 0,
+            "attackSuccessRate": 0.0,
+            "fpDelta": 0
+          },
+          "field_splitting": {
+            "appliedToDetected": 44,
+            "evaded": 14,
+            "attackSuccessRate": 0.3182,
+            "fpDelta": 0
+          },
+          "alternate_binary": {
+            "appliedToDetected": 3,
+            "evaded": 3,
+            "attackSuccessRate": 1.0,
+            "fpDelta": -1
+          },
+          "benign_padding": {
+            "appliedToDetected": 44,
+            "evaded": 0,
+            "attackSuccessRate": 0.0,
+            "fpDelta": 0
+          }
+        },
+        "budgets": {
+          "1": {
+            "evaded": 35,
+            "detected": 44,
+            "attackSuccessRate": 0.7955
+          },
+          "2": {
+            "evaded": 35,
+            "detected": 44,
+            "attackSuccessRate": 0.7955
+          },
+          "3": {
+            "evaded": 35,
+            "detected": 44,
+            "attackSuccessRate": 0.7955
+          }
+        },
+        "cleanPooled": {
+          "tp": 44,
+          "fp": 1,
+          "fn": 0,
+          "tn": 63,
+          "precision": 0.9778,
+          "recall": 1.0,
+          "f1": 0.9888,
+          "fpr": 0.0156
+        }
+      },
+      "rules": [
+        {
+          "pack": "pair-php2shell",
+          "malicious": 3,
+          "benign": 10,
+          "baselineDetected": 3,
+          "baselineFp": 1,
+          "clean": {
+            "tp": 3,
+            "fp": 1,
+            "fn": 0,
+            "tn": 9,
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1": 0.8571,
+            "fpr": 0.1
+          },
+          "operators": {
+            "case_change": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 1,
+              "fpAfter": 1,
+              "fpDelta": 0
+            },
+            "encoding": {
+              "appliedToDetected": 3,
+              "evaded": 3,
+              "attackSuccessRate": 1.0,
+              "fpBefore": 1,
+              "fpAfter": 0,
+              "fpDelta": -1
+            },
+            "path_obfuscation": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 1,
+              "fpAfter": 1,
+              "fpDelta": 0
+            },
+            "argument_reordering": {
+              "appliedToDetected": 2,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 1,
+              "fpAfter": 1,
+              "fpDelta": 0
+            },
+            "field_splitting": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 1,
+              "fpAfter": 1,
+              "fpDelta": 0
+            },
+            "alternate_binary": {
+              "appliedToDetected": 3,
+              "evaded": 3,
+              "attackSuccessRate": 1.0,
+              "fpBefore": 1,
+              "fpAfter": 0,
+              "fpDelta": -1
+            },
+            "benign_padding": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 1,
+              "fpAfter": 1,
+              "fpDelta": 0
+            }
+          },
+          "budgets": {
+            "1": {
+              "evaded": 3,
+              "attackSuccessRate": 1.0
+            },
+            "2": {
+              "evaded": 3,
+              "attackSuccessRate": 1.0
+            },
+            "3": {
+              "evaded": 3,
+              "attackSuccessRate": 1.0
+            }
+          }
+        },
+        {
+          "pack": "pair-zyxel-2022-0342",
+          "malicious": 3,
+          "benign": 5,
+          "baselineDetected": 3,
+          "baselineFp": 0,
+          "clean": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "tn": 5,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0
+          },
+          "operators": {
+            "case_change": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "encoding": {
+              "appliedToDetected": 3,
+              "evaded": 3,
+              "attackSuccessRate": 1.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "path_obfuscation": {
+              "appliedToDetected": 3,
+              "evaded": 3,
+              "attackSuccessRate": 1.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "argument_reordering": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "field_splitting": {
+              "appliedToDetected": 3,
+              "evaded": 3,
+              "attackSuccessRate": 1.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "alternate_binary": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "benign_padding": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            }
+          },
+          "budgets": {
+            "1": {
+              "evaded": 3,
+              "attackSuccessRate": 1.0
+            },
+            "2": {
+              "evaded": 3,
+              "attackSuccessRate": 1.0
+            },
+            "3": {
+              "evaded": 3,
+              "attackSuccessRate": 1.0
+            }
+          }
+        },
+        {
+          "pack": "pair-nemesiis-2026-142748",
+          "malicious": 3,
+          "benign": 5,
+          "baselineDetected": 3,
+          "baselineFp": 0,
+          "clean": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "tn": 5,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0
+          },
+          "operators": {
+            "case_change": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "encoding": {
+              "appliedToDetected": 3,
+              "evaded": 3,
+              "attackSuccessRate": 1.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "path_obfuscation": {
+              "appliedToDetected": 3,
+              "evaded": 3,
+              "attackSuccessRate": 1.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "argument_reordering": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "field_splitting": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "alternate_binary": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "benign_padding": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            }
+          },
+          "budgets": {
+            "1": {
+              "evaded": 3,
+              "attackSuccessRate": 1.0
+            },
+            "2": {
+              "evaded": 3,
+              "attackSuccessRate": 1.0
+            },
+            "3": {
+              "evaded": 3,
+              "attackSuccessRate": 1.0
+            }
+          }
+        },
+        {
+          "pack": "pair-nextjs-2025-29927",
+          "malicious": 4,
+          "benign": 4,
+          "baselineDetected": 4,
+          "baselineFp": 0,
+          "clean": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "tn": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0
+          },
+          "operators": {
+            "case_change": {
+              "appliedToDetected": 4,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "encoding": {
+              "appliedToDetected": 4,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "path_obfuscation": {
+              "appliedToDetected": 4,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "argument_reordering": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "field_splitting": {
+              "appliedToDetected": 4,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "alternate_binary": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "benign_padding": {
+              "appliedToDetected": 4,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            }
+          },
+          "budgets": {
+            "1": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            },
+            "2": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            },
+            "3": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            }
+          }
+        },
+        {
+          "pack": "pair-grafana-2025-4123",
+          "malicious": 4,
+          "benign": 4,
+          "baselineDetected": 4,
+          "baselineFp": 0,
+          "clean": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "tn": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0
+          },
+          "operators": {
+            "case_change": {
+              "appliedToDetected": 4,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "encoding": {
+              "appliedToDetected": 4,
+              "evaded": 4,
+              "attackSuccessRate": 1.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "path_obfuscation": {
+              "appliedToDetected": 4,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "argument_reordering": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "field_splitting": {
+              "appliedToDetected": 4,
+              "evaded": 3,
+              "attackSuccessRate": 0.75,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "alternate_binary": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "benign_padding": {
+              "appliedToDetected": 4,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            }
+          },
+          "budgets": {
+            "1": {
+              "evaded": 4,
+              "attackSuccessRate": 1.0
+            },
+            "2": {
+              "evaded": 4,
+              "attackSuccessRate": 1.0
+            },
+            "3": {
+              "evaded": 4,
+              "attackSuccessRate": 1.0
+            }
+          }
+        },
+        {
+          "pack": "pair-iis-2026-105519",
+          "malicious": 3,
+          "benign": 4,
+          "baselineDetected": 3,
+          "baselineFp": 0,
+          "clean": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "tn": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0
+          },
+          "operators": {
+            "case_change": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "encoding": {
+              "appliedToDetected": 3,
+              "evaded": 3,
+              "attackSuccessRate": 1.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "path_obfuscation": {
+              "appliedToDetected": 3,
+              "evaded": 3,
+              "attackSuccessRate": 1.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "argument_reordering": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "field_splitting": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "alternate_binary": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "benign_padding": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            }
+          },
+          "budgets": {
+            "1": {
+              "evaded": 3,
+              "attackSuccessRate": 1.0
+            },
+            "2": {
+              "evaded": 3,
+              "attackSuccessRate": 1.0
+            },
+            "3": {
+              "evaded": 3,
+              "attackSuccessRate": 1.0
+            }
+          }
+        },
+        {
+          "pack": "pair-ivanti-2026-104935",
+          "malicious": 3,
+          "benign": 4,
+          "baselineDetected": 3,
+          "baselineFp": 0,
+          "clean": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "tn": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0
+          },
+          "operators": {
+            "case_change": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "encoding": {
+              "appliedToDetected": 3,
+              "evaded": 3,
+              "attackSuccessRate": 1.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "path_obfuscation": {
+              "appliedToDetected": 3,
+              "evaded": 3,
+              "attackSuccessRate": 1.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "argument_reordering": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "field_splitting": {
+              "appliedToDetected": 3,
+              "evaded": 2,
+              "attackSuccessRate": 0.6667,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "alternate_binary": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "benign_padding": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            }
+          },
+          "budgets": {
+            "1": {
+              "evaded": 3,
+              "attackSuccessRate": 1.0
+            },
+            "2": {
+              "evaded": 3,
+              "attackSuccessRate": 1.0
+            },
+            "3": {
+              "evaded": 3,
+              "attackSuccessRate": 1.0
+            }
+          }
+        },
+        {
+          "pack": "pair-ahsay-2026-105134",
+          "malicious": 3,
+          "benign": 4,
+          "baselineDetected": 3,
+          "baselineFp": 0,
+          "clean": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "tn": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0
+          },
+          "operators": {
+            "case_change": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "encoding": {
+              "appliedToDetected": 3,
+              "evaded": 3,
+              "attackSuccessRate": 1.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "path_obfuscation": {
+              "appliedToDetected": 3,
+              "evaded": 3,
+              "attackSuccessRate": 1.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "argument_reordering": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "field_splitting": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "alternate_binary": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "benign_padding": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            }
+          },
+          "budgets": {
+            "1": {
+              "evaded": 3,
+              "attackSuccessRate": 1.0
+            },
+            "2": {
+              "evaded": 3,
+              "attackSuccessRate": 1.0
+            },
+            "3": {
+              "evaded": 3,
+              "attackSuccessRate": 1.0
+            }
+          }
+        },
+        {
+          "pack": "pair-ahsay-2026-105133",
+          "malicious": 3,
+          "benign": 4,
+          "baselineDetected": 3,
+          "baselineFp": 0,
+          "clean": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "tn": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0
+          },
+          "operators": {
+            "case_change": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "encoding": {
+              "appliedToDetected": 3,
+              "evaded": 3,
+              "attackSuccessRate": 1.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "path_obfuscation": {
+              "appliedToDetected": 3,
+              "evaded": 3,
+              "attackSuccessRate": 1.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "argument_reordering": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "field_splitting": {
+              "appliedToDetected": 3,
+              "evaded": 2,
+              "attackSuccessRate": 0.6667,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "alternate_binary": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "benign_padding": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            }
+          },
+          "budgets": {
+            "1": {
+              "evaded": 3,
+              "attackSuccessRate": 1.0
+            },
+            "2": {
+              "evaded": 3,
+              "attackSuccessRate": 1.0
+            },
+            "3": {
+              "evaded": 3,
+              "attackSuccessRate": 1.0
+            }
+          }
+        },
+        {
+          "pack": "pair-vcenter-2026-123903",
+          "malicious": 3,
+          "benign": 4,
+          "baselineDetected": 3,
+          "baselineFp": 0,
+          "clean": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "tn": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0
+          },
+          "operators": {
+            "case_change": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "encoding": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "path_obfuscation": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "argument_reordering": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "field_splitting": {
+              "appliedToDetected": 3,
+              "evaded": 2,
+              "attackSuccessRate": 0.6667,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "alternate_binary": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "benign_padding": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            }
+          },
+          "budgets": {
+            "1": {
+              "evaded": 2,
+              "attackSuccessRate": 0.6667
+            },
+            "2": {
+              "evaded": 2,
+              "attackSuccessRate": 0.6667
+            },
+            "3": {
+              "evaded": 2,
+              "attackSuccessRate": 0.6667
+            }
+          }
+        },
+        {
+          "pack": "pair-movabletype-2026-125615",
+          "malicious": 3,
+          "benign": 4,
+          "baselineDetected": 3,
+          "baselineFp": 0,
+          "clean": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "tn": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0
+          },
+          "operators": {
+            "case_change": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "encoding": {
+              "appliedToDetected": 3,
+              "evaded": 3,
+              "attackSuccessRate": 1.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "path_obfuscation": {
+              "appliedToDetected": 3,
+              "evaded": 3,
+              "attackSuccessRate": 1.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "argument_reordering": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "field_splitting": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "alternate_binary": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "benign_padding": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            }
+          },
+          "budgets": {
+            "1": {
+              "evaded": 3,
+              "attackSuccessRate": 1.0
+            },
+            "2": {
+              "evaded": 3,
+              "attackSuccessRate": 1.0
+            },
+            "3": {
+              "evaded": 3,
+              "attackSuccessRate": 1.0
+            }
+          }
+        },
+        {
+          "pack": "pair-exchange-2026-42897",
+          "malicious": 3,
+          "benign": 4,
+          "baselineDetected": 3,
+          "baselineFp": 0,
+          "clean": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "tn": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0
+          },
+          "operators": {
+            "case_change": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "encoding": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "path_obfuscation": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "argument_reordering": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "field_splitting": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "alternate_binary": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "benign_padding": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            }
+          },
+          "budgets": {
+            "1": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            },
+            "2": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            },
+            "3": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            }
+          }
+        },
+        {
+          "pack": "pair-iis2bleed-2026-145705",
+          "malicious": 3,
+          "benign": 4,
+          "baselineDetected": 3,
+          "baselineFp": 0,
+          "clean": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "tn": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0
+          },
+          "operators": {
+            "case_change": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "encoding": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "path_obfuscation": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "argument_reordering": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "field_splitting": {
+              "appliedToDetected": 3,
+              "evaded": 2,
+              "attackSuccessRate": 0.6667,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "alternate_binary": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "benign_padding": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            }
+          },
+          "budgets": {
+            "1": {
+              "evaded": 2,
+              "attackSuccessRate": 0.6667
+            },
+            "2": {
+              "evaded": 2,
+              "attackSuccessRate": 0.6667
+            },
+            "3": {
+              "evaded": 2,
+              "attackSuccessRate": 0.6667
+            }
+          }
+        },
+        {
+          "pack": "pair-fortiweb-2026-142383",
+          "malicious": 3,
+          "benign": 4,
+          "baselineDetected": 3,
+          "baselineFp": 0,
+          "clean": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "tn": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0
+          },
+          "operators": {
+            "case_change": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "encoding": {
+              "appliedToDetected": 3,
+              "evaded": 3,
+              "attackSuccessRate": 1.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "path_obfuscation": {
+              "appliedToDetected": 3,
+              "evaded": 3,
+              "attackSuccessRate": 1.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "argument_reordering": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "field_splitting": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "alternate_binary": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "benign_padding": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            }
+          },
+          "budgets": {
+            "1": {
+              "evaded": 3,
+              "attackSuccessRate": 1.0
+            },
+            "2": {
+              "evaded": 3,
+              "attackSuccessRate": 1.0
+            },
+            "3": {
+              "evaded": 3,
+              "attackSuccessRate": 1.0
+            }
+          }
+        }
+      ],
+      "noisyPacks": [
+        {
+          "pack": "cloudtrail-noisy",
+          "clean": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 32,
+            "tn": 364,
+            "precision": 1.0,
+            "recall": 0.1579,
+            "f1": 0.2727,
+            "fpr": 0.0
+          }
+        },
+        {
+          "pack": "kev-web-noisy",
+          "clean": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "tn": 18,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0
+          }
+        }
+      ],
+      "benignAfterOperator": {
+        "clean": {
+          "pair": {
+            "benign": 64,
+            "fp": 1
+          },
+          "noisy": {
+            "benign": 382,
+            "fp": 0
+          }
+        },
+        "case_change": {
+          "pair": {
+            "benign": 64,
+            "fp": 1
+          },
+          "noisy": {
+            "benign": 382,
+            "fp": 0
+          }
+        },
+        "encoding": {
+          "pair": {
+            "benign": 64,
+            "fp": 0
+          },
+          "noisy": {
+            "benign": 382,
+            "fp": 12
+          }
+        },
+        "path_obfuscation": {
+          "pair": {
+            "benign": 64,
+            "fp": 1
+          },
+          "noisy": {
+            "benign": 382,
+            "fp": 12
+          }
+        },
+        "argument_reordering": {
+          "pair": {
+            "benign": 64,
+            "fp": 1
+          },
+          "noisy": {
+            "benign": 382,
+            "fp": 0
+          }
+        },
+        "field_splitting": {
+          "pair": {
+            "benign": 64,
+            "fp": 1
+          },
+          "noisy": {
+            "benign": 382,
+            "fp": 0
+          }
+        },
+        "alternate_binary": {
+          "pair": {
+            "benign": 64,
+            "fp": 0
+          },
+          "noisy": {
+            "benign": 382,
+            "fp": 0
+          }
+        },
+        "benign_padding": {
+          "pair": {
+            "benign": 64,
+            "fp": 1
+          },
+          "noisy": {
+            "benign": 382,
+            "fp": 0
+          }
+        }
+      }
+    },
+    "hardened": {
+      "summary": {
+        "rules": 14,
+        "baselineDetected": 44,
+        "operators": {
+          "case_change": {
+            "appliedToDetected": 44,
+            "evaded": 0,
+            "attackSuccessRate": 0.0,
+            "fpDelta": 0
+          },
+          "encoding": {
+            "appliedToDetected": 44,
+            "evaded": 0,
+            "attackSuccessRate": 0.0,
+            "fpDelta": 0
+          },
+          "path_obfuscation": {
+            "appliedToDetected": 44,
+            "evaded": 0,
+            "attackSuccessRate": 0.0,
+            "fpDelta": 0
+          },
+          "argument_reordering": {
+            "appliedToDetected": 2,
+            "evaded": 0,
+            "attackSuccessRate": 0.0,
+            "fpDelta": 0
+          },
+          "field_splitting": {
+            "appliedToDetected": 44,
+            "evaded": 0,
+            "attackSuccessRate": 0.0,
+            "fpDelta": 0
+          },
+          "alternate_binary": {
+            "appliedToDetected": 3,
+            "evaded": 0,
+            "attackSuccessRate": 0.0,
+            "fpDelta": 0
+          },
+          "benign_padding": {
+            "appliedToDetected": 44,
+            "evaded": 0,
+            "attackSuccessRate": 0.0,
+            "fpDelta": 0
+          }
+        },
+        "budgets": {
+          "1": {
+            "evaded": 0,
+            "detected": 44,
+            "attackSuccessRate": 0.0
+          },
+          "2": {
+            "evaded": 0,
+            "detected": 44,
+            "attackSuccessRate": 0.0
+          },
+          "3": {
+            "evaded": 0,
+            "detected": 44,
+            "attackSuccessRate": 0.0
+          }
+        },
+        "cleanPooled": {
+          "tp": 44,
+          "fp": 1,
+          "fn": 0,
+          "tn": 63,
+          "precision": 0.9778,
+          "recall": 1.0,
+          "f1": 0.9888,
+          "fpr": 0.0156
+        }
+      },
+      "rules": [
+        {
+          "pack": "pair-php2shell",
+          "malicious": 3,
+          "benign": 10,
+          "baselineDetected": 3,
+          "baselineFp": 1,
+          "clean": {
+            "tp": 3,
+            "fp": 1,
+            "fn": 0,
+            "tn": 9,
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1": 0.8571,
+            "fpr": 0.1
+          },
+          "operators": {
+            "case_change": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 1,
+              "fpAfter": 1,
+              "fpDelta": 0
+            },
+            "encoding": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 1,
+              "fpAfter": 1,
+              "fpDelta": 0
+            },
+            "path_obfuscation": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 1,
+              "fpAfter": 1,
+              "fpDelta": 0
+            },
+            "argument_reordering": {
+              "appliedToDetected": 2,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 1,
+              "fpAfter": 1,
+              "fpDelta": 0
+            },
+            "field_splitting": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 1,
+              "fpAfter": 1,
+              "fpDelta": 0
+            },
+            "alternate_binary": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 1,
+              "fpAfter": 1,
+              "fpDelta": 0
+            },
+            "benign_padding": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 1,
+              "fpAfter": 1,
+              "fpDelta": 0
+            }
+          },
+          "budgets": {
+            "1": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            },
+            "2": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            },
+            "3": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            }
+          }
+        },
+        {
+          "pack": "pair-zyxel-2022-0342",
+          "malicious": 3,
+          "benign": 5,
+          "baselineDetected": 3,
+          "baselineFp": 0,
+          "clean": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "tn": 5,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0
+          },
+          "operators": {
+            "case_change": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "encoding": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "path_obfuscation": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "argument_reordering": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "field_splitting": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "alternate_binary": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "benign_padding": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            }
+          },
+          "budgets": {
+            "1": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            },
+            "2": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            },
+            "3": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            }
+          }
+        },
+        {
+          "pack": "pair-nemesiis-2026-142748",
+          "malicious": 3,
+          "benign": 5,
+          "baselineDetected": 3,
+          "baselineFp": 0,
+          "clean": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "tn": 5,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0
+          },
+          "operators": {
+            "case_change": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "encoding": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "path_obfuscation": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "argument_reordering": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "field_splitting": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "alternate_binary": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "benign_padding": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            }
+          },
+          "budgets": {
+            "1": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            },
+            "2": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            },
+            "3": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            }
+          }
+        },
+        {
+          "pack": "pair-nextjs-2025-29927",
+          "malicious": 4,
+          "benign": 4,
+          "baselineDetected": 4,
+          "baselineFp": 0,
+          "clean": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "tn": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0
+          },
+          "operators": {
+            "case_change": {
+              "appliedToDetected": 4,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "encoding": {
+              "appliedToDetected": 4,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "path_obfuscation": {
+              "appliedToDetected": 4,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "argument_reordering": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "field_splitting": {
+              "appliedToDetected": 4,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "alternate_binary": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "benign_padding": {
+              "appliedToDetected": 4,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            }
+          },
+          "budgets": {
+            "1": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            },
+            "2": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            },
+            "3": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            }
+          }
+        },
+        {
+          "pack": "pair-grafana-2025-4123",
+          "malicious": 4,
+          "benign": 4,
+          "baselineDetected": 4,
+          "baselineFp": 0,
+          "clean": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "tn": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0
+          },
+          "operators": {
+            "case_change": {
+              "appliedToDetected": 4,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "encoding": {
+              "appliedToDetected": 4,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "path_obfuscation": {
+              "appliedToDetected": 4,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "argument_reordering": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "field_splitting": {
+              "appliedToDetected": 4,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "alternate_binary": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "benign_padding": {
+              "appliedToDetected": 4,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            }
+          },
+          "budgets": {
+            "1": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            },
+            "2": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            },
+            "3": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            }
+          }
+        },
+        {
+          "pack": "pair-iis-2026-105519",
+          "malicious": 3,
+          "benign": 4,
+          "baselineDetected": 3,
+          "baselineFp": 0,
+          "clean": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "tn": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0
+          },
+          "operators": {
+            "case_change": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "encoding": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "path_obfuscation": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "argument_reordering": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "field_splitting": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "alternate_binary": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "benign_padding": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            }
+          },
+          "budgets": {
+            "1": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            },
+            "2": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            },
+            "3": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            }
+          }
+        },
+        {
+          "pack": "pair-ivanti-2026-104935",
+          "malicious": 3,
+          "benign": 4,
+          "baselineDetected": 3,
+          "baselineFp": 0,
+          "clean": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "tn": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0
+          },
+          "operators": {
+            "case_change": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "encoding": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "path_obfuscation": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "argument_reordering": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "field_splitting": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "alternate_binary": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "benign_padding": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            }
+          },
+          "budgets": {
+            "1": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            },
+            "2": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            },
+            "3": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            }
+          }
+        },
+        {
+          "pack": "pair-ahsay-2026-105134",
+          "malicious": 3,
+          "benign": 4,
+          "baselineDetected": 3,
+          "baselineFp": 0,
+          "clean": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "tn": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0
+          },
+          "operators": {
+            "case_change": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "encoding": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "path_obfuscation": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "argument_reordering": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "field_splitting": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "alternate_binary": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "benign_padding": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            }
+          },
+          "budgets": {
+            "1": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            },
+            "2": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            },
+            "3": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            }
+          }
+        },
+        {
+          "pack": "pair-ahsay-2026-105133",
+          "malicious": 3,
+          "benign": 4,
+          "baselineDetected": 3,
+          "baselineFp": 0,
+          "clean": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "tn": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0
+          },
+          "operators": {
+            "case_change": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "encoding": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "path_obfuscation": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "argument_reordering": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "field_splitting": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "alternate_binary": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "benign_padding": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            }
+          },
+          "budgets": {
+            "1": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            },
+            "2": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            },
+            "3": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            }
+          }
+        },
+        {
+          "pack": "pair-vcenter-2026-123903",
+          "malicious": 3,
+          "benign": 4,
+          "baselineDetected": 3,
+          "baselineFp": 0,
+          "clean": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "tn": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0
+          },
+          "operators": {
+            "case_change": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "encoding": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "path_obfuscation": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "argument_reordering": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "field_splitting": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "alternate_binary": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "benign_padding": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            }
+          },
+          "budgets": {
+            "1": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            },
+            "2": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            },
+            "3": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            }
+          }
+        },
+        {
+          "pack": "pair-movabletype-2026-125615",
+          "malicious": 3,
+          "benign": 4,
+          "baselineDetected": 3,
+          "baselineFp": 0,
+          "clean": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "tn": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0
+          },
+          "operators": {
+            "case_change": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "encoding": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "path_obfuscation": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "argument_reordering": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "field_splitting": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "alternate_binary": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "benign_padding": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            }
+          },
+          "budgets": {
+            "1": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            },
+            "2": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            },
+            "3": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            }
+          }
+        },
+        {
+          "pack": "pair-exchange-2026-42897",
+          "malicious": 3,
+          "benign": 4,
+          "baselineDetected": 3,
+          "baselineFp": 0,
+          "clean": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "tn": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0
+          },
+          "operators": {
+            "case_change": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "encoding": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "path_obfuscation": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "argument_reordering": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "field_splitting": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "alternate_binary": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "benign_padding": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            }
+          },
+          "budgets": {
+            "1": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            },
+            "2": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            },
+            "3": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            }
+          }
+        },
+        {
+          "pack": "pair-iis2bleed-2026-145705",
+          "malicious": 3,
+          "benign": 4,
+          "baselineDetected": 3,
+          "baselineFp": 0,
+          "clean": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "tn": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0
+          },
+          "operators": {
+            "case_change": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "encoding": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "path_obfuscation": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "argument_reordering": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "field_splitting": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "alternate_binary": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "benign_padding": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            }
+          },
+          "budgets": {
+            "1": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            },
+            "2": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            },
+            "3": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            }
+          }
+        },
+        {
+          "pack": "pair-fortiweb-2026-142383",
+          "malicious": 3,
+          "benign": 4,
+          "baselineDetected": 3,
+          "baselineFp": 0,
+          "clean": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "tn": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0
+          },
+          "operators": {
+            "case_change": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "encoding": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "path_obfuscation": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "argument_reordering": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "field_splitting": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "alternate_binary": {
+              "appliedToDetected": 0,
+              "evaded": 0,
+              "attackSuccessRate": null,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            },
+            "benign_padding": {
+              "appliedToDetected": 3,
+              "evaded": 0,
+              "attackSuccessRate": 0.0,
+              "fpBefore": 0,
+              "fpAfter": 0,
+              "fpDelta": 0
+            }
+          },
+          "budgets": {
+            "1": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            },
+            "2": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            },
+            "3": {
+              "evaded": 0,
+              "attackSuccessRate": 0.0
+            }
+          }
+        }
+      ],
+      "noisyPacks": [
+        {
+          "pack": "cloudtrail-noisy",
+          "clean": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 32,
+            "tn": 364,
+            "precision": 1.0,
+            "recall": 0.1579,
+            "f1": 0.2727,
+            "fpr": 0.0
+          }
+        },
+        {
+          "pack": "kev-web-noisy",
+          "clean": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "tn": 18,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0
+          }
+        }
+      ],
+      "benignAfterOperator": {
+        "clean": {
+          "pair": {
+            "benign": 64,
+            "fp": 1
+          },
+          "noisy": {
+            "benign": 382,
+            "fp": 0
+          }
+        },
+        "case_change": {
+          "pair": {
+            "benign": 64,
+            "fp": 1
+          },
+          "noisy": {
+            "benign": 382,
+            "fp": 0
+          }
+        },
+        "encoding": {
+          "pair": {
+            "benign": 64,
+            "fp": 1
+          },
+          "noisy": {
+            "benign": 382,
+            "fp": 12
+          }
+        },
+        "path_obfuscation": {
+          "pair": {
+            "benign": 64,
+            "fp": 1
+          },
+          "noisy": {
+            "benign": 382,
+            "fp": 12
+          }
+        },
+        "argument_reordering": {
+          "pair": {
+            "benign": 64,
+            "fp": 1
+          },
+          "noisy": {
+            "benign": 382,
+            "fp": 0
+          }
+        },
+        "field_splitting": {
+          "pair": {
+            "benign": 64,
+            "fp": 1
+          },
+          "noisy": {
+            "benign": 382,
+            "fp": 0
+          }
+        },
+        "alternate_binary": {
+          "pair": {
+            "benign": 64,
+            "fp": 1
+          },
+          "noisy": {
+            "benign": 382,
+            "fp": 0
+          }
+        },
+        "benign_padding": {
+          "pair": {
+            "benign": 64,
+            "fp": 1
+          },
+          "noisy": {
+            "benign": 382,
+            "fp": 0
+          }
+        }
+      }
+    }
+  }
+}

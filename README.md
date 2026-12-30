@@ -17,7 +17,7 @@ This repository has two components.
 1. **SOC Home Lab** — the detection labs, KEV hunting packs, and Sigma benchmarks in this repository. Live site: [szzxli.github.io/soc-home-lab](https://szzxli.github.io/soc-home-lab/web/).
 2. **AI Agent Red-Teaming Platform** — the agent security checkup and dynamic red-team, live at [bounty.ucplan.org](https://bounty.ucplan.org). Browser code: `web/bounty-tools.html`, `web/js/bounty-*.js`, and `web/js/dynamic-redteam.js`.
 
-Reproduce the benchmarks and tests with `make reproduce` (or `bash scripts/reproduce.sh`). Reports: [detection engineering](docs/reports/detection-engineering-report.md), [agent red-teaming](docs/reports/agent-red-teaming-report.md), [Sigma evasion robustness](docs/sigma-evasion-benchmark.md).
+Reproduce the benchmarks and tests with `make reproduce` (or `bash scripts/reproduce.sh`). Reports: [detection engineering](docs/reports/detection-engineering-report.md), [agent red-teaming](docs/reports/agent-red-teaming-report.md), [Sigma evasion robustness](docs/sigma-evasion-benchmark.md), [Sigma defense evaluation](docs/sigma-defense-evaluation.md).
 
 ## Contributors
 

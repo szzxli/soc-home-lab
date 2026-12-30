@@ -112,6 +112,16 @@ legend { color: var(--dim); font-size: 14px; padding: 0 6px; }
 </div>
 </details>
 
+<details id="defense-evaluation">
+<summary>Defense evaluation: hardened input normalization, raw vs hardened</summary>
+<div class="body">
+<p>Opt-in defense: before matching, normalize the record (percent-decoding including double encoding and <code>%5c</code>, case folding, path canonicalization of <code>../</code>, <code>//</code> and <code>\</code>, whitespace joining, known alternate-binary aliases). A hardened match is a match on the raw record or on any normalized view, so rules that key on obfuscation markers keep working. Default scoring on this page stays raw.</p>
+<p id="defenseMeta" class="sub">Loading defense results…</p>
+<div id="defenseTables"></div>
+<p class="sub">Full table: <a href="https://github.com/szzxli/soc-home-lab/blob/main/docs/sigma-defense-evaluation.md">docs/sigma-defense-evaluation.md</a></p>
+</div>
+</details>
+
 <details>
 <summary>How matching works</summary>
 <div class="body">
@@ -230,6 +240,43 @@ pip install -r requirements.txt &amp;&amp; python -m pytest tests/ -v</code></pr
     } catch (_) {}
     renderLeaderboard(window.SIGMA_BENCHMARK.scoreRulesLeaderboard(rules, p));
   });
+})();
+</script>
+<script>
+(function () {
+  var meta = document.getElementById('defenseMeta');
+  var host = document.getElementById('defenseTables');
+  if (!meta || !host) return;
+  fetch('data/sigma-defense.json').then(function (r) { return r.json(); }).then(function (data) {
+    var raw = data.modes.raw, hard = data.modes.hardened;
+    function f(x) { return x == null ? 'n/a' : (typeof x === 'number' ? x.toFixed(4) : String(x)); }
+    function table(headers, rows) {
+      var h = '<div style="overflow-x:auto;"><table><thead><tr>' + headers.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>';
+      rows.forEach(function (row) { h += '<tr>' + row.map(function (x) { return '<td>' + x + '</td>'; }).join('') + '</tr>'; });
+      return h + '</tbody></table></div>';
+    }
+    meta.textContent = 'Seed ' + data.seed + '. ' + raw.summary.rules + ' verified Sigma rules. Budget-2 attack success rate: raw ' + raw.summary.budgets['2'].evaded + '/' + raw.summary.budgets['2'].detected + ', hardened ' + hard.summary.budgets['2'].evaded + '/' + hard.summary.budgets['2'].detected + '. The normalization was designed with knowledge of these mutation operators, so this is an in-distribution test on synthetic telemetry.';
+    var bRows = data.budgets.map(function (b) {
+      var r = raw.summary.budgets[String(b)], h = hard.summary.budgets[String(b)];
+      return [b, r.evaded + '/' + r.detected, f(r.attackSuccessRate), h.evaded + '/' + h.detected, f(h.attackSuccessRate)];
+    });
+    var opRows = data.operators.map(function (op) {
+      var r = raw.summary.operators[op], h = hard.summary.operators[op];
+      return [op, r.evaded + '/' + r.appliedToDetected, f(r.attackSuccessRate), h.evaded + '/' + h.appliedToDetected, f(h.attackSuccessRate)];
+    });
+    var cleanRows = raw.rules.concat(raw.noisyPacks).map(function (r, i) {
+      var h = hard.rules.concat(hard.noisyPacks)[i];
+      return [r.pack, r.clean.fp, f(r.clean.f1), h.clean.fp, f(h.clean.f1)];
+    });
+    var bmRows = ['clean'].concat(data.operators).map(function (op) {
+      var a = raw.benignAfterOperator[op], b = hard.benignAfterOperator[op];
+      return [op, a.pair.fp + '/' + a.pair.benign, b.pair.fp + '/' + b.pair.benign, a.noisy.fp + '/' + a.noisy.benign, b.noisy.fp + '/' + b.noisy.benign];
+    });
+    host.innerHTML = '<h3>Attack success rate by edit budget</h3>' + table(['Edit budget', 'Raw evaded', 'Raw ASR', 'Hardened evaded', 'Hardened ASR'], bRows)
+      + '<h3>Per operator (one edit)</h3>' + table(['Operator', 'Raw evaded', 'Raw ASR', 'Hardened evaded', 'Hardened ASR'], opRows)
+      + '<h3>Clean packs: false positives and F1</h3>' + table(['Pack', 'Raw FP', 'Raw F1', 'Hardened FP', 'Hardened F1'], cleanRows)
+      + '<h3>Benign records after one operator: false positives</h3>' + table(['After', 'Pair packs raw FP', 'Pair packs hardened FP', 'Noisy packs raw FP', 'Noisy packs hardened FP'], bmRows);
+  }).catch(function () { meta.textContent = 'Defense results could not be loaded.'; });
 })();
 </script>
 <script src="js/analytics.js" defer></script>

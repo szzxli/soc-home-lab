@@ -79,4 +79,6 @@ Across 14 verified Sigma rules, 35 of 44 originally detected malicious records e
 
 FP delta is false positives after the operator minus baseline false positives, on the benign look-alikes in the same pack.
 
+Defense follow-up: an opt-in hardened input-normalization layer is evaluated raw vs hardened in [docs/sigma-defense-evaluation.md](sigma-defense-evaluation.md).
+
 Reproduce: `python3 tools/sigma_evasion_benchmark.py --check` or `make reproduce`.

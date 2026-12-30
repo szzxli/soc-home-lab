@@ -213,7 +213,160 @@
     return rule;
   }
 
-  function scoreRuleOnPack(rule, pack) {
+
+  /* ---- Opt-in hardened input normalization (defense) ----
+     Applied to a copy of the record before matching. The hardened decision is
+     raw match OR normalized match, so rules that key on an obfuscation marker
+     (for example %3f, %5c, /../) keep their raw detection. */
+  var HARDEN_SKIP = { _id: 1, _label: 1, _reason: 1, _context: 1, 'c-ip': 1, Time: 1, eventTime: 1, ProcessGuid: 1, ParentProcessGuid: 1 };
+  var BINARY_ALIASES = [
+    [/\/busybox(?=$|[\s"'\/])/g, '/sh'],
+    [/\/aria2c(?=$|[\s"'])/g, '/curl']
+  ];
+
+  function decodePercent(s) {
+    var cur = s;
+    for (var round = 0; round < 3; round++) {
+      var next = cur.replace(/%([0-9a-fA-F]{2})/g, function (m, hex) {
+        var code = parseInt(hex, 16);
+        // Decode only printable ASCII; leave other escapes as written.
+        return (code >= 0x20 && code <= 0x7e) ? String.fromCharCode(code) : m;
+      });
+      if (next === cur) break;
+      cur = next;
+    }
+    return cur;
+  }
+
+  function canonicalPath(s) {
+    if (s.indexOf('/') === -1 && s.indexOf('\\') === -1) return s;
+    var v = s.replace(/\\/g, '/');
+    // Collapse repeated slashes, but keep a URL scheme separator "://".
+    v = v.replace(/([^:])\/{2,}/g, '$1/').replace(/^\/{2,}/, '/');
+    // Resolve "." and ".." segments (segment must be exactly . or ..).
+    var parts = v.split('/');
+    var out = [];
+    for (var i = 0; i < parts.length; i++) {
+      var seg = parts[i];
+      if (seg === '.' && i > 0) continue;
+      if (seg === '..' && out.length && out[out.length - 1] !== '..' && out[out.length - 1] !== '' ) { out.pop(); continue; }
+      if (seg === '..' && out.length && out[out.length - 1] === '') { continue; }
+      out.push(seg);
+    }
+    return out.join('/');
+  }
+
+  function joinWhitespace(s) {
+    var v = s.replace(/[ \t]*\/[ \t]*/g, '/');
+    v = v.replace(/[ \t]+/g, ' ');
+    return v;
+  }
+
+  function aliasBinaries(s) {
+    var v = s;
+    for (var i = 0; i < BINARY_ALIASES.length; i++) v = v.replace(BINARY_ALIASES[i][0], BINARY_ALIASES[i][1]);
+    return v;
+  }
+
+  // Remove a space or tab that splits a percent escape, e.g. "% 2e" or "%2 e".
+  function repairPercentEscapes(s) {
+    var v = s, prev;
+    do {
+      prev = v;
+      v = v.replace(/%[ \t]+([0-9a-fA-F]{2})/g, '%$1').replace(/(%[0-9a-fA-F]+)[ \t]+([0-9a-fA-F])/g, '$1$2');
+    } while (v !== prev);
+    return v;
+  }
+
+  // Remove a space or tab inserted between two letters or digits of one token.
+  function joinSplitTokens(s) {
+    var v = s, prev;
+    do {
+      prev = v;
+      v = v.replace(/([A-Za-z0-9])[ \t]+([A-Za-z0-9])/g, '$1$2').replace(/([A-Za-z0-9])[ \t]+\.([A-Za-z0-9])/g, '$1.$2').replace(/([A-Za-z0-9])\.[ \t]+([A-Za-z0-9])/g, '$1.$2');
+    } while (v !== prev);
+    return v;
+  }
+
+  function canonicalSlashes(s, keepBackslash) {
+    var v = keepBackslash ? s : s.replace(/\\/g, '/');
+    return v.replace(/([^:])\/{2,}/g, '$1/').replace(/^\/{2,}/, '/');
+  }
+
+  function pipeline(s, resolveDots, joinTokens, keepBackslash) {
+    var v = String(s);
+    if (joinTokens) v = repairPercentEscapes(v);
+    v = decodePercent(v);
+    v = v.toLowerCase();
+    v = joinWhitespace(v);
+    if (joinTokens) v = joinSplitTokens(v);
+    v = resolveDots ? canonicalPath(v) : canonicalSlashes(v, keepBackslash);
+    v = aliasBinaries(v);
+    return v;
+  }
+
+  // Default normalized view: full path canonicalization, whitespace next to "/" removed.
+  function normalizeString(s) {
+    return pipeline(s, true, false);
+  }
+
+  // Extra views used by the hardened matcher:
+  //  - keepDots: same pipeline without resolving "."/"..", so rules that key on
+  //    traversal markers ("..", "/../") still see them after decoding.
+  //  - joined: also rejoins tokens split by an inserted space or tab.
+  function normalizeStringKeepDots(s) { return pipeline(s, false, false); }
+  function normalizeStringJoined(s) { return pipeline(s, true, true); }
+  function normalizeStringJoinedKeepDots(s) { return pipeline(s, false, true); }
+  // Keep backslashes (after decoding %5c) and ".." so rules that key on a
+  // backslash or traversal marker still see them.
+  function normalizeStringKeepMarkers(s) { return pipeline(s, false, false, true); }
+  function normalizeStringJoinedKeepMarkers(s) { return pipeline(s, false, true, true); }
+
+  function mapRecord(record, fn) {
+    if (Array.isArray(record)) return record.map(function (x) { return mapRecord(x, fn); });
+    if (record && typeof record === 'object') {
+      var out = {};
+      Object.keys(record).forEach(function (k) {
+        out[k] = HARDEN_SKIP[k] ? record[k] : mapRecord(record[k], fn);
+      });
+      return out;
+    }
+    if (typeof record === 'string') return fn(record);
+    return record;
+  }
+
+  function normalizeRecord(record) {
+    if (Array.isArray(record)) return record.map(normalizeRecord);
+    if (record && typeof record === 'object') {
+      var out = {};
+      Object.keys(record).forEach(function (k) {
+        out[k] = HARDEN_SKIP[k] ? record[k] : normalizeRecord(record[k]);
+      });
+      return out;
+    }
+    if (typeof record === 'string') return normalizeString(record);
+    return record;
+  }
+
+  // Hardened decision: match if the raw record or any normalized view matches.
+  function hardenedViews(record) {
+    return [
+      mapRecord(record, normalizeString),
+      mapRecord(record, normalizeStringKeepDots),
+      mapRecord(record, normalizeStringJoined),
+      mapRecord(record, normalizeStringJoinedKeepDots),
+      mapRecord(record, normalizeStringKeepMarkers),
+      mapRecord(record, normalizeStringJoinedKeepMarkers)
+    ];
+  }
+
+  function matchRuleHardened(rule, record) {
+    if (matchRule(rule, record)) return true;
+    return hardenedViews(record).some(function (v) { return matchRule(rule, v); });
+  }
+
+  function scoreRuleOnPack(rule, pack, options) {
+    var hardened = !!(options && options.hardened);
     var records = (pack && pack.records) || [];
     var tp = 0, fp = 0, fn = 0, tn = 0;
     var missedAttacks = [];
@@ -221,7 +374,7 @@
 
     for (var i = 0; i < records.length; i++) {
       var rec = records[i];
-      var hit = matchRule(rule, rec);
+      var hit = hardened ? matchRuleHardened(rule, rec) : matchRule(rule, rec);
       var isMal = rec._label === 'malicious';
       if (hit && isMal) tp++;
       else if (hit && !isMal) { fp++; falsePositives.push(rec); }
@@ -261,6 +414,9 @@
     matchRule: matchRule,
     parseSigmaYaml: parseSigmaYaml,
     scoreRuleOnPack: scoreRuleOnPack,
+    normalizeRecord: normalizeRecord,
+    normalizeString: normalizeString,
+    matchRuleHardened: matchRuleHardened,
     scoreRulesLeaderboard: scoreRulesLeaderboard
   };
 
