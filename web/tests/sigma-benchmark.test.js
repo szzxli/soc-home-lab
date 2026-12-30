@@ -56,3 +56,15 @@ test('cloudtrail-noisy starter rule filters automation look-alikes cleanly', () 
   assert.ok(res.tp >= 4, 'expected >=4 TP on CloudTrail noisy pack, got ' + res.tp);
   assert.equal(res.fp, 0, 'expected 0 FP after filtering automation look-alikes, got ' + res.fp);
 });
+
+test('each KEV gap pair pack scores its shipped rule with full recall', () => {
+  const ids = ['pair-php2shell', 'pair-zyxel-2022-0342', 'pair-nemesiis-2026-142748', 'pair-nextjs-2025-29927'];
+  for (const id of ids) {
+    const pack = data.packs.find(p => p.id === id);
+    assert.ok(pack, id);
+    const res = sb.scoreRuleOnPack(sb.parseSigmaYaml(pack.starterYaml), pack);
+    assert.equal(res.fn, 0, id + ' missed attacks');
+    if (id === 'pair-php2shell') assert.equal(res.fp, 1, 'php2shell known look-alike FP');
+    else assert.equal(res.fp, 0, id + ' false positives');
+  }
+});
