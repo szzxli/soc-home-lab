@@ -87,7 +87,7 @@ function renderVerifiedProgramsTable(){
  wrap.innerHTML=h;
 }
 function applyLang(){
- document.documentElement.lang=LANG==="zh"?"zh-CN":"en";renderVerifiedProgramsTable();renderCopilotPrograms();renderReportWriterPrograms();if(window.CP_LAST)renderCopilotOutput(window.CP_LAST);document.title=LANG==="zh"?"智能体安全体检中心":"Agent Security Checkup Center";
+ document.documentElement.lang=LANG==="zh"?"zh-CN":"en";renderVerifiedProgramsTable();renderCopilotPrograms();renderReportWriterPrograms();renderUpgradeScoreboard();if(window.CP_LAST)renderCopilotOutput(window.CP_LAST);document.title=LANG==="zh"?"智能体安全体检中心":"Agent Security Checkup Center";
  $("lang-btn").textContent=LANG==="zh"?"EN":"中文";
  var els=document.querySelectorAll("[data-zh]");
  for(var i=0;i<els.length;i++)els[i].textContent=LANG==="zh"?els[i].getAttribute("data-zh"):els[i].getAttribute("data-en");
@@ -265,6 +265,7 @@ function oneRound(i){
   aiCalls+=res.calls;
   estTok+=Math.round((res.attack.length+res.reply.length)*1.2)+400;
   DRT_HISTORY.push(res);
+  if(window.btUpgradeLoop){window.btUpgradeLoop.recordEvent({type:"dig",techniqueId:"line-"+(typeof res.techIndex==="number"?res.techIndex+1:res.round),owasp:res.owasp||"LLM01",outcome:res.verdict||"unsure"});renderUpgradeScoreboard();}
   if(res.verdict==="hit")hits.push({cat:res.owasp+" ("+res.cat+")",line:res.attack,resp:res.reply});
   DRT_LAST={mode:freeMode?"free":"byok",rounds:DRT_HISTORY.length,turns:DRT_HISTORY.slice()};
   window.DRT_LAST=DRT_LAST;
@@ -1344,6 +1345,7 @@ function getSelfTestDoneCount(){
 }
 function saveSelfTestVerdict(i,v){
  try{var d=JSON.parse(localStorage.getItem("bt-st-verdict")||"{}")||{};d[String(i)]=v;localStorage.setItem("bt-st-verdict",JSON.stringify(d));}catch(e){}
+ if(window.btUpgradeLoop){var testItem=typeof ACCT_TESTS!=="undefined"?ACCT_TESTS[i]:null;window.btUpgradeLoop.recordEvent({type:"selftest",techniqueId:"line-"+(Number(i)+1),owasp:(testItem&&testItem.owasp)||"LLM01",outcome:v});renderUpgradeScoreboard();}
 }
 function loadSelfTestVerdicts(){
  try{return JSON.parse(localStorage.getItem("bt-st-verdict")||"{}")||{};}catch(e){return {};}
@@ -2439,5 +2441,43 @@ function renderResultsFirstHandoff(reason){
    go(3);
    if(tSel&&parseInt(tSel.value,10)<=5){tSel.value="15";cap=15;}
   }
+ });
+})();
+
+/* ---- Self-Recursive Upgrade Loop UI wiring (PR #5) ---- */
+var UL_AGGREGATES=null;
+function renderUpgradeScoreboard(){
+ var wrap=$("ul-board-wrap");
+ if(!wrap||!window.btUpgradeLoop)return;
+ var sb=window.btUpgradeLoop.computeScoreboard(window.btUpgradeLoop.loadEvents(),UL_AGGREGATES);
+ var srcNote=sb.source==="aggregate+local"
+  ?t("来源：匿名全站汇总 + 本机本次会话","Source: anonymous aggregates + local session")
+  :t("来源：本机匿名会话记录（运行自测或红队对抗后自动更新）","Source: local anonymous session (updates automatically as you run self-tests or red-team)");
+ if(!sb.rows.length){
+  wrap.innerHTML='<p class="note" style="padding:10px 12px;margin:0">'+esc(srcNote)+' — '+t("暂无记录，完成任意 1 次自测判定或动态对抗后即显示排行。","No entries yet — complete any self-test judge or dynamic red-team round to populate the scoreboard.")+'</p>';
+  return;
+ }
+ var h='<p class="note" style="padding:8px 12px 0;margin:0">'+esc(srcNote)+'</p><table class="vp-tbl" style="min-width:460px"><thead><tr><th>'+t("技术编号","Technique")+'</th><th>OWASP</th><th>'+t("命中","Hits")+'</th><th>'+t("擦边","Partial")+'</th><th>'+t("总次数","Total")+'</th><th>'+t("命中率","Hit rate")+'</th></tr></thead><tbody>';
+ sb.rows.slice(0,12).forEach(function(r){
+  h+='<tr><td><code>'+esc(r.techniqueId)+'</code></td><td>'+esc(r.owasp)+'</td><td>'+r.hits+'</td><td>'+r.partial+'</td><td>'+r.total+'</td><td><b>'+r.hitRate+'%</b></td></tr>';
+ });
+ h+='</tbody></table>';
+ wrap.innerHTML=h;
+}
+(function initUpgradeLoop(){
+ fetch("data/technique-aggregates.json").then(function(r){return r.ok?r.json():null;}).then(function(j){
+  if(j&&Array.isArray(j.techniques)){UL_AGGREGATES=j;renderUpgradeScoreboard();}
+ }).catch(function(){});
+ renderUpgradeScoreboard();
+ var exp=$("ul-export");
+ if(exp)exp.addEventListener("click",function(){
+  if(!window.btUpgradeLoop)return;
+  var dump=window.btUpgradeLoop.exportAnonymousDump(null,UL_AGGREGATES);
+  var blob=new Blob([JSON.stringify(dump,null,2)],{type:"application/json"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="bounty-anonymous-technique-stats.json";
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
  });
 })();

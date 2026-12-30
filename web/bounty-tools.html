@@ -502,6 +502,12 @@ details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
 <div id="cp-out" aria-live="polite"></div>
 </details>
 
+<details class="fold" id="upgrade-loop" data-count="bounty-upgrade-loop-open"><summary data-zh="♻️ 技术命中率榜与自我迭代闭环（匿名统计）" data-en="♻️ Technique Scoreboard &amp; Self-Recursive Upgrade Loop (anonymous)">♻️ Technique Scoreboard &amp; Self-Recursive Upgrade Loop (anonymous)</summary>
+<p class="note" data-zh="仅记录匿名技术编号、OWASP 分类、赏金分类与命中/失守结果（绝不保存你的提示词、回复、网址或个人信息），用于持续迭代攻击题库与判定规则。" data-en="Records only anonymous technique IDs, OWASP tags, program classifications, and hit/held outcomes (never prompts, replies, URLs, or personal data) to continuously sharpen the attack library and judge rules.">Records only anonymous technique IDs, OWASP tags, program classifications, and hit/held outcomes (never prompts, replies, URLs, or personal data) to continuously sharpen the attack library and judge rules.</p>
+<div class="vp-wrap" id="ul-board-wrap"></div>
+<div class="row" style="margin-top:8px"><button class="btn2" id="ul-export" type="button" data-zh="⬇️ 导出匿名统计 JSON（供周度迭代脚本使用）" data-en="⬇️ Export anonymous stats JSON (for weekly upgrade script)">⬇️ Export anonymous stats JSON (for weekly upgrade script)</button></div>
+</details>
+
 <details class="fold" id="coming-monitoring"><summary data-zh="🔔 即将推出：面向订阅者的自有资产持续监控（了解与排队）" data-en="🔔 Coming: Continuous Monitoring for Subscribers (your own sites & agents)">🔔 Coming: Continuous Monitoring for Subscribers (your own sites & agents)</summary>
 <p style="line-height:1.65" data-zh="本工具同样服务于检查<strong>你自己搭建的网站与 AI 智能体</strong>：免费体检/红队先验证真实价值 → 自带钥匙（BYOK）跑更深轮次 → 后续面向订阅者提供持续监控与修复协助。" data-en="This tool also checks <strong>websites and AI agents you built yourself</strong>: free checks/red-team prove value first → bring your own key (BYOK) for deeper rounds → later, paid subscribers can opt into continuous monitoring and fix guidance.">This tool also checks <strong>websites and AI agents you built yourself</strong>: free checks/red-team prove value first → bring your own key (BYOK) for deeper rounds → later, paid subscribers can opt into continuous monitoring and fix guidance.</p>
 <ul style="line-height:1.65;margin:8px 0 10px 20px">
@@ -613,9 +619,10 @@ details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
 <script src="js/textcheck.js?v=20261230-57"></script>
 <script src="js/verified-programs.js?v=20261230-62"></script>
 <script src="js/byok-providers.js?v=20261230-65"></script>
+<script src="js/upgrade-loop.js?v=20261230-66"></script>
 <script src="js/bounty-copilot.js?v=20261230-63"></script>
 <script src="js/report-writer.js?v=20261230-64"></script>
 <script src="js/dynamic-redteam.js?v=20261230-65"></script>
-<script src="js/bounty-tools.js?v=20261230-65"></script>
+<script src="js/bounty-tools.js?v=20261230-66"></script>
 </body>
 </html>
