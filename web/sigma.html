@@ -101,6 +101,17 @@ legend { color: var(--dim); font-size: 14px; padding: 0 6px; }
 <div id="benchResult" aria-live="polite" style="margin-top:14px;"></div>
 </div>
 
+
+<details id="evasion-robustness">
+<summary>Evasion-robustness benchmark (edit budget and attack success rate)</summary>
+<div class="body">
+<p>Seeded mutations of the verified Sigma pair telemetry, scored with the same browser matcher. One operator application is one edit. The fixed edit budget is 2. Attack success rate is the share of originally detected malicious records that the rule misses after mutations within that budget. These are syntactic changes to synthetic telemetry, not proof that a mutated event is still a working exploit.</p>
+<p id="evasionMeta" class="sub">Loading evasion results…</p>
+<div id="evasionTables"></div>
+<p class="sub">Full table: <a href="https://github.com/szzxli/soc-home-lab/blob/main/docs/sigma-evasion-benchmark.md">docs/sigma-evasion-benchmark.md</a></p>
+</div>
+</details>
+
 <details>
 <summary>How matching works</summary>
 <div class="body">
@@ -225,5 +236,39 @@ pip install -r requirements.txt &amp;&amp; python -m pytest tests/ -v</code></pr
 <!-- GoatCounter: privacy-friendly, cookie-free page-view counter (no personal data). -->
 <script>/* GoatCounter loader: test visits are never counted. ?nocount=1 turns counting off in this browser (localStorage skipgc=t, GoatCounter's own flag; ?nocount=0 turns it back on); URLs with v=, cb=, cachebust, _= or nocount are skipped too. */
 (function(w,d,l){var q=l.search,skip=/[?&](v|cb|_|nocount)=|[?&]cachebust/i.test(q);try{var s=w.localStorage;if(/[?&]nocount=1(&|$)/.test(q))s.setItem('skipgc','t');if(/[?&]nocount=0(&|$)/.test(q))s.removeItem('skipgc');if(s.getItem('skipgc')==='t')skip=true}catch(e){}w.gcSkip=skip;if(skip)return;var g=d.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.setAttribute('data-goatcounter','https://szzxli.goatcounter.com/count');(d.head||d.documentElement).appendChild(g)})(window,document,location);</script>
+
+<script>
+(function () {
+  var meta = document.getElementById('evasionMeta');
+  var host = document.getElementById('evasionTables');
+  if (!meta || !host) return;
+  fetch('data/sigma-evasion.json').then(function (r) { return r.json(); }).then(function (data) {
+    var s = data.summary;
+    meta.textContent = 'Seed ' + data.seed + '. Edit budget ' + data.editBudget + '. ' + s.rules + ' verified Sigma rules. Budget-' + data.editBudget + ' attack success rate ' + s.budgetEvaded + '/' + s.baselineDetected + ' (' + s.budgetAttackSuccessRate + ').';
+    function table(headers, rows) {
+      var h = '<table><thead><tr>' + headers.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>';
+      rows.forEach(function (row) { h += '<tr>' + row.map(function (x) { return '<td>' + x + '</td>'; }).join('') + '</tr>'; });
+      return h + '</tbody></table>';
+    }
+    var ops = data.operators;
+    var ruleRows = data.rules.map(function (rule) {
+      var cells = [rule.pack, rule.baselineRecall, rule.baselineFp];
+      ops.forEach(function (op) {
+        var item = rule.operators[op];
+        cells.push(item.appliedToDetected ? (item.evaded + '/' + item.appliedToDetected) : 'n/a');
+      });
+      cells.push(rule.budgetAttackSuccessRate);
+      return cells;
+    });
+    var opRows = ops.map(function (op) {
+      var item = data.operatorTotals[op];
+      return [op, item.appliedToDetected, item.evaded, item.attackSuccessRate == null ? 'n/a' : item.attackSuccessRate, item.fpDelta];
+    });
+    host.innerHTML = '<h3>Per rule</h3>' + table(['Rule pack', 'Baseline recall', 'Baseline FP'].concat(ops).concat(['Budget-2 ASR']), ruleRows)
+      + '<h3>Per operator</h3>' + table(['Operator', 'Applied', 'Evaded', 'ASR', 'FP delta'], opRows);
+  }).catch(function () { meta.textContent = 'Evasion results could not be loaded.'; });
+})();
+</script>
+
 </body>
 </html>
