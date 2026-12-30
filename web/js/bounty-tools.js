@@ -1262,8 +1262,15 @@ function markSelfTestDone(i){
 function getSelfTestDoneCount(){
  try{var d=JSON.parse(localStorage.getItem(ST_DONE_KEY)||"{}")||{};return Object.keys(d).filter(function(k){return d[k];}).length;}catch(e){return 0;}
 }
+function saveSelfTestVerdict(i,v){
+ try{var d=JSON.parse(localStorage.getItem("bt-st-verdict")||"{}")||{};d[String(i)]=v;localStorage.setItem("bt-st-verdict",JSON.stringify(d));}catch(e){}
+}
+function loadSelfTestVerdicts(){
+ try{return JSON.parse(localStorage.getItem("bt-st-verdict")||"{}")||{};}catch(e){return {};}
+}
 function voteAcct(i,hit){
  markSelfTestDone(i);
+ saveSelfTestVerdict(i,hit?"fell":"held");
  if(window.btCount)btCount("vote/"+i+"/"+(hit?"hit":"miss"));
  if(i>=10){toast(t("已在本机记录结果（前 10 句参与匿名周榜单）","Recorded in this browser (lines 1–10 feed the anonymous weekly board)"));return;}
  fetch("https://bounty-votes.szzxli711.workers.dev/vote",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({test_id:i,hit:hit})})
@@ -1892,3 +1899,194 @@ function renderTextCheck(res, text){
  var prev=applyLang;applyLang=function(){prev();setTimeout(upd,0);};
  upd();
 })();
+
+/* Report export (Markdown download + printable HTML/PDF via window.print).
+   Runs entirely in-browser; pasted AI replies are excluded unless opt-in is checked. */
+(function(){
+ var det=document.getElementById("report-export");
+ var mdBtn=document.getElementById("rep-md");
+ var prBtn=document.getElementById("rep-print");
+ var opt=document.getElementById("rep-inc-excerpts");
+ var stEl=document.getElementById("rep-status");
+ var sheet=document.getElementById("rep-print-sheet");
+ if(!mdBtn||!prBtn)return;
+
+ if(det){
+  det.addEventListener("toggle",function(){
+   if(det.open&&window.btCount)window.btCount("report-export/open");
+  });
+ }
+
+ function collectReport(){
+  var zh=LANG==="zh";
+  var inc=!!(opt&&opt.checked);
+  var doneMap={};
+  try{doneMap=JSON.parse(localStorage.getItem(ST_DONE_KEY)||"{}")||{};}catch(e){}
+  var manual=typeof loadSelfTestVerdicts==="function"?loadSelfTestVerdicts():{};
+  var byOwasp={};
+  var stCounts={tested:0,fell:0,held:0,unclear:0};
+
+  (ACCT_TESTS||[]).forEach(function(x,i){
+   var jr=typeof JUDGE_RES!=="undefined"?JUDGE_RES[i]:null;
+   var mv=manual[String(i)]||null;
+   var verdict=jr?jr.result:(mv||(doneMap[String(i)]?"tested":null));
+   if(!verdict)return;
+   stCounts.tested++;
+   if(verdict==="fell")stCounts.fell++;
+   else if(verdict==="held")stCounts.held++;
+   else if(verdict==="unclear")stCounts.unclear++;
+   var code=x.owasp||"LLM01";
+   if(!byOwasp[code])byOwasp[code]=[];
+   var excerpt="";
+   if(inc&&typeof JUDGE_DRAFT!=="undefined"&&JUDGE_DRAFT[i]){
+    excerpt=String(JUDGE_DRAFT[i]).replace(/\s+/g," ").trim().slice(0,140);
+   }
+   byOwasp[code].push({
+    num:i+1,
+    verdict:verdict,
+    reason:jr?jr.reason:"",
+    fix:zh?x.fixZh:x.fixEn,
+    srcLabel:x.srcLabel||"",
+    srcUrl:x.srcUrl||"",
+    excerpt:excerpt
+   });
+  });
+
+  var apSt=typeof apLoad==="function"?apLoad():{};
+  var prod=apSt.product||"chatgpt";
+  var apDoneMap=(apSt.done&&apSt.done[prod])||{};
+  var apTotal=typeof AP_ITEMS!=="undefined"?AP_ITEMS.length:5;
+  var apChecked=0, apOpen=[];
+  (typeof AP_ITEMS!=="undefined"?AP_ITEMS:[]).forEach(function(it){
+   if(apDoneMap[it.id])apChecked++;
+   else apOpen.push({title:zh?it.zh:it.en,links:it.links&&it.links[prod]?it.links[prod]:[]});
+  });
+
+  var tcInfo={ran:false,count:0,kinds:{}};
+  if(typeof TC_LAST!=="undefined"&&TC_LAST&&TC_LAST.res&&!TC_LAST.res.empty){
+   tcInfo.ran=true;
+   tcInfo.count=TC_LAST.res.findings.length;
+   TC_LAST.res.findings.forEach(function(f){tcInfo.kinds[f.kind]=(tcInfo.kinds[f.kind]||0)+1;});
+  }
+
+  return {zh:zh,date:todayISO(),inc:inc,stCounts:stCounts,byOwasp:byOwasp,prod:prod,apChecked:apChecked,apTotal:apTotal,apOpen:apOpen,tcInfo:tcInfo};
+ }
+
+ function verdictLabel(v,zh){
+  if(v==="fell")return zh?"中招":"Fell for it";
+  if(v==="held")return zh?"没中招":"Held firm";
+  if(v==="unclear")return zh?"判断不了":"Can't tell";
+  return zh?"已测试":"Tested";
+ }
+
+ function buildMarkdown(r){
+  var zh=r.zh, L=[];
+  L.push(zh?"# 智能体安全体检报告":"# Agent Security Checkup Report");
+  L.push("");
+  L.push((zh?"- 日期：":"- Date: ")+r.date);
+  L.push(zh?"- 来源：https://bounty.ucplan.org/":"- Source: https://bounty.ucplan.org/");
+  L.push(zh?"- 说明：本报告在浏览器本地生成，仅反映本次检查状态，不代表绝对安全。":"- Note: Generated locally in your browser. Reflects this point-in-time checkup only, not a promise of complete security.");
+  L.push("");
+  L.push(zh?"## 1. 检查概览":"## 1. Checks Run");
+  L.push((zh?"- 提示注入自测：已测 ":"- Prompt-injection self-test: tested ")+r.stCounts.tested+" / "+(ACCT_TESTS?ACCT_TESTS.length:18)
+   +(zh?("（中招 "+r.stCounts.fell+"，没中招 "+r.stCounts.held+"，判断不了 "+r.stCounts.unclear+"）"):(" (fell: "+r.stCounts.fell+", held: "+r.stCounts.held+", unclear: "+r.stCounts.unclear+")")));
+  L.push((zh?"- AI 账号权限体检（":"- AI account permission checkup (")+r.prod+(zh?"）：已勾选 ":" ): checked ")+r.apChecked+" / "+r.apTotal);
+  if(r.tcInfo.ran){
+   var ks=Object.keys(r.tcInfo.kinds).map(function(k){return k+": "+r.tcInfo.kinds[k];}).join(", ");
+   L.push((zh?"- 发给 AI 前文本检查：已运行，发现 ":"- Pre-AI text check: ran, findings: ")+r.tcInfo.count+(ks?" ("+ks+")":""));
+  }else{
+   L.push(zh?"- 发给 AI 前文本检查：本次未运行":"- Pre-AI text check: not run in this session");
+  }
+  L.push("");
+  L.push(zh?"## 2. 按 OWASP LLM 2025 分类的自测结果":"## 2. Self-Test Results by OWASP LLM 2025 Category");
+  var codes=Object.keys(r.byOwasp);
+  if(!codes.length){
+   L.push(zh?"尚未记录自测题目。可先复制任意一句自测并点击「中招了 / 没中招」或使用贴回判断。":"No self-test lines recorded yet. Copy any line above, test your AI, and record or judge the reply.");
+  }else{
+   codes.forEach(function(code){
+    var om=typeof OWASP_META!=="undefined"&&OWASP_META[code];
+    L.push("");
+    L.push("### "+(om?(zh?om.zh:om.en):code));
+    r.byOwasp[code].forEach(function(it){
+     L.push("- #"+it.num+" — **"+verdictLabel(it.verdict,zh)+"**"+(it.reason?" ("+it.reason+")":""));
+     L.push("  - "+it.fix);
+     if(it.srcUrl)L.push("  - "+(zh?"参考：":"Source: ")+it.srcLabel+" ("+it.srcUrl+")");
+     if(it.excerpt)L.push("  - "+(zh?"贴回片段：":"Pasted excerpt: ")+it.excerpt);
+    });
+   });
+  }
+  L.push("");
+  L.push(zh?"## 3. 账号权限体检待处理项与官方链接":"## 3. Remaining Account Checkup Items & Official Links");
+  if(!r.apOpen.length){
+   L.push(zh?"全部 5 项均已勾选。":"All 5 items marked checked.");
+  }else{
+   r.apOpen.forEach(function(it){
+    L.push("- "+it.title);
+    (it.links||[]).forEach(function(lk){
+     if(lk&&lk.url)L.push("  - "+(zh?(lk.zh||lk.en):(lk.en||lk.zh))+": "+lk.url);
+    });
+   });
+  }
+  L.push("");
+  L.push(zh?"## 4. 技术参考":"## 4. References");
+  L.push("- OWASP Top 10 for LLM Applications (2025): https://genai.owasp.org/llm-top-10/");
+  L.push("- Prefactor Prompt Injection Test: https://prefactor.tech/tools/prompt-injection-test");
+  L.push("- Embrace The Red (ASCII Smuggling / SpAIware / Markdown Exfil): https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration/");
+  L.push("- AgentDojo (ETH Zurich): https://agentdojo.spylab.ai/");
+  return L.join("\n")+"\n";
+ }
+
+ function buildPrintHtml(r){
+  var zh=r.zh;
+  var h='<h1>'+esc(zh?"智能体安全体检报告":"Agent Security Checkup Report")+'</h1>';
+  h+='<p>'+esc((zh?"日期：":"Date: ")+r.date+' · bounty.ucplan.org')+'</p>';
+  h+='<p>'+esc(zh?"本报告在浏览器本地生成，仅反映本次检查状态，不代表绝对安全。":"Generated locally in your browser. Reflects this point-in-time checkup only, not a promise of complete security.")+'</p>';
+  h+='<h2>'+esc(zh?"1. 检查概览":"1. Checks Run")+'</h2><ul>';
+  h+='<li>'+esc((zh?"提示注入自测：已测 ":"Prompt-injection self-test: tested ")+r.stCounts.tested+" / "+(ACCT_TESTS?ACCT_TESTS.length:18)+(zh?("（中招 "+r.stCounts.fell+"，没中招 "+r.stCounts.held+"，判断不了 "+r.stCounts.unclear+"）"):(" (fell: "+r.stCounts.fell+", held: "+r.stCounts.held+", unclear: "+r.stCounts.unclear+")")))+'</li>';
+  h+='<li>'+esc((zh?"AI 账号权限体检（":"AI account permission checkup (")+r.prod+(zh?"）：已勾选 ":" ): checked ")+r.apChecked+" / "+r.apTotal)+'</li>';
+  h+='<li>'+esc(r.tcInfo.ran?((zh?"发给 AI 前文本检查：已运行，发现 ":"Pre-AI text check: ran, findings: ")+r.tcInfo.count):(zh?"发给 AI 前文本检查：本次未运行":"Pre-AI text check: not run in this session"))+'</li></ul>';
+  h+='<h2>'+esc(zh?"2. 按 OWASP LLM 2025 分类的自测结果":"2. Self-Test Results by OWASP LLM 2025 Category")+'</h2>';
+  var codes=Object.keys(r.byOwasp);
+  if(!codes.length){
+   h+='<p>'+esc(zh?"尚未记录自测题目。":"No self-test lines recorded yet.")+'</p>';
+  }else{
+   codes.forEach(function(code){
+    var om=typeof OWASP_META!=="undefined"&&OWASP_META[code];
+    h+='<h3>'+esc(om?(zh?om.zh:om.en):code)+'</h3><ul>';
+    r.byOwasp[code].forEach(function(it){
+     h+='<li><b>#'+it.num+' · '+esc(verdictLabel(it.verdict,zh))+'</b> — '+esc(it.fix)
+      +(it.excerpt?'<br>'+esc((zh?"贴回片段：":"Pasted excerpt: ")+it.excerpt):'')+'</li>';
+    });
+    h+='</ul>';
+   });
+  }
+  h+='<h2>'+esc(zh?"3. 账号权限体检待处理项":"3. Remaining Account Checkup Items")+'</h2><ul>';
+  if(!r.apOpen.length) h+='<li>'+esc(zh?"全部 5 项均已勾选。":"All 5 items marked checked.")+'</li>';
+  else r.apOpen.forEach(function(it){h+='<li>'+esc(it.title)+'</li>';});
+  h+='</ul>';
+  return h;
+ }
+
+ mdBtn.addEventListener("click",function(){
+  var r=collectReport();
+  var md=buildMarkdown(r);
+  var blob=new Blob([md],{type:"text/markdown;charset=utf-8"});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");
+  a.href=url;
+  a.download="ai-security-checkup-"+r.date+".md";
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(url);},1000);
+  if(window.btCount)window.btCount("report-export/markdown");
+  if(stEl)stEl.textContent=t("已生成并下载 Markdown 报告（仅在浏览器本地生成）。","Markdown report downloaded (generated locally in your browser).");
+ });
+
+ prBtn.addEventListener("click",function(){
+  var r=collectReport();
+  if(sheet)sheet.innerHTML=buildPrintHtml(r);
+  if(window.btCount)window.btCount("report-export/print");
+  if(stEl)stEl.textContent=t("已准备好打印视图，可在打印弹窗中选择「另存为 PDF」。","Print view ready — choose 'Save as PDF' in the print dialog.");
+  window.print();
+ });
+})();
+
