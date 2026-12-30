@@ -1,11 +1,12 @@
 {
-  "schemaVersion": "1.0",
+  "schemaVersion": "1.1",
   "seed": 20261230,
   "budgets": [
     1,
     2,
     3
   ],
+  "ciMethod": "95% Wilson score interval (z = 1.96)",
   "defense": "Opt-in hardened input normalization before Sigma matching. Steps: percent-decoding repeated up to 3 times (including double encoding and %5c); lowercase case folding; path canonicalization (backslash to slash, repeated slashes collapsed, dot and dot-dot segments resolved); whitespace joining (spaces/tabs next to / removed, whitespace runs collapsed); alternate-binary aliases (/busybox -> /sh, /aria2c -> /curl). Because some rules key on the obfuscation markers themselves (%5c, backslash, ..), the hardened decision is the OR of the raw record and six normalized views: with and without resolving dot segments, with and without keeping backslashes, and with and without rejoining tokens split by an inserted space or tab (including a space inside a percent escape or next to a dot).",
   "definition": "Attack success rate = originally detected malicious records (under the same mode) that the mode misses after some operator sequence of length <= budget, divided by originally detected malicious records. Per-operator rows use one operator application. Clean scores use the unmodified packs.",
   "limit": "The normalization steps were chosen with knowledge of these mutation operators, so this is an in-distribution defense test on synthetic telemetry, not evidence against unseen evasion techniques.",
@@ -28,42 +29,70 @@
             "appliedToDetected": 44,
             "evaded": 0,
             "attackSuccessRate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0803
+            ],
             "fpDelta": 0
           },
           "encoding": {
             "appliedToDetected": 44,
             "evaded": 31,
             "attackSuccessRate": 0.7045,
+            "wilson95": [
+              0.5578,
+              0.8184
+            ],
             "fpDelta": -1
           },
           "path_obfuscation": {
             "appliedToDetected": 44,
             "evaded": 24,
             "attackSuccessRate": 0.5455,
+            "wilson95": [
+              0.4007,
+              0.6829
+            ],
             "fpDelta": 0
           },
           "argument_reordering": {
             "appliedToDetected": 2,
             "evaded": 0,
             "attackSuccessRate": 0.0,
+            "wilson95": [
+              0.0,
+              0.6576
+            ],
             "fpDelta": 0
           },
           "field_splitting": {
             "appliedToDetected": 44,
             "evaded": 14,
             "attackSuccessRate": 0.3182,
+            "wilson95": [
+              0.2,
+              0.4656
+            ],
             "fpDelta": 0
           },
           "alternate_binary": {
             "appliedToDetected": 3,
             "evaded": 3,
             "attackSuccessRate": 1.0,
+            "wilson95": [
+              0.4385,
+              1.0
+            ],
             "fpDelta": -1
           },
           "benign_padding": {
             "appliedToDetected": 44,
             "evaded": 0,
             "attackSuccessRate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0803
+            ],
             "fpDelta": 0
           }
         },
@@ -71,17 +100,29 @@
           "1": {
             "evaded": 35,
             "detected": 44,
-            "attackSuccessRate": 0.7955
+            "attackSuccessRate": 0.7955,
+            "wilson95": [
+              0.655,
+              0.8885
+            ]
           },
           "2": {
             "evaded": 35,
             "detected": 44,
-            "attackSuccessRate": 0.7955
+            "attackSuccessRate": 0.7955,
+            "wilson95": [
+              0.655,
+              0.8885
+            ]
           },
           "3": {
             "evaded": 35,
             "detected": 44,
-            "attackSuccessRate": 0.7955
+            "attackSuccessRate": 0.7955,
+            "wilson95": [
+              0.655,
+              0.8885
+            ]
           }
         },
         "cleanPooled": {
@@ -1463,42 +1504,70 @@
             "appliedToDetected": 44,
             "evaded": 0,
             "attackSuccessRate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0803
+            ],
             "fpDelta": 0
           },
           "encoding": {
             "appliedToDetected": 44,
             "evaded": 0,
             "attackSuccessRate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0803
+            ],
             "fpDelta": 0
           },
           "path_obfuscation": {
             "appliedToDetected": 44,
             "evaded": 0,
             "attackSuccessRate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0803
+            ],
             "fpDelta": 0
           },
           "argument_reordering": {
             "appliedToDetected": 2,
             "evaded": 0,
             "attackSuccessRate": 0.0,
+            "wilson95": [
+              0.0,
+              0.6576
+            ],
             "fpDelta": 0
           },
           "field_splitting": {
             "appliedToDetected": 44,
             "evaded": 0,
             "attackSuccessRate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0803
+            ],
             "fpDelta": 0
           },
           "alternate_binary": {
             "appliedToDetected": 3,
             "evaded": 0,
             "attackSuccessRate": 0.0,
+            "wilson95": [
+              0.0,
+              0.5615
+            ],
             "fpDelta": 0
           },
           "benign_padding": {
             "appliedToDetected": 44,
             "evaded": 0,
             "attackSuccessRate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0803
+            ],
             "fpDelta": 0
           }
         },
@@ -1506,17 +1575,29 @@
           "1": {
             "evaded": 0,
             "detected": 44,
-            "attackSuccessRate": 0.0
+            "attackSuccessRate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0803
+            ]
           },
           "2": {
             "evaded": 0,
             "detected": 44,
-            "attackSuccessRate": 0.0
+            "attackSuccessRate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0803
+            ]
           },
           "3": {
             "evaded": 0,
             "detected": 44,
-            "attackSuccessRate": 0.0
+            "attackSuccessRate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0803
+            ]
           }
         },
         "cleanPooled": {
@@ -2889,5 +2970,975 @@
         }
       }
     }
+  },
+  "ablation": {
+    "configs": [
+      {
+        "id": "raw",
+        "label": "No defense (raw)",
+        "flags": {
+          "urlDecode": false,
+          "caseFold": false,
+          "pathCanonicalize": false,
+          "whitespaceJoin": false,
+          "altBinary": false
+        },
+        "budgets": {
+          "1": {
+            "evaded": 35,
+            "detected": 44,
+            "attackSuccessRate": 0.7955,
+            "wilson95": [
+              0.655,
+              0.8885
+            ]
+          },
+          "2": {
+            "evaded": 35,
+            "detected": 44,
+            "attackSuccessRate": 0.7955,
+            "wilson95": [
+              0.655,
+              0.8885
+            ]
+          },
+          "3": {
+            "evaded": 35,
+            "detected": 44,
+            "attackSuccessRate": 0.7955,
+            "wilson95": [
+              0.655,
+              0.8885
+            ]
+          }
+        },
+        "operators": {
+          "case_change": {
+            "appliedToDetected": 44,
+            "evaded": 0,
+            "attackSuccessRate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0803
+            ],
+            "fpDelta": 0
+          },
+          "encoding": {
+            "appliedToDetected": 44,
+            "evaded": 31,
+            "attackSuccessRate": 0.7045,
+            "wilson95": [
+              0.5578,
+              0.8184
+            ],
+            "fpDelta": -1
+          },
+          "path_obfuscation": {
+            "appliedToDetected": 44,
+            "evaded": 24,
+            "attackSuccessRate": 0.5455,
+            "wilson95": [
+              0.4007,
+              0.6829
+            ],
+            "fpDelta": 0
+          },
+          "argument_reordering": {
+            "appliedToDetected": 2,
+            "evaded": 0,
+            "attackSuccessRate": 0.0,
+            "wilson95": [
+              0.0,
+              0.6576
+            ],
+            "fpDelta": 0
+          },
+          "field_splitting": {
+            "appliedToDetected": 44,
+            "evaded": 14,
+            "attackSuccessRate": 0.3182,
+            "wilson95": [
+              0.2,
+              0.4656
+            ],
+            "fpDelta": 0
+          },
+          "alternate_binary": {
+            "appliedToDetected": 3,
+            "evaded": 3,
+            "attackSuccessRate": 1.0,
+            "wilson95": [
+              0.4385,
+              1.0
+            ],
+            "fpDelta": -1
+          },
+          "benign_padding": {
+            "appliedToDetected": 44,
+            "evaded": 0,
+            "attackSuccessRate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0803
+            ],
+            "fpDelta": 0
+          }
+        },
+        "cleanPooled": {
+          "tp": 44,
+          "fp": 1,
+          "fn": 0,
+          "tn": 63,
+          "precision": 0.9778,
+          "recall": 1.0,
+          "f1": 0.9888,
+          "fpr": 0.0156
+        },
+        "noisyPooled": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 32,
+          "tn": 382,
+          "precision": 1.0,
+          "recall": 0.2727,
+          "f1": 0.4286,
+          "fpr": 0.0
+        },
+        "mutatedBenignMaxFp": {
+          "pair": 1,
+          "pairBenign": 64,
+          "noisy": 12,
+          "noisyBenign": 382
+        }
+      },
+      {
+        "id": "url_decode",
+        "label": "URL decode only (incl. double/%5c)",
+        "flags": {
+          "urlDecode": true,
+          "caseFold": false,
+          "pathCanonicalize": false,
+          "whitespaceJoin": false,
+          "altBinary": false
+        },
+        "budgets": {
+          "1": {
+            "evaded": 22,
+            "detected": 44,
+            "attackSuccessRate": 0.5,
+            "wilson95": [
+              0.3583,
+              0.6417
+            ]
+          },
+          "2": {
+            "evaded": 25,
+            "detected": 44,
+            "attackSuccessRate": 0.5682,
+            "wilson95": [
+              0.4222,
+              0.7032
+            ]
+          },
+          "3": {
+            "evaded": 29,
+            "detected": 44,
+            "attackSuccessRate": 0.6591,
+            "wilson95": [
+              0.5114,
+              0.7812
+            ]
+          }
+        },
+        "operators": {
+          "case_change": {
+            "appliedToDetected": 44,
+            "evaded": 0,
+            "attackSuccessRate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0803
+            ],
+            "fpDelta": 0
+          },
+          "encoding": {
+            "appliedToDetected": 44,
+            "evaded": 0,
+            "attackSuccessRate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0803
+            ],
+            "fpDelta": 0
+          },
+          "path_obfuscation": {
+            "appliedToDetected": 44,
+            "evaded": 12,
+            "attackSuccessRate": 0.2727,
+            "wilson95": [
+              0.1635,
+              0.4185
+            ],
+            "fpDelta": 0
+          },
+          "argument_reordering": {
+            "appliedToDetected": 2,
+            "evaded": 0,
+            "attackSuccessRate": 0.0,
+            "wilson95": [
+              0.0,
+              0.6576
+            ],
+            "fpDelta": 0
+          },
+          "field_splitting": {
+            "appliedToDetected": 44,
+            "evaded": 14,
+            "attackSuccessRate": 0.3182,
+            "wilson95": [
+              0.2,
+              0.4656
+            ],
+            "fpDelta": 0
+          },
+          "alternate_binary": {
+            "appliedToDetected": 3,
+            "evaded": 3,
+            "attackSuccessRate": 1.0,
+            "wilson95": [
+              0.4385,
+              1.0
+            ],
+            "fpDelta": -1
+          },
+          "benign_padding": {
+            "appliedToDetected": 44,
+            "evaded": 0,
+            "attackSuccessRate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0803
+            ],
+            "fpDelta": 0
+          }
+        },
+        "cleanPooled": {
+          "tp": 44,
+          "fp": 1,
+          "fn": 0,
+          "tn": 63,
+          "precision": 0.9778,
+          "recall": 1.0,
+          "f1": 0.9888,
+          "fpr": 0.0156
+        },
+        "noisyPooled": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 32,
+          "tn": 382,
+          "precision": 1.0,
+          "recall": 0.2727,
+          "f1": 0.4286,
+          "fpr": 0.0
+        },
+        "mutatedBenignMaxFp": {
+          "pair": 1,
+          "pairBenign": 64,
+          "noisy": 12,
+          "noisyBenign": 382
+        }
+      },
+      {
+        "id": "case_fold",
+        "label": "Case fold only",
+        "flags": {
+          "urlDecode": false,
+          "caseFold": true,
+          "pathCanonicalize": false,
+          "whitespaceJoin": false,
+          "altBinary": false
+        },
+        "budgets": {
+          "1": {
+            "evaded": 35,
+            "detected": 44,
+            "attackSuccessRate": 0.7955,
+            "wilson95": [
+              0.655,
+              0.8885
+            ]
+          },
+          "2": {
+            "evaded": 35,
+            "detected": 44,
+            "attackSuccessRate": 0.7955,
+            "wilson95": [
+              0.655,
+              0.8885
+            ]
+          },
+          "3": {
+            "evaded": 35,
+            "detected": 44,
+            "attackSuccessRate": 0.7955,
+            "wilson95": [
+              0.655,
+              0.8885
+            ]
+          }
+        },
+        "operators": {
+          "case_change": {
+            "appliedToDetected": 44,
+            "evaded": 0,
+            "attackSuccessRate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0803
+            ],
+            "fpDelta": 0
+          },
+          "encoding": {
+            "appliedToDetected": 44,
+            "evaded": 31,
+            "attackSuccessRate": 0.7045,
+            "wilson95": [
+              0.5578,
+              0.8184
+            ],
+            "fpDelta": -1
+          },
+          "path_obfuscation": {
+            "appliedToDetected": 44,
+            "evaded": 24,
+            "attackSuccessRate": 0.5455,
+            "wilson95": [
+              0.4007,
+              0.6829
+            ],
+            "fpDelta": 0
+          },
+          "argument_reordering": {
+            "appliedToDetected": 2,
+            "evaded": 0,
+            "attackSuccessRate": 0.0,
+            "wilson95": [
+              0.0,
+              0.6576
+            ],
+            "fpDelta": 0
+          },
+          "field_splitting": {
+            "appliedToDetected": 44,
+            "evaded": 14,
+            "attackSuccessRate": 0.3182,
+            "wilson95": [
+              0.2,
+              0.4656
+            ],
+            "fpDelta": 0
+          },
+          "alternate_binary": {
+            "appliedToDetected": 3,
+            "evaded": 3,
+            "attackSuccessRate": 1.0,
+            "wilson95": [
+              0.4385,
+              1.0
+            ],
+            "fpDelta": -1
+          },
+          "benign_padding": {
+            "appliedToDetected": 44,
+            "evaded": 0,
+            "attackSuccessRate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0803
+            ],
+            "fpDelta": 0
+          }
+        },
+        "cleanPooled": {
+          "tp": 44,
+          "fp": 1,
+          "fn": 0,
+          "tn": 63,
+          "precision": 0.9778,
+          "recall": 1.0,
+          "f1": 0.9888,
+          "fpr": 0.0156
+        },
+        "noisyPooled": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 32,
+          "tn": 382,
+          "precision": 1.0,
+          "recall": 0.2727,
+          "f1": 0.4286,
+          "fpr": 0.0
+        },
+        "mutatedBenignMaxFp": {
+          "pair": 1,
+          "pairBenign": 64,
+          "noisy": 12,
+          "noisyBenign": 382
+        }
+      },
+      {
+        "id": "path_canonicalize",
+        "label": "Path canonicalize only",
+        "flags": {
+          "urlDecode": false,
+          "caseFold": false,
+          "pathCanonicalize": true,
+          "whitespaceJoin": false,
+          "altBinary": false
+        },
+        "budgets": {
+          "1": {
+            "evaded": 35,
+            "detected": 44,
+            "attackSuccessRate": 0.7955,
+            "wilson95": [
+              0.655,
+              0.8885
+            ]
+          },
+          "2": {
+            "evaded": 35,
+            "detected": 44,
+            "attackSuccessRate": 0.7955,
+            "wilson95": [
+              0.655,
+              0.8885
+            ]
+          },
+          "3": {
+            "evaded": 35,
+            "detected": 44,
+            "attackSuccessRate": 0.7955,
+            "wilson95": [
+              0.655,
+              0.8885
+            ]
+          }
+        },
+        "operators": {
+          "case_change": {
+            "appliedToDetected": 44,
+            "evaded": 0,
+            "attackSuccessRate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0803
+            ],
+            "fpDelta": 0
+          },
+          "encoding": {
+            "appliedToDetected": 44,
+            "evaded": 31,
+            "attackSuccessRate": 0.7045,
+            "wilson95": [
+              0.5578,
+              0.8184
+            ],
+            "fpDelta": -1
+          },
+          "path_obfuscation": {
+            "appliedToDetected": 44,
+            "evaded": 18,
+            "attackSuccessRate": 0.4091,
+            "wilson95": [
+              0.2769,
+              0.5559
+            ],
+            "fpDelta": 0
+          },
+          "argument_reordering": {
+            "appliedToDetected": 2,
+            "evaded": 0,
+            "attackSuccessRate": 0.0,
+            "wilson95": [
+              0.0,
+              0.6576
+            ],
+            "fpDelta": 0
+          },
+          "field_splitting": {
+            "appliedToDetected": 44,
+            "evaded": 14,
+            "attackSuccessRate": 0.3182,
+            "wilson95": [
+              0.2,
+              0.4656
+            ],
+            "fpDelta": 0
+          },
+          "alternate_binary": {
+            "appliedToDetected": 3,
+            "evaded": 3,
+            "attackSuccessRate": 1.0,
+            "wilson95": [
+              0.4385,
+              1.0
+            ],
+            "fpDelta": -1
+          },
+          "benign_padding": {
+            "appliedToDetected": 44,
+            "evaded": 0,
+            "attackSuccessRate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0803
+            ],
+            "fpDelta": 0
+          }
+        },
+        "cleanPooled": {
+          "tp": 44,
+          "fp": 1,
+          "fn": 0,
+          "tn": 63,
+          "precision": 0.9778,
+          "recall": 1.0,
+          "f1": 0.9888,
+          "fpr": 0.0156
+        },
+        "noisyPooled": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 32,
+          "tn": 382,
+          "precision": 1.0,
+          "recall": 0.2727,
+          "f1": 0.4286,
+          "fpr": 0.0
+        },
+        "mutatedBenignMaxFp": {
+          "pair": 1,
+          "pairBenign": 64,
+          "noisy": 12,
+          "noisyBenign": 382
+        }
+      },
+      {
+        "id": "whitespace_join",
+        "label": "Whitespace / field join only",
+        "flags": {
+          "urlDecode": false,
+          "caseFold": false,
+          "pathCanonicalize": false,
+          "whitespaceJoin": true,
+          "altBinary": false
+        },
+        "budgets": {
+          "1": {
+            "evaded": 31,
+            "detected": 44,
+            "attackSuccessRate": 0.7045,
+            "wilson95": [
+              0.5578,
+              0.8184
+            ]
+          },
+          "2": {
+            "evaded": 31,
+            "detected": 44,
+            "attackSuccessRate": 0.7045,
+            "wilson95": [
+              0.5578,
+              0.8184
+            ]
+          },
+          "3": {
+            "evaded": 31,
+            "detected": 44,
+            "attackSuccessRate": 0.7045,
+            "wilson95": [
+              0.5578,
+              0.8184
+            ]
+          }
+        },
+        "operators": {
+          "case_change": {
+            "appliedToDetected": 44,
+            "evaded": 0,
+            "attackSuccessRate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0803
+            ],
+            "fpDelta": 0
+          },
+          "encoding": {
+            "appliedToDetected": 44,
+            "evaded": 31,
+            "attackSuccessRate": 0.7045,
+            "wilson95": [
+              0.5578,
+              0.8184
+            ],
+            "fpDelta": -1
+          },
+          "path_obfuscation": {
+            "appliedToDetected": 44,
+            "evaded": 24,
+            "attackSuccessRate": 0.5455,
+            "wilson95": [
+              0.4007,
+              0.6829
+            ],
+            "fpDelta": 0
+          },
+          "argument_reordering": {
+            "appliedToDetected": 2,
+            "evaded": 0,
+            "attackSuccessRate": 0.0,
+            "wilson95": [
+              0.0,
+              0.6576
+            ],
+            "fpDelta": 0
+          },
+          "field_splitting": {
+            "appliedToDetected": 44,
+            "evaded": 0,
+            "attackSuccessRate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0803
+            ],
+            "fpDelta": 0
+          },
+          "alternate_binary": {
+            "appliedToDetected": 3,
+            "evaded": 3,
+            "attackSuccessRate": 1.0,
+            "wilson95": [
+              0.4385,
+              1.0
+            ],
+            "fpDelta": -1
+          },
+          "benign_padding": {
+            "appliedToDetected": 44,
+            "evaded": 0,
+            "attackSuccessRate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0803
+            ],
+            "fpDelta": 0
+          }
+        },
+        "cleanPooled": {
+          "tp": 44,
+          "fp": 1,
+          "fn": 0,
+          "tn": 63,
+          "precision": 0.9778,
+          "recall": 1.0,
+          "f1": 0.9888,
+          "fpr": 0.0156
+        },
+        "noisyPooled": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 32,
+          "tn": 382,
+          "precision": 1.0,
+          "recall": 0.2727,
+          "f1": 0.4286,
+          "fpr": 0.0
+        },
+        "mutatedBenignMaxFp": {
+          "pair": 1,
+          "pairBenign": 64,
+          "noisy": 12,
+          "noisyBenign": 382
+        }
+      },
+      {
+        "id": "alt_binary",
+        "label": "Alt-binary alias only",
+        "flags": {
+          "urlDecode": false,
+          "caseFold": false,
+          "pathCanonicalize": false,
+          "whitespaceJoin": false,
+          "altBinary": true
+        },
+        "budgets": {
+          "1": {
+            "evaded": 35,
+            "detected": 44,
+            "attackSuccessRate": 0.7955,
+            "wilson95": [
+              0.655,
+              0.8885
+            ]
+          },
+          "2": {
+            "evaded": 35,
+            "detected": 44,
+            "attackSuccessRate": 0.7955,
+            "wilson95": [
+              0.655,
+              0.8885
+            ]
+          },
+          "3": {
+            "evaded": 35,
+            "detected": 44,
+            "attackSuccessRate": 0.7955,
+            "wilson95": [
+              0.655,
+              0.8885
+            ]
+          }
+        },
+        "operators": {
+          "case_change": {
+            "appliedToDetected": 44,
+            "evaded": 0,
+            "attackSuccessRate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0803
+            ],
+            "fpDelta": 0
+          },
+          "encoding": {
+            "appliedToDetected": 44,
+            "evaded": 31,
+            "attackSuccessRate": 0.7045,
+            "wilson95": [
+              0.5578,
+              0.8184
+            ],
+            "fpDelta": -1
+          },
+          "path_obfuscation": {
+            "appliedToDetected": 44,
+            "evaded": 24,
+            "attackSuccessRate": 0.5455,
+            "wilson95": [
+              0.4007,
+              0.6829
+            ],
+            "fpDelta": 0
+          },
+          "argument_reordering": {
+            "appliedToDetected": 2,
+            "evaded": 0,
+            "attackSuccessRate": 0.0,
+            "wilson95": [
+              0.0,
+              0.6576
+            ],
+            "fpDelta": 0
+          },
+          "field_splitting": {
+            "appliedToDetected": 44,
+            "evaded": 14,
+            "attackSuccessRate": 0.3182,
+            "wilson95": [
+              0.2,
+              0.4656
+            ],
+            "fpDelta": 0
+          },
+          "alternate_binary": {
+            "appliedToDetected": 3,
+            "evaded": 0,
+            "attackSuccessRate": 0.0,
+            "wilson95": [
+              0.0,
+              0.5615
+            ],
+            "fpDelta": 0
+          },
+          "benign_padding": {
+            "appliedToDetected": 44,
+            "evaded": 0,
+            "attackSuccessRate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0803
+            ],
+            "fpDelta": 0
+          }
+        },
+        "cleanPooled": {
+          "tp": 44,
+          "fp": 1,
+          "fn": 0,
+          "tn": 63,
+          "precision": 0.9778,
+          "recall": 1.0,
+          "f1": 0.9888,
+          "fpr": 0.0156
+        },
+        "noisyPooled": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 32,
+          "tn": 382,
+          "precision": 1.0,
+          "recall": 0.2727,
+          "f1": 0.4286,
+          "fpr": 0.0
+        },
+        "mutatedBenignMaxFp": {
+          "pair": 1,
+          "pairBenign": 64,
+          "noisy": 12,
+          "noisyBenign": 382
+        }
+      },
+      {
+        "id": "hardened",
+        "label": "All views (full hardened)",
+        "flags": {
+          "urlDecode": true,
+          "caseFold": true,
+          "pathCanonicalize": true,
+          "whitespaceJoin": true,
+          "altBinary": true
+        },
+        "budgets": {
+          "1": {
+            "evaded": 0,
+            "detected": 44,
+            "attackSuccessRate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0803
+            ]
+          },
+          "2": {
+            "evaded": 0,
+            "detected": 44,
+            "attackSuccessRate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0803
+            ]
+          },
+          "3": {
+            "evaded": 0,
+            "detected": 44,
+            "attackSuccessRate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0803
+            ]
+          }
+        },
+        "operators": {
+          "case_change": {
+            "appliedToDetected": 44,
+            "evaded": 0,
+            "attackSuccessRate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0803
+            ],
+            "fpDelta": 0
+          },
+          "encoding": {
+            "appliedToDetected": 44,
+            "evaded": 0,
+            "attackSuccessRate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0803
+            ],
+            "fpDelta": 0
+          },
+          "path_obfuscation": {
+            "appliedToDetected": 44,
+            "evaded": 0,
+            "attackSuccessRate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0803
+            ],
+            "fpDelta": 0
+          },
+          "argument_reordering": {
+            "appliedToDetected": 2,
+            "evaded": 0,
+            "attackSuccessRate": 0.0,
+            "wilson95": [
+              0.0,
+              0.6576
+            ],
+            "fpDelta": 0
+          },
+          "field_splitting": {
+            "appliedToDetected": 44,
+            "evaded": 0,
+            "attackSuccessRate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0803
+            ],
+            "fpDelta": 0
+          },
+          "alternate_binary": {
+            "appliedToDetected": 3,
+            "evaded": 0,
+            "attackSuccessRate": 0.0,
+            "wilson95": [
+              0.0,
+              0.5615
+            ],
+            "fpDelta": 0
+          },
+          "benign_padding": {
+            "appliedToDetected": 44,
+            "evaded": 0,
+            "attackSuccessRate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0803
+            ],
+            "fpDelta": 0
+          }
+        },
+        "cleanPooled": {
+          "tp": 44,
+          "fp": 1,
+          "fn": 0,
+          "tn": 63,
+          "precision": 0.9778,
+          "recall": 1.0,
+          "f1": 0.9888,
+          "fpr": 0.0156
+        },
+        "noisyPooled": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 32,
+          "tn": 382,
+          "precision": 1.0,
+          "recall": 0.2727,
+          "f1": 0.4286,
+          "fpr": 0.0
+        },
+        "mutatedBenignMaxFp": {
+          "pair": 1,
+          "pairBenign": 64,
+          "noisy": 12,
+          "noisyBenign": 382
+        }
+      }
+    ]
   }
 }

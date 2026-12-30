@@ -293,16 +293,38 @@
     return v.replace(/([^:])\/{2,}/g, '$1/').replace(/^\/{2,}/, '/');
   }
 
-  function pipeline(s, resolveDots, joinTokens, keepBackslash) {
+  var DEFAULT_DEFENSE_FLAGS = {
+    urlDecode: true,
+    caseFold: true,
+    pathCanonicalize: true,
+    whitespaceJoin: true,
+    altBinary: true
+  };
+
+  function pipelineWithFlags(s, flags, opts) {
+    var f = flags || DEFAULT_DEFENSE_FLAGS;
+    var o = opts || {};
     var v = String(s);
-    if (joinTokens) v = repairPercentEscapes(v);
-    v = decodePercent(v);
-    v = v.toLowerCase();
-    v = joinWhitespace(v);
-    if (joinTokens) v = joinSplitTokens(v);
-    v = resolveDots ? canonicalPath(v) : canonicalSlashes(v, keepBackslash);
-    v = aliasBinaries(v);
+    if (f.whitespaceJoin && o.joinTokens) v = repairPercentEscapes(v);
+    if (f.urlDecode) v = decodePercent(v);
+    if (f.caseFold) v = v.toLowerCase();
+    if (f.whitespaceJoin) {
+      v = joinWhitespace(v);
+      if (o.joinTokens) v = joinSplitTokens(v);
+    }
+    if (f.pathCanonicalize) {
+      v = o.resolveDots ? canonicalPath(v) : canonicalSlashes(v, o.keepBackslash);
+    }
+    if (f.altBinary) v = aliasBinaries(v);
     return v;
+  }
+
+  function pipeline(s, resolveDots, joinTokens, keepBackslash) {
+    return pipelineWithFlags(s, DEFAULT_DEFENSE_FLAGS, {
+      resolveDots: resolveDots,
+      joinTokens: joinTokens,
+      keepBackslash: keepBackslash
+    });
   }
 
   // Default normalized view: full path canonicalization, whitespace next to "/" removed.
@@ -348,21 +370,48 @@
     return record;
   }
 
+  function hardenedViewsWithFlags(record, flags) {
+    var f = flags || DEFAULT_DEFENSE_FLAGS;
+    if (!f.urlDecode && !f.caseFold && !f.pathCanonicalize && !f.whitespaceJoin && !f.altBinary) {
+      return [];
+    }
+    var joinModes = f.whitespaceJoin ? [false, true] : [false];
+    var pathModes = f.pathCanonicalize
+      ? [
+          { resolveDots: true, keepBackslash: false },
+          { resolveDots: false, keepBackslash: false },
+          { resolveDots: false, keepBackslash: true }
+        ]
+      : [{ resolveDots: false, keepBackslash: false }];
+    var views = [];
+    for (var j = 0; j < joinModes.length; j++) {
+      for (var p = 0; p < pathModes.length; p++) {
+        (function (jt, pm) {
+          views.push(mapRecord(record, function (s) {
+            return pipelineWithFlags(s, f, {
+              resolveDots: pm.resolveDots,
+              joinTokens: jt,
+              keepBackslash: pm.keepBackslash
+            });
+          }));
+        })(joinModes[j], pathModes[p]);
+      }
+    }
+    return views;
+  }
+
   // Hardened decision: match if the raw record or any normalized view matches.
   function hardenedViews(record) {
-    return [
-      mapRecord(record, normalizeString),
-      mapRecord(record, normalizeStringKeepDots),
-      mapRecord(record, normalizeStringJoined),
-      mapRecord(record, normalizeStringJoinedKeepDots),
-      mapRecord(record, normalizeStringKeepMarkers),
-      mapRecord(record, normalizeStringJoinedKeepMarkers)
-    ];
+    return hardenedViewsWithFlags(record, DEFAULT_DEFENSE_FLAGS);
+  }
+
+  function matchRuleWithDefense(rule, record, flags) {
+    if (matchRule(rule, record)) return true;
+    return hardenedViewsWithFlags(record, flags).some(function (v) { return matchRule(rule, v); });
   }
 
   function matchRuleHardened(rule, record) {
-    if (matchRule(rule, record)) return true;
-    return hardenedViews(record).some(function (v) { return matchRule(rule, v); });
+    return matchRuleWithDefense(rule, record, DEFAULT_DEFENSE_FLAGS);
   }
 
   function scoreRuleOnPack(rule, pack, options) {
@@ -416,6 +465,9 @@
     scoreRuleOnPack: scoreRuleOnPack,
     normalizeRecord: normalizeRecord,
     normalizeString: normalizeString,
+    DEFAULT_DEFENSE_FLAGS: DEFAULT_DEFENSE_FLAGS,
+    hardenedViewsWithFlags: hardenedViewsWithFlags,
+    matchRuleWithDefense: matchRuleWithDefense,
     matchRuleHardened: matchRuleHardened,
     scoreRulesLeaderboard: scoreRulesLeaderboard
   };
