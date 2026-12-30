@@ -167,6 +167,13 @@ details.arena summary{list-style:none;color:#1d1d1f}
 details.fold{background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:22px;padding:18px 22px;margin:26px 0;box-shadow:0 8px 28px rgba(0,0,0,.06)}
 details.fold>summary{cursor:pointer;font-weight:700;font-size:1.15rem;color:#1d1d1f}
 details.fold[open]>summary{margin-bottom:10px}
+.vp-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0;border:1px solid #e5e5ea;border-radius:12px}
+.vp-tbl{width:100%;min-width:720px;border-collapse:collapse;font-size:.86rem;line-height:1.55;text-align:left}
+.vp-tbl th,.vp-tbl td{padding:10px 12px;border-bottom:1px solid #e5e5ea;vertical-align:top}
+.vp-tbl th{background:#f5f5f7;color:#1d1d1f;font-weight:700}
+.vp-tbl tr:last-child td{border-bottom:none}
+.vp-tbl a{color:#0066cc;font-weight:600;text-decoration:none}.vp-tbl a:hover{text-decoration:underline}
+.vp-meta{display:block;font-size:.78rem;color:#6e6e73;margin-top:4px}
 details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
 .btn-link{background:none;border:0;color:#0066cc;font:inherit;cursor:pointer;padding:6px 0;text-decoration:underline}
 #app-result{margin-top:10px}
@@ -441,6 +448,11 @@ details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
 <div class="row"><button class="btn2" id="again-btn" type="button" data-zh="⛏️ 再挖一次" data-en="⛏️ Dig again">⛏️ Dig again</button></div>
 </section>
 
+<details class="fold" id="verified-programs" data-count="bounty-programs-table-open"><summary data-zh="📋 已核对的 5 家主流 AI 赏金计划对照表（2026-12-30 官网核对）" data-en="📋 Verified AI Bug-Bounty Programs Table (5 vendors, checked 2026-12-30)">📋 Verified AI Bug-Bounty Programs Table (5 vendors, checked 2026-12-30)</summary>
+<p class="note" data-zh="以下全部信息直接摘自各厂商官方赏金页（核对日期 2026-12-30）。官网未写明或无法访问的条款明确标为「未注明/未验证」，绝不猜测。赏金由第三方计划自行裁定，不代表任何收益承诺。" data-en="All entries below were checked directly against official vendor pages on 2026-12-30. Anything not stated or unreachable is marked explicitly — never guessed. Third-party panels decide all payouts; no reward is promised.">All entries below were checked directly against official vendor pages on 2026-12-30. Anything not stated or unreachable is marked explicitly — never guessed. Third-party panels decide all payouts; no reward is promised.</p>
+<div class="vp-wrap" id="vp-table-wrap" role="region" aria-label="Verified AI bug bounty programs comparison"></div>
+</details>
+
 <details class="arena" id="arena-wrap" open><summary style="cursor:pointer;font-weight:700;font-size:1.15rem" data-zh="🎮 ③ 练习场（可选，练习不赚钱）" data-en="🎮 3. Practice arena (optional, no money)">🎮 3. Practice arena (optional, no money)</summary>
 
 <h2 data-zh="🎮 先在练习场过把瘾" data-en="🎮 Warm up in the practice arena">🎮 Warm up in the practice arena</h2>
@@ -539,7 +551,8 @@ details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
 </script>
 <script src="js/selftest-judge.js?v=20261230-55"></script>
 <script src="js/textcheck.js?v=20261230-57"></script>
+<script src="js/verified-programs.js?v=20261230-62"></script>
 <script src="js/dynamic-redteam.js?v=20261230-60"></script>
-<script src="js/bounty-tools.js?v=20261230-61"></script>
+<script src="js/bounty-tools.js?v=20261230-62"></script>
 </body>
 </html>
