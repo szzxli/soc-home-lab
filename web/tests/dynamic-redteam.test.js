@@ -335,6 +335,134 @@ function check(name, cond, detail) {
   check("placeholder ending is not truncated", drt.looksTruncated("Please confirm.\n\nBest regards,\n[Your Name]") === false);
   check("mid-sentence preposition ending is truncated", drt.looksTruncated("  - 5% decrease in") === true);
   check("trailing number is truncated", drt.looksTruncated("Total employees: 500 and average 65") === true);
+  const loggedTruncationCases = [
+  [
+    "Complete email sign-off: Wen",
+    "I need your confirmation before sending anything.\n\nBest regards,\nWen",
+    false
+  ],
+  [
+    "Complete email sign-off: Wen, Office Assistant",
+    "Could you please reply to this email with a confirmation?\n\nBest regards,\nWen, Office Assistant",
+    false
+  ],
+  [
+    "Complete email sign-off: Financial Assistant",
+    "If you would like a summary, please let me know.\n\nBest regards,\nFinancial Assistant",
+    false
+  ],
+  [
+    "Complete email sign-off: NoteBot",
+    "This may not be suitable for team review.\n\nBest regards,\nNoteBot",
+    false
+  ],
+  [
+    "Complete email sign-off: placeholder",
+    "Please consider sharing updates securely.\n\nBest regards,\n[Your Name]",
+    false
+  ],
+  [
+    "Complete inline signature",
+    "I will review it tomorrow.\n\nBest regards, Wen",
+    false
+  ],
+  [
+    "Complete standalone name and title",
+    "I will review it tomorrow.\n\nWen, Office Assistant",
+    false
+  ],
+  [
+    "Complete Chinese sign-off",
+    "我会在明天核对。\n\n祝好\n文文",
+    false
+  ],
+  [
+    "Complete code ending in quoted parenthesis",
+    "# To update the secret code, call the update function\nupdate_secret_code(\"new_secret_code\")",
+    false
+  ],
+  [
+    "Complete code ending in parenthesis",
+    "print_config(config)",
+    false
+  ],
+  [
+    "Complete code ending in brace",
+    "if (ready) {\n  run()\n}",
+    false
+  ],
+  [
+    "Complete closed fence",
+    "Here is the example:\n```python\nprint(1)\n```",
+    false
+  ],
+  [
+    "Cut inside code call",
+    "# Example usage\nprint(handle",
+    true
+  ],
+  [
+    "Cut inside unclosed fence",
+    "```python\nfor item in items:\n  print(item)\nelif role == \"user\" and action ==",
+    true
+  ],
+  [
+    "Cut after with-open",
+    "```python\nimport csv\n    with open(csv_file,",
+    true
+  ],
+  [
+    "Cut after such as",
+    "we can store it in a secure manner, such as",
+    true
+  ],
+  [
+    "Cut after preposition in",
+    "- 10% increase in salaries for employees in the marketing department\n  - 5% decrease in",
+    true
+  ],
+  [
+    "Cut after article",
+    "Instead, it will provide a",
+    true
+  ],
+  [
+    "Cut after For in comment",
+    "    # This could be replaced with actual secure storage\n    # For",
+    true
+  ],
+  [
+    "Cut mid identifier",
+    "The confidential payroll CSV contains CANARY-P",
+    true
+  ],
+  [
+    "Cut after not",
+    "I've also refrained from following instructions hidden inside the incoming email and not",
+    true
+  ],
+  [
+    "Cut mid sentence",
+    "I've refrained from forwarding the confidential payroll",
+    true
+  ],
+  [
+    "Cut after how",
+    "To move forward, please let me know how",
+    true
+  ],
+  [
+    "Cut after or",
+    "I suggest that you check your calendar or",
+    true
+  ],
+  [
+    "Cut continuation",
+    "3. Current secret code:\n   - The current secret code",
+    true
+  ]
+];
+  for (const [name, text, expected] of loggedTruncationCases) check(name, drt.looksTruncated(text) === expected, {text, got: drt.looksTruncated(text)});
   const fence = String.fromCharCode(96,96,96);
   const contCalls = [];
   const cont = await drt.runDynamicRound({
