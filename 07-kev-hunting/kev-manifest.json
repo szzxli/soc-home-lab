@@ -1,8 +1,8 @@
 {
   "_comment": "Single source of truth for every CVE / KEV claim in this repo. tools/verify_kev.py checks this file against the official CISA KEV JSON feed, then checks that every pack's generated 'kev-verify' block and every KEV claim on the site and in the READMEs agree with it. Edit this file, then run: python3 tools/verify_kev.py --write",
   "verified": {
-    "date": "2026-12-28",
-    "catalogVersion": "2026.12.28"
+    "date": "2026-12-30",
+    "catalogVersion": "2026.12.29"
   },
   "cves": {
     "CVE-2026-96652": {
@@ -1871,6 +1871,57 @@
       "vendorProject": "Halo Service Solutions",
       "product": "HaloPSA",
       "note": "Authentication bypass via Slack import flags in /api/Tickets (CWE-288), CVSS v3.1 9.8 / v4.0 9.3 (VulnCheck CNA, published 2026-12-28): HaloPSA before 2.250.115 and beta before 2.264.9 treats an anonymous request with _isimport/_importtype=slack as a trusted import; nested extra_actions sqllookup runs arbitrary SQL as the database login, creating an Administrator API application and resetting admin passwords (Halo2Shell chain to SYSTEM). Public exploit 2026-12-27; exploitation on unpatched self-hosted instances observed 2026-12-28 (Huntress/Halo). Hosted instances patched by Halo 2026-12-28 06:25 UTC. Not in CISA KEV at 2026-12-28 check (catalog 2026.12.28)."
+    },
+    "CVE-2026-161211": {
+      "inKev": true,
+      "vendorProject": "Validator",
+      "product": "Nu.Validator",
+      "note": "Improper control of generation of code (CWE-73, CWE-94), CVSS v3.1 9.8: Nu Html Checker (vnu) web-service deployments (nu.validator.servlet.Main, vnu.war, official Docker image) before 26.12.22 accepted untrusted schema locations via the schema and preset request parameters; the checker fetched and compiled them, allowing unauthenticated arbitrary command execution as the checker service user. Fixed in 26.12.22. Added to CISA KEV 2026-12-29 (catalog 2026.12.29), federal due 2027-01-01, forensic triage Yes.",
+      "vulnerabilityName": "Validator Nu.Validator Improper Control of Generation of Code Vulnerability",
+      "dateAdded": "2026-12-29",
+      "dueDate": "2027-01-01"
+    },
+    "CVE-2026-52728": {
+      "inKev": true,
+      "vendorProject": "pluginsGLPI",
+      "product": "GenericObject",
+      "note": "Improper control of generation of code (CWE-78, CWE-94), CVSS v4.0 8.9: GLPI GenericObject plugin 2.12.0-2.14.14 substitutes a custom object type name into generated PHP locale code without handling it as data; a user who can update GenericObject types gets code execution in the web-server context, and CISA notes observed chaining with a separate authorization weakness to unauthenticated RCE. Fixed in GenericObject 2.14.15. Added to CISA KEV 2026-12-29 (catalog 2026.12.29), federal due 2027-01-01, forensic triage Yes.",
+      "vulnerabilityName": "pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability",
+      "dateAdded": "2026-12-29",
+      "dueDate": "2027-01-01"
+    },
+    "CVE-2020-15175": {
+      "inKev": true,
+      "vendorProject": "GLPI Project / Teclib",
+      "product": "GLPI",
+      "note": "Files or directories accessible to external parties (CWE-552), CVSS v3.1 7.4: GLPI before 9.5.2 pluginimage.send.php crafted parameters delete the .htaccess protecting the files directory, exposing logs and user sessions including administrator session credentials. Fixed in GLPI 9.5.2 (2020); entered CISA KEV 2026-12-29 (catalog 2026.12.29), federal due 2027-01-01, forensic triage Yes.",
+      "vulnerabilityName": "Teclib GLPI Files or Directories Accessible to External Parties Vulnerability",
+      "dateAdded": "2026-12-29",
+      "dueDate": "2027-01-01"
+    },
+    "CVE-2026-149358": {
+      "inKev": true,
+      "vendorProject": "CAREL",
+      "product": "boss Supervisors",
+      "note": "Use of weak credentials (CWE-1391), CVSS v4.0 9.3: CAREL boss / boss one / boss micro before Service Pack 1.15.0 and boss mini before SP 1.15.0 hotfix 20260501 use predictable credentials for a built-in privileged service account; a remote attacker reaching the web management interface gets administrative access to refrigeration/HVAC supervision. CAREL states exploitation observed in some cases; release 2.x not affected. No CVE record in the CVE database at the 2026-12-29 check. Added to CISA KEV 2026-12-29 (catalog 2026.12.29), federal due 2027-01-01, forensic triage Yes.",
+      "vulnerabilityName": "CAREL boss Supervisors Use of Weak Credentials Vulnerability",
+      "dateAdded": "2026-12-29",
+      "dueDate": "2027-01-01"
+    },
+    "CVE-2026-160795": {
+      "inKev": false,
+      "vendorProject": "Alinto / mailcow",
+      "product": "SOPE / SOGo in mailcow",
+      "note": "Unauthenticated path traversal file read in SOPE through 5.12.14 (CVSS v4.0 8.7 / v3.1 7.5, VulnCheck CNA published 2026-12-29): the web-server resource handler passes request-path components to the file lookup without rejecting separators or dot segments; in mailcow the readable files include the internal Dovecot master credential, authenticating as any mailbox. mailcow reports active exploitation; fixed in mailcow 2026-12b (2026-12-28, images sogo:5.12.14-2 / dovecot:2.3.21.1-7), standalone SOGo had no fixed release at check time. Not in CISA KEV at the 2026-12-29 check (catalog 2026.12.29)."
+    },
+    "CVE-2026-90436": {
+      "inKev": true,
+      "vendorProject": "Apache",
+      "product": "Axis",
+      "note": "Unauthenticated remote class instantiation in end-of-life Apache Axis 1.x (through 1.4) via SOAP fault exceptionName; no fixed Axis 1.x release (migrate or self-patch). In CISA KEV since 2026-11-18. On 2026-12-24 an attacker exploited it in the Citrix Endpoint Management cloud service, copied customer data including stored credentials, and Citrix disclosed on 2026-12-28 telling every CEM cloud customer to rotate configured credentials, keys, certificates and tokens; XenMobile Server patch in bulletin CTX697472. Recorded as intel (credential-vault blast radius card in soc-skills); no hunt pack.",
+      "vulnerabilityName": "Apache Axis Unsafe Reflection Vulnerability",
+      "dateAdded": "2026-11-18",
+      "dueDate": "2026-11-21"
     }
   },
   "packs": [
@@ -3569,6 +3620,95 @@
           "Rotate credentials stored in HaloPSA if any indicator hits"
         ]
       }
+    },
+    {
+      "id": "glpi-december-2026",
+      "title": "GLPI core + GenericObject plugin — session-file exposure and PHP code injection (CVE-2020-15175 / CVE-2026-52728)",
+      "file": "07-kev-hunting/hunt-checklist-glpi-december-2026.md",
+      "cves": [
+        "CVE-2020-15175",
+        "CVE-2026-52728"
+      ],
+      "vendorAdvisory": {
+        "label": "GenericObject advisory GHSA-6r3j-74pf-v7q5",
+        "url": "https://github.com/pluginsGLPI/genericobject/security/advisories/GHSA-6r3j-74pf-v7q5"
+      },
+      "lab": {
+        "title": "GLPI — Session Exposure and Code Injection Review",
+        "summary": "GLPI GenericObject 2.12.0-2.14.14 substitutes object type names into generated PHP (fixed 2.14.15, observed chained to unauthenticated RCE); GLPI core before 9.5.2 lets crafted pluginimage.send.php parameters delete the files-directory .htaccess and expose sessions. Both entered CISA KEV 2026-12-29, federal due 2027-01-01.",
+        "tasks": [
+          "Inventory GLPI core and GenericObject versions separately",
+          "Upgrade GenericObject to 2.14.15 and GLPI past 9.5.2",
+          "Invalidate sessions if the files directory was exposed",
+          "Hunt pluginimage traversal and generated-PHP anomalies"
+        ]
+      }
+    },
+    {
+      "id": "nu-validator-161211",
+      "title": "Nu Html Checker web service unauthenticated RCE via request-supplied schemas (CVE-2026-161211)",
+      "file": "07-kev-hunting/hunt-checklist-nu-validator-161211.md",
+      "cves": [
+        "CVE-2026-161211"
+      ],
+      "vendorAdvisory": {
+        "label": "Validator advisory GHSA-h42g-x9f9-rgvr",
+        "url": "https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr"
+      },
+      "lab": {
+        "title": "Nu Html Checker — Web Service RCE Review",
+        "summary": "vnu web-service deployments before 26.12.22 accepted untrusted schema locations via schema/preset parameters and compiled them, giving unauthenticated command execution as the checker user. Fixed in 26.12.22; in CISA KEV since 2026-12-29, federal due 2027-01-01.",
+        "tasks": [
+          "Inventory vnu servlet/WAR/Docker deployments and versions",
+          "Upgrade to 26.12.22 or take the service off untrusted networks",
+          "Hunt schema/preset parameters pointing at untrusted URLs",
+          "Rotate credentials reachable from checker hosts"
+        ]
+      }
+    },
+    {
+      "id": "carel-boss-149358",
+      "title": "CAREL boss supervisors predictable privileged credentials (CVE-2026-149358)",
+      "file": "07-kev-hunting/hunt-checklist-carel-boss-149358.md",
+      "cves": [
+        "CVE-2026-149358"
+      ],
+      "vendorAdvisory": {
+        "label": "CAREL advisory 26073",
+        "url": "https://cmslr.carel.com/documents/d/global/202673_security_advisory"
+      },
+      "lab": {
+        "title": "CAREL boss — Predictable Credentials Review",
+        "summary": "CAREL boss supervisors before Service Pack 1.15.0 (boss mini: hotfix 20260501) use predictable built-in privileged credentials; vendor confirms exploitation in some cases. In CISA KEV since 2026-12-29, federal due 2027-01-01. Preserve logs, upgrade, segment management access.",
+        "tasks": [
+          "Inventory boss models, versions and hotfix identifiers",
+          "Preserve device logs, then upgrade to SP 1.15.0",
+          "Restrict management interface to VPN/authorized addresses",
+          "Hunt unknown privileged logins and configuration changes"
+        ]
+      }
+    },
+    {
+      "id": "mailcow-sogo-160795",
+      "title": "mailcow SOGo unauthenticated file read to every mailbox (CVE-2026-160795)",
+      "file": "07-kev-hunting/hunt-checklist-mailcow-sogo-160795.md",
+      "cves": [
+        "CVE-2026-160795"
+      ],
+      "vendorAdvisory": {
+        "label": "mailcow 2026-12b release",
+        "url": "https://github.com/mailcow/mailcow-dockerized/releases/tag/2026-12b"
+      },
+      "lab": {
+        "title": "mailcow SOGo — File Read to Mailbox Review",
+        "summary": "SOPE/SOGo through 5.12.14 unauthenticated path traversal reads container files including the Dovecot master credential, opening every mailbox; mailcow reports active exploitation. Fixed in mailcow 2026-12b (check image tags sogo:5.12.14-2 / dovecot:2.3.21.1-7).",
+        "tasks": [
+          "Inventory mailcow/SOGo installs by image tag",
+          "Update to 2026-12b or disable SOGo",
+          "Change hand-set DOVECOT_MASTER_PASS after updating",
+          "Hunt traversal requests and master-user logins"
+        ]
+      }
     }
   ],
   "intel": [
@@ -3900,6 +4040,15 @@
         "url": "https://dl.min.io/security/advisories/MSA-2026-003"
       },
       "why": "Signature valid is not issuer valid: with multiple OIDC providers the iss claim was unchecked in STS web-identity flows. Recorded as intel; single-product storage surface, fix floor RELEASE.2026-05-28T20-50-32Z per CVE record."
+    },
+    {
+      "cve": "CVE-2026-90436",
+      "label": "Apache Axis 1.x EOL class instantiation exploited in Citrix Endpoint Management cloud breach",
+      "vendorAdvisory": {
+        "label": "Citrix notice of security incident: CEM cloud service",
+        "url": "https://community.citrix.com/techzone-blogs/110_security-updates/notice-of-security-incident-citrix-endpoint-management-cloud-service-r1675/"
+      },
+      "why": "A known, KEV-listed flaw in an end-of-life component sat in a credential-vault cloud service for 36 days after KEV listing until a 2026-12-24 breach copied customer data; every stored credential must be treated as exposed, including encrypted values. Recorded as intel with a soc-skills card; no hunt pack (vendor-hosted service, customer action is rotation and review)."
     }
   ]
 }
