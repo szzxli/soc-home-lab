@@ -1,18 +1,18 @@
 {
   "schemaVersion": "1.0",
-  "kevCatalogVersion": "2026.12.29",
+  "kevCatalogVersion": "2026.12.30",
   "kevVerifiedDate": "2026-12-30",
   "epssDate": "2026-12-30",
   "epssSource": "https://api.first.org/data/v1/epss",
   "kevSource": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
   "summary": {
-    "totalInKev": 96,
+    "totalInKev": 103,
     "verifiedPair": 10,
     "detectorOnly": 5,
-    "checklistOnly": 62,
+    "checklistOnly": 69,
     "gap": 19,
     "criticalUncovered": 14,
-    "epssScored": 95
+    "epssScored": 102
   },
   "items": [
     {
@@ -1603,6 +1603,25 @@
       "tests": []
     },
     {
+      "cve": "CVE-2026-160619",
+      "vendor": "PaperCut",
+      "product": "MF",
+      "name": "PaperCut MF Deserialization of Untrusted Data Vulnerability",
+      "dateAdded": "2026-12-30",
+      "dueDate": "2027-01-02",
+      "epss": 0.01479,
+      "percentile": 0.75516,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 27.0,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-papercut-ng-mf-december-2026.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
       "cve": "CVE-2026-58072",
       "vendor": "Veeam",
       "product": "Service Provider Console",
@@ -1679,6 +1698,25 @@
       "tests": []
     },
     {
+      "cve": "CVE-2026-149566",
+      "vendor": "Broadcom",
+      "product": "VMware vCenter",
+      "name": "Broadcom VMware vCenter OS Command Injection Vulnerability",
+      "dateAdded": "2026-12-30",
+      "dueDate": "2027-01-02",
+      "epss": 0.01263,
+      "percentile": 0.71444,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 26.9,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-vmware-vmsa-2026-0012.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
       "cve": "CVE-2026-152070",
       "vendor": "Acronis",
       "product": "Acronis Backup",
@@ -1717,6 +1755,82 @@
       "tests": []
     },
     {
+      "cve": "CVE-2026-107101",
+      "vendor": "Trellix",
+      "product": "Trellix HX Console",
+      "name": "Trellix HX Console Authentication Bypass by Spoofing Vulnerability",
+      "dateAdded": "2026-12-30",
+      "dueDate": "2027-01-02",
+      "epss": 0.00808,
+      "percentile": 0.58717,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 26.6,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-trellix-hx-december-2026.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-107105",
+      "vendor": "Trellix",
+      "product": "Trellix HX Console",
+      "name": "Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "dateAdded": "2026-12-30",
+      "dueDate": "2027-01-02",
+      "epss": 0.00798,
+      "percentile": 0.58412,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 26.6,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-trellix-hx-december-2026.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-13403",
+      "vendor": "Trellix",
+      "product": "Trellix HX Console",
+      "name": "Trellix HX Console Server-Side Request Forgery Vulnerability",
+      "dateAdded": "2026-12-30",
+      "dueDate": "2027-01-02",
+      "epss": 0.00679,
+      "percentile": 0.54019,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 26.5,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-trellix-hx-december-2026.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-160618",
+      "vendor": "PaperCut",
+      "product": "NG/MF",
+      "name": "PaperCut MF External Control of File Name or Path Vulnerability",
+      "dateAdded": "2026-12-30",
+      "dueDate": "2027-01-13",
+      "epss": 0.00613,
+      "percentile": 0.5077,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 26.4,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-papercut-ng-mf-december-2026.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
       "cve": "CVE-2026-155117",
       "vendor": "Mitel",
       "product": "MiCollab",
@@ -1731,6 +1845,25 @@
       "tier": "medium",
       "checklists": [
         "07-kev-hunting/hunt-checklist-mitel-misa-2026-0015.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-160616",
+      "vendor": "PaperCut",
+      "product": "PaperCut NG/MF",
+      "name": "PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability",
+      "dateAdded": "2026-12-30",
+      "dueDate": "2027-01-13",
+      "epss": 0.0054,
+      "percentile": 0.46749,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 26.4,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-papercut-ng-mf-december-2026.md"
       ],
       "detectors": [],
       "tests": []

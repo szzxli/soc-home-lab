@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "definition": "Latency (days) = date the verified detection + test pair first appeared on main (git history, UTC) minus CISA KEV dateAdded. Negative = pair predated the KEV listing.",
-  "kevCatalogVersion": "2026.12.29",
+  "kevCatalogVersion": "2026.12.30",
   "summary": {
     "verifiedPairs": 10,
     "withLatency": 10,
@@ -11,7 +11,7 @@
     "verifiedMissingHistory": [],
     "weekStart": "2026-12-23",
     "weekEnd": "2026-12-30",
-    "newThisWeek": 11,
+    "newThisWeek": 18,
     "newThisWeekVerified": 0
   },
   "pairs": [
@@ -127,6 +127,83 @@
     }
   ],
   "newThisWeek": [
+    {
+      "cve": "CVE-2026-160619",
+      "vendor": "PaperCut",
+      "product": "MF",
+      "dateAdded": "2026-12-30",
+      "coverage": "checklist_only",
+      "epss": 0.01479,
+      "pairDate": null,
+      "pairCommit": null,
+      "latencyDays": null
+    },
+    {
+      "cve": "CVE-2026-160618",
+      "vendor": "PaperCut",
+      "product": "NG/MF",
+      "dateAdded": "2026-12-30",
+      "coverage": "checklist_only",
+      "epss": 0.00613,
+      "pairDate": null,
+      "pairCommit": null,
+      "latencyDays": null
+    },
+    {
+      "cve": "CVE-2026-160616",
+      "vendor": "PaperCut",
+      "product": "PaperCut NG/MF",
+      "dateAdded": "2026-12-30",
+      "coverage": "checklist_only",
+      "epss": 0.0054,
+      "pairDate": null,
+      "pairCommit": null,
+      "latencyDays": null
+    },
+    {
+      "cve": "CVE-2026-149566",
+      "vendor": "Broadcom",
+      "product": "VMware vCenter",
+      "dateAdded": "2026-12-30",
+      "coverage": "checklist_only",
+      "epss": 0.01263,
+      "pairDate": null,
+      "pairCommit": null,
+      "latencyDays": null
+    },
+    {
+      "cve": "CVE-2026-13403",
+      "vendor": "Trellix",
+      "product": "Trellix HX Console",
+      "dateAdded": "2026-12-30",
+      "coverage": "checklist_only",
+      "epss": 0.00679,
+      "pairDate": null,
+      "pairCommit": null,
+      "latencyDays": null
+    },
+    {
+      "cve": "CVE-2026-107105",
+      "vendor": "Trellix",
+      "product": "Trellix HX Console",
+      "dateAdded": "2026-12-30",
+      "coverage": "checklist_only",
+      "epss": 0.00798,
+      "pairDate": null,
+      "pairCommit": null,
+      "latencyDays": null
+    },
+    {
+      "cve": "CVE-2026-107101",
+      "vendor": "Trellix",
+      "product": "Trellix HX Console",
+      "dateAdded": "2026-12-30",
+      "coverage": "checklist_only",
+      "epss": 0.00808,
+      "pairDate": null,
+      "pairCommit": null,
+      "latencyDays": null
+    },
     {
       "cve": "CVE-2026-52728",
       "vendor": "pluginsGLPI",

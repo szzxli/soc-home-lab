@@ -72,7 +72,7 @@ DUE = re.compile(r"\bdue\b[:\s]*((?:\d{4}-\d{2}-\d{2}(?:\s*\([^)]*\))?(?:\s*/\s*
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 VERIFIED = re.compile(r"verified (?:against CISA KEV |against the CISA feed )?(?:on )?(\d{4}-\d{2}-\d{2}) "
                       r"\(catalog(?: version)? ([\d.]+)\)", re.I)
-DATA_ATTR = re.compile(r'data-cve="([^"]*)"[^>]*?data-kev="(yes|no)"')
+DATA_ATTR = re.compile(r'data-cve="([^"]*)"[^>]*?data-kev="(yes|no|partial)"')
 
 
 # --------------------------------------------------------------------------- load
@@ -262,6 +262,15 @@ def scan_claims(manifest: dict, feed: dict, root: Path = ROOT) -> list:
                     problems.append(f"{rel}:{n}: {c} is not tracked in {MANIFEST} (typo or untracked CVE?)")
             for m in DATA_ATTR.finditer(unit):
                 tile_cves = [c.upper() for c in m.group(1).split()]
+                if m.group(2) == "partial":
+                    count = sum(1 for c in tile_cves if c in idx)
+                    if not 0 < count < len(tile_cves):
+                        problems.append(f"{rel}:{n}: data-kev=\"partial\" but {count} of {len(tile_cves)} CVEs are in KEV")
+                    tag = re.search(r'</h3><span class="tag(?: kev)?">([^<]*)</span>', unit[m.start():])
+                    expected = f"KEV: {count} of {len(tile_cves)}"
+                    if tag and tag.group(1) != expected:
+                        problems.append(f"{rel}:{n}: partial KEV label is {tag.group(1)!r}, expected {expected!r}")
+                    continue
                 for c in tile_cves:
                     if (c in idx) != (m.group(2) == "yes"):
                         problems.append(f"{rel}:{n}: data-kev=\"{m.group(2)}\" for {c}, but the feed says "

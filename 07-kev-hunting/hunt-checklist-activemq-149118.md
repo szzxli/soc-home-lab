@@ -8,7 +8,7 @@ Work top to bottom. Check the box when done, note what you found.
 >
 > **Sources:** [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-149118) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-149118) · Vendor advisory: [Apache ActiveMQ advisory CVE-2026-149118](https://lists.apache.org/thread.html/6lfpmrkq32xy9k93md6k12jyjo7fnltq)
 >
-> **Verified against CISA KEV on 2026-12-30 (catalog version 2026.12.29).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
+> **Verified against CISA KEV on 2026-12-30 (catalog version 2026.12.30).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
 <!-- kev-verify:end -->
 
 Detection and exposure review only — no exploit steps in this lab.

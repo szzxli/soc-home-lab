@@ -15,12 +15,12 @@ Work top to bottom. Check the box when done, note what you found.
 > - **CVE-2026-149563** · Broadcom VMware Workstation · **not in CISA KEV** (9PFS NULL dereference denial of service; CVSSv3 6.0. Fixed in VMSA-2026-0012.1 (issued 2026-12-17, updated 2026-12-18): ESX 9.1.2.0-25946735 / 9.0.2.0200-25953133 / ESXi80U3m-25926933 / VCF 5.2.5; Workstation and Fusion 26H2; Remote Console 13.1.2; vCenter Server 9.1.2.0100 / 9.0.2.0400 / 8.0 U3n. Broadcom reports no exploitation and lists no workarounds. Not in CISA KEV.)
 > - **CVE-2026-149564** · Broadcom VMware Workstation · **not in CISA KEV** (hcmon out-of-bounds read; CVSSv3 4.4. Fixed in VMSA-2026-0012.1 (issued 2026-12-17, updated 2026-12-18): ESX 9.1.2.0-25946735 / 9.0.2.0200-25953133 / ESXi80U3m-25926933 / VCF 5.2.5; Workstation and Fusion 26H2; Remote Console 13.1.2; vCenter Server 9.1.2.0100 / 9.0.2.0400 / 8.0 U3n. Broadcom reports no exploitation and lists no workarounds. Not in CISA KEV.)
 > - **CVE-2026-149565** · Broadcom VMware vCenter Server · **not in CISA KEV** (SMB file-based backup command injection; CVSSv3 8.8. Needs write access to the file-based backup repository. Fixed in VMSA-2026-0012.1 (issued 2026-12-17, updated 2026-12-18): ESX 9.1.2.0-25946735 / 9.0.2.0200-25953133 / ESXi80U3m-25926933 / VCF 5.2.5; Workstation and Fusion 26H2; Remote Console 13.1.2; vCenter Server 9.1.2.0100 / 9.0.2.0400 / 8.0 U3n. Broadcom reports no exploitation and lists no workarounds. Not in CISA KEV.)
-> - **CVE-2026-149566** · Broadcom VMware vCenter Server · **not in CISA KEV** (sendmail authenticated command injection; CVSSv3 7.2. Needs an administrator account. Fixed in VMSA-2026-0012.1 (issued 2026-12-17, updated 2026-12-18): ESX 9.1.2.0-25946735 / 9.0.2.0200-25953133 / ESXi80U3m-25926933 / VCF 5.2.5; Workstation and Fusion 26H2; Remote Console 13.1.2; vCenter Server 9.1.2.0100 / 9.0.2.0400 / 8.0 U3n. Broadcom reports no exploitation and lists no workarounds. Not in CISA KEV.)
+> - **CVE-2026-149566** · Broadcom VMware vCenter · **in CISA KEV** ("Broadcom VMware vCenter OS Command Injection Vulnerability") · added 2026-12-30 · federal due 2027-01-02
 > - **CVE-2026-149567** · Broadcom VMware vCenter Server · **not in CISA KEV** (API Gateway unauthenticated SSRF; CVSSv3 7.2. Fixed in VMSA-2026-0012.1 (issued 2026-12-17, updated 2026-12-18): ESX 9.1.2.0-25946735 / 9.0.2.0200-25953133 / ESXi80U3m-25926933 / VCF 5.2.5; Workstation and Fusion 26H2; Remote Console 13.1.2; vCenter Server 9.1.2.0100 / 9.0.2.0400 / 8.0 U3n. Broadcom reports no exploitation and lists no workarounds. Not in CISA KEV.)
 >
 > **Sources:** CISA KEV: [149556](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-149556) · [149557](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-149557) · [149558](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-149558) · [149568](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-149568) · [149559](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-149559) · [149560](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-149560) · [149561](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-149561) · [149562](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-149562) · [149563](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-149563) · [149564](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-149564) · [149565](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-149565) · [149566](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-149566) · [149567](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-149567) · NVD: [149556](https://nvd.nist.gov/vuln/detail/CVE-2026-149556) · [149557](https://nvd.nist.gov/vuln/detail/CVE-2026-149557) · [149558](https://nvd.nist.gov/vuln/detail/CVE-2026-149558) · [149568](https://nvd.nist.gov/vuln/detail/CVE-2026-149568) · [149559](https://nvd.nist.gov/vuln/detail/CVE-2026-149559) · [149560](https://nvd.nist.gov/vuln/detail/CVE-2026-149560) · [149561](https://nvd.nist.gov/vuln/detail/CVE-2026-149561) · [149562](https://nvd.nist.gov/vuln/detail/CVE-2026-149562) · [149563](https://nvd.nist.gov/vuln/detail/CVE-2026-149563) · [149564](https://nvd.nist.gov/vuln/detail/CVE-2026-149564) · [149565](https://nvd.nist.gov/vuln/detail/CVE-2026-149565) · [149566](https://nvd.nist.gov/vuln/detail/CVE-2026-149566) · [149567](https://nvd.nist.gov/vuln/detail/CVE-2026-149567) · Vendor advisory: [Broadcom VMSA-2026-0012.1](https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937)
 >
-> **Verified against CISA KEV on 2026-12-30 (catalog version 2026.12.29).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
+> **Verified against CISA KEV on 2026-12-30 (catalog version 2026.12.30).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
 <!-- kev-verify:end -->
 
 Detection and exposure review only — no exploit steps in this lab.
@@ -29,8 +29,10 @@ Detection and exposure review only — no exploit steps in this lab.
 > - Broadcom advisory **VMSA-2026-0012.1** (issued
 >   2026-12-17, updated 2026-12-18; Critical, CVSSv3
 >   range 4.4–9.3; privately reported). Thirteen CVEs,
->   **none in CISA KEV** as of the 2026.12.18 catalog:
 >   CVE-2026-149556 through CVE-2026-149568.
+>   CISA catalog 2026.12.30: **CVE-2026-149566** is
+>   **in CISA KEV** (added 2026-12-30, federal due 2027-01-02);
+>   see the status at the top for the other twelve.
 > - Three **9.3 guest-to-host escapes**, each needing
 >   guest-local administrator rights:
 >   **CVE-2026-149556** (SVGA heap out-of-bounds write;
@@ -62,7 +64,8 @@ Detection and exposure review only — no exploit steps in this lab.
 >   5.2.5; Workstation and Fusion **26H2**; Remote
 >   Console **13.1.2**; vCenter Server 9.1.2.0100 /
 >   9.0.2.0400 / 8.0 U3n. Broadcom lists **no
->   workarounds** and reports **no exploitation**.
+>   workarounds** and, in that advisory, reported **no exploitation**.
+>   CISA subsequently added CVE-2026-149566 to KEV on 2026-12-30.
 >
 > **Sources:** [Broadcom VMSA-2026-0012.1](https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937)
 
@@ -160,6 +163,8 @@ outcomes of a guest escape or vCenter abuse.
 - [Broadcom VMSA-2026-0012.1](https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937) · [NVD CVE-2026-149556](https://nvd.nist.gov/vuln/detail/CVE-2026-149556) · [NVD CVE-2026-149568](https://nvd.nist.gov/vuln/detail/CVE-2026-149568)
 
 ## After you practice
+
+Make a [self-attested completion record](https://szzxli.github.io/soc-home-lab/web/lab-record.html?lab=vmware-vmsa-2026-0012&ref=lab-cert). It is not a certificate and cannot be verified.
 
 Check your skill gaps in the sister project [soc-skills](https://szzxli.github.io/soc-skills/web/?ref=home-lab).
 
