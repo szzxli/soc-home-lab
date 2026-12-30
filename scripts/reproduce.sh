@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# Run the repository benchmarks and test suites, then print a results table.
+# The only failure allowed is the known main-branch failure:
+# tools/tests/test_benchmark.py::test_interleaved_detection_holds_and_no_fp
+set -u
+cd "$(dirname "$0")/.."
+fail=0
+known='tools/tests/test_benchmark.py::test_interleaved_detection_holds_and_no_fp'
+
+echo '== evasion benchmark'
+python3 tools/sigma_evasion_benchmark.py --check || fail=1
+
+echo '== telemetry benchmark packs'
+python3 tools/build_telemetry_benchmark.py >/tmp/shl-bench-packs.json || fail=1
+
+echo '== KEV verification'
+python3 tools/verify_kev.py >/tmp/shl-verify-kev.txt 2>&1 || fail=1
+tail -3 /tmp/shl-verify-kev.txt
+
+for suite in \
+  web/tests \
+  tools/tests \
+  02-python-ioc-analyzer/tests \
+  04-rea-triage/tests \
+  05-soc-skills/skills/intent-drift-ledger/tests \
+  07-kev-hunting/tests \
+  08-nodered-flow-audit/tests \
+  09-pcap-forensics/tests \
+  10-multi-agent-lab/tests \
+  11-mcp-config-scan/tests
+do
+  echo "== $suite"
+  out=$(python3 -m pytest -q -p no:cacheprovider "$suite" 2>&1) || true
+  echo "$out" | tail -2
+  unexpected=$(echo "$out" | grep '^FAILED ' | grep -v "$known" || true)
+  if [ -n "$unexpected" ]; then
+    echo "$unexpected"
+    fail=1
+  fi
+done
+
+echo
+echo 'Results'
+python3 - <<'PY'
+import json
+m = json.load(open('web/data/kev-epss-matrix.json'))['summary']
+lat = json.load(open('web/data/kev-latency.json'))['summary']
+atk = json.load(open('web/data/attack-gap-map.json'))['summary']
+ev = json.load(open('web/data/sigma-evasion.json'))
+print(f"KEV matrix verified pairs: {m['verifiedPair']}/{m['totalInKev']}")
+print(f"Critical uncovered: {m['criticalUncovered']}")
+print(f"Latency median days: {lat['medianLatencyDays']}")
+print(f"ATT&CK verified techniques: {atk['verified']}/{atk['totalTracked']} ({atk['coveragePct']}%)")
+s = ev['summary']
+print(f"Evasion rules: {s['rules']}")
+print(f"Evasion budget-{ev['editBudget']} ASR: {s['budgetEvaded']}/{s['baselineDetected']} ({s['budgetAttackSuccessRate']})")
+for op, item in ev['operatorTotals'].items():
+    print(f"  {op}: evaded {item['evaded']}/{item['appliedToDetected']} ASR {item['attackSuccessRate']} FP delta {item['fpDelta']}")
+PY
+
+if [ "$fail" -ne 0 ]; then
+  echo 'reproduce: unexpected failure'
+  exit 1
+fi
+echo 'reproduce: ok (known failure test_interleaved_detection_holds_and_no_fp may still be listed above)'

@@ -1,10 +1,28 @@
 # soc-home-lab
 
+[![Tests](https://github.com/szzxli/soc-home-lab/actions/workflows/tests.yml/badge.svg)](https://github.com/szzxli/soc-home-lab/actions/workflows/tests.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+
 > **👉 New here? Read [START_HERE.md](./START_HERE.md) first.** It explains what this repo is, gives you a path to follow (new to SOC / practicing detection / prepping for interviews), and has one table of every case with its CVE/KEV status, skills, contents, and the command to verify its detection.
 
 📊 **Detection benchmark (core evidence):** [visual benchmark page](https://szzxli.github.io/soc-home-lab/web/benchmark.html) — InjecAgent holdout 100% (238 unseen), NotInject benign FP 9.7%, 6,324 obfuscation variants 99.4% blocked, evolution curve and four-layer stack; full method in [BENCHMARK_AND_VERIFICATION.md](./BENCHMARK_AND_VERIFICATION.md). Holdout/transfer sets are never tuned on, and the weak numbers are published next to the strong ones.
 
 Hands-on cybersecurity lab projects: a mini-SOC on AWS, a Python IOC analyzer, a phishing analysis lab, binary triage, agent skills, a VS Code supply-chain defense lab, KEV-driven threat-hunting packs, a Node-RED misconfiguration flow-audit lab, a packet-forensics lab, and a multi-agent guardrail lab. Built to demonstrate verifiable, practical security skills.
+
+
+## Project components
+
+This repository has two components.
+
+1. **SOC Home Lab** — the detection labs, KEV hunting packs, and Sigma benchmarks in this repository. Live site: [szzxli.github.io/soc-home-lab](https://szzxli.github.io/soc-home-lab/web/).
+2. **AI Agent Red-Teaming Platform** — the agent security checkup and dynamic red-team, live at [bounty.ucplan.org](https://bounty.ucplan.org). Browser code: `web/bounty-tools.html`, `web/js/bounty-*.js`, and `web/js/dynamic-redteam.js`.
+
+Reproduce the benchmarks and tests with `make reproduce` (or `bash scripts/reproduce.sh`). Reports: [detection engineering](docs/reports/detection-engineering-report.md), [agent red-teaming](docs/reports/agent-red-teaming-report.md), [Sigma evasion robustness](docs/sigma-evasion-benchmark.md).
+
+## Contributors
+
+- **David Lee** — maintainer
+- **Peilin "Howie" Li** ([@DoHowie](https://github.com/DoHowie)) — co-developer, SOC Home Lab; lead developer, AI Agent Red-Teaming Platform
 
 ## Why this repo exists
 
