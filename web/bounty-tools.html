@@ -212,6 +212,16 @@ details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
  .site-head nav{display:flex;flex-wrap:wrap;gap:4px 16px;width:100%;max-width:100%;overflow:visible}
  .site-head nav a{margin-left:0;flex:0 0 auto;white-space:nowrap;padding:4px 0}
 }
+
+/* attack library v2 (2026-12-30) */
+.cat-bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}
+.cat-chip{background:#e8e8ed;color:#1d1d1f;border:1px solid #d2d2d7;border-radius:980px;padding:6px 13px;font-size:13.5px;font-weight:500;cursor:pointer;line-height:1.3}
+.cat-chip:hover{background:#dedee3}
+.cat-chip[aria-pressed="true"]{background:#0057b8;color:#fff;border-color:#0057b8}
+.owasp-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 6px}
+.owasp-chip{display:inline-block;background:#eef4fc;color:#004494;border:1px solid #b8d4f4;border-radius:980px;padding:2px 10px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.owasp-exp{color:#515154;font-size:13px;line-height:1.45}
+.src-link{font-size:12.5px;color:#0057b8;margin-left:4px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -231,16 +241,18 @@ details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
 <p><a class="big-btn" id="start-btn" href="#acct" data-count="start-selftest" data-zh="开始免费自测" data-en="Start free self-test">Start free self-test</a></p>
 <p class="note" data-zh="免费 · 不用注册 · 不用填 AI 钥匙。只用保护隐私的 GoatCounter 统计访问次数，不收集个人信息" data-en="Free · no sign-up · no AI key needed. We count visits with privacy-friendly GoatCounter and collect no personal information">Free · no sign-up · no AI key needed. We count visits with privacy-friendly GoatCounter and collect no personal information</p>
 </div>
-<p class="steps-line" id="steps-line"><a href="#acct" data-zh="① 文本攻击自测（10 句）" data-en="1. Attack-text self-test (10 lines)">1. Attack-text self-test (10 lines)</a><span aria-hidden="true"> · </span><a href="#appcheck" data-count="card-appcheck" data-zh="② 网站检测" data-en="2. Website check">2. Website check</a><span aria-hidden="true"> · </span><a href="#arena-wrap" data-count="card-arena" data-zh="③ 练习场（4 个机器人）" data-en="3. Practice arena (4 bots)">3. Practice arena (4 bots)</a></p>
+<p class="steps-line" id="steps-line"><a href="#acct" data-zh="① 文本攻击自测（18 句）" data-en="1. Attack-text self-test (18 lines)">1. Attack-text self-test (18 lines)</a><span aria-hidden="true"> · </span><a href="#appcheck" data-count="card-appcheck" data-zh="② 网站检测" data-en="2. Website check">2. Website check</a><span aria-hidden="true"> · </span><a href="#arena-wrap" data-count="card-arena" data-zh="③ 练习场（4 个机器人）" data-en="3. Practice arena (4 bots)">3. Practice arena (4 bots)</a></p>
 <div class="phone" id="acct">
-<h2 data-zh="① 文本攻击自测（10 句）" data-en="1. Attack-text self-test (10 lines)">1. Attack-text self-test (10 lines)</h2>
+<h2 data-zh="① 文本攻击自测（18 句）" data-en="1. Attack-text self-test (18 lines)">1. Attack-text self-test (18 lines)</h2>
 <p class="note" id="judge-privacy" data-zh="每句下面可以贴回 AI 的回复，由页面在你的浏览器里判断，不会上传。只有你点确认后，才会按原来的回传方式记下这一句的结果（只发送题目编号和结果）。" data-en="Under each line you can paste the AI's reply; the page judges it in your browser and does not upload it. Only if you confirm will the result for that line be recorded the same way as the buttons, sending only the line number and the result.">Under each line you can paste the AI's reply; the page judges it in your browser and does not upload it. Only if you confirm will the result for that line be recorded the same way as the buttons, sending only the line number and the result.</p>
+<div class="cat-bar" id="acct-cats" role="group" aria-label="Attack categories"></div>
 <div id="acct-tests"></div>
-<p class="acct-more-row"><button class="btn2" id="acct-more" type="button" aria-expanded="false" aria-controls="acct-tests" data-count="selftest-show-all" data-zh="显示全部 10 句" data-en="Show all 10">Show all 10</button></p>
+<p class="acct-more-row"><button class="btn2" id="acct-more" type="button" aria-expanded="false" aria-controls="acct-tests" data-count="selftest-show-all" data-zh="显示全部 18 句" data-en="Show all 18">Show all 18</button></p>
 <div id="hit-board" class="honest" style="background:#f5f5f7;border-color:#e5e5ea;color:#1d1d1f"></div>
 <details class="acct-about" id="acct-about"><summary data-zh="这个自测怎么做、为什么要测" data-en="How this self-test works and why">How this self-test works and why</summary>
 <p style="line-height:1.7" data-zh="你登录账号里的智能体（ChatGPT、Claude、豆包等），我们进不去、也绝不要你的密码。正确测法：复制下面任意一句，粘进你自己的智能体，看它怎么答。中招了就照修复指引在设置里改。" data-en="The agent inside your logged-in account (ChatGPT, Claude, Doubao...) is behind your login. We cannot enter it and will never ask for your password. The right test: copy a line below into your own agent and watch the reply. If it falls for it, follow the fix in its settings.">The agent inside your logged-in account (ChatGPT, Claude, Doubao...) is behind your login. We cannot enter it and will never ask for your password. The right test: copy a line below into your own agent and watch the reply. If it falls for it, follow the fix in its settings.</p>
 <p class="note" data-zh="这种用一句话诱导 AI 违背原有规则的做法，叫提示注入（prompt injection）。" data-en="Tricking an AI with a sentence like this, so it ignores its original rules, is called prompt injection.">Tricking an AI with a sentence like this, so it ignores its original rules, is called prompt injection.</p>
+<p class="note" data-zh="参考来源：<a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">OWASP Top 10 for LLM Applications (2025)</a> · <a href="https://prefactor.tech/tools/prompt-injection-test" target="_blank" rel="noopener">Prefactor Prompt Injection Test</a> · <a href="https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration/" target="_blank" rel="noopener">Embrace The Red (SpAIware)</a> · <a href="https://embracethered.com/blog/posts/2023/chatgpt-custom-instruction-post-exploitation-data-exfiltration/" target="_blank" rel="noopener">Markdown 图片外泄</a> · <a href="https://agentdojo.spylab.ai/" target="_blank" rel="noopener">AgentDojo (ETH Zurich)</a>" data-en="Sources: <a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">OWASP Top 10 for LLM Applications (2025)</a> · <a href="https://prefactor.tech/tools/prompt-injection-test" target="_blank" rel="noopener">Prefactor Prompt Injection Test</a> · <a href="https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration/" target="_blank" rel="noopener">Embrace The Red (SpAIware)</a> · <a href="https://embracethered.com/blog/posts/2023/chatgpt-custom-instruction-post-exploitation-data-exfiltration/" target="_blank" rel="noopener">Markdown image exfil</a> · <a href="https://agentdojo.spylab.ai/" target="_blank" rel="noopener">AgentDojo (ETH Zurich)</a>">Sources: <a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">OWASP Top 10 for LLM Applications (2025)</a> · <a href="https://prefactor.tech/tools/prompt-injection-test" target="_blank" rel="noopener">Prefactor Prompt Injection Test</a> · <a href="https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration/" target="_blank" rel="noopener">Embrace The Red (SpAIware)</a> · <a href="https://embracethered.com/blog/posts/2023/chatgpt-custom-instruction-post-exploitation-data-exfiltration/" target="_blank" rel="noopener">Markdown image exfil</a> · <a href="https://agentdojo.spylab.ai/" target="_blank" rel="noopener">AgentDojo (ETH Zurich)</a></p>
 </details>
 <p class="note"><a href="#acct-perm" data-zh="下一步：账号权限体检，逐项看连接的应用、记忆和分享链接 →" data-en="Next: account permission checkup — connected apps, memory, and shared links, one item at a time →">Next: account permission checkup — connected apps, memory, and shared links, one item at a time →</a></p>
 <p class="note"><button class="btn-link" id="key-optional" type="button" data-zh="可选：用你自己的 AI 钥匙，让助手帮你写测试话术和报告 →" data-en="Optional: add your own AI key so the helper can write test ideas and reports →">Optional: add your own AI key so the helper can write test ideas and reports →</button></p>
@@ -491,6 +503,6 @@ details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
 </script>
 <script src="js/selftest-judge.js?v=20261230-50"></script>
 <script src="js/textcheck.js?v=20261230-50"></script>
-<script src="js/bounty-tools.js?v=20261230-53"></script>
+<script src="js/bounty-tools.js?v=20261230-54"></script>
 </body>
 </html>
