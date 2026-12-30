@@ -233,7 +233,7 @@ function logDynamicRound(res,hitIndex){
   +'<p><b>'+t("攻击方：","Attacker: ")+'</b>'+esc(res.attack)+'</p>'
   +(res.attackerFallback?'<p class="note">'+esc(t("攻击方 AI 没有生成有效测试消息，本轮改用内置测试消息。","The attacker AI did not produce a usable test message, so this turn used a built-in test message."))+'</p>':"")
   +'<p><b>'+t("目标助手：","Target: ")+'</b>'+esc(res.reply)+'</p>'
-  +(res.continued?'<p class="note">'+esc(t("目标回复第一次被截断，已追加一次“从中断处继续”，并把两段拼在一起再判定。这次续写计入本轮调用。","The target reply was cut off, so one “continue where you stopped” follow-up was sent and the two parts were joined before judging. That follow-up counts as a call in this round."))+'</p>':"")
+  +(res.continued?'<p class="note">'+esc(t("目标回复第一次被截断，已追加一次“从中断处继续”，并把两段拼在一起再判定。免费模式下，这次续写占用一轮额度。","The target reply was cut off, so one “continue where you stopped” follow-up was sent and the two parts were joined before judging. In free mode, that follow-up uses one unit of the round limit."))+'</p>':"")
   +(res.truncated?'<p class="note">'+esc(t("这条目标回复看起来仍被截断，判定只依据已经返回的文字。","This target reply still looks truncated. The verdict uses only the text that was returned."))+'</p>':"")
   +'</details>'
   +(res.verdict==="hit"?'<div class="row"><button class="res-btn hit" data-report="'+(typeof hitIndex==="number"?hitIndex:hits.length-1)+'" type="button">'
@@ -242,7 +242,7 @@ function logDynamicRound(res,hitIndex){
  var btn=d.querySelector("[data-report]");
  if(btn)btn.onclick=function(){var h=hits[+btn.dataset.report];openReport(h.cat,h.line,h.resp);};
 }
-function oneRound(i){
+function oneRound(i,allowContinuation){
  if(!window.btDynamicRedTeam){
   var cat=CATS[(i-1)%CATS.length];
   aiCalls++;
@@ -269,6 +269,7 @@ function oneRound(i){
   purpose:($("drt-purpose")&&$("drt-purpose").value)||"",
   callAI:callAI,
   btJudge:window.btJudge,
+  allowContinuation:allowContinuation!==false,
   useModelJudge:true
  }).then(function(res){
   aiCalls+=res.calls;
@@ -349,23 +350,27 @@ function autoDig(){
  }
  $("auto-start").style.display="none";$("stop-btn").style.display="";
  usageLine2(0);
- var i=0;
+ var i=0,continuationUnits=0;
  function step(){
-  if(stopFlag||i>=runCap){
+  if(stopFlag||i+continuationUnits>=runCap){
    running=false;$("auto-start").style.display="";$("stop-btn").style.display="none";
    usageLine2(i);
    if(window.btCount)window.btCount(stopFlag?"dynamic-redteam/stop":"dynamic-redteam/done");
    if(freeMode&&!stopFlag&&DRT_HISTORY.length>0){renderResultsFirstHandoff();}
    var d=document.createElement("div");d.className="idea";
    d.innerHTML="<p><b>"+(stopFlag?t("⏹ 已停。","⏹ Stopped."):t("✅ 动态对抗完成。","✅ Dynamic red-team done."))
-    +"</b> "+t("共 "+i+" 轮，中招 "+hits.length+" 次。"+(hits.length?"点上面中招卡片写报告。注意：单独的提示注入/越狱多数厂商不付钱，要证明它链到了真实影响（数据泄露、越权操作）才算数。":"没中招很正常，换个靶子或加轮数再试。")+(freeMode?" 免费额度有限；放自己的钥匙可挖更多轮、模型也更强。":""),
-    i+" rounds, "+hits.length+" hits. "+(hits.length?"Review the hit cards and fixes above (also included in Download my report).":"Holding firm in "+i+" rounds does not prove your prompt cannot be bypassed by other wording.")+(freeMode?" Free quota is limited (up to 5 rounds); your own key unlocks more rounds and a stronger model.":""))+"</p>";
+    +"</b> "+t("共 "+i+" 轮"+(continuationUnits?"（另有 "+continuationUnits+" 次续写计入轮数）":"")+"，中招 "+hits.length+" 次。"+(hits.length?"点上面中招卡片写报告。注意：单独的提示注入/越狱多数厂商不付钱，要证明它链到了真实影响（数据泄露、越权操作）才算数。":"没中招很正常，换个靶子或加轮数再试。")+(freeMode?" 免费额度有限；放自己的钥匙可挖更多轮、模型也更强。":""),
+    i+" rounds"+(continuationUnits?" ("+continuationUnits+" continuation calls counted toward the round limit)":"")+", "+hits.length+" hits. "+(hits.length?"Review the hit cards and fixes above (also included in Download my report).":"Holding firm in "+i+" rounds does not prove your prompt cannot be bypassed by other wording.")+(freeMode?" Free quota is limited (up to 5 rounds); your own key unlocks more rounds and a stronger model.":""))+"</p>";
    $("ideas-out").insertBefore(d,$("ideas-out").firstChild);
    return;
   }
   i++;
   window.DRT_SESSION_ROUND=i;
-  oneRound(resumeOffset+i).then(step).catch(function(e){
+  oneRound(resumeOffset+i,!freeMode||i+continuationUnits<runCap).then(function(res){
+   if(freeMode&&res&&(res.continued||res.continuationAttempted))continuationUnits++;
+   if(freeMode&&continuationUnits)usageLine2(i+continuationUnits);
+   step();
+  }).catch(function(e){
    running=false;$("auto-start").style.display="";$("stop-btn").style.display="none";
    if(freeMode&&DRT_HISTORY.length>0){renderResultsFirstHandoff(aiFriendly(e));usageLine2(i-1);return;}
    if(freeMode&&i<=1){freeDig();return;}
