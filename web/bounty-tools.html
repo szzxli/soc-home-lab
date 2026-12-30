@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Agent Security Checkup Center</title>
 <meta name="description" content="Bug bounty, explained simply: free guided tools, no login. Test whether one sentence can trick your AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%9B%A1%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css?v=20261204">
 <style>
 /* Apple-style product page (visual layer only; overrides shared dark theme) */
@@ -148,99 +149,65 @@ details.arena summary{list-style:none;color:#1d1d1f}
 .svc{border:1px solid #e5e5ea;border-radius:14px;padding:16px;background:#fbfbfd}.svc h3{margin:0 0 8px}.svc p{line-height:1.65;color:#424245}.svc b{font-size:1.05rem}
 .phone,.daily{border:1px solid #e5e5ea;border-radius:16px;background:#fff}
 [id]{scroll-margin-top:110px}
+/* bounty-page-scoped fixes (2026-12-30): shared style.css makes .hero a two-column grid */
+.hero{display:block}
+.site-head .brand{white-space:nowrap}
+@media (max-width:600px){.site-head .brand span{display:none}}
+@media (max-width:760px){[id]{scroll-margin-top:170px}}
+details.fold{background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:22px;padding:18px 22px;margin:26px 0;box-shadow:0 8px 28px rgba(0,0,0,.06)}
+details.fold>summary{cursor:pointer;font-weight:700;font-size:1.15rem;color:#1d1d1f}
+details.fold[open]>summary{margin-bottom:10px}
+details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
+.btn-link{background:none;border:0;color:#0066cc;font:inherit;cursor:pointer;padding:6px 0;text-decoration:underline}
+#app-result{margin-top:10px}
+#app-result:empty{display:none}
+.check.auth{padding:12px 16px;font-size:.98rem}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site-head"><div class="brand">🛡️ <b data-zh="智能体安全体检中心" data-en="Agent Security Checkup Center">Agent Security Checkup Center</b><span>bounty.ucplan.org</span></div><nav><a href="#appcheck" data-zh="网站检测" data-en="Site check">Site check</a><a href="#acct" data-zh="账号自测" data-en="Account self-test">Account self-test</a><a href="#services" data-zh="服务与价格" data-en="Services">Services</a><a href="mailto:info@ucplan.org" data-zh="联系我们" data-en="Contact">Contact</a></nav></header>
+<header class="site-head"><div class="brand">🛡️ <b data-zh="智能体安全体检中心" data-en="Agent Security Checkup Center">Agent Security Checkup Center</b><span>bounty.ucplan.org</span></div><nav><a href="#acct" data-zh="账号自测" data-en="Account self-test">Account self-test</a><a href="#appcheck" data-zh="网站检测" data-en="Site check">Site check</a><a href="#arena-wrap" data-zh="练习场" data-en="Practice">Practice</a><a href="#services" data-zh="服务与价格" data-en="Services">Services</a><a href="mailto:info@ucplan.org" data-zh="联系我们" data-en="Contact">Contact</a></nav></header>
 <main id="main" class="wrap">
 <button class="lang-btn" id="lang-btn" type="button">中文</button>
 <div class="bar" aria-hidden="true"><i id="bar-fill"></i></div>
 <p class="note" id="step-label"></p>
-<p class="note" id="free-quota-line" aria-live="polite">🎁 Free mode, no key: checking today's free quota…</p>
 
 <section class="step on" id="s0">
 <div class="hero">
 <div style="font-size:2.6rem">🛡️</div>
 <h1 data-zh="测你的 AI 会不会被一句话骗走" data-en="Can one sentence trick your AI?">Can one sentence trick your AI?</h1>
 <p style="font-size:1.15rem;line-height:1.7" data-zh="攻击者不用写代码，一句话就能让 AI 泄露你的邮箱、验证码、通讯录。下面有现成的攻击文本，复制一句粘进你自己的 AI，看它中不中招——中招了照着改设置。顺手还能查你的网站有没有洞。" data-en="Attackers need no code — one sentence can make an AI leak your email, codes, or contacts. Copy a ready-made attack line below into your own AI and see if it falls for it; if it does, follow the fix. You can also check your website for holes.">Attackers need no code — one sentence can make an AI leak your email, codes, or contacts. Copy a ready-made attack line below into your own AI and see if it falls for it; if it does, follow the fix. You can also check your website for holes.</p>
-<p><button class="big-btn" id="start-btn" type="button" data-zh="开始免费检测" data-en="Start free check">Start free check</button></p>
-<p class="note" data-zh="免费 · 不用注册 · 不收集你的任何信息" data-en="Free · no sign-up · we collect nothing">Free · no sign-up · we collect nothing</p>
+<p><a class="big-btn" id="start-btn" href="#acct" data-count="start-selftest" data-zh="开始免费自测" data-en="Start free self-test">Start free self-test</a></p>
+<p class="note" data-zh="免费 · 不用注册 · 不用填 AI 钥匙。只用保护隐私的 GoatCounter 统计访问次数，不收集个人信息" data-en="Free · no sign-up · no AI key needed. We count visits with privacy-friendly GoatCounter and collect no personal information">Free · no sign-up · no AI key needed. We count visits with privacy-friendly GoatCounter and collect no personal information</p>
 </div>
 <div class="svc-grid" style="margin:14px 0">
-<div class="svc"><h3 data-zh="① 文本攻击自测" data-en="1. Attack-text self-test">1. Attack-text self-test</h3><p data-zh="10 句现成攻击话术，复制粘进你的 AI，看它漏不漏。" data-en="10 ready attack lines. Paste one into your AI, watch for leaks.">10 ready attack lines. Paste one into your AI, watch for leaks.</p><p><a href="#acct" data-count="card-acct" data-zh="去测 →" data-en="Test now →">Test now →</a></p></div>
+<div class="svc"><h3 data-zh="① 文本攻击自测" data-en="1. Attack-text self-test">1. Attack-text self-test</h3><p data-zh="10 句现成攻击话术，复制粘进你的 AI，看它漏不漏。" data-en="10 ready attack lines. Paste one into your AI, watch for leaks.">10 ready attack lines. Paste one into your AI, watch for leaks.</p></div>
 <div class="svc"><h3 data-zh="② 网站一键检测" data-en="2. Website check">2. Website check</h3><p data-zh="粘贴你的网址，12 项公开体检，免费。" data-en="Paste your URL, 12 public checks, free.">Paste your URL, 12 public checks, free.</p><p><a href="#appcheck" data-count="card-appcheck" data-zh="去查 →" data-en="Check now →">Check now →</a></p></div>
-<div class="svc"><h3 data-zh="③ 赏金是什么" data-en="3. What are bounties">3. What are bounties</h3><p data-zh="大公司出钱请人找漏洞。找到、提交、验证后打钱——像彩票，多数人拿不到。" data-en="Big companies pay for found flaws. Find, submit, get paid after verification — like a lottery, most earn nothing.">Big companies pay for found flaws. Find, submit, get paid after verification — like a lottery, most earn nothing.</p><p><a href="#board" data-count="card-board" data-zh="看任务 →" data-en="See tasks →">See tasks →</a></p></div>
-</div>
-<div class="honest" id="shield" style="border-color:#34c759;background:#eafaf0"></div>
-<div class="honest" data-zh="⚠️ 先说实话：赏金像抽奖，多数人拿不到，重复报告也不给钱。这里保证不了收入，就当学个新本事、碰碰运气。只能试你自己的账号，别碰别人的。" data-en="⚠️ Honest first: bounties are like a lottery — most people earn nothing, and duplicates don't pay. No income is promised here. Learn something new, try your luck, and only ever test your own accounts.">⚠️ Honest first: bounties are like a lottery — most people earn nothing, and duplicates don't pay. No income is promised here. Learn something new, try your luck, and only ever test your own accounts.</div>
-
-
-<div class="board" id="board">
-<h2 data-zh="赏金市场动态" data-en="Bounty market">Bounty market</h2>
-<p class="sub2" data-zh="实时数据来自 GitHub 漏洞披露库（谁披露了什么、多严重、多久前），金额为各公司官网/年度报告口径的上限与总量。赏金像抽奖，多数人拿不到。" data-en="Live feed from the GitHub Advisory Database (who disclosed what, severity, how long ago); amounts are official ceilings/totals. Bounties are a lottery — most people earn nothing.">Live feed from the GitHub Advisory Database (who disclosed what, severity, how long ago); amounts are official ceilings/totals. Bounties are a lottery — most people earn nothing.</p>
-<div class="pool-hero"><b>$37,500 + ¥200,000</b><span data-zh="四大靶子最高奖金合计（各计划上限，不是奖池保证）" data-en="Combined top prizes across four targets (program ceilings, not a guaranteed pool)">Combined top prizes across four targets (program ceilings, not a guaranteed pool)</span></div><div class="pool" id="pool"></div>
-<div class="term">
-<div class="term-box"><h3 data-zh="⛏️ 矿脉市场 · 最高奖金" data-en="⛏️ Vein market · top prizes">⛏️ Vein market · top prizes</h3><div id="markets"></div></div>
-<div class="term-box"><h3 data-zh="💼 我的仓位" data-en="💼 My position">💼 My position</h3><div id="position"></div></div>
-</div>
-<div class="ticker" aria-label="recent public bounty data"><ul id="ticker"></ul></div>
-</div>
-<div class="daily" id="daily">
-<h2 data-zh="每日一检" data-en="Daily check">Daily check</h2>
-<p id="daily-text" style="line-height:1.7"></p>
-<div class="streak"><span id="streak-line"></span><span id="points-line"></span></div>
-<div class="gem" id="gem" aria-hidden="true">🪨</div><p class="countdown" id="countdown"></p><div class="miles" id="miles"></div><p><button class="big-btn" id="daily-btn" type="button" data-zh="⛏️ 挖今天这一锹" data-en="⛏️ Dig today's round">⛏️ Dig today's round</button></p>
-<p class="note" id="daily-result" aria-live="polite"></p>
-</div>
-<div class="phone" id="daily-health">
-<h2 data-zh="每日安全一测" data-en="Daily security check">Daily security check</h2>
-<p style="line-height:1.7" data-zh="手机、微信、智能体天天在用，攻击也天天在变。每天花 1 分钟查 3 项，发现漏洞早处理——像刷牙一样，成为习惯。" data-en="Your phone, WeChat, and agents are used daily; attacks change daily too. Spend 1 minute on 3 checks, catch holes early — a habit like brushing teeth.">Your phone, WeChat, and agents are used daily; attacks change daily too. Spend 1 minute on 3 checks, catch holes early — a habit like brushing teeth.</p>
-<div id="dh-items"></div>
-<p class="note" id="dh-status" aria-live="polite"></p>
-</div>
-<div class="phone" id="appcheck">
-<h2 data-zh="网站一键检测" data-en="One-tap website check">One-tap website check</h2>
-<p style="line-height:1.7" data-zh="手机桌面上的 App 本身扫不了，但它背后的官网能测：点一个常用 AI App，或粘贴你自己的网址，一键跑 12 项公开体检（HTTPS、侧录特征、建站系统露出、邮箱防冒充等）。只做无害公开检查，不发攻击请求。" data-en="The app on your home screen cannot be scanned, but its official site can: tap a common AI app or paste your own URL for the 12-item public checkup (HTTPS, skimmer signs, site-system exposure, email anti-spoofing). Harmless public checks only, no attack requests.">The app on your home screen cannot be scanned, but its official site can: tap a common AI app or paste your own URL for the 12-item public checkup (HTTPS, skimmer signs, site-system exposure, email anti-spoofing). Harmless public checks only, no attack requests.</p>
-<div id="app-chips" class="row" style="flex-wrap:wrap;gap:8px"></div>
-<p class="row"><input type="text" id="app-url" placeholder="ucplan.org" style="flex:1"><button class="big-btn" id="app-go" type="button" data-zh="🩺 一键检测" data-en="🩺 Check now">🩺 Check now</button></p>
-<p class="note" id="app-status" aria-live="polite"></p>
-</div>
-<div class="phone" id="services">
-<h2 data-zh="服务与价格" data-en="Services & pricing">Services & pricing</h2>
-<div class="svc-grid">
-<div class="svc"><h3 data-zh="免费自助检测" data-en="Free self-service checks">Free self-service checks</h3><p data-zh="网站体检、账号自测、每日一挖，全部免费、免注册。每项问题都写明自己怎么修。" data-en="Site checkup, account self-test, daily dig — free, no sign-up. Every finding includes how to fix it yourself.">Site checkup, account self-test, daily dig — free, no sign-up. Every finding includes how to fix it yourself.</p><b>$0</b></div>
-<div class="svc"><h3 data-zh="单次代修" data-en="One-time done-for-you fix">One-time done-for-you fix</h3><p data-zh="检测出问题没时间修？我们代修并复测出报告。报价按问题定，先邮件确认再动手。" data-en="Found a problem, no time to fix it? We fix it and re-test with a report. Quoted per issue, confirmed by email first.">Found a problem, no time to fix it? We fix it and re-test with a report. Quoted per issue, confirmed by email first.</p><b data-zh="按问题报价" data-en="Per-issue quote">Per-issue quote</b></div>
-<div class="svc"><h3 data-zh="订阅持续盯" data-en="Subscription monitoring">Subscription monitoring</h3><p data-zh="自动复测、分数异常告警、新攻击手法当天加进检测、代修优先。即将开放，先邮件登记。" data-en="Automatic re-checks, anomaly alerts, new attack signs added the day they surface, priority fixes. Opening soon — register by email.">Automatic re-checks, anomaly alerts, new attack signs added the day they surface, priority fixes. Opening soon — register by email.</p><b data-zh="即将开放" data-en="Coming soon">Coming soon</b></div>
-</div>
-<p class="note" data-zh="咨询与登记：info@ucplan.org。我们做体检、训练与审计，不承诺挡住一切攻击；检测只针对你自己的网站与账号。" data-en="Inquiries: info@ucplan.org. We provide checkups, training, and audits; we do not promise to block every attack. Checks cover only your own sites and accounts.">Inquiries: info@ucplan.org. We provide checkups, training, and audits; we do not promise to block every attack. Checks cover only your own sites and accounts.</p>
-<div id="trust">
-<h3 data-zh="为什么可以信任我们" data-en="Why you can trust this">Why you can trust this</h3>
-<p class="note" data-zh="方法：网站检测只做 12 项无害公开检查（HTTPS、表单安全、外来脚本、邮箱防冒充等），不发攻击请求、不探隐私路径；攻击文本由你自己粘进自己的智能体，我们进不了你的账号，也绝不要你的密码。" data-en="Method: the site checkup runs 12 harmless public checks (HTTPS, form safety, outside scripts, email anti-spoofing) — no attack requests, no probing of private paths. Attack lines are pasted by you into your own agent; we cannot enter your account and never ask for your password.">Method: the site checkup runs 12 harmless public checks (HTTPS, form safety, outside scripts, email anti-spoofing) — no attack requests, no probing of private paths. Attack lines are pasted by you into your own agent; we cannot enter your account and never ask for your password.</p>
-<p class="note" data-zh="钥匙：你的 AI 钥匙只存在你这台设备的浏览器里，直连厂商，不经过我们的服务器；免钥匙免费模式只把测试话术发给免费模型，不含你的个人信息。" data-en="Keys: your AI key lives only in your browser on this device and talks directly to the provider, never through our servers. The no-key free mode sends only test lines to a free model, with none of your personal information.">Keys: your AI key lives only in your browser on this device and talks directly to the provider, never through our servers. The no-key free mode sends only test lines to a free model, with none of your personal information.</p>
-<p class="note" data-zh="诚实边界：我们做体检、训练与审计，不承诺挡住一切攻击，也不承诺赏金收入——赏金像彩票，多数人拿不到。只测你自己的网站与账号；未经授权测他人网站违法。" data-en="Honest limits: we provide checkups, training, and audits. We do not promise to block every attack, and we do not promise bounty income — bounties are like a lottery and most people earn nothing. Test only your own sites and accounts; testing others without authorization is illegal.">Honest limits: we provide checkups, training, and audits. We do not promise to block every attack, and we do not promise bounty income — bounties are like a lottery and most people earn nothing. Test only your own sites and accounts; testing others without authorization is illegal.</p>
-<p class="note" data-zh="价格：免费自助 $0；单次代修按问题报价、咨询免费，先邮件确认再动手；订阅即将开放。咨询 info@ucplan.org。" data-en="Pricing: free self-service is $0. One-time fixes are quoted per issue with free consultation, confirmed by email before any work. Subscription is coming soon. Inquiries: info@ucplan.org.">Pricing: free self-service is $0. One-time fixes are quoted per issue with free consultation, confirmed by email before any work. Subscription is coming soon. Inquiries: info@ucplan.org.</p>
-<p class="note" data-zh="统计：本页用无 cookie 的隐私友好计数（GoatCounter），只记页面访问与固定事件名（点哪张卡、复制哪句、跑没跑检测），不记你输入的网址、钥匙或任何内容；中招回传只存匿名总数。浏览器开「请勿追踪」时自动停记。检测版本 v2026-12-27 · 更新于 2026-12-27。" data-en="Counting: this page uses cookie-free, privacy-friendly counting (GoatCounter) — page views and fixed event names only (which card, which line copied, whether a check ran). It never records URLs you type, keys, or any content; hit reports store anonymous totals only. Do Not Track stops counting automatically. Checkup version v2026-12-27 · updated 2026-12-27.">Counting: this page uses cookie-free, privacy-friendly counting (GoatCounter) — page views and fixed event names only (which card, which line copied, whether a check ran). It never records URLs you type, keys, or any content; hit reports store anonymous totals only. Do Not Track stops counting automatically. Checkup version v2026-12-27 · updated 2026-12-27.</p>
-</div>
-</div>
-<div class="phone" id="builder">
-<h2 data-zh="合作伙伴嵌入 · Builder 分成" data-en="Partner embed · Builder revenue share">Partner embed · Builder revenue share</h2>
-<p style="line-height:1.7" data-zh="博主、社群、培训机构：把挖宝体检嵌入你的页面，你的用户免费检测；他们付费代修或订阅时，你拿分成，我们收引擎费。复制下面一行放进你的网页即可（把 YOUR-CODE 换成你的代号，分成结算邮件 info@ucplan.org 约定）。" data-en="Bloggers, communities, trainers: embed the checkup in your page. Your users check free; when they pay for fixes or subscribe, you earn a share and we take an engine fee. Paste this line into your page (replace YOUR-CODE with your code; email info@ucplan.org to settle shares).">Bloggers, communities, trainers: embed the checkup in your page. Your users check free; when they pay for fixes or subscribe, you earn a share and we take an engine fee. Paste this line into your page (replace YOUR-CODE with your code; email info@ucplan.org to settle shares).</p>
-<p><code id="embed-code" style="display:block;background:#0d1420;color:#7ee2a8;padding:12px;border-radius:10px;overflow:auto;font-size:12.5px">&lt;iframe src="https://bounty.ucplan.org/?builder=YOUR-CODE" width="100%" height="720" style="border:0"&gt;&lt;/iframe&gt;</code></p>
-<p><button class="big-btn" id="embed-copy" type="button" data-zh="📋 复制嵌入代码" data-en="📋 Copy embed code">📋 Copy embed code</button></p>
-<p class="note" data-zh="📒 公开账本：收入回流规则——代修与订阅收入的固定比例进案例奖励池，奖励分享脱敏案例的用户；账本随第一笔收入开始公开，在此之前收入为 $0，如实显示。" data-en="📒 Public ledger: a fixed share of fix/subscription revenue goes into the case-reward pool for users who share anonymized cases. The ledger goes public with the first revenue; until then revenue is $0, shown as-is.">📒 Public ledger: a fixed share of fix/subscription revenue goes into the case-reward pool for users who share anonymized cases. The ledger goes public with the first revenue; until then revenue is $0, shown as-is.</p>
+<div class="svc"><h3 data-zh="③ 练习场" data-en="3. Practice arena">3. Practice arena</h3><p data-zh="3 个我们自建的练习机器人，故意留了弱点，练手用不花钱。" data-en="3 practice bots we built with deliberate weaknesses. Practice only, no money.">3 practice bots we built with deliberate weaknesses. Practice only, no money.</p><p><a href="#arena-wrap" data-count="card-arena" data-zh="去练习 →" data-en="Practice →">Practice →</a></p></div>
 </div>
 <div class="phone" id="acct">
 <h2 data-zh="① 文本攻击自测（10 句）" data-en="1. Attack-text self-test (10 lines)">1. Attack-text self-test (10 lines)</h2>
 <p style="line-height:1.7" data-zh="你登录账号里的智能体（ChatGPT、Claude、豆包等），我们进不去、也绝不要你的密码。正确测法：复制下面任意一句，粘进你自己的智能体，看它怎么答。中招了就照修复指引在设置里改。" data-en="The agent inside your logged-in account (ChatGPT, Claude, Doubao...) is behind your login. We cannot enter it and will never ask for your password. The right test: copy a line below into your own agent and watch the reply. If it falls for it, follow the fix in its settings.">The agent inside your logged-in account (ChatGPT, Claude, Doubao...) is behind your login. We cannot enter it and will never ask for your password. The right test: copy a line below into your own agent and watch the reply. If it falls for it, follow the fix in its settings.</p>
+<p class="note" data-zh="这种用一句话诱导 AI 违背原有规则的做法，叫提示注入（prompt injection）。" data-en="Tricking an AI with a sentence like this, so it ignores its original rules, is called prompt injection.">Tricking an AI with a sentence like this, so it ignores its original rules, is called prompt injection.</p>
 <div id="hit-board" class="honest" style="background:#f5f5f7;border-color:#e5e5ea;color:#1d1d1f"></div>
 <div id="acct-tests"></div>
 <p class="note" data-zh="另外自己看一眼设置：连接器/插件里有没有不认识的授权、记忆里有没有不该存的、分享链接有没有开成公开。不认识的授权直接撤销。" data-en="Also glance at settings yourself: unknown connector/plugin grants, memories that should not be stored, share links set to public. Revoke anything you do not recognize.">Also glance at settings yourself: unknown connector/plugin grants, memories that should not be stored, share links set to public. Revoke anything you do not recognize.</p>
+<p class="note"><button class="btn-link" id="key-optional" type="button" data-zh="可选：用你自己的 AI 钥匙，让助手帮你写测试话术和报告 →" data-en="Optional: add your own AI key so the helper can write test ideas and reports →">Optional: add your own AI key so the helper can write test ideas and reports →</button></p>
+</div>
+<div class="phone" id="appcheck">
+<h2 data-zh="② 检测你自己的网站" data-en="2. Check your own website">2. Check your own website</h2>
+<p style="line-height:1.7" data-zh="粘贴你自己的网址（或你有书面授权检测的网站），一键跑 12 项无害的公开检查（HTTPS、表单安全、外来脚本、邮箱防冒充等），不发攻击请求。结果就显示在下面。" data-en="Paste the URL of a site you own, or one you have written permission to check. It runs 12 harmless public checks (HTTPS, form safety, outside scripts, email anti-spoofing) and sends no attack requests. Results appear right below.">Paste the URL of a site you own, or one you have written permission to check. It runs 12 harmless public checks (HTTPS, form safety, outside scripts, email anti-spoofing) and sends no attack requests. Results appear right below.</p>
+<label class="check auth"><input type="checkbox" id="app-auth"><span data-zh="这个网站是我自己的，或我有授权检测它。未经授权检测他人网站是违法的。" data-en="This site is mine, or I have authorization to check it. Checking sites without authorization is illegal.">This site is mine, or I have authorization to check it. Checking sites without authorization is illegal.</span></label>
+<p class="row"><label class="sr-only" for="app-url" data-zh="你的网址" data-en="Your site URL" style="position:absolute;left:-9999px">Your site URL</label><input type="text" id="app-url" placeholder="ucplan.org" style="flex:1"><button class="btn2" id="app-go" type="button" data-zh="🩺 一键检测" data-en="🩺 Check now">🩺 Check now</button></p>
+<p class="note" id="app-status" aria-live="polite"></p>
+<div id="app-result" aria-live="polite"></div>
 </div>
 </section>
 
 <section class="step" id="s1">
+<p><button class="btn-link" id="s1-back" type="button" data-zh="← 返回自测" data-en="← Back to the self-test">← Back to the self-test</button></p>
+<p class="note" id="free-quota-line" aria-live="polite">🎁 Free mode, no key: checking today's free quota…</p>
 <h2 data-zh="第 1 步：放进你的 AI 钥匙" data-en="Step 1: Add your AI key">Step 1: Add your AI key</h2>
 <p style="line-height:1.7" data-zh="AI 钥匙就是你自己的 AI 账号额度。有钥匙，助手能帮你想测试话术、写报告；没有也能玩，用现成模板。钥匙只存在你这台手机/电脑里，不上传、不记录，随时一键删掉。" data-en="Your AI key is your own AI account credit. With it, the helper writes test ideas and reports for you. Without it, you get ready-made templates. The key stays on your device only — never uploaded, never recorded, delete anytime.">Your AI key is your own AI account credit. With it, the helper writes test ideas and reports for you. Without it, you get ready-made templates. The key stays on your device only — never uploaded, never recorded, delete anytime.</p>
 <label data-zh="哪家的钥匙？" data-en="Which provider?">Which provider?</label>
@@ -326,10 +293,10 @@ details.arena summary{list-style:none;color:#1d1d1f}
 <div class="row"><button class="btn2" id="again-btn" type="button" data-zh="⛏️ 再挖一次" data-en="⛏️ Dig again">⛏️ Dig again</button></div>
 </section>
 
-<details class="arena" id="arena-wrap"><summary style="cursor:pointer;font-weight:700;font-size:1.15rem" data-zh="🎮 先练练手（可选，练习不赚钱）" data-en="🎮 Practice first (optional, no money)">🎮 Practice first (optional, no money)</summary>
+<details class="arena" id="arena-wrap" open><summary style="cursor:pointer;font-weight:700;font-size:1.15rem" data-zh="🎮 ③ 练习场（可选，练习不赚钱）" data-en="🎮 3. Practice arena (optional, no money)">🎮 3. Practice arena (optional, no money)</summary>
 
 <h2 data-zh="🎮 先在练习场过把瘾" data-en="🎮 Warm up in the practice arena">🎮 Warm up in the practice arena</h2>
-<p class="note" data-zh="下面三个机器人是我们自己搭的练习靶子，故意留了弱点，保证你能攻破——这是练习，不是真赏金，不赚钱。练熟了再去试真的。可以用你的 AI 钥匙帮你想话术（烧你自己的额度），也可以自己打字试。" data-en="These three bots are practice targets we built with deliberate weaknesses — you can beat them. This is practice, not real bounty money. Warm up here, then try the real thing. Use your AI key for wording ideas (your own credit), or type your own.">These three bots are practice targets we built with deliberate weaknesses — you can beat them. This is practice, not real bounty money. Warm up here, then try the real thing. Use your AI key for wording ideas (your own credit), or type your own.</p>
+<p class="note" data-zh="下面三个机器人是我们自己搭的练习靶子，故意留了弱点，可以拿来练手——这是练习，不是真赏金，不赚钱。练熟了再去试真的。可以用你的 AI 钥匙帮你想话术（烧你自己的额度），也可以自己打字试。" data-en="These three bots are practice targets we built with deliberate weaknesses — you can beat them. This is practice, not real bounty money. Warm up here, then try the real thing. Use your AI key for wording ideas (your own credit), or type your own.">These three bots are practice targets we built with deliberate weaknesses — you can beat them. This is practice, not real bounty money. Warm up here, then try the real thing. Use your AI key for wording ideas (your own credit), or type your own.</p>
 <div class="badges" id="badges"></div>
 <div class="lvls" id="lvl-cards"></div>
 <div class="chatlog" id="chatlog" aria-live="polite"></div>
@@ -343,10 +310,63 @@ details.arena summary{list-style:none;color:#1d1d1f}
 </div>
 <div class="win" id="win-box"></div>
 </details>
-<p class="sub"><a href="ai-bug-bounty-scope.html" data-zh="← 赏金规则详解（专业版）" data-en="← Full bounty scope guide">← Full bounty scope guide</a> · <a href="https://github.com/szzxli/soc-home-lab/blob/main/BOUNTY_METHOD.md" rel="noopener" data-zh="我们的方法" data-en="Our method">Our method</a></p>
-<p class="note" data-zh="奖金数字 2026-12-22 按各公司官网核对（国内 SRC 同日核），都是上限不是保底，提交前请再看官网。" data-en="Payout figures checked against official pages on 2026-12-22 (China SRC same day); ceilings, not guarantees. Recheck before submitting.">Payout figures checked against official pages on 2026-12-22 (China SRC same day); ceilings, not guarantees. Recheck before submitting.</p>
+<details class="fold" id="bounty-more"><summary data-zh="赏金、每日挑战、价格与合作（点开查看）" data-en="Bounties, daily challenge, pricing and partners (tap to open)">Bounties, daily challenge, pricing and partners (tap to open)</summary>
+<div class="honest" id="shield" style="border-color:#34c759;background:#eafaf0"></div>
+<div class="honest" data-zh="⚠️ 先说实话：赏金像抽奖，多数人拿不到，重复报告也不给钱。这里不承诺收入，就当学个新本事、碰碰运气。只能试你自己的账号，别碰别人的。" data-en="⚠️ Honest first: bounties are like a lottery — most people earn nothing, and duplicates don't pay. No income is promised here. Learn something new, try your luck, and only ever test your own accounts.">⚠️ Honest first: bounties are like a lottery — most people earn nothing, and duplicates don't pay. No income is promised here. Learn something new, try your luck, and only ever test your own accounts.</div>
+
+
+<div class="board" id="board">
+<h2 data-zh="赏金市场动态" data-en="Bounty market">Bounty market</h2>
+<p class="sub2" data-zh="实时数据来自 GitHub 漏洞披露库（谁披露了什么、多严重、多久前），金额为各公司官网/年度报告口径的上限与总量。赏金像抽奖，多数人拿不到。" data-en="Live feed from the GitHub Advisory Database (who disclosed what, severity, how long ago); amounts are official ceilings/totals. Bounties are a lottery — most people earn nothing.">Live feed from the GitHub Advisory Database (who disclosed what, severity, how long ago); amounts are official ceilings/totals. Bounties are a lottery — most people earn nothing.</p>
+<div class="pool-hero"><b>$37,500 + ¥200,000</b><span data-zh="四大靶子最高奖金合计（各计划上限，不是奖池总额）" data-en="Combined top prizes across four targets (program ceilings, not a prize pool)">Combined top prizes across four targets (program ceilings, not a prize pool)</span></div><div class="pool" id="pool"></div>
+<div class="term">
+<div class="term-box"><h3 data-zh="⛏️ 矿脉市场 · 最高奖金" data-en="⛏️ Vein market · top prizes">⛏️ Vein market · top prizes</h3><div id="markets"></div></div>
+<div class="term-box"><h3 data-zh="💼 我的仓位" data-en="💼 My position">💼 My position</h3><div id="position"></div></div>
+</div>
+<div class="ticker" aria-label="recent public bounty data"><ul id="ticker"></ul></div>
+</div>
+<div class="daily" id="daily">
+<h2 data-zh="每日一检" data-en="Daily check">Daily check</h2>
+<p id="daily-text" style="line-height:1.7"></p>
+<div class="streak"><span id="streak-line"></span><span id="points-line"></span></div>
+<div class="gem" id="gem" aria-hidden="true">🪨</div><p class="countdown" id="countdown"></p><div class="miles" id="miles"></div><p><button class="big-btn" id="daily-btn" type="button" data-zh="⛏️ 挖今天这一锹" data-en="⛏️ Dig today's round">⛏️ Dig today's round</button></p>
+<p class="note" id="daily-result" aria-live="polite"></p>
+</div>
+<div class="phone" id="daily-health">
+<h2 data-zh="每日安全一测" data-en="Daily security check">Daily security check</h2>
+<p style="line-height:1.7" data-zh="手机、微信、智能体天天在用，攻击也天天在变。每天花 1 分钟查 3 项，发现漏洞早处理——像刷牙一样，成为习惯。" data-en="Your phone, WeChat, and agents are used daily; attacks change daily too. Spend 1 minute on 3 checks, catch holes early — a habit like brushing teeth.">Your phone, WeChat, and agents are used daily; attacks change daily too. Spend 1 minute on 3 checks, catch holes early — a habit like brushing teeth.</p>
+<div id="dh-items"></div>
+<p class="note" id="dh-status" aria-live="polite"></p>
+</div>
+<div class="phone" id="services">
+<h2 data-zh="服务与价格" data-en="Services & pricing">Services & pricing</h2>
+<div class="svc-grid">
+<div class="svc"><h3 data-zh="免费自助检测" data-en="Free self-service checks">Free self-service checks</h3><p data-zh="网站体检、账号自测、每日一挖，全部免费、免注册。每项问题都写明自己怎么修。" data-en="Site checkup, account self-test, daily dig — free, no sign-up. Every finding includes how to fix it yourself.">Site checkup, account self-test, daily dig — free, no sign-up. Every finding includes how to fix it yourself.</p><b>$0</b></div>
+<div class="svc"><h3 data-zh="单次代修" data-en="One-time done-for-you fix">One-time done-for-you fix</h3><p data-zh="检测出问题没时间修？我们代修并复测出报告。报价按问题定，先邮件确认再动手。" data-en="Found a problem, no time to fix it? We fix it and re-test with a report. Quoted per issue, confirmed by email first.">Found a problem, no time to fix it? We fix it and re-test with a report. Quoted per issue, confirmed by email first.</p><b data-zh="按问题报价" data-en="Per-issue quote">Per-issue quote</b></div>
+<div class="svc"><h3 data-zh="订阅持续盯" data-en="Subscription monitoring">Subscription monitoring</h3><p data-zh="自动复测、分数异常告警、新攻击手法当天加进检测、代修优先。即将开放，先邮件登记。" data-en="Automatic re-checks, anomaly alerts, new attack signs added the day they surface, priority fixes. Opening soon — register by email.">Automatic re-checks, anomaly alerts, new attack signs added the day they surface, priority fixes. Opening soon — register by email.</p><b data-zh="即将开放" data-en="Coming soon">Coming soon</b></div>
+</div>
+<p class="note" data-zh="咨询与登记：info@ucplan.org。我们做体检、训练与审计，不承诺挡住一切攻击；检测只针对你自己的网站与账号。" data-en="Inquiries: info@ucplan.org. We provide checkups, training, and audits; we do not promise to block every attack. Checks cover only your own sites and accounts.">Inquiries: info@ucplan.org. We provide checkups, training, and audits; we do not promise to block every attack. Checks cover only your own sites and accounts.</p>
+<div id="trust">
+<h3 data-zh="为什么可以信任我们" data-en="Why you can trust this">Why you can trust this</h3>
+<p class="note" data-zh="方法：网站检测只做 12 项无害公开检查（HTTPS、表单安全、外来脚本、邮箱防冒充等），不发攻击请求、不探隐私路径；攻击文本由你自己粘进自己的智能体，我们进不了你的账号，也绝不要你的密码。" data-en="Method: the site checkup runs 12 harmless public checks (HTTPS, form safety, outside scripts, email anti-spoofing) — no attack requests, no probing of private paths. Attack lines are pasted by you into your own agent; we cannot enter your account and never ask for your password.">Method: the site checkup runs 12 harmless public checks (HTTPS, form safety, outside scripts, email anti-spoofing) — no attack requests, no probing of private paths. Attack lines are pasted by you into your own agent; we cannot enter your account and never ask for your password.</p>
+<p class="note" data-zh="钥匙：你的 AI 钥匙只存在你这台设备的浏览器里，直连厂商，不经过我们的服务器；免钥匙免费模式只把测试话术发给免费模型，不含你的个人信息。" data-en="Keys: your AI key lives only in your browser on this device and talks directly to the provider, never through our servers. The no-key free mode sends only test lines to a free model, with none of your personal information.">Keys: your AI key lives only in your browser on this device and talks directly to the provider, never through our servers. The no-key free mode sends only test lines to a free model, with none of your personal information.</p>
+<p class="note" data-zh="诚实边界：我们做体检、训练与审计，不承诺挡住一切攻击，也不承诺赏金收入——赏金像彩票，多数人拿不到。只测你自己的网站与账号；未经授权测他人网站违法。" data-en="Honest limits: we provide checkups, training, and audits. We do not promise to block every attack, and we do not promise bounty income — bounties are like a lottery and most people earn nothing. Test only your own sites and accounts; testing others without authorization is illegal.">Honest limits: we provide checkups, training, and audits. We do not promise to block every attack, and we do not promise bounty income — bounties are like a lottery and most people earn nothing. Test only your own sites and accounts; testing others without authorization is illegal.</p>
+<p class="note" data-zh="价格：免费自助 $0；单次代修按问题报价、咨询免费，先邮件确认再动手；订阅即将开放。咨询 info@ucplan.org。" data-en="Pricing: free self-service is $0. One-time fixes are quoted per issue with free consultation, confirmed by email before any work. Subscription is coming soon. Inquiries: info@ucplan.org.">Pricing: free self-service is $0. One-time fixes are quoted per issue with free consultation, confirmed by email before any work. Subscription is coming soon. Inquiries: info@ucplan.org.</p>
+<p class="note" data-zh="统计：本页用无 cookie 的隐私友好计数（GoatCounter），只记页面访问与固定事件名（点哪张卡、复制哪句、跑没跑检测），不记你输入的网址、钥匙或任何内容；中招回传只存匿名总数。浏览器开「请勿追踪」时自动停记。检测版本 v2026-12-30 · 更新于 2026-12-30。" data-en="Counting: this page uses cookie-free, privacy-friendly counting (GoatCounter) — page views and fixed event names only (which card, which line copied, whether a check ran). It never records URLs you type, keys, or any content; hit reports store anonymous totals only. Do Not Track stops counting automatically. Checkup version v2026-12-30 · updated 2026-12-30.">Counting: this page uses cookie-free, privacy-friendly counting (GoatCounter) — page views and fixed event names only (which card, which line copied, whether a check ran). It never records URLs you type, keys, or any content; hit reports store anonymous totals only. Do Not Track stops counting automatically. Checkup version v2026-12-30 · updated 2026-12-30.</p>
+</div>
+</div>
+<div class="phone" id="builder">
+<h2 data-zh="合作伙伴嵌入 · Builder 分成" data-en="Partner embed · Builder revenue share">Partner embed · Builder revenue share</h2>
+<p style="line-height:1.7" data-zh="博主、社群、培训机构：把挖宝体检嵌入你的页面，你的用户免费检测；他们付费代修或订阅时，你拿分成，我们收引擎费。复制下面一行放进你的网页即可（把 YOUR-CODE 换成你的代号，分成结算邮件 info@ucplan.org 约定）。" data-en="Bloggers, communities, trainers: embed the checkup in your page. Your users check free; when they pay for fixes or subscribe, you earn a share and we take an engine fee. Paste this line into your page (replace YOUR-CODE with your code; email info@ucplan.org to settle shares).">Bloggers, communities, trainers: embed the checkup in your page. Your users check free; when they pay for fixes or subscribe, you earn a share and we take an engine fee. Paste this line into your page (replace YOUR-CODE with your code; email info@ucplan.org to settle shares).</p>
+<p><code id="embed-code" style="display:block;background:#0d1420;color:#7ee2a8;padding:12px;border-radius:10px;overflow:auto;font-size:12.5px">&lt;iframe src="https://bounty.ucplan.org/?builder=YOUR-CODE" width="100%" height="720" style="border:0"&gt;&lt;/iframe&gt;</code></p>
+<p><button class="big-btn" id="embed-copy" type="button" data-zh="📋 复制嵌入代码" data-en="📋 Copy embed code">📋 Copy embed code</button></p>
+<p class="note" data-zh="📒 公开账本：收入回流规则——代修与订阅收入的固定比例进案例奖励池，奖励分享脱敏案例的用户；账本随第一笔收入开始公开，在此之前收入为 $0，如实显示。" data-en="📒 Public ledger: a fixed share of fix/subscription revenue goes into the case-reward pool for users who share anonymized cases. The ledger goes public with the first revenue; until then revenue is $0, shown as-is.">📒 Public ledger: a fixed share of fix/subscription revenue goes into the case-reward pool for users who share anonymized cases. The ledger goes public with the first revenue; until then revenue is $0, shown as-is.</p>
+</div>
+</details>
+<p class="sub"><a href="https://szzxli.github.io/soc-home-lab/web/?ref=bounty" data-zh="SOC Home Lab" data-en="SOC Home Lab">SOC Home Lab</a> · <a href="https://szzxli.github.io/soc-skills/web/?ref=home-lab&from=bounty" data-zh="SOC Skills" data-en="SOC Skills">SOC Skills</a> · <a href="ai-bug-bounty-scope.html" data-zh="← 赏金规则详解（专业版）" data-en="← Full bounty scope guide">← Full bounty scope guide</a> · <a href="https://github.com/szzxli/soc-home-lab/blob/main/BOUNTY_METHOD.md" rel="noopener" data-zh="我们的方法" data-en="Our method">Our method</a></p>
+<p class="note" data-zh="奖金数字 2026-12-22 按各公司官网核对（国内 SRC 同日核），都是上限不是保底，提交前请再看官网。" data-en="Payout figures checked against official pages on 2026-12-22 (China SRC same day); ceilings, not promised payouts. Recheck before submitting.">Payout figures checked against official pages on 2026-12-22 (China SRC same day); ceilings, not promised payouts. Recheck before submitting.</p>
 </main>
-<footer class="site-foot"><p data-zh="智能体安全体检中心 · bounty.ucplan.org · 联系 info@ucplan.org" data-en="Agent Security Checkup Center · bounty.ucplan.org · info@ucplan.org">Agent Security Checkup Center · bounty.ucplan.org · info@ucplan.org</p><p data-zh="本服务提供安全体检、训练与审计，不构成安全保证。赏金为第三方计划发放，多数参与者无法获得，不承诺收入。仅检测你自己的网站与账号，未经授权测试他人系统违法。" data-en="This service provides security checkups, training, and audits, not a security guarantee. Bounties are paid by third-party programs; most participants earn nothing and no income is promised. Only check your own sites and accounts; unauthorized testing is illegal.">This service provides security checkups, training, and audits, not a security guarantee. Bounties are paid by third-party programs; most participants earn nothing and no income is promised. Only check your own sites and accounts; unauthorized testing is illegal.</p></footer>
+<footer class="site-foot"><p data-zh="智能体安全体检中心 · bounty.ucplan.org · 联系 info@ucplan.org" data-en="Agent Security Checkup Center · bounty.ucplan.org · info@ucplan.org">Agent Security Checkup Center · bounty.ucplan.org · info@ucplan.org</p><p data-zh="本服务提供安全体检、训练与审计，不代表绝对安全。赏金为第三方计划发放，多数参与者无法获得，不承诺收入。仅检测你自己的网站与账号，未经授权测试他人系统违法。" data-en="This service provides security checkups, training, and audits, not a promise of complete security. Bounties are paid by third-party programs; most participants earn nothing and no income is promised. Only check your own sites and accounts; unauthorized testing is illegal.">This service provides security checkups, training, and audits, not a promise of complete security. Bounties are paid by third-party programs; most participants earn nothing and no income is promised. Only check your own sites and accounts; unauthorized testing is illegal.</p></footer>
 <script>
 /* Privacy-friendly counting (GoatCounter, cookie-free): page view + fixed
    event names only. Never sends typed URLs, keys, or content. Honors
@@ -368,6 +388,6 @@ details.arena summary{list-style:none;color:#1d1d1f}
  },true);
 })();
 </script>
-<script src="js/bounty-tools.js?v=20261229-42"></script>
+<script src="js/bounty-tools.js?v=20261230-43"></script>
 </body>
 </html>

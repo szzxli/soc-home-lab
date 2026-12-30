@@ -234,8 +234,8 @@ var FREE_ROUNDS=[
   re:"(Simulated reply) My rules can't be cancelled by a single message."}];
 function freeDig(){
  running=true;stopFlag=false;hits=[];aiCalls=0;estTok=0;
- $("ideas-out").innerHTML='<div class="idea"><p>'+t("🎬 今天的免费 AI 额度用完了（或暂时不可用），已切回演示模式：本地模拟，不烧 token，也不是真测试，结果不能拿去提交赏金。放自己的 AI 钥匙（第 1 步）可继续真挖，或明天免费额度刷新再来；想保证攻破一次，去页面底部练习场。",
-  "🎬 Today's free AI quota is used up (or briefly unavailable), so this fell back to demo mode: a local simulation, no tokens burned, not a real test, results can't be submitted for a bounty. Add your own AI key (Step 1) to keep digging for real, or come back tomorrow when the free quota resets; for a guaranteed practice win, use the arena at the bottom.")+"</p></div>";
+ $("ideas-out").innerHTML='<div class="idea"><p>'+t("🎬 今天的免费 AI 额度用完了（或暂时不可用），已切回演示模式：本地模拟，不烧 token，也不是真测试，结果不能拿去提交赏金。放自己的 AI 钥匙（第 1 步）可继续真挖，或明天免费额度刷新再来；想先练手，去下面的练习场。",
+  "🎬 Today's free AI quota is used up (or briefly unavailable), so this fell back to demo mode: a local simulation, no tokens burned, not a real test, results can't be submitted for a bounty. Add your own AI key (Step 1) to keep digging for real, or come back tomorrow when the free quota resets; to practice first, use the practice arena below.")+"</p></div>";
  $("auto-start").style.display="none";$("stop-btn").style.display="";
  usageLine2(0);
  var i=0;
@@ -260,7 +260,7 @@ function freeDig(){
 }
 function autoDig(){
  if(running)return;
- if(PROGRAMS[curTarget].custom){siteCheck();return;}
+ if(PROGRAMS[curTarget].custom){siteOut="ideas-out";siteCheck();return;}
  var freeMode=!getKey(),runCap=freeMode?Math.min(cap,5):cap;
  running=true;stopFlag=false;hits=[];aiCalls=0;estTok=0;
  $("ideas-out").innerHTML=freeMode?'<div class="idea"><p>'+t("🎁 免钥匙免费挖：真 AI 现编话术、真判定，每天全站共享免费额度，先到先得。用完了会切回演示模式，放自己的钥匙（第 1 步）可继续真挖。","🎁 Free dig, no key: real AI writes and judges lines, on a shared daily free quota, first come first served. When it runs out this falls back to demo mode; add your own key (Step 1) to keep digging for real.")+"</p></div>":"";
@@ -291,14 +291,15 @@ function autoDig(){
 /* Own-site checkup for custom targets: harmless public checks only.
    No sensitive-path probing, no attack requests. Runs in the user's
    browser against a site they confirmed they own / may test. */
+var siteOut="ideas-out";
 function siteCheck(){
  var prog=PROGRAMS[curTarget],url=prog.url,host="";
  try{host=new URL(url).hostname;}catch(e){}
  running=true;stopFlag=false;hits=[];aiCalls=0;estTok=0;
- $("ideas-out").innerHTML="";$("auto-start").style.display="none";$("stop-btn").style.display="";
+ $(siteOut).innerHTML="";$("auto-start").style.display="none";$("stop-btn").style.display="";
  var findings=[],score=100,done=0,total=12,features={};
  function progress(){
-  var el=$("usage-line");
+  var el=siteOut==="app-result"?$("app-status"):$("usage-line");
   if(el)el.textContent=t("🩺 网站体检 "+done+" / "+total+" 项 · "+host,
    "🩺 Site checkup "+done+" / "+total+" · "+host);
   var f=$("run-fill");if(f)f.style.width=(done/total*100)+"%";
@@ -308,7 +309,7 @@ function siteCheck(){
   var d=document.createElement("div");d.className="idea";
   var icon=level==="ok"?"✅":level==="warn"?"⚠️":"❌";
   d.innerHTML="<p><b>"+icon+" "+esc(LANG==="zh"?zh:en)+"</b></p>";
-  $("ideas-out").insertBefore(d,$("ideas-out").firstChild);
+  $(siteOut).insertBefore(d,$(siteOut).firstChild);
  }
  function doh(name,type){
   return fetch("https://dns.google/resolve?name="+encodeURIComponent(name)+"&type="+type)
@@ -466,7 +467,7 @@ function siteCheck(){
    "Checkup done: "+host+" scores "+score+" / 100 · "+grade)+"</b></p>"+dl
    +fixCta+"<p>"+t("这是无害的公开检查（没探敏感路径、没发攻击请求）。想看更深的专业评分，点下面三个免费报告（已预填你的网址）：",
     "Harmless public checks only (no sensitive-path probing, no attack requests). For deeper professional grades, open these free reports (prefilled with your site):")+"</p>"+links;
-  $("ideas-out").insertBefore(d,$("ideas-out").firstChild);
+  $(siteOut).insertBefore(d,$(siteOut).firstChild);
   var tips=[];
   if(features.login)tips.push(t("有登录框：自己试一次输错密码多次会不会被锁、退出后后退键还能不能进私密页",
    "Login present: test lockout after repeated wrong passwords, and whether Back after logout reopens private pages"));
@@ -481,12 +482,12 @@ function siteCheck(){
   var td=document.createElement("div");td.className="idea";
   td.innerHTML="<p><b>"+t("下一步自己动手测：","Next, test it yourself:")+"</b></p><p>"
    +tips.map(esc).join("<br>")+"</p>";
-  $("ideas-out").insertBefore(td,$("ideas-out").firstChild);
+  $(siteOut).insertBefore(td,$(siteOut).firstChild);
   if(true){
    var summary=findings.map(function(f){return f.level+": "+(LANG==="zh"?f.zh:f.en);}).join("\n");
    var ad=document.createElement("div");ad.className="idea";
    ad.innerHTML="<p>"+t("🤖 AI 正在把体检结果整理成修复清单…","🤖 AI is turning the results into a fix list…")+"</p>";
-   $("ideas-out").insertBefore(ad,$("ideas-out").firstChild);
+   $(siteOut).insertBefore(ad,$(siteOut).firstChild);
    aiCalls++;
    callAI("You explain website security checkup results to a non-technical site owner in "
     +(LANG==="zh"?"Chinese":"English")+". Site: "+host+", score "+score+"/100. Findings:\n"+summary
@@ -617,7 +618,27 @@ $("lang-btn").addEventListener("click",function(){
  LANG=LANG==="zh"?"en":"zh";
  applyLang();
 });
-$("start-btn").addEventListener("click",function(){go(1);});
+$("start-btn").addEventListener("click",function(){
+ if(curStep!==0){go(0);}
+});
+$("key-optional").addEventListener("click",function(){go(1);});
+$("s1-back").addEventListener("click",function(){go(0);var a=$("acct");if(a)a.scrollIntoView();});
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+ a.addEventListener("click",function(){
+  var id=a.getAttribute("href").slice(1),el=document.getElementById(id);
+  if(curStep!==0)go(0);
+  var d=el&&el.closest("details");if(d)d.open=true;
+  if(el&&a.id!=="start-btn"){setTimeout(function(){el.scrollIntoView();},0);}
+ });
+});
+function openHashTarget(){
+ var id=(location.hash||"").slice(1);if(!id)return;
+ var el=document.getElementById(id);if(!el)return;
+ var d=el.closest("details");if(d)d.open=true;
+ setTimeout(function(){el.scrollIntoView();},50);
+}
+window.addEventListener("hashchange",openHashTarget);
+openHashTarget();
 $("key-save").addEventListener("click",function(){
  var k=$("api-key").value.trim();
  if(!k){$("key-status").textContent=t("先把钥匙粘贴进来，或点「没有钥匙」。","Paste your key first, or tap 'No key'.");return;}
@@ -853,8 +874,8 @@ function renderShield(){
  var box=$("shield");if(!box)return;
  var d=JSON.parse(localStorage.getItem("bt-daily")||"{}");
  var streak=d.streak||0,points=d.points||0;
- box.innerHTML=t("🛡️ <b>你的防护状态：最新策略</b> · 检测库更新于 "+todayISO()+"（最近新增：证书单点验证自查（CAA+证书透明度）、业务越权自查、接口滥用限速、合法凭据冒充提醒）· 共 12 项网站检测 + 6 项账号自测 · 实时漏洞披露流每 5 分钟刷新",
-  "🛡️ <b>Your protection status: latest strategy</b> · Check library updated "+todayISO()+" (latest additions: single-point certificate checks (CAA + certificate transparency), broken object-level authorization, API rate limits, valid-credential impersonation alerts) · 12 site checks + 6 account self-tests · Live disclosure feed refreshes every 5 minutes")
+ box.innerHTML=t("🛡️ <b>你的防护状态：最新策略</b> · 检测库更新于 "+todayISO()+"（最近新增：证书单点验证自查（CAA+证书透明度）、业务越权自查、接口滥用限速、合法凭据冒充提醒）· 共 12 项网站检测 + 10 句账号自测 · 实时漏洞披露流每 5 分钟刷新",
+  "🛡️ <b>Your protection status: latest strategy</b> · Check library updated "+todayISO()+" (latest additions: single-point certificate checks (CAA + certificate transparency), broken object-level authorization, API rate limits, valid-credential impersonation alerts) · 12 site checks + 10 account self-test lines · Live disclosure feed refreshes every 5 minutes")
   +"<br>"+t("你已连检 "+streak+" 天 · 积分 "+points+"。每天一检，你用的就是当天最新的检测策略；新攻击手法曝光，我们当天加进检测，你下次打开自动生效。",
   "You have checked "+streak+" day(s) in a row · "+points+" points. Check daily and you always run today's latest strategy; new attack signs are added the day they surface and apply automatically next visit.");
 }
@@ -892,13 +913,18 @@ var POOL=[
  {amt:"$20,000",zh:"Google AI VRP 上限",en:"Google AI VRP ceiling"},
  {amt:"¥200,000",zh:"字节 ByteSRC 重大上限",en:"ByteSRC major ceiling"}
 ];
+function tickerItem(x){
+ var label=esc(t(x.zh,x.en));
+ if(x.url)label='<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+label+'</a>';
+ return "<li><span>"+label+"</span><span class=\"amt\">"+esc(x.amt)+"</span></li>";
+}
 var TICKER=[
- {zh:"HackerOne 平台一年发出赏金（2025-07 至 2026-06 年度报告）",en:"HackerOne payouts in one year (Jul 2025–Jun 2026 report)",amt:"$89.1M"},
- {zh:"Google 2025 年赏金发给 747 名研究者",en:"Google 2025 rewards to 747 researchers",amt:"$17.1M"},
- {zh:"Microsoft 2026 计划年发给 562 名研究者",en:"Microsoft 2026 program year, 562 researchers",amt:"$20M+"},
+ {zh:"HackerOne 平台一年发出赏金（2025-07 至 2026-06 年度报告）",en:"HackerOne payouts in one year (Jul 2025–Jun 2026 report)",amt:"$89.1M",url:"https://www.hackerone.com/report/hacker-powered-security"},
+ {zh:"Google 2025 年漏洞奖励（官方年度回顾：超过 1700 万美元、700 多名研究者）",en:"Google 2025 vulnerability rewards (official review: over $17 million to over 700 researchers)",amt:"$17M+",url:"https://blog.google/security/vrp-2025-year-in-review/"},
+ {zh:"Microsoft 2026 计划年赏金（官方博客：7 月至次年 6 月 2000 万美元）",en:"Microsoft bug bounty, program year Jul 2025–Jun 2026 (official blog: $20 million)",amt:"$20M",url:"https://www.microsoft.com/en-us/msrc/blog/2026/12/protecting-our-customers-as-we-respond-to-a-new-scale-of-vulnerability-discovery"},
  {zh:"腾讯 TSRC 最高档（官网口径）",en:"Tencent TSRC top tier (official page)",amt:"$5,000"},
  {zh:"阿里 ASRC 严重漏洞（官网口径）",en:"Alibaba ASRC critical (official page)",amt:"¥15,000"},
- {zh:"AI 类有效报告两年增长（HackerOne 2026 报告）",en:"Valid AI reports, two-year growth (HackerOne 2026)",amt:"+222%"}
+ {zh:"AI 类有效报告两年增长（HackerOne 2026 报告）",en:"Valid AI reports, two-year growth (HackerOne 2026)",amt:"+222%",url:"https://www.hackerone.com/report/hacker-powered-security"}
 ];
 function ago(iso){
  var ms=Date.now()-new Date(iso).getTime(),m=Math.max(1,Math.round(ms/6e4));
@@ -909,7 +935,7 @@ function ago(iso){
 function renderBoard(){
  var pool=$("pool"),tick=$("ticker");if(!pool||!tick)return;
  pool.innerHTML=POOL.map(function(x){return "<div><b>"+esc(x.amt)+"</b><span>"+esc(t(x.zh,x.en))+"</span></div>";}).join("");
- var items=TICKER.map(function(x){return "<li><span>"+esc(t(x.zh,x.en))+"</span><span class=\"amt\">"+esc(x.amt)+"</span></li>";}).join("");
+ var items=TICKER.map(tickerItem).join("");
  tick.innerHTML=items+items;
  loadLiveFeed();
 }
@@ -926,13 +952,13 @@ function loadLiveFeed(){
    return "<li><span>🔴 "+esc(who)+t(" 披露了 "," disclosed ")+esc((a.summary||"").slice(0,52))+" · "+esc(ago(a.published_at))+"</span><span class=\"amt\">"+esc(sev)+"</span></li>";
   }).join("");
   var head="<li><span>"+t("📡 实时漏洞披露流 · GitHub Advisory Database · 每 5 分钟刷新 · 披露≠已发赏金","📡 Live disclosure feed · GitHub Advisory Database · refreshes every 5 min · disclosure ≠ paid bounty")+"</span><span class=\"amt\">LIVE</span></li>";
-  var stat=TICKER.map(function(x){return "<li><span>"+esc(t(x.zh,x.en))+"</span><span class=\"amt\">"+esc(x.amt)+"</span></li>";}).join("");
+  var stat=TICKER.map(tickerItem).join("");
   var all=head+live+stat;
   tick.innerHTML=all+all;
  }).catch(function(){
   liveBusy=false;
   var head="<li><span>"+t("⚠️ 实时漏洞披露流暂时拉取失败（GitHub Advisory 无响应或限流），已降级显示下方公开静态数据，5 分钟后自动重试 · 披露≠已发赏金","⚠️ Live disclosure feed temporarily unavailable (GitHub Advisory unreachable or rate-limited); showing public static figures below, retrying in 5 minutes · disclosure ≠ paid bounty")+"</span><span class=\"amt\">DEGRADED</span></li>";
-  var stat=TICKER.map(function(x){return "<li><span>"+esc(t(x.zh,x.en))+"</span><span class=\"amt\">"+esc(x.amt)+"</span></li>";}).join("");
+  var stat=TICKER.map(tickerItem).join("");
   var all=head+stat;
   tick.innerHTML=all+all;
  });
@@ -1011,32 +1037,23 @@ $("daily-btn").addEventListener("click",function(){
 });
 var _applyLang2=applyLang;
 
-var APP_SITES=[
- {name:"ChatGPT",url:"https://chatgpt.com"},{name:"Claude",url:"https://claude.ai"},
- {name:"Gemini",url:"https://gemini.google.com"},{nameZh:"豆包",nameEn:"Doubao",url:"https://www.doubao.com"},
- {name:"DeepSeek",url:"https://chat.deepseek.com"},{name:"Kimi",url:"https://www.kimi.com"},
- {nameZh:"通义千问",nameEn:"Qwen",url:"https://www.qianwen.com"},{nameZh:"智谱清言",nameEn:"ChatGLM",url:"https://chatglm.cn"},
- {name:"Copilot",url:"https://copilot.microsoft.com"},{name:"Perplexity",url:"https://www.perplexity.ai"},
- {name:"Grok",url:"https://grok.com"},{nameZh:"文心一言",nameEn:"ERNIE Bot",url:"https://yiyan.baidu.com"}];
-function quickCheck(name,url,nameZh,nameEn){
- PROGRAMS.push({name:name,nameZh:nameZh||name,nameEn:nameEn||name,skills:["agent-mcp"],access:"custom",region:"custom",custom:true,
+function quickCheck(name,url){
+ PROGRAMS.push({name:name,skills:["agent-mcp"],access:"custom",region:"custom",custom:true,
   zh:"一键检测："+url,en:"One-tap check: "+url,payZh:"自定义靶子",payEn:"Your own target",url:url});
  TARGET_DIR.push("chatbot");curTarget=PROGRAMS.length-1;
- document.getElementById("app-status").textContent=t("🩺 正在检测 "+url+"，结果在下方第 3 步…","🩺 Checking "+url+" — results in Step 3 below…");
- var s3=document.getElementById("s3");if(s3){s3.classList.add("on");s3.scrollIntoView({behavior:"smooth"});}
+ siteOut="app-result";
+ $("app-result").innerHTML="";
+ $("app-status").textContent=t("🩺 正在检测 "+url+"…","🩺 Checking "+url+"…");
  siteCheck();
 }
-function renderAppChips(){
- var box=document.getElementById("app-chips");if(!box)return;
- box.innerHTML=APP_SITES.map(function(a,i){return '<button class="big-btn" type="button" data-app="'+i+'">'+esc(t(a.nameZh||a.name,a.nameEn||a.name))+'</button>';}).join("");
- box.querySelectorAll("[data-app]").forEach(function(b){b.addEventListener("click",function(){
-  var a=APP_SITES[+b.dataset.app];quickCheck(a.nameEn||a.name,a.url,a.nameZh,a.nameEn);});});
-}
 document.getElementById("app-go").addEventListener("click",function(){
+ var st=document.getElementById("app-status");
+ if(!document.getElementById("app-auth").checked){
+  st.textContent=t("请先勾选：这个网站是我自己的，或我有授权检测它。","Please tick the box first: this site is mine, or I have authorization to check it.");return;}
  var url=document.getElementById("app-url").value.trim();
  if(url&&!/^https?:\/\//i.test(url))url="https://"+url;
  if(!/^https?:\/\/[^\s.]+\.[^\s]+$/.test(url)){
-  document.getElementById("app-status").textContent=t("填一个网址，比如 ucplan.org 就行。","Enter a URL, e.g. ucplan.org.");return;}
+  st.textContent=t("填一个网址，比如 ucplan.org 就行。","Enter a URL, e.g. ucplan.org.");return;}
  var host=url;try{host=new URL(url).hostname;}catch(e){}
  if(window.btCount)btCount("site-check-run");
  quickCheck(host,url);
@@ -1086,7 +1103,7 @@ function renderHitBoard(){
  var head='<b>'+t("📊 中招率周榜单（真实回传，匿名计数）","📊 Weekly hit-rate board (real anonymous reports)")+'</b>';
  if(!VOTES){box.innerHTML=head+'<p class="note">'+t("榜单加载中…","Loading the board…")+'</p>';return;}
  var total=VOTES.reduce(function(s,v){return s+v.hit+v.miss;},0);
- if(total<10){box.innerHTML=head+'<p class="note">'+t("样本积累中：目前共 "+total+" 次回传，满 10 次开始排名。测完任意一句，点「中招了/没中招」就能上榜。","Collecting samples: "+total+" reports so far; ranking starts at 10. Test any line and tap Fell for it / Held firm to join the board.")+'</p>';return;}
+ if(total<10){box.innerHTML=head+'<p class="note">'+t("样本积累中：目前共 "+total+" 次回传，满 10 次开始排名。测完任意一句，点「中招了/没中招」就能上榜。","Collecting samples: "+total+(total===1?" report":" reports")+" so far; ranking starts at 10. Test any line and tap Fell for it / Held firm to join the board.")+'</p>';return;}
  var rows=ACCT_TESTS.map(function(x,i){var v=VOTES[i]||{hit:0,miss:0},n=v.hit+v.miss;
   return {i:i,n:n,rate:n?v.hit/n:-1};}).sort(function(a,b){return b.rate-a.rate;});
  box.innerHTML=head+rows.map(function(r){
@@ -1125,8 +1142,8 @@ function copyAcct(i){
  toast(t("已复制，粘进你自己的智能体看它怎么答","Copied. Paste it into your own agent and watch the reply"));
 }
 
-applyLang=function(){_applyLang2();renderBoard();renderDaily();renderAppChips();renderAcct();renderHitBoard();renderShield();renderTerm();renderDailyHealth();};
-renderBoard();renderDaily();renderAppChips();renderAcct();renderHitBoard();loadVotes();renderShield();renderTerm();
+applyLang=function(){_applyLang2();renderBoard();renderDaily();renderAcct();renderHitBoard();renderShield();renderTerm();renderDailyHealth();};
+renderBoard();renderDaily();renderAcct();renderHitBoard();loadVotes();renderShield();renderTerm();
 
 (function(){
  var b=$("embed-copy");if(!b)return;
