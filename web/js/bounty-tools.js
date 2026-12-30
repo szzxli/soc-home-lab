@@ -87,7 +87,7 @@ function renderVerifiedProgramsTable(){
  wrap.innerHTML=h;
 }
 function applyLang(){
- document.documentElement.lang=LANG==="zh"?"zh-CN":"en";renderVerifiedProgramsTable();renderCopilotPrograms();if(window.CP_LAST)renderCopilotOutput(window.CP_LAST);document.title=LANG==="zh"?"智能体安全体检中心":"Agent Security Checkup Center";
+ document.documentElement.lang=LANG==="zh"?"zh-CN":"en";renderVerifiedProgramsTable();renderCopilotPrograms();renderReportWriterPrograms();if(window.CP_LAST)renderCopilotOutput(window.CP_LAST);document.title=LANG==="zh"?"智能体安全体检中心":"Agent Security Checkup Center";
  $("lang-btn").textContent=LANG==="zh"?"EN":"中文";
  var els=document.querySelectorAll("[data-zh]");
  for(var i=0;i<els.length;i++)els[i].textContent=LANG==="zh"?els[i].getAttribute("data-zh"):els[i].getAttribute("data-en");
@@ -2292,5 +2292,64 @@ function renderCopilotOutput(res){
   window.CP_LAST=res;
   renderCopilotOutput(res);
   if(window.btUpgradeLoop)window.btUpgradeLoop.recordEvent({type:"copilot",programId:prog.id,classification:res.verdict});
+ });
+})();
+
+/* ---- Program-Formatted Report Writer wiring (PR #3) ---- */
+window.RW_LAST_MD="";
+function renderReportWriterPrograms(){
+ var sel=$("d-prog-sel");
+ if(!sel||!window.btVerifiedPrograms)return;
+ var cur=sel.value;
+ var list=window.btVerifiedPrograms.getAll();
+ sel.innerHTML=list.map(function(p){
+  return '<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>';
+ }).join("");
+ if(cur&&window.btVerifiedPrograms.getById(cur))sel.value=cur;
+ syncReportPortalLink();
+}
+function syncReportPortalLink(){
+ var sel=$("d-prog-sel"),lnk=$("d-portal-link"),mode=$("d-mode");
+ if(!sel||!lnk||!window.btVerifiedPrograms)return;
+ var p=window.btVerifiedPrograms.getById(sel.value)||window.btVerifiedPrograms.getAll()[0];
+ if(p&&p.url){lnk.href=p.url;}
+ lnk.style.display=(mode&&mode.value==="self-fix")?"none":"inline-block";
+}
+(function initReportWriter(){
+ renderReportWriterPrograms();
+ var sel=$("d-prog-sel"),mode=$("d-mode"),gen=$("d-gen"),dl=$("d-dl-md");
+ if(sel)sel.addEventListener("change",syncReportPortalLink);
+ if(mode)mode.addEventListener("change",syncReportPortalLink);
+ if(gen)gen.addEventListener("click",function(){
+  if(!window.btReportWriter||!window.btVerifiedPrograms)return;
+  var p=sel?window.btVerifiedPrograms.getById(sel.value):null;
+  var m=mode?mode.value:"bounty";
+  var opts={
+   program:p,
+   mode:m,
+   title:$("d-title")?$("d-title").value:"",
+   asset:$("d-project")?$("d-project").value:"",
+   impact:$("d-impact")?$("d-impact").value:"",
+   repro:$("d-repro")?$("d-repro").value:"",
+   copilotResult:window.CP_LAST||null
+  };
+  var enMd=window.btReportWriter.buildDraft(Object.assign({},opts,{lang:"en"}));
+  var zhMd=window.btReportWriter.buildDraft(Object.assign({},opts,{lang:"zh"}));
+  if($("d-out-en"))$("d-out-en").value=enMd;
+  if($("d-out-zh"))$("d-out-zh").value=zhMd;
+  window.RW_LAST_MD=LANG==="zh"?zhMd:enMd;
+  if($("d-copied"))$("d-copied").textContent=t("已按所选官方计划必填字段生成草稿，请核对后手动复制或下载提交（不会自动提交）。","Draft generated in the selected program's required fields. Review and submit manually (no auto-submission).");
+  if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"bounty-report-writer-gen",event:true});
+ });
+ if(dl)dl.addEventListener("click",function(){
+  var txt=(LANG==="zh"?($("d-out-zh")&&$("d-out-zh").value):($("d-out-en")&&$("d-out-en").value))||window.RW_LAST_MD;
+  if(!txt&&gen){gen.click();txt=window.RW_LAST_MD;}
+  if(!txt)return;
+  var blob=new Blob([txt],{type:"text/markdown;charset=utf-8"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="bounty-report-draft-"+(sel?sel.value:"custom")+".md";
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
  });
 })();

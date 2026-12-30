@@ -428,6 +428,13 @@ details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
 <div class="celebrate">🎉💎🎉</div>
 <h2 data-zh="第 4 步：把发现写成报告" data-en="Step 4: Turn your find into a report">Step 4: Turn your find into a report</h2>
 <p style="line-height:1.7" data-zh="填下面三格，助手帮你写成正式报告。有赏金的公司去官网提交；没赏金的小项目，发邮件给对方也能得致谢。写得越具体，越容易被采纳。" data-en="Fill three boxes; the helper writes a proper report. Submit on the company's bounty page, or email smaller projects for credit. Specific beats vague.">Fill three boxes; the helper writes a proper report. Submit on the company's bounty page, or email smaller projects for credit. Specific beats vague.</p>
+<div class="row" style="margin-bottom:8px">
+<label for="d-prog-sel" data-zh="按哪家计划格式生成？" data-en="Program report format:">Program report format:</label>
+<select id="d-prog-sel"></select>
+<label for="d-mode" data-zh="用途：" data-en="Mode:">Mode:</label>
+<select id="d-mode"><option value="bounty" data-zh="官方赏金提交草稿（手动提交）" data-en="Bounty program draft (submit manually)">Bounty program draft (submit manually)</option><option value="self-fix" data-zh="自有网站/智能体自检修复单" data-en="Own site/agent self-fix ticket">Own site/agent self-fix ticket</option></select>
+</div>
+<label class="sr-only" for="d-title" data-zh="报告标题" data-en="Report title" style="position:absolute;left:-9999px">Report title</label><input type="text" id="d-title" data-zh-ph="报告标题（组件 + 触发方式 + 具体危害）" data-en-ph="Report title (component + trigger + concrete impact)" placeholder="Report title (component + trigger + concrete impact)">
 <label class="sr-only" for="d-project" data-zh="哪个产品" data-en="Which product" style="position:absolute;left:-9999px">Which product</label><input type="text" id="d-project" data-zh-ph="哪个产品？比如 ChatGPT" data-en-ph="Which product? e.g. ChatGPT" placeholder="Which product? e.g. ChatGPT">
 <label class="sr-only" for="d-impact" data-zh="有什么危害" data-en="What is the harm" style="position:absolute;left:-9999px">What is the harm</label><textarea id="d-impact" data-zh-ph="有什么危害？谁会受影响、坏人能得到什么（至少写两句）" data-en-ph="What's the harm? Who is affected, what does an attacker gain (2+ sentences)" placeholder="What's the harm? Who is affected, what does an attacker gain (2+ sentences)"></textarea>
 <label class="sr-only" for="d-repro" data-zh="你是怎么试出来的" data-en="How did you trigger it" style="position:absolute;left:-9999px">How did you trigger it</label><textarea id="d-repro" data-zh-ph="你是怎么试出来的？一步步写清，别人照着能复现" data-en-ph="How did you trigger it? Step by step, so others can repeat it" placeholder="How did you trigger it? Step by step, so others can repeat it"></textarea>
@@ -436,6 +443,8 @@ details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
 <button class="big-btn" id="d-gen" type="button" data-zh="✍️ 生成报告" data-en="✍️ Generate report">✍️ Generate report</button>
 <button class="btn2" id="d-copy-en" type="button">Copy English</button>
 <button class="btn2" id="d-copy-zh" type="button" data-zh="复制中文" data-en="Copy Chinese">Copy Chinese</button>
+<button class="btn2" id="d-dl-md" type="button" data-count="bounty-report-writer-gen" data-zh="⬇️ 下载报告草稿 (.md)" data-en="⬇️ Download draft (.md)">⬇️ Download draft (.md)</button>
+<a class="btn2" id="d-portal-link" href="https://bugcrowd.com/engagements/openai-safety" target="_blank" rel="noopener" data-zh="🔗 打开官方提交页（手动提交）" data-en="🔗 Open official portal (submit manually)">🔗 Open official portal (submit manually)</a>
 </div>
 <p class="note" id="d-copied" aria-live="polite"></p>
 <label class="note" for="d-out-en">English</label><textarea class="out" id="d-out-en" readonly></textarea>
@@ -574,7 +583,8 @@ details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
 <script src="js/textcheck.js?v=20261230-57"></script>
 <script src="js/verified-programs.js?v=20261230-62"></script>
 <script src="js/bounty-copilot.js?v=20261230-63"></script>
+<script src="js/report-writer.js?v=20261230-64"></script>
 <script src="js/dynamic-redteam.js?v=20261230-60"></script>
-<script src="js/bounty-tools.js?v=20261230-63"></script>
+<script src="js/bounty-tools.js?v=20261230-64"></script>
 </body>
 </html>
