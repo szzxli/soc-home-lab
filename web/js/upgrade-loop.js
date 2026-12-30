@@ -46,8 +46,8 @@
       try { st.setItem(STORE_KEY, JSON.stringify(arr)); } catch (e) {}
     }
     try {
-      if (typeof window !== "undefined" && window.goatcounter && window.goatcounter.count && clean.outcome) {
-        window.goatcounter.count({ path: "bounty-loop/" + clean.owasp + "/" + clean.outcome, event: true });
+      if (typeof window !== "undefined" && window.btCount && (clean.outcome || clean.classification)) {
+        window.btCount("bounty-loop/" + clean.owasp + "/" + (clean.outcome || clean.classification));
       }
     } catch (e) {}
     return clean;

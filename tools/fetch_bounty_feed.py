@@ -84,6 +84,35 @@ def collect():
     }
 
 
+def preserve_last_known(data, prev):
+    """Retain prior items separately for any public source that fails."""
+    prev = prev or {}
+    prev_sources = {s.get("name"): s for s in prev.get("sources", [])}
+    combined = []
+    for idx, source in enumerate(data["sources"]):
+        def belongs(item, source=source, idx=idx):
+            if idx == 2:
+                return item.get("kind") == "advisory"
+            return item.get("kind") == "bounty_payout" and item.get("url") == source.get("url")
+
+        if source.get("status") == "unavailable":
+            # Volatile error text should not create a new commit every hour.
+            source["error"] = "unavailable"
+            old = prev_sources.get(source["name"], {})
+            kept = [item for item in prev.get("items", []) if belongs(item)]
+            combined.extend(kept)
+            if kept:
+                source["lastKnownAtPt"] = old.get("lastKnownAtPt") or prev.get("updatedAtPt")
+        else:
+            combined.extend(item for item in data["items"] if belongs(item))
+    data["items"] = combined
+    return data
+
+
+def meaningful(data):
+    return {k: v for k, v in data.items() if k not in ("updatedAtUtc", "updatedAtPt")}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="web/data/bounty-live-feed.json")
@@ -98,9 +127,10 @@ def main() -> int:
             prev = None
 
     data = collect()
-    if not data["items"] and prev and prev.get("items"):
-        data["items"] = prev["items"]
-        data["staleFallbackFromPt"] = prev.get("updatedAtPt")
+    data = preserve_last_known(data, prev)
+    if prev and meaningful(data) == meaningful(prev):
+        print(f"{args.out}: no content changes; keeping previous snapshot")
+        return 0
 
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as f:
