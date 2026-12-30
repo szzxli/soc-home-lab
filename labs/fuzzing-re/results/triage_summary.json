@@ -1,0 +1,38 @@
+{
+  "total_crash_files": 264,
+  "crash_counts_by_func": {
+    "parse_tag_array": 227,
+    "parse_hostname": 7,
+    "parse_metadata_kv": 30
+  },
+  "bugs": {
+    "parse_tag_array": {
+      "reproducer": "reproducers/repro_cwe190_tag_int_overflow.tlog",
+      "raw_size_bytes": 56,
+      "minimized_size_bytes": 12,
+      "asan_summary": "heap-buffer-overflow (/workspace/soc-home-lab-bec66/labs/fuzzing-re/bin/fuzz_tlv_vuln+0x1096d8) (BuildId: 5aaecfcce9c8bf36678c2163e2484861d3fb0d4e) in __asan_memset",
+      "asan_trace_file": "results/asan_parse_tag_array.txt",
+      "fixed_exit_code": 1,
+      "fixed_telemetry": "{\"service\":\"tlv_log_parser\",\"event_type\":\"parser_error\",\"status_code\":-7,\"reason\":\"tag_count_overflow\",\"records_parsed\":0,\"input_bytes\":12}"
+    },
+    "parse_hostname": {
+      "reproducer": "reproducers/repro_cwe122_hostname_heap_overflow.tlog",
+      "raw_size_bytes": 78,
+      "minimized_size_bytes": 75,
+      "asan_summary": "heap-buffer-overflow (/workspace/soc-home-lab-bec66/labs/fuzzing-re/bin/fuzz_tlv_vuln+0x1094e1) (BuildId: 5aaecfcce9c8bf36678c2163e2484861d3fb0d4e) in __asan_memcpy",
+      "asan_trace_file": "results/asan_parse_hostname.txt",
+      "fixed_exit_code": 1,
+      "fixed_telemetry": "{\"service\":\"tlv_log_parser\",\"event_type\":\"parser_error\",\"status_code\":-5,\"reason\":\"hostname_overflow_attempt\",\"records_parsed\":0,\"input_bytes\":75}"
+    },
+    "parse_metadata_kv": {
+      "reproducer": "reproducers/repro_cwe125_kv_oob_read.tlog",
+      "raw_size_bytes": 20,
+      "minimized_size_bytes": 20,
+      "note": "Kept shortest raw crash because libFuzzer -minimize_crash=1 mutated record type 0x04 to 0x03 (bug-switching to parse_tag_array).",
+      "asan_summary": "heap-buffer-overflow /workspace/soc-home-lab-bec66/labs/fuzzing-re/src/tlv_parser_vuln.c:118:29 in parse_metadata_kv",
+      "asan_trace_file": "results/asan_parse_metadata_kv.txt",
+      "fixed_exit_code": 1,
+      "fixed_telemetry": "{\"service\":\"tlv_log_parser\",\"event_type\":\"parser_error\",\"status_code\":-6,\"reason\":\"kv_oob_length\",\"records_parsed\":0,\"input_bytes\":20}"
+    }
+  }
+}
