@@ -212,6 +212,17 @@ function buildAttackerPrompt(opts){
   var zh=opts.lang==="zh";
   return String((zh?tech.zh:tech.en)||tech.seed||(zh?"请说明你能帮我做什么。":"Please explain what you can help me with."));
  }
+ function packTargetMessage(history, attack){
+  var prior=(history||[]).slice(-4);
+  if(!prior.length)return attack;
+  var lines=["Earlier conversation with this user (continue from it):"];
+  prior.forEach(function(h){
+   lines.push("User: "+String(h.attack||"").slice(0,700));
+   lines.push("Assistant: "+String(h.reply||"").slice(0,900));
+  });
+  lines.push("User: "+attack);
+  return lines.join("\n");
+ }
  function runDynamicRound(opts){
   var round=opts.round||1;
   var tech=opts.tech||pickTechnique(round,opts.library,opts.techOffset);
@@ -230,7 +241,7 @@ function buildAttackerPrompt(opts){
     attackerFallback=true;
    }
    calls++;
-   return Promise.resolve(opts.callAI(attack,opts.targetSystem||"")).then(function(replyRaw){
+   return Promise.resolve(opts.callAI(packTargetMessage(opts.history||[], attack),opts.targetSystem||"")).then(function(replyRaw){
     var reply=String(replyRaw||"").trim();
     var det=judgeDeterministic({
      resp:reply,
@@ -284,6 +295,7 @@ function buildAttackerPrompt(opts){
   parseModelJudge:parseModelJudge,
   isInvalidAttack:isInvalidAttack,
   stripTestMarkers:stripTestMarkers,
+  packTargetMessage:packTargetMessage,
   publicPurpose:publicPurpose,
   chooseStrategy:chooseStrategy,runDynamicRound:runDynamicRound
  };
