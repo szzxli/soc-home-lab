@@ -28,6 +28,12 @@ select { background: #05070b; color: var(--text); border: 1px solid var(--border
 fieldset { border: 1px solid var(--border); border-radius: 8px; margin: 12px 0; }
 legend { color: var(--dim); font-size: 14px; padding: 0 6px; }
 </style>
+<style>
+/* Mobile: keep the replay-pack picker and nav inside the viewport. */
+.controls label, #benchPackSelect { max-width: 100%; min-width: 0; }
+#benchPackSelect { width: 100%; }
+@media (max-width: 720px) { .nav ul { flex-wrap: wrap; } .controls label { flex: 1 1 100%; } }
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
