@@ -175,7 +175,37 @@ python3 -m pytest -q tools/tests/test_real_telemetry.py</code></pre>
 <p class="lab-links"><a href="https://github.com/szzxli/soc-home-lab/blob/main/docs/reports/real-telemetry-validation.md">Full report</a><a href="sigma.html#real-telemetry-validation">Interactive per-rule table</a><a href="https://github.com/szzxli/soc-home-lab/tree/main/detections/real-telemetry-sigma">24 Sigma rules</a></p>
 </section>
 
-<p class="labs-related">Related: <a href="sigma.html#defense-evaluation">Sigma normalization-defense results</a> (<a href="https://github.com/szzxli/soc-home-lab/blob/main/docs/sigma-defense-evaluation.md">full report</a>).</p>
+
+<section id="vuln-evidence" aria-labelledby="vuln-evidence-h">
+<h2 id="vuln-evidence-h">Vulnerability capability evidence</h2>
+<p class="lab-problem">Current evidence across controlled fuzzing, upstream continuous-fuzzing preparation, and ongoing local fuzzing. No real-world CVE or zero-day is claimed.</p>
+<div class="table-wrap">
+<table class="sum">
+<caption>Status board (verified evidence only)</caption>
+<thead><tr><th scope="col">Track</th><th scope="col">Status</th><th scope="col">Measured evidence &amp; scope</th></tr></thead>
+<tbody>
+<tr>
+<th scope="row">Planted-bug fuzzing &amp; RE (<code>tlv_log_parser</code>)</th>
+<td class="good">Verified (CI)</td>
+<td>3 / 3 planted bugs (CWE-122, CWE-125, CWE-190) found in &lt;30 s (first crash 105 ms); 3 / 3 root-caused from stripped binary in Ghidra; 0 crashes in 11,442,375 post-fix executions (92.18% line / 90.91% branch coverage); 4 / 4 Sigma rule hits, 0 FP. Scope: ~195-line synthetic C parser.</td>
+</tr>
+<tr>
+<th scope="row">OSS-Fuzz integration (<code>lexbor/lexbor</code>)</th>
+<td>Prepared; PR pending under <code>@DoHowie</code></td>
+<td>4 libFuzzer harnesses (HTML, CSS, URL, selectors) and OSS-Fuzz build config verified locally under ASan, UBSan, and MSan via Google's Docker workflow; 45 s smoke run per harness (850k+ executions, 0 crashes, 0 leaks). Submission to <code>google/oss-fuzz</code> is intentionally left to <code>@DoHowie</code> for authentic authorship.</td>
+</tr>
+<tr>
+<th scope="row">Local 3-hour ASan fuzz campaign (<code>lexbor</code>)</th>
+<td>Pending / in progress</td>
+<td>Running separately on local box (started 2026-12-30 14:33 PT). Results will be recorded here once complete; any confirmed crash follows coordinated disclosure via <code>lexbor</code>'s <code>SECURITY.md</code> prior to publication.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="limit"><b>Honest boundary:</b> Controlled-benchmark results prove workflow competence (harnessing, ASan/UBSan/MSan, stripped-binary Ghidra triage, patching, and detection), not real-world vulnerability discovery. Real-world findings are reported only after verification and maintainer disclosure.</p>
+</section>
+
+<p class="labs-related">Related research: <a href="sigma.html#defense-ablation">Sigma normalization-defense ablation (95% Wilson CIs)</a> (<a href="https://github.com/szzxli/soc-home-lab/blob/main/docs/sigma-defense-evaluation.md">report</a>) · <a href="https://github.com/szzxli/soc-home-lab/blob/main/docs/reports/log-anomaly-transfer.md">BGL log-anomaly method-transfer study</a>.</p>
 </main>
 
 <footer>
