@@ -1,0 +1,28 @@
+title: Rundll32 Executing Inline Script or INF Proxy Payload
+id: 1ddcb5a5-86b3-5df6-85e9-88e97e5329b4
+status: experimental
+description: Detects rundll32.exe invoking mshtml RunHTMLApplication with javascript/vbscript or advpack.dll LaunchINFSection.
+references:
+    - https://attack.mitre.org/techniques/T1218/011/
+    - https://github.com/splunk/attack_data/blob/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1218.011/atomic_red_team/windows-sysmon.log
+author: David Lee
+date: 2026-12-30
+tags:
+    - attack.defense_evasion
+    - attack.t1218.011
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        EventID: 1
+        Image|endswith: '\rundll32.exe'
+        CommandLine|contains:
+            - 'javascript:'
+            - 'vbscript:'
+            - 'RunHTMLApplication'
+            - 'LaunchINFSection'
+    condition: selection
+falsepositives:
+    - Rare legacy installer INF scripts
+level: high

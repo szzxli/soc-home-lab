@@ -115,6 +115,15 @@ False-positive cost on mutated benign records: after the encoding or alternate-b
 
 Limits: the normalization steps were chosen with knowledge of these mutation operators, so this is an in-distribution defense test on synthetic telemetry. It does not show robustness against evasion techniques outside this operator set, and the 44 detected attack records are a small sample.
 
+## Real Public Telemetry Validation
+
+To address the synthetic-only and small-rule-set limitations above, we validated existing Windows/CloudTrail Sigma rules and added **24 new Sigma rules** (`detections/real-telemetry-sigma/`) against **27 real public attack telemetry captures** from [OTRF/Security-Datasets](https://github.com/OTRF/Security-Datasets) (MIT, `d9d40ef`) and [splunk/attack_data](https://github.com/splunk/attack_data) (Apache-2.0, `5950536`), normalized via `tools/telemetry_normalizer.py` and evaluated by `tools/real_telemetry_eval.py`:
+
+- **Validated rules on public real telemetry:** **27** (3 existing + 24 new; 23 Windows Sysmon + 4 AWS CloudTrail), covering **28 MITRE ATT&CK techniques** (up from 3).
+- **Total verified detection + test pairs across repo:** **44** (20 CISA KEV pairs + 24 real-telemetry pairs).
+- **Pooled results (27 validated rules):** TP = **110**, FN = **5**, FP = **32** across 1,000 real Windows background Sysmon events and 2,829 benign CloudTrail events (Precision = **0.7746**, Recall = **0.9565**, F1 = **0.856**). The 24 new rules achieved TP = 87, FN = 4, FP = 0 (F1 = 0.9775), with 2 honest FNs on renamed `notregsvr32.exe` (T1036.003 masquerading).
+- **Scope note:** These are public lab/simulation captures (Windows lab VMs and AWS test accounts), not enterprise production telemetry. Full dataset list, field mapping, per-rule TP/FP tables, and error analysis are in [`docs/reports/real-telemetry-validation.md`](real-telemetry-validation.md).
+
 ## Limitations
 
 - Telemetry is synthetic and small. A clean score on these packs is not a production false-positive rate.

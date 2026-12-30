@@ -1,0 +1,1006 @@
+{
+  "schemaVersion": "1.0",
+  "generatedDate": "2026-12-30",
+  "sources": [
+    {
+      "repo": "OTRF/Security-Datasets",
+      "url": "https://github.com/OTRF/Security-Datasets",
+      "license": "MIT",
+      "commit_sha": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87"
+    },
+    {
+      "repo": "splunk/attack_data",
+      "url": "https://github.com/splunk/attack_data",
+      "license": "Apache-2.0",
+      "commit_sha": "5950536c6392deaf5332da997ce41c48f4ac4e05"
+    }
+  ],
+  "parseProblems": {
+    "existing": [],
+    "new": []
+  },
+  "summary": {
+    "datasetsUsed": 27,
+    "windowsAttackEvents": 62,
+    "windowsBenignBaselineEvents": 1000,
+    "cloudtrailAttackEvents": 37,
+    "cloudtrailBenignBaselineEvents": 2829,
+    "kevVerifiedPairsBefore": 20,
+    "kevTotalInCatalog": 103,
+    "existingRulesEvaluated": 6,
+    "existingRulesWithRealTP": 3,
+    "newRealTelemetryRules": 24,
+    "newRealTelemetryRulesPassing": 24,
+    "totalRealTelemetryValidatedRules": 27,
+    "totalVerifiedDetectionPairsAfter": 44,
+    "windowsValidatedRules": 23,
+    "cloudtrailValidatedRules": 4,
+    "techniquesCoveredBefore": 3,
+    "techniquesCoveredAfter": 28,
+    "techniquesList": [
+      "T1003.001",
+      "T1003.002",
+      "T1003.003",
+      "T1047",
+      "T1053.005",
+      "T1059.001",
+      "T1059.005",
+      "T1069.001",
+      "T1070.001",
+      "T1078.004",
+      "T1087.001",
+      "T1098",
+      "T1105",
+      "T1110.001",
+      "T1190",
+      "T1197",
+      "T1218.004",
+      "T1218.005",
+      "T1218.010",
+      "T1218.011",
+      "T1490",
+      "T1505.003",
+      "T1547.001",
+      "T1548.002",
+      "T1562.001",
+      "T1562.002",
+      "T1562.004",
+      "T1562.008"
+    ],
+    "pooledTP": 110,
+    "pooledFN": 5,
+    "pooledFP": 32,
+    "pooledPrecision": 0.7746,
+    "pooledRecall": 0.9565,
+    "pooledF1": 0.856
+  },
+  "notApplicableNote": "14 CVE-specific KEV webserver/Linux Sigma rules (07-kev-hunting/detect/), 2 Node-RED rules, 1 TLV parser rule, and 5 CloudTrail SIEM rules were not matched against these Windows Sysmon / AWS CloudTrail datasets because no matching CVE-2026 or Node-RED public captures exist in OTRF/Security-Datasets or splunk/attack_data.",
+  "rules": [
+    {
+      "rule_id": "a1b2c3d4-0000-4000-8000-000000000002",
+      "rule_title": "Suspicious Encoded Command Line",
+      "rule_path": "02-python-ioc-analyzer/rules/sigma_suspicious_encoded_command.yml",
+      "rule_group": "existing",
+      "platform": "windows_sysmon",
+      "techniques": [
+        "T1059.001"
+      ],
+      "target_datasets": [
+        "T1059.005_empire_launcher_vbs",
+        "T1059.001_encoded_powershell_sysmon",
+        "T1059.001_hidden_powershell_sysmon"
+      ],
+      "target_events": 15,
+      "tp": 14,
+      "fn": 1,
+      "fp": 1,
+      "tn": 999,
+      "benign_total": 1000,
+      "precision": 0.9333,
+      "recall": 0.9333,
+      "f1": 0.9333,
+      "fpr": 0.001,
+      "tp_sample_ids": [
+        "otrf:T1059.005_empire_launcher_vbs:L259",
+        "splunk:T1059.001_encoded_powershell_sysmon:E1031",
+        "splunk:T1059.001_hidden_powershell_sysmon:E48",
+        "splunk:T1059.001_hidden_powershell_sysmon:E68",
+        "splunk:T1059.001_hidden_powershell_sysmon:E190",
+        "splunk:T1059.001_hidden_powershell_sysmon:E210",
+        "splunk:T1059.001_hidden_powershell_sysmon:E264",
+        "splunk:T1059.001_hidden_powershell_sysmon:E403",
+        "splunk:T1059.001_hidden_powershell_sysmon:E428",
+        "splunk:T1059.001_hidden_powershell_sysmon:E467"
+      ],
+      "fp_sample_ids": [
+        "splunk:T1059.001_hidden_powershell_sysmon:E16893"
+      ],
+      "fn_sample_ids": [
+        "otrf:T1059.005_empire_launcher_vbs:L73"
+      ]
+    },
+    {
+      "rule_id": "a1b2c3d4-0000-4000-8000-000000000001",
+      "rule_title": "AWS Console Login Failure",
+      "rule_path": "02-python-ioc-analyzer/rules/sigma_aws_console_login_failure.yml",
+      "rule_group": "existing",
+      "platform": "aws_cloudtrail",
+      "techniques": [
+        "T1110.001"
+      ],
+      "target_datasets": [
+        "T1110.001_aws_login_failure_cloudtrail"
+      ],
+      "target_events": 7,
+      "tp": 7,
+      "fn": 0,
+      "fp": 31,
+      "tn": 2798,
+      "benign_total": 2829,
+      "precision": 0.1842,
+      "recall": 1.0,
+      "f1": 0.3111,
+      "fpr": 0.011,
+      "tp_sample_ids": [
+        "splunk:T1110.001_aws_login_failure_cloudtrail:R1",
+        "splunk:T1110.001_aws_login_failure_cloudtrail:R2",
+        "splunk:T1110.001_aws_login_failure_cloudtrail:R3",
+        "splunk:T1110.001_aws_login_failure_cloudtrail:R4",
+        "splunk:T1110.001_aws_login_failure_cloudtrail:R5",
+        "splunk:T1110.001_aws_login_failure_cloudtrail:R6",
+        "splunk:T1110.001_aws_login_failure_cloudtrail:R7"
+      ],
+      "fp_sample_ids": [
+        "repo:cloudtrail_noisy:45",
+        "repo:cloudtrail_noisy:110",
+        "repo:cloudtrail_noisy:292",
+        "repo:cloudtrail_noisy:409",
+        "repo:cloudtrail_noisy:677",
+        "repo:cloudtrail_noisy:699",
+        "repo:cloudtrail_noisy:716",
+        "repo:cloudtrail_noisy:843",
+        "repo:cloudtrail_noisy:945",
+        "repo:cloudtrail_noisy:1014"
+      ],
+      "fn_sample_ids": []
+    },
+    {
+      "rule_id": "a1b2c3d4-0000-4000-8000-000000000005",
+      "rule_title": "AWS Console Login Without MFA",
+      "rule_path": "02-python-ioc-analyzer/rules/sigma_console_login_without_mfa.yml",
+      "rule_group": "existing",
+      "platform": "aws_cloudtrail",
+      "techniques": [
+        "T1078.004"
+      ],
+      "target_datasets": [
+        "T1078.004_aws_login_sfa_cloudtrail"
+      ],
+      "target_events": 2,
+      "tp": 2,
+      "fn": 0,
+      "fp": 0,
+      "tn": 2829,
+      "benign_total": 2829,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "tp_sample_ids": [
+        "splunk:T1078.004_aws_login_sfa_cloudtrail:R1",
+        "splunk:T1078.004_aws_login_sfa_cloudtrail:R2"
+      ],
+      "fp_sample_ids": [],
+      "fn_sample_ids": []
+    },
+    {
+      "rule_id": "a1b2c3d4-0000-4000-8000-000000000003",
+      "rule_title": "CloudTrail Logging Disabled",
+      "rule_path": "02-python-ioc-analyzer/rules/sigma_cloudtrail_logging_disabled.yml",
+      "rule_group": "existing",
+      "platform": "aws_cloudtrail",
+      "techniques": [
+        "T1562.008"
+      ],
+      "target_datasets": [],
+      "target_events": 0,
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 2829,
+      "benign_total": 2829,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "fpr": 0.0,
+      "tp_sample_ids": [],
+      "fp_sample_ids": [],
+      "fn_sample_ids": [],
+      "note": "No StopLogging/DeleteTrail capture in current public slice; evaluated on benign baseline + CloudTrail attack slices."
+    },
+    {
+      "rule_id": "a1b2c3d4-0000-4000-8000-000000000006",
+      "rule_title": "AWS Console Login from Scripted User Agent",
+      "rule_path": "02-python-ioc-analyzer/rules/sigma_console_login_scripted_user_agent.yml",
+      "rule_group": "existing",
+      "platform": "aws_cloudtrail",
+      "techniques": [
+        "T1078.004"
+      ],
+      "target_datasets": [],
+      "target_events": 0,
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 2829,
+      "benign_total": 2829,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "fpr": 0.0,
+      "tp_sample_ids": [],
+      "fp_sample_ids": [],
+      "fn_sample_ids": [],
+      "note": "Public ConsoleLogin captures used browser user-agents; evaluated on benign baseline + CloudTrail attack slices."
+    },
+    {
+      "rule_id": "a1b2c3d4-0000-4000-8000-000000000004",
+      "rule_title": "Failed AWS Console Login for Root User",
+      "rule_path": "02-python-ioc-analyzer/rules/sigma_failed_root_console_login.yml",
+      "rule_group": "existing",
+      "platform": "aws_cloudtrail",
+      "techniques": [
+        "T1078.004"
+      ],
+      "target_datasets": [],
+      "target_events": 0,
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 2829,
+      "benign_total": 2829,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "fpr": 0.0,
+      "tp_sample_ids": [],
+      "fp_sample_ids": [],
+      "fn_sample_ids": [],
+      "note": "Public failed login capture targeted IAMUser rather than Root; evaluated on benign baseline + CloudTrail attack slices."
+    },
+    {
+      "rule_id": "f2d7deee-0bee-5973-bdd7-b11e5bf7061b",
+      "rule_title": "Windows Script Host Spawning PowerShell",
+      "rule_path": "detections/real-telemetry-sigma/win_wscript_spawns_powershell.yml",
+      "rule_group": "new_real_telemetry",
+      "platform": "windows_sysmon",
+      "techniques": [
+        "T1059.001",
+        "T1059.005"
+      ],
+      "target_datasets": [
+        "T1059.005_empire_launcher_vbs"
+      ],
+      "target_events": 2,
+      "tp": 1,
+      "fn": 1,
+      "fp": 0,
+      "tn": 1000,
+      "benign_total": 1000,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6667,
+      "fpr": 0.0,
+      "tp_sample_ids": [
+        "otrf:T1059.005_empire_launcher_vbs:L259"
+      ],
+      "fp_sample_ids": [],
+      "fn_sample_ids": [
+        "otrf:T1059.005_empire_launcher_vbs:L73"
+      ]
+    },
+    {
+      "rule_id": "c1ce5d9a-0499-56f6-9a7d-6dfe6a97870b",
+      "rule_title": "PowerShell Launched With Hidden Window or Unrestricted Execution Policy",
+      "rule_path": "detections/real-telemetry-sigma/win_powershell_hidden_unrestricted.yml",
+      "rule_group": "new_real_telemetry",
+      "platform": "windows_sysmon",
+      "techniques": [
+        "T1059.001"
+      ],
+      "target_datasets": [
+        "T1059.001_hidden_powershell_sysmon",
+        "T1059.005_empire_launcher_vbs"
+      ],
+      "target_events": 14,
+      "tp": 13,
+      "fn": 1,
+      "fp": 0,
+      "tn": 1000,
+      "benign_total": 1000,
+      "precision": 1.0,
+      "recall": 0.9286,
+      "f1": 0.963,
+      "fpr": 0.0,
+      "tp_sample_ids": [
+        "otrf:T1059.005_empire_launcher_vbs:L259",
+        "splunk:T1059.001_hidden_powershell_sysmon:E48",
+        "splunk:T1059.001_hidden_powershell_sysmon:E68",
+        "splunk:T1059.001_hidden_powershell_sysmon:E190",
+        "splunk:T1059.001_hidden_powershell_sysmon:E210",
+        "splunk:T1059.001_hidden_powershell_sysmon:E264",
+        "splunk:T1059.001_hidden_powershell_sysmon:E403",
+        "splunk:T1059.001_hidden_powershell_sysmon:E428",
+        "splunk:T1059.001_hidden_powershell_sysmon:E467",
+        "splunk:T1059.001_hidden_powershell_sysmon:E532"
+      ],
+      "fp_sample_ids": [],
+      "fn_sample_ids": [
+        "otrf:T1059.005_empire_launcher_vbs:L73"
+      ]
+    },
+    {
+      "rule_id": "437c0f08-38cc-582e-a8eb-7cc36fd3b47a",
+      "rule_title": "Mshta Inline Script or PowerShell Child Process Execution",
+      "rule_path": "detections/real-telemetry-sigma/win_mshta_script_execution.yml",
+      "rule_group": "new_real_telemetry",
+      "platform": "windows_sysmon",
+      "techniques": [
+        "T1218.005"
+      ],
+      "target_datasets": [
+        "T1218.005_mshta_vbscript_psh"
+      ],
+      "target_events": 2,
+      "tp": 2,
+      "fn": 0,
+      "fp": 0,
+      "tn": 1000,
+      "benign_total": 1000,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "tp_sample_ids": [
+        "otrf:T1218.005_mshta_vbscript_psh:L275",
+        "otrf:T1218.005_mshta_vbscript_psh:L398"
+      ],
+      "fp_sample_ids": [],
+      "fn_sample_ids": []
+    },
+    {
+      "rule_id": "27f43264-9b53-57fe-948f-d289371acf2e",
+      "rule_title": "Bitsadmin File Transfer or Download Job",
+      "rule_path": "detections/real-telemetry-sigma/win_bitsadmin_file_transfer.yml",
+      "rule_group": "new_real_telemetry",
+      "platform": "windows_sysmon",
+      "techniques": [
+        "T1105",
+        "T1197"
+      ],
+      "target_datasets": [
+        "T1197_bitsadmin_download"
+      ],
+      "target_events": 1,
+      "tp": 1,
+      "fn": 0,
+      "fp": 0,
+      "tn": 1000,
+      "benign_total": 1000,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "tp_sample_ids": [
+        "otrf:T1197_bitsadmin_download:L118"
+      ],
+      "fp_sample_ids": [],
+      "fn_sample_ids": []
+    },
+    {
+      "rule_id": "a308fcb2-8dfc-52ec-85c5-29d4579f6d56",
+      "rule_title": "Windows Event Log Clearing or Path Redirection via Wevtutil or Registry",
+      "rule_path": "detections/real-telemetry-sigma/win_wevtutil_log_tampering.yml",
+      "rule_group": "new_real_telemetry",
+      "platform": "windows_sysmon",
+      "techniques": [
+        "T1070.001",
+        "T1562.002"
+      ],
+      "target_datasets": [
+        "T1562.002_wevtutil_eventlog"
+      ],
+      "target_events": 2,
+      "tp": 2,
+      "fn": 0,
+      "fp": 0,
+      "tn": 1000,
+      "benign_total": 1000,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "tp_sample_ids": [
+        "otrf:T1562.002_wevtutil_eventlog:L19607",
+        "otrf:T1562.002_wevtutil_eventlog:L19629"
+      ],
+      "fp_sample_ids": [],
+      "fn_sample_ids": []
+    },
+    {
+      "rule_id": "07fd93af-73c4-5547-b827-0ce602a95e33",
+      "rule_title": "Windows Audit Policy Disabled or Removed via Auditpol",
+      "rule_path": "detections/real-telemetry-sigma/win_auditpol_disable_policy.yml",
+      "rule_group": "new_real_telemetry",
+      "platform": "windows_sysmon",
+      "techniques": [
+        "T1562.002"
+      ],
+      "target_datasets": [
+        "T1562.002_auditpol_mod"
+      ],
+      "target_events": 5,
+      "tp": 5,
+      "fn": 0,
+      "fp": 0,
+      "tn": 1000,
+      "benign_total": 1000,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "tp_sample_ids": [
+        "otrf:T1562.002_auditpol_mod:L7055",
+        "otrf:T1562.002_auditpol_mod:L7765",
+        "otrf:T1562.002_auditpol_mod:L8803",
+        "otrf:T1562.002_auditpol_mod:L10990",
+        "otrf:T1562.002_auditpol_mod:L11706"
+      ],
+      "fp_sample_ids": [],
+      "fn_sample_ids": []
+    },
+    {
+      "rule_id": "27b1fc33-272a-53a1-9d12-c0ccc524d640",
+      "rule_title": "Windows Firewall Rule Modified via Netsh Advfirewall",
+      "rule_path": "detections/real-telemetry-sigma/win_netsh_firewall_rule_change.yml",
+      "rule_group": "new_real_telemetry",
+      "platform": "windows_sysmon",
+      "techniques": [
+        "T1562.004"
+      ],
+      "target_datasets": [
+        "T1562.004_netsh_fw_open"
+      ],
+      "target_events": 2,
+      "tp": 2,
+      "fn": 0,
+      "fp": 0,
+      "tn": 1000,
+      "benign_total": 1000,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "tp_sample_ids": [
+        "otrf:T1562.004_netsh_fw_open:L1732",
+        "otrf:T1562.004_netsh_fw_open:L2081"
+      ],
+      "fp_sample_ids": [],
+      "fn_sample_ids": []
+    },
+    {
+      "rule_id": "45ae1e14-fd82-5faa-a9e6-98fc24bcc016",
+      "rule_title": "InstallUtil Uninstall Switch AppLocker Bypass Execution",
+      "rule_path": "detections/real-telemetry-sigma/win_installutil_applocker_bypass.yml",
+      "rule_group": "new_real_telemetry",
+      "platform": "windows_sysmon",
+      "techniques": [
+        "T1218.004"
+      ],
+      "target_datasets": [
+        "T1218.004_installutil"
+      ],
+      "target_events": 1,
+      "tp": 1,
+      "fn": 0,
+      "fp": 0,
+      "tn": 1000,
+      "benign_total": 1000,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "tp_sample_ids": [
+        "otrf:T1218.004_installutil:L626"
+      ],
+      "fp_sample_ids": [],
+      "fn_sample_ids": []
+    },
+    {
+      "rule_id": "8cfb700c-27c3-5707-8b7f-fbf276839576",
+      "rule_title": "Active Directory Database Dump via Ntdsutil IFM",
+      "rule_path": "detections/real-telemetry-sigma/win_ntdsutil_ifm_ad_dump.yml",
+      "rule_group": "new_real_telemetry",
+      "platform": "windows_sysmon",
+      "techniques": [
+        "T1003.003"
+      ],
+      "target_datasets": [
+        "T1003.003_ntdsutil_dump"
+      ],
+      "target_events": 1,
+      "tp": 1,
+      "fn": 0,
+      "fp": 0,
+      "tn": 1000,
+      "benign_total": 1000,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "tp_sample_ids": [
+        "otrf:T1003.003_ntdsutil_dump:L6297"
+      ],
+      "fp_sample_ids": [],
+      "fn_sample_ids": []
+    },
+    {
+      "rule_id": "043c2e5f-59be-52ee-8311-fc3dcad1f1fc",
+      "rule_title": "Credential Hive Copy via Esentutl Volume Shadow Copy",
+      "rule_path": "detections/real-telemetry-sigma/win_esentutl_vss_sam_copy.yml",
+      "rule_group": "new_real_telemetry",
+      "platform": "windows_sysmon",
+      "techniques": [
+        "T1003.002"
+      ],
+      "target_datasets": [
+        "T1003.002_esentutl_sam"
+      ],
+      "target_events": 1,
+      "tp": 1,
+      "fn": 0,
+      "fp": 0,
+      "tn": 1000,
+      "benign_total": 1000,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "tp_sample_ids": [
+        "otrf:T1003.002_esentutl_sam:L890"
+      ],
+      "fp_sample_ids": [],
+      "fn_sample_ids": []
+    },
+    {
+      "rule_id": "fd479c3d-634a-505e-ac80-abfb6c099718",
+      "rule_title": "PowerShell Process Opening LSASS With Credential-Dumping Access Mask",
+      "rule_path": "detections/real-telemetry-sigma/win_lsass_suspicious_process_access.yml",
+      "rule_group": "new_real_telemetry",
+      "platform": "windows_sysmon",
+      "techniques": [
+        "T1003.001"
+      ],
+      "target_datasets": [
+        "T1003.001_mimikatz_logonpw"
+      ],
+      "target_events": 1,
+      "tp": 1,
+      "fn": 0,
+      "fp": 0,
+      "tn": 1000,
+      "benign_total": 1000,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "tp_sample_ids": [
+        "otrf:T1003.001_mimikatz_logonpw:L2451"
+      ],
+      "fp_sample_ids": [],
+      "fn_sample_ids": []
+    },
+    {
+      "rule_id": "72be27b7-eefa-5156-963d-44c6fa59c72d",
+      "rule_title": "Scheduled Task Created to Execute PowerShell or Script Host",
+      "rule_path": "detections/real-telemetry-sigma/win_schtasks_create_powershell.yml",
+      "rule_group": "new_real_telemetry",
+      "platform": "windows_sysmon",
+      "techniques": [
+        "T1053.005"
+      ],
+      "target_datasets": [
+        "T1053.005_schtasks_std"
+      ],
+      "target_events": 1,
+      "tp": 1,
+      "fn": 0,
+      "fp": 0,
+      "tn": 1000,
+      "benign_total": 1000,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "tp_sample_ids": [
+        "otrf:T1053.005_schtasks_std:L179"
+      ],
+      "fp_sample_ids": [],
+      "fn_sample_ids": []
+    },
+    {
+      "rule_id": "ed9116e1-8929-53a9-a6ad-2931696071dc",
+      "rule_title": "Suspicious Process Modifying Windows CurrentVersion Run Key",
+      "rule_path": "detections/real-telemetry-sigma/win_registry_run_key_persistence.yml",
+      "rule_group": "new_real_telemetry",
+      "platform": "windows_sysmon",
+      "techniques": [
+        "T1547.001"
+      ],
+      "target_datasets": [
+        "T1547.001_reg_run_key"
+      ],
+      "target_events": 1,
+      "tp": 1,
+      "fn": 0,
+      "fp": 0,
+      "tn": 1000,
+      "benign_total": 1000,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "tp_sample_ids": [
+        "otrf:T1547.001_reg_run_key:L204"
+      ],
+      "fp_sample_ids": [],
+      "fn_sample_ids": []
+    },
+    {
+      "rule_id": "60d76719-3ce8-5178-a679-a44c25e1a458",
+      "rule_title": "IIS Worker Process (w3wp.exe) Spawning Command Shell",
+      "rule_path": "detections/real-telemetry-sigma/win_iis_w3wp_spawns_shell.yml",
+      "rule_group": "new_real_telemetry",
+      "platform": "windows_sysmon",
+      "techniques": [
+        "T1190",
+        "T1505.003"
+      ],
+      "target_datasets": [
+        "T1505.003_proxylogon_rce"
+      ],
+      "target_events": 2,
+      "tp": 2,
+      "fn": 0,
+      "fp": 0,
+      "tn": 1000,
+      "benign_total": 1000,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "tp_sample_ids": [
+        "otrf:T1505.003_proxylogon_rce:L4050",
+        "otrf:T1505.003_proxylogon_rce:L4062"
+      ],
+      "fp_sample_ids": [],
+      "fn_sample_ids": []
+    },
+    {
+      "rule_id": "1ff9a10c-4172-56ab-8b14-45773020ef0d",
+      "rule_title": "Local Administrators Group Enumeration via Net Utility",
+      "rule_path": "detections/real-telemetry-sigma/win_net_localgroup_admin_enum.yml",
+      "rule_group": "new_real_telemetry",
+      "platform": "windows_sysmon",
+      "techniques": [
+        "T1069.001"
+      ],
+      "target_datasets": [
+        "T1069.001_net_localgroup"
+      ],
+      "target_events": 2,
+      "tp": 2,
+      "fn": 0,
+      "fp": 0,
+      "tn": 1000,
+      "benign_total": 1000,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "tp_sample_ids": [
+        "otrf:T1069.001_net_localgroup:L83",
+        "otrf:T1069.001_net_localgroup:L113"
+      ],
+      "fp_sample_ids": [],
+      "fn_sample_ids": []
+    },
+    {
+      "rule_id": "ebad3081-1d14-5fd6-a9cd-025c4d6d91c2",
+      "rule_title": "Local User Account Enumeration via Net Utility",
+      "rule_path": "detections/real-telemetry-sigma/win_net_user_enum_from_shell.yml",
+      "rule_group": "new_real_telemetry",
+      "platform": "windows_sysmon",
+      "techniques": [
+        "T1087.001"
+      ],
+      "target_datasets": [
+        "T1087.001_net_local_users"
+      ],
+      "target_events": 2,
+      "tp": 2,
+      "fn": 0,
+      "fp": 0,
+      "tn": 1000,
+      "benign_total": 1000,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "tp_sample_ids": [
+        "otrf:T1087.001_net_local_users:L144",
+        "otrf:T1087.001_net_local_users:L184"
+      ],
+      "fp_sample_ids": [],
+      "fn_sample_ids": []
+    },
+    {
+      "rule_id": "b8e8ca0b-362b-574c-a3d5-aa87fd0f9f75",
+      "rule_title": "UAC Bypass via ms-settings Shell Open Command Registry Hijack",
+      "rule_path": "detections/real-telemetry-sigma/win_uac_bypass_ms_settings_hijack.yml",
+      "rule_group": "new_real_telemetry",
+      "platform": "windows_sysmon",
+      "techniques": [
+        "T1548.002"
+      ],
+      "target_datasets": [
+        "T1548.002_uac_fodhelper"
+      ],
+      "target_events": 2,
+      "tp": 2,
+      "fn": 0,
+      "fp": 0,
+      "tn": 1000,
+      "benign_total": 1000,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "tp_sample_ids": [
+        "otrf:T1548.002_uac_fodhelper:L405",
+        "otrf:T1548.002_uac_fodhelper:L408"
+      ],
+      "fp_sample_ids": [],
+      "fn_sample_ids": []
+    },
+    {
+      "rule_id": "f3858d60-52ab-5a5d-bbc0-d7b66c253e7e",
+      "rule_title": "Volume Shadow Copy Deletion via WMIC",
+      "rule_path": "detections/real-telemetry-sigma/win_wmic_shadowcopy_delete.yml",
+      "rule_group": "new_real_telemetry",
+      "platform": "windows_sysmon",
+      "techniques": [
+        "T1490"
+      ],
+      "target_datasets": [
+        "T1490_shadowcopy_del_sysmon"
+      ],
+      "target_events": 1,
+      "tp": 1,
+      "fn": 0,
+      "fp": 0,
+      "tn": 1000,
+      "benign_total": 1000,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "tp_sample_ids": [
+        "splunk:T1490_shadowcopy_del_sysmon:E1"
+      ],
+      "fp_sample_ids": [],
+      "fn_sample_ids": []
+    },
+    {
+      "rule_id": "d46cba8d-678a-5715-9128-2f7afabbbb88",
+      "rule_title": "Regsvr32 Remote Scriptlet Execution (Squiblydoo)",
+      "rule_path": "detections/real-telemetry-sigma/win_regsvr32_squiblydoo_remote.yml",
+      "rule_group": "new_real_telemetry",
+      "platform": "windows_sysmon",
+      "techniques": [
+        "T1218.010"
+      ],
+      "target_datasets": [
+        "T1218.010_regsvr32_sysmon"
+      ],
+      "target_events": 7,
+      "tp": 5,
+      "fn": 2,
+      "fp": 0,
+      "tn": 1000,
+      "benign_total": 1000,
+      "precision": 1.0,
+      "recall": 0.7143,
+      "f1": 0.8333,
+      "fpr": 0.0,
+      "tp_sample_ids": [
+        "splunk:T1218.010_regsvr32_sysmon:E524",
+        "splunk:T1218.010_regsvr32_sysmon:E564",
+        "splunk:T1218.010_regsvr32_sysmon:E1073",
+        "splunk:T1218.010_regsvr32_sysmon:E1113",
+        "splunk:T1218.010_regsvr32_sysmon:E1506"
+      ],
+      "fp_sample_ids": [],
+      "fn_sample_ids": [
+        "splunk:T1218.010_regsvr32_sysmon:E1705",
+        "splunk:T1218.010_regsvr32_sysmon:E2640"
+      ]
+    },
+    {
+      "rule_id": "1ddcb5a5-86b3-5df6-85e9-88e97e5329b4",
+      "rule_title": "Rundll32 Executing Inline Script or INF Proxy Payload",
+      "rule_path": "detections/real-telemetry-sigma/win_rundll32_script_proxy_exec.yml",
+      "rule_group": "new_real_telemetry",
+      "platform": "windows_sysmon",
+      "techniques": [
+        "T1218.011"
+      ],
+      "target_datasets": [
+        "T1218.011_rundll32_sysmon"
+      ],
+      "target_events": 4,
+      "tp": 4,
+      "fn": 0,
+      "fp": 0,
+      "tn": 1000,
+      "benign_total": 1000,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "tp_sample_ids": [
+        "splunk:T1218.011_rundll32_sysmon:E4370",
+        "splunk:T1218.011_rundll32_sysmon:E6027",
+        "splunk:T1218.011_rundll32_sysmon:E7267",
+        "splunk:T1218.011_rundll32_sysmon:E7717"
+      ],
+      "fp_sample_ids": [],
+      "fn_sample_ids": []
+    },
+    {
+      "rule_id": "38337361-48e2-55fa-a8c7-6ec24b7284b6",
+      "rule_title": "Windows Defender Exclusion Added via PowerShell or Registry",
+      "rule_path": "detections/real-telemetry-sigma/win_defender_exclusion_tampering.yml",
+      "rule_group": "new_real_telemetry",
+      "platform": "windows_sysmon",
+      "techniques": [
+        "T1562.001"
+      ],
+      "target_datasets": [
+        "T1562.001_defender_exclusion_sysmon"
+      ],
+      "target_events": 5,
+      "tp": 5,
+      "fn": 0,
+      "fp": 0,
+      "tn": 1000,
+      "benign_total": 1000,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "tp_sample_ids": [
+        "splunk:T1562.001_defender_exclusion_sysmon:E3675",
+        "splunk:T1562.001_defender_exclusion_sysmon:E6153",
+        "splunk:T1562.001_defender_exclusion_sysmon:E6221",
+        "splunk:T1562.001_defender_exclusion_sysmon:E6243",
+        "splunk:T1562.001_defender_exclusion_sysmon:E6266"
+      ],
+      "fp_sample_ids": [],
+      "fn_sample_ids": []
+    },
+    {
+      "rule_id": "96843179-874c-5508-b6dc-cfe1aaaa34dd",
+      "rule_title": "Suspicious WMIC Account or Patch Enumeration From Shell",
+      "rule_path": "detections/real-telemetry-sigma/win_wmic_recon_enumeration.yml",
+      "rule_group": "new_real_telemetry",
+      "platform": "windows_sysmon",
+      "techniques": [
+        "T1047"
+      ],
+      "target_datasets": [
+        "T1047_wmic_sysmon"
+      ],
+      "target_events": 4,
+      "tp": 4,
+      "fn": 0,
+      "fp": 0,
+      "tn": 1000,
+      "benign_total": 1000,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "tp_sample_ids": [
+        "splunk:T1047_wmic_sysmon:E4392",
+        "splunk:T1047_wmic_sysmon:E4491",
+        "splunk:T1047_wmic_sysmon:E4801",
+        "splunk:T1047_wmic_sysmon:E4843"
+      ],
+      "fp_sample_ids": [],
+      "fn_sample_ids": []
+    },
+    {
+      "rule_id": "82583f8e-70b6-5386-941c-23d7de13f14d",
+      "rule_title": "AWS Security Monitoring Service or Rule Deleted",
+      "rule_path": "detections/real-telemetry-sigma/aws_security_service_deletion.yml",
+      "rule_group": "new_real_telemetry",
+      "platform": "aws_cloudtrail",
+      "techniques": [
+        "T1562.008"
+      ],
+      "target_datasets": [
+        "T1562.008_aws_delete_sec_cloudtrail"
+      ],
+      "target_events": 8,
+      "tp": 8,
+      "fn": 0,
+      "fp": 0,
+      "tn": 2829,
+      "benign_total": 2829,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "tp_sample_ids": [
+        "splunk:T1562.008_aws_delete_sec_cloudtrail:R1",
+        "splunk:T1562.008_aws_delete_sec_cloudtrail:R2",
+        "splunk:T1562.008_aws_delete_sec_cloudtrail:R3",
+        "splunk:T1562.008_aws_delete_sec_cloudtrail:R4",
+        "splunk:T1562.008_aws_delete_sec_cloudtrail:R5",
+        "splunk:T1562.008_aws_delete_sec_cloudtrail:R6",
+        "splunk:T1562.008_aws_delete_sec_cloudtrail:R7",
+        "splunk:T1562.008_aws_delete_sec_cloudtrail:R8"
+      ],
+      "fp_sample_ids": [],
+      "fn_sample_ids": []
+    },
+    {
+      "rule_id": "93bf50d0-e559-5c9d-8810-fc36be7a58cb",
+      "rule_title": "AWS IAM Managed Policy Deletion",
+      "rule_path": "detections/real-telemetry-sigma/aws_iam_policy_deletion.yml",
+      "rule_group": "new_real_telemetry",
+      "platform": "aws_cloudtrail",
+      "techniques": [
+        "T1098"
+      ],
+      "target_datasets": [
+        "T1098_aws_iam_delete_policy_cloudtrail"
+      ],
+      "target_events": 20,
+      "tp": 20,
+      "fn": 0,
+      "fp": 0,
+      "tn": 2829,
+      "benign_total": 2829,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "tp_sample_ids": [
+        "splunk:T1098_aws_iam_delete_policy_cloudtrail:R1",
+        "splunk:T1098_aws_iam_delete_policy_cloudtrail:R2",
+        "splunk:T1098_aws_iam_delete_policy_cloudtrail:R3",
+        "splunk:T1098_aws_iam_delete_policy_cloudtrail:R4",
+        "splunk:T1098_aws_iam_delete_policy_cloudtrail:R5",
+        "splunk:T1098_aws_iam_delete_policy_cloudtrail:R6",
+        "splunk:T1098_aws_iam_delete_policy_cloudtrail:R7",
+        "splunk:T1098_aws_iam_delete_policy_cloudtrail:R8",
+        "splunk:T1098_aws_iam_delete_policy_cloudtrail:R9",
+        "splunk:T1098_aws_iam_delete_policy_cloudtrail:R10"
+      ],
+      "fp_sample_ids": [],
+      "fn_sample_ids": []
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+title: AWS Security Monitoring Service or Rule Deleted
+id: 82583f8e-70b6-5386-941c-23d7de13f14d
+status: experimental
+description: Detects deletion of GuardDuty detectors/IPSets, WAF WebACLs/Rules, or CloudWatch log streams in AWS CloudTrail.
+references:
+    - https://attack.mitre.org/techniques/T1562/008/
+    - https://github.com/splunk/attack_data/blob/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1562.008/aws_delete_security_services/aws_cloudtrail_events.json
+author: David Lee
+date: 2026-12-30
+tags:
+    - attack.defense_evasion
+    - attack.t1562.008
+logsource:
+    product: aws
+    service: cloudtrail
+detection:
+    selection:
+        eventName:
+            - 'DeleteDetector'
+            - 'DeleteIPSet'
+            - 'DeleteWebACL'
+            - 'DeleteRule'
+            - 'DeleteLogStream'
+            - 'DeleteLogGroup'
+    condition: selection
+falsepositives:
+    - Planned infrastructure teardown via Terraform or CloudFormation
+level: high

@@ -13,6 +13,9 @@ python3 tools/sigma_evasion_benchmark.py --check || fail=1
 echo '== defense evaluation (raw vs hardened)'
 python3 tools/sigma_defense_eval.py --check || fail=1
 
+echo '== real public telemetry validation'
+python3 tools/real_telemetry_eval.py --check || fail=1
+
 echo '== telemetry benchmark packs'
 python3 tools/build_telemetry_benchmark.py >/tmp/shl-bench-packs.json || fail=1
 
@@ -53,6 +56,8 @@ lat = json.load(open('web/data/kev-latency.json'))['summary']
 atk = json.load(open('web/data/attack-gap-map.json'))['summary']
 ev = json.load(open('web/data/sigma-evasion.json'))
 print(f"KEV matrix verified pairs: {m['verifiedPair']}/{m['totalInKev']}")
+rt = json.load(open('web/data/real-telemetry-validation.json'))['summary']
+print(f"Real public telemetry validated rules: {rt['totalRealTelemetryValidatedRules']} ({rt['techniquesCoveredAfter']} ATT&CK techniques, pooled F1={rt['pooledF1']}, total verified pairs={rt['totalVerifiedDetectionPairsAfter']})")
 print(f"Critical uncovered: {m['criticalUncovered']}")
 print(f"Latency median days: {lat['medianLatencyDays']}")
 print(f"ATT&CK verified techniques: {atk['verified']}/{atk['totalTracked']} ({atk['coveragePct']}%)")

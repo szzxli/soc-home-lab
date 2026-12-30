@@ -1,0 +1,29 @@
+title: Suspicious Process Modifying Windows CurrentVersion Run Key
+id: ed9116e1-8929-53a9-a6ad-2931696071dc
+status: experimental
+description: Detects script interpreters or shells writing to CurrentVersion\Run registry keys (excluding Windows Defender MsMpEng.exe which updates its own Run entry).
+references:
+    - https://attack.mitre.org/techniques/T1547/001/
+    - https://github.com/OTRF/Security-Datasets/blob/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets/atomic/windows/persistence/host/empire_persistence_registry_modification_run_keys_standard_user.zip
+author: David Lee
+date: 2026-12-30
+tags:
+    - attack.persistence
+    - attack.t1547.001
+logsource:
+    category: registry_set
+    product: windows
+detection:
+    selection:
+        EventID: 13
+        TargetObject|contains: '\Software\Microsoft\Windows\CurrentVersion\Run\'
+        Image|endswith:
+            - '\powershell.exe'
+            - '\cmd.exe'
+            - '\wscript.exe'
+            - '\cscript.exe'
+            - '\mshta.exe'
+    condition: selection
+falsepositives:
+    - Administrative logon scripts configuring user startup entries via PowerShell
+level: high

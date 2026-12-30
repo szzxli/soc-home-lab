@@ -1,0 +1,29 @@
+title: Windows Script Host Spawning PowerShell
+id: f2d7deee-0bee-5973-bdd7-b11e5bf7061b
+status: experimental
+description: Detects wscript.exe or cscript.exe spawning powershell.exe, a common VBS/JScript stager pattern observed in Empire and commodity loaders.
+references:
+    - https://attack.mitre.org/techniques/T1059/005/
+    - https://github.com/OTRF/Security-Datasets/blob/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets/atomic/windows/execution/host/empire_launcher_vbs.zip
+author: David Lee
+date: 2026-12-30
+tags:
+    - attack.execution
+    - attack.t1059.005
+    - attack.t1059.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        EventID: 1
+        ParentImage|endswith:
+            - '\wscript.exe'
+            - '\cscript.exe'
+        Image|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+    condition: selection
+falsepositives:
+    - Legacy enterprise logon or software deployment VBS wrappers calling PowerShell
+level: high

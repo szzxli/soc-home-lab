@@ -1,0 +1,23 @@
+title: AWS IAM Managed Policy Deletion
+id: 93bf50d0-e559-5c9d-8810-fc36be7a58cb
+status: experimental
+description: Detects IAM DeletePolicy API calls in AWS CloudTrail which may indicate defense-evasion or account-manipulation activity.
+references:
+    - https://attack.mitre.org/techniques/T1098/
+    - https://github.com/splunk/attack_data/blob/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1098/aws_iam_delete_policy/aws_iam_delete_policy.json
+author: David Lee
+date: 2026-12-30
+tags:
+    - attack.persistence
+    - attack.t1098
+logsource:
+    product: aws
+    service: cloudtrail
+detection:
+    selection:
+        eventSource: 'iam.amazonaws.com'
+        eventName: 'DeletePolicy'
+    condition: selection
+falsepositives:
+    - Authorized IAM cleanup or IaC policy rotation
+level: medium

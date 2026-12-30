@@ -1,0 +1,29 @@
+title: Windows Firewall Rule Modified via Netsh Advfirewall
+id: 27b1fc33-272a-53a1-9d12-c0ccc524d640
+status: experimental
+description: Detects netsh.exe adding or deleting Windows Defender Firewall rules to expose ports or weaken host defenses.
+references:
+    - https://attack.mitre.org/techniques/T1562/004/
+    - https://github.com/OTRF/Security-Datasets/blob/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets/atomic/windows/defense_evasion/host/cmd_netsh_fw_mod_open_ports.zip
+author: David Lee
+date: 2026-12-30
+tags:
+    - attack.defense_evasion
+    - attack.t1562.004
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        EventID: 1
+        Image|endswith: '\netsh.exe'
+        CommandLine|contains|all:
+            - 'advfirewall'
+            - 'firewall'
+        CommandLine|contains:
+            - 'add rule'
+            - 'delete rule'
+    condition: selection
+falsepositives:
+    - Software installers opening application ports during deployment
+level: medium

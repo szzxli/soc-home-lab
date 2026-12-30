@@ -1,0 +1,32 @@
+title: PowerShell Process Opening LSASS With Credential-Dumping Access Mask
+id: fd479c3d-634a-505e-ac80-abfb6c099718
+status: experimental
+description: Detects PowerShell opening lsass.exe with memory-read access masks (0x1010, 0x1410, 0x1438, 0x143a, 0x1fffff) characteristic of Invoke-Mimikatz and in-memory credential dumpers.
+references:
+    - https://attack.mitre.org/techniques/T1003/001/
+    - https://github.com/OTRF/Security-Datasets/blob/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets/atomic/windows/credential_access/host/empire_mimikatz_logonpasswords.zip
+author: David Lee
+date: 2026-12-30
+tags:
+    - attack.credential_access
+    - attack.t1003.001
+logsource:
+    category: process_access
+    product: windows
+detection:
+    selection:
+        EventID: 10
+        TargetImage|endswith: '\lsass.exe'
+        SourceImage|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+        GrantedAccess:
+            - '0x1010'
+            - '0x1410'
+            - '0x1438'
+            - '0x143a'
+            - '0x1fffff'
+    condition: selection
+falsepositives:
+    - Rare administrative diagnostic scripts inspecting LSASS handles
+level: critical

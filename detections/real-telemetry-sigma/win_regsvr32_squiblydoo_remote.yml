@@ -1,0 +1,26 @@
+title: Regsvr32 Remote Scriptlet Execution (Squiblydoo)
+id: d46cba8d-678a-5715-9128-2f7afabbbb88
+status: experimental
+description: Detects regsvr32.exe loading a remote HTTP/HTTPS scriptlet via /i:http or scrobj.dll.
+references:
+    - https://attack.mitre.org/techniques/T1218/010/
+    - https://github.com/splunk/attack_data/blob/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1218.010/atomic_red_team/windows-sysmon.log
+author: David Lee
+date: 2026-12-30
+tags:
+    - attack.defense_evasion
+    - attack.t1218.010
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        EventID: 1
+        Image|endswith: '\regsvr32.exe'
+        CommandLine|contains:
+            - '/i:http'
+            - 'scrobj.dll'
+    condition: selection
+falsepositives:
+    - Unlikely in normal enterprise environments
+level: high

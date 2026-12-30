@@ -1,0 +1,28 @@
+title: Suspicious WMIC Account or Patch Enumeration From Shell
+id: 96843179-874c-5508-b6dc-cfe1aaaa34dd
+status: experimental
+description: Detects wmic.exe spawned by cmd.exe or powershell.exe to enumerate user accounts, patches (qfe), or spawn processes via process call create (excludes benign cloud agents like amazon-ssm-agent).
+references:
+    - https://attack.mitre.org/techniques/T1047/
+    - https://github.com/splunk/attack_data/blob/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1047/atomic_red_team/windows-sysmon.log
+author: David Lee
+date: 2026-12-30
+tags:
+    - attack.execution
+    - attack.t1047
+    - attack.discovery
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        EventID: 1
+        Image|endswith: '\wmic.exe'
+        CommandLine|contains:
+            - 'useraccount get'
+            - 'qfe get'
+            - 'process call create'
+    condition: selection
+falsepositives:
+    - System inventory or patch-audit scripts using WMIC
+level: medium

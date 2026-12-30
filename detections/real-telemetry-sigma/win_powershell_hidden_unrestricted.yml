@@ -1,0 +1,32 @@
+title: PowerShell Launched With Hidden Window or Unrestricted Execution Policy
+id: c1ce5d9a-0499-56f6-9a7d-6dfe6a97870b
+status: experimental
+description: Detects PowerShell invoked with hidden window flags or unrestricted execution policy combined with non-interactive or encoded execution.
+references:
+    - https://attack.mitre.org/techniques/T1059/001/
+    - https://github.com/splunk/attack_data/blob/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1059.001/hidden_powershell/windows-sysmon.log
+author: David Lee
+date: 2026-12-30
+tags:
+    - attack.execution
+    - attack.t1059.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        EventID: 1
+        Image|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+    selection_flags:
+        CommandLine|contains:
+            - '-ExecutionPolicy Unrestricted'
+            - '-ep unrestricted'
+            - '-WindowStyle Hidden'
+            - '-w hidden'
+            - '-w 1 '
+    condition: selection_img and selection_flags
+falsepositives:
+    - Configuration management tools (SCCM, Ansible, WinRM) running non-interactive PowerShell scripts
+level: medium

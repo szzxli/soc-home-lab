@@ -1,0 +1,30 @@
+title: Local User Account Enumeration via Net Utility
+id: ebad3081-1d14-5fd6-a9cd-025c4d6d91c2
+status: experimental
+description: Detects net.exe or net1.exe enumerating local user accounts when spawned from PowerShell or net.exe.
+references:
+    - https://attack.mitre.org/techniques/T1087/001/
+    - https://github.com/OTRF/Security-Datasets/blob/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets/atomic/windows/discovery/host/empire_shell_net_local_users.zip
+author: David Lee
+date: 2026-12-30
+tags:
+    - attack.discovery
+    - attack.t1087.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        EventID: 1
+        Image|endswith:
+            - '\net.exe'
+            - '\net1.exe'
+        ParentImage|endswith:
+            - '\powershell.exe'
+            - '\cmd.exe'
+            - '\net.exe'
+        CommandLine|contains: ' user'
+    condition: selection
+falsepositives:
+    - Administrative account-audit scripts
+level: low

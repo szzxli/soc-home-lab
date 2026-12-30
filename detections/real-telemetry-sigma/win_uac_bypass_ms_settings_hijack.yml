@@ -1,0 +1,24 @@
+title: UAC Bypass via ms-settings Shell Open Command Registry Hijack
+id: b8e8ca0b-362b-574c-a3d5-aa87fd0f9f75
+status: experimental
+description: Detects registry modifications under Classes\ms-settings\Shell\Open\command used by fodhelper.exe and computerdefaults.exe UAC bypasses.
+references:
+    - https://attack.mitre.org/techniques/T1548/002/
+    - https://github.com/OTRF/Security-Datasets/blob/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets/atomic/windows/privilege_escalation/host/empire_uac_shellapi_fodhelper.zip
+author: David Lee
+date: 2026-12-30
+tags:
+    - attack.privilege_escalation
+    - attack.defense_evasion
+    - attack.t1548.002
+logsource:
+    category: registry_set
+    product: windows
+detection:
+    selection:
+        EventID: 13
+        TargetObject|contains: '\ms-settings\Shell\Open\command\'
+    condition: selection
+falsepositives:
+    - Unlikely in normal Windows operation
+level: high

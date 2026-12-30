@@ -1,0 +1,29 @@
+title: IIS Worker Process (w3wp.exe) Spawning Command Shell
+id: 60d76719-3ce8-5178-a679-a44c25e1a458
+status: experimental
+description: Detects IIS w3wp.exe spawning cmd.exe or powershell.exe, a primary indicator of webshell or Exchange/IIS RCE exploitation (e.g., ProxyLogon).
+references:
+    - https://attack.mitre.org/techniques/T1505/003/
+    - https://github.com/OTRF/Security-Datasets/blob/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets/atomic/windows/persistence/host/proxylogon_ssrf_rce_poc.zip
+author: David Lee
+date: 2026-12-30
+tags:
+    - attack.persistence
+    - attack.t1505.003
+    - attack.initial_access
+    - attack.t1190
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        EventID: 1
+        ParentImage|endswith: '\w3wp.exe'
+        Image|endswith:
+            - '\cmd.exe'
+            - '\powershell.exe'
+            - '\pwsh.exe'
+    condition: selection
+falsepositives:
+    - Legacy web applications invoking OS shell commands directly from IIS
+level: critical

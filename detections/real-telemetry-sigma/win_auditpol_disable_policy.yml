@@ -1,0 +1,27 @@
+title: Windows Audit Policy Disabled or Removed via Auditpol
+id: 07fd93af-73c4-5547-b827-0ce602a95e33
+status: experimental
+description: Detects auditpol.exe disabling success/failure auditing or removing per-user audit policies.
+references:
+    - https://attack.mitre.org/techniques/T1562/002/
+    - https://github.com/OTRF/Security-Datasets/blob/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets/atomic/windows/defense_evasion/host/auditpol_system_user_auditpolicy_modification.zip
+author: David Lee
+date: 2026-12-30
+tags:
+    - attack.defense_evasion
+    - attack.t1562.002
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        EventID: 1
+        Image|endswith: '\auditpol.exe'
+        CommandLine|contains:
+            - ':disable'
+            - '/remove'
+            - '/clear'
+    condition: selection
+falsepositives:
+    - Authorized Group Policy or baseline compliance changes
+level: high
