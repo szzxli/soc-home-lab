@@ -123,6 +123,16 @@ legend { color: var(--dim); font-size: 14px; padding: 0 6px; }
 </div>
 </details>
 
+<details id="defense-ablation">
+<summary>Defense ablation: single normalization views and 95% Wilson CIs</summary>
+<div class="body">
+<p>Each normalization view toggled independently (<code>raw OR view</code>) on the 14 verified Sigma rules (n = 44 malicious records, seed 20261230), with 95% Wilson confidence intervals. Threat model: in-distribution syntactic evasion only; operators were known a priori, so 0/44 ASR does not imply robustness against unseen obfuscation or production traffic.</p>
+<p id="ablationMeta" class="sub">Loading ablation results…</p>
+<div id="ablationTables"></div>
+<p class="sub">Full report &amp; threat model: <a href="https://github.com/szzxli/soc-home-lab/blob/main/docs/sigma-defense-evaluation.md">docs/sigma-defense-evaluation.md</a></p>
+</div>
+</details>
+
 <details>
 <summary>How matching works</summary>
 <div class="body">
@@ -277,6 +287,23 @@ pip install -r requirements.txt &amp;&amp; python -m pytest tests/ -v</code></pr
       + '<h3>Per operator (one edit)</h3>' + table(['Operator', 'Raw evaded', 'Raw ASR', 'Hardened evaded', 'Hardened ASR'], opRows)
       + '<h3>Clean packs: false positives and F1</h3>' + table(['Pack', 'Raw FP', 'Raw F1', 'Hardened FP', 'Hardened F1'], cleanRows)
       + '<h3>Benign records after one operator: false positives</h3>' + table(['After', 'Pair packs raw FP', 'Pair packs hardened FP', 'Noisy packs raw FP', 'Noisy packs hardened FP'], bmRows);
+    var abMeta = document.getElementById('ablationMeta');
+    var abHost = document.getElementById('ablationTables');
+    if (abMeta && abHost && data.ablation && data.ablation.configs) {
+      function fCi(ci) { return ci ? '[' + ci[0].toFixed(4) + ', ' + ci[1].toFixed(4) + ']' : 'n/a'; }
+      function fAsr(obj) { return obj.evaded + '/' + (obj.detected != null ? obj.detected : obj.appliedToDetected) + ' (' + f(obj.attackSuccessRate) + ', ' + fCi(obj.wilson95) + ')'; }
+      abMeta.textContent = 'Seed ' + data.seed + ' · ' + (data.ciMethod || '95% Wilson CI') + '. No single view eliminates composed evasion; URL decode + path canonicalize + whitespace join + alt-binary alias are all needed for 0/44.';
+      var abRows = data.ablation.configs.map(function (c) {
+        return [c.label, fAsr(c.budgets['1']), fAsr(c.budgets['2']), fAsr(c.budgets['3']), c.cleanPooled.fp + ' / ' + f(c.cleanPooled.f1)];
+      });
+      var abOpRows = data.ablation.configs.map(function (c) {
+        return [c.label, fAsr(c.operators.encoding), fAsr(c.operators.path_obfuscation), fAsr(c.operators.field_splitting), fAsr(c.operators.alternate_binary)];
+      });
+      abHost.innerHTML = '<h3>Overall ASR by edit budget (95% Wilson CI)</h3>'
+        + table(['Defense config', 'Budget-1 ASR', 'Budget-2 ASR', 'Budget-3 ASR', 'Clean FP / F1'], abRows)
+        + '<h3>Active operators (one edit, 95% Wilson CI)</h3>'
+        + table(['Defense config', 'encoding (n=44)', 'path_obfuscation (n=44)', 'field_splitting (n=44)', 'alternate_binary (n=3)'], abOpRows);
+    }
   }).catch(function () { meta.textContent = 'Defense results could not be loaded.'; });
 })();
 </script>
@@ -321,8 +348,8 @@ pip install -r requirements.txt &amp;&amp; python -m pytest tests/ -v</code></pr
 <script>
 (function () {
   function openDefense() {
-    if (location.hash !== "#defense-evaluation") return;
-    var d = document.getElementById("defense-evaluation");
+    if (location.hash !== "#defense-evaluation" && location.hash !== "#defense-ablation") return;
+    var d = document.getElementById(location.hash.slice(1));
     if (d) { d.open = true; d.scrollIntoView(); }
   }
   openDefense();

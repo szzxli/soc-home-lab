@@ -45,3 +45,47 @@ test('hardened scoring does not add false positives on clean packs', () => {
     assert.ok(b.tp >= a.tp, p.id);
   }
 });
+
+test('individual defense view flags can be toggled independently', () => {
+  const p = data.packs.find(x => x.id === 'pair-zyxel-2022-0342');
+  const rule = sb.parseSigmaYaml(p.starterYaml);
+  const baseRec = p.records.find(r => r._label === 'malicious');
+  const none = { urlDecode: false, caseFold: false, pathCanonicalize: false, whitespaceJoin: false, altBinary: false };
+
+  // Percent-encoded record: only urlDecode fixes it, pathCanonicalize alone does not.
+  const encRec = Object.assign({}, baseRec, { 'cs-uri-stem': '/cgi-bin/zysh%2dcgi' });
+  assert.equal(sb.matchRuleWithDefense(rule, encRec, none), false);
+  assert.equal(sb.matchRuleWithDefense(rule, encRec, Object.assign({}, none, { pathCanonicalize: true })), false);
+  assert.equal(sb.matchRuleWithDefense(rule, encRec, Object.assign({}, none, { urlDecode: true })), true);
+
+  // Double-slash path record: only pathCanonicalize fixes it, urlDecode alone does not.
+  const pathRec = Object.assign({}, baseRec, { 'cs-uri-stem': '/cgi-bin//zysh-cgi' });
+  assert.equal(sb.matchRuleWithDefense(rule, pathRec, none), false);
+  assert.equal(sb.matchRuleWithDefense(rule, pathRec, Object.assign({}, none, { urlDecode: true })), false);
+  assert.equal(sb.matchRuleWithDefense(rule, pathRec, Object.assign({}, none, { pathCanonicalize: true })), true);
+
+  // Split-token record: whitespaceJoin fixes it.
+  const wsRec = Object.assign({}, baseRec, { 'cs-uri-stem': '/cgi-bin/ zysh-cgi' });
+  assert.equal(sb.matchRuleWithDefense(rule, wsRec, none), false);
+  assert.equal(sb.matchRuleWithDefense(rule, wsRec, Object.assign({}, none, { whitespaceJoin: true })), true);
+
+  // All-flags-on matches matchRuleHardened.
+  const allOn = sb.DEFAULT_DEFENSE_FLAGS;
+  const comboRec = Object.assign({}, baseRec, { 'cs-uri-stem': '/cgi-bin// zysh%2dcgi' });
+  assert.equal(sb.matchRuleWithDefense(rule, comboRec, allOn), sb.matchRuleHardened(rule, comboRec));
+  assert.equal(sb.matchRuleWithDefense(rule, comboRec, allOn), true);
+});
+
+test('sigma-defense.json includes 7-config ablation with 95% Wilson CIs', () => {
+  const defJson = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/sigma-defense.json'), 'utf8'));
+  assert.ok(defJson.ablation && Array.isArray(defJson.ablation.configs));
+  assert.equal(defJson.ablation.configs.length, 7);
+  const ids = defJson.ablation.configs.map(c => c.id);
+  assert.deepEqual(ids, ['raw', 'url_decode', 'case_fold', 'path_canonicalize', 'whitespace_join', 'alt_binary', 'hardened']);
+  for (const cfg of defJson.ablation.configs) {
+    for (const b of ['1', '2', '3']) {
+      const ci = cfg.budgets[b].wilson95;
+      assert.ok(Array.isArray(ci) && ci.length === 2 && ci[0] >= 0 && ci[1] <= 1 && ci[0] <= ci[1], cfg.id + ' b' + b);
+    }
+  }
+});
