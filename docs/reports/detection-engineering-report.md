@@ -89,6 +89,32 @@ Across 14 verified Sigma rules, 35 of 44 originally detected malicious records e
 
 Case changes do not evade, which matches the matcher's case-insensitive comparison. Encoding and path obfuscation cause most of the misses. Argument reordering applied to only 2 detected attacks, because most pair records have no multi-parameter query or multi-argument command line. Full per-rule table: [docs/sigma-evasion-benchmark.md](../sigma-evasion-benchmark.md).
 
+## Defense: hardened input normalization (raw vs hardened)
+
+An opt-in hardened matcher in `web/js/sigma-benchmark.js` normalizes a copy of each record before matching: percent-decoding repeated up to 3 times (including double encoding and `%5c`), lowercase case folding, path canonicalization (backslash to slash, repeated slashes collapsed, `.` and `..` segments resolved), whitespace joining, and alternate-binary aliases (`/busybox` -> `/sh`, `/aria2c` -> `/curl`). Some rules key on obfuscation markers themselves (`%5c`, backslash, `..`), so the hardened decision is a match on the raw record or on any of six normalized views (with and without resolving dot segments, with and without keeping backslashes, with and without rejoining tokens split by an inserted space or tab). Default scoring stays raw. Full tables: [docs/sigma-defense-evaluation.md](../sigma-defense-evaluation.md). Reproduce with `python3 tools/sigma_defense_eval.py --check`.
+
+| Edit budget | Raw evaded / detected | Raw ASR | Hardened evaded / detected | Hardened ASR |
+|---:|---:|---:|---:|---:|
+| 1 | 35/44 | 0.7955 | 0/44 | 0.0000 |
+| 2 | 35/44 | 0.7955 | 0/44 | 0.0000 |
+| 3 | 35/44 | 0.7955 | 0/44 | 0.0000 |
+
+| Operator (one edit) | Raw evaded / applied | Raw ASR | Hardened evaded / applied | Hardened ASR |
+|---|---:|---:|---:|---:|
+| case_change | 0/44 | 0.0000 | 0/44 | 0.0000 |
+| encoding | 31/44 | 0.7045 | 0/44 | 0.0000 |
+| path_obfuscation | 24/44 | 0.5455 | 0/44 | 0.0000 |
+| argument_reordering | 0/2 | 0.0000 | 0/2 | 0.0000 |
+| field_splitting | 14/44 | 0.3182 | 0/44 | 0.0000 |
+| alternate_binary | 3/3 | 1.0000 | 0/3 | 0.0000 |
+| benign_padding | 0/44 | 0.0000 | 0/44 | 0.0000 |
+
+False positives and F1 on the clean (unmutated) packs did not change: the 14 Sigma pair packs have 1 FP and pooled F1 0.9888 in both modes (the 1 FP is the known php2shell pdftotext look-alike); cloudtrail-noisy has 0 FP and F1 0.2727 in both modes; kev-web-noisy has 0 FP and F1 1.0000 in both modes.
+
+False-positive cost on mutated benign records: after the encoding or alternate-binary operator, the raw matcher drops the known php2shell pdftotext false positive (pair-pack benign FP 1 -> 0), while the hardened matcher restores it (1). So on those mutated benign records the hardened mode has 1 more false positive than raw. On the noisy packs, benign FP after each single operator is the same in both modes (12 after encoding and after path obfuscation, 0 otherwise).
+
+Limits: the normalization steps were chosen with knowledge of these mutation operators, so this is an in-distribution defense test on synthetic telemetry. It does not show robustness against evasion techniques outside this operator set, and the 44 detected attack records are a small sample.
+
 ## Limitations
 
 - Telemetry is synthetic and small. A clean score on these packs is not a production false-positive rate.
@@ -96,4 +122,3 @@ Case changes do not evade, which matches the matcher's case-insensitive comparis
 - Alternate-binary substitution changes the program name. It is a detector evasion, not a claim that the replacement binary is equivalent in every environment.
 - Mutations are not checked for exploitability.
 - Python detectors that complete some verified pairs are outside this Sigma evasion score.
-- The repository test suite currently has one known failure on main: `tools/tests/test_benchmark.py::test_interleaved_detection_holds_and_no_fp`.

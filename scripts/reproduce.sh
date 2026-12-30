@@ -10,6 +10,9 @@ known='tools/tests/test_benchmark.py::test_interleaved_detection_holds_and_no_fp
 echo '== evasion benchmark'
 python3 tools/sigma_evasion_benchmark.py --check || fail=1
 
+echo '== defense evaluation (raw vs hardened)'
+python3 tools/sigma_defense_eval.py --check || fail=1
+
 echo '== telemetry benchmark packs'
 python3 tools/build_telemetry_benchmark.py >/tmp/shl-bench-packs.json || fail=1
 
@@ -54,6 +57,14 @@ print(f"ATT&CK verified techniques: {atk['verified']}/{atk['totalTracked']} ({at
 s = ev['summary']
 print(f"Evasion rules: {s['rules']}")
 print(f"Evasion budget-{ev['editBudget']} ASR: {s['budgetEvaded']}/{s['baselineDetected']} ({s['budgetAttackSuccessRate']})")
+df = json.load(open('web/data/sigma-defense.json'))
+for b in df['budgets']:
+    r = df['modes']['raw']['summary']['budgets'][str(b)]
+    h = df['modes']['hardened']['summary']['budgets'][str(b)]
+    print(f"Defense budget-{b} ASR raw {r['evaded']}/{r['detected']} ({r['attackSuccessRate']}) vs hardened {h['evaded']}/{h['detected']} ({h['attackSuccessRate']})")
+rc = df['modes']['raw']['summary']['cleanPooled']
+hc = df['modes']['hardened']['summary']['cleanPooled']
+print(f"Defense clean pair packs FP/F1 raw {rc['fp']}/{rc['f1']} vs hardened {hc['fp']}/{hc['f1']}")
 for op, item in ev['operatorTotals'].items():
     print(f"  {op}: evaded {item['evaded']}/{item['appliedToDetected']} ASR {item['attackSuccessRate']} FP delta {item['fpDelta']}")
 PY
