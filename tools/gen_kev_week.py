@@ -206,7 +206,7 @@ def render_page(manifest: dict, feed: dict, checked: str) -> str:
 <meta name="twitter:title" content="KEV This Week · SOC Home Lab">
 <meta name="twitter:description" content="CISA KEV entries added this week, each tied to a shipped SOC Home Lab hunt pack or marked intel-only with a reason.">
 <meta name="twitter:image" content="https://szzxli.github.io/soc-home-lab/web/img/og.png">
-<link rel="stylesheet" href="css/style.css?v=20261029">
+<link rel="stylesheet" href="css/style.css?v=20261230">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -214,6 +214,7 @@ def render_page(manifest: dict, feed: dict, checked: str) -> str:
 <div class="wrap">
 <a class="brand" href="./">soc<span>-home-lab</span></a>
 <ul>
+<li><a href="labs.html">Hands-on Labs</a></li>
 <li class="opt"><a href="./#labs">Labs</a></li>
 <li><a href="./#kev">KEV hunts</a></li>
 <li><a href="kev-this-week.html" aria-current="page">KEV this week</a></li>
