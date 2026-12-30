@@ -636,10 +636,13 @@ function renderIdeas(){}
 function runRound(){}
 
 /* BYOK */
-function getKey(){try{return localStorage.getItem("bt-key")||"";}catch(e){return "";}}
+function isLocalProv(){try{return localStorage.getItem("bt-prov")==="local"&&localStorage.getItem("bt-local-on")==="1";}catch(e){return false;}}
+function getLocalBase(){try{return localStorage.getItem("bt-local-base")||"http://localhost:11434";}catch(e){return "http://localhost:11434";}}
+function getKey(){try{var k=localStorage.getItem("bt-key")||"";if(!k&&isLocalProv())return "local-no-key";return k;}catch(e){return "";}}
 function getProv(){try{return localStorage.getItem("bt-prov")||"anthropic";}catch(e){return "anthropic";}}
 function keyStatus(){
  var k=getKey();
+ if(isLocalProv()){$("key-status").textContent=t("✅ 已启用本地模型（"+getLocalBase()+"）。","✅ Local model enabled ("+getLocalBase()+").");if(typeof showFreeQuota==="function")showFreeQuota();return;}
  $("key-status").textContent=k
   ?t("✅ 钥匙已存好（只在这台设备里）。","✅ Key saved (on this device only).")
   :t("现在是免钥匙免费模式：每天有全站共享的免费 AI 额度，用完可放自己的钥匙继续。","Free mode, no key: a shared daily free AI quota; add your own key when it runs out.");
@@ -668,6 +671,7 @@ function callAIRaw(prompt,system){
    providerId:prov,
    apiKey:key,
    model:(typeof getModel==="function"?getModel():null),
+   baseUrl:prov==="local"?getLocalBase():undefined,
    prompt:prompt,
    system:system||"",
    maxTokens:900
@@ -692,6 +696,7 @@ function callAI(prompt,system){
 }
 function showFreeQuota(){
  var line=$("free-quota-line");
+ if(isLocalProv()){if(line){line.style.display="";line.textContent=t("✅ 正在用本地模型（"+getLocalBase()+"），不占用免费额度。","✅ Using a local model ("+getLocalBase()+"), no free quota used.");}return;}
  if(getKey()){if(line){line.style.display="";line.textContent=t("✅ 正在用你自己的 AI 钥匙（免费额度留给没钥匙的人）。","✅ Using your own AI key (free quota stays for those without one).");}return;}
  if(line){line.style.display="";if(!line.textContent)line.textContent=t("🎁 免钥匙免费模式：今天的免费额度查询中…","🎁 Free mode, no key: checking today's free quota…");}
  fetch("https://bounty-free-ai.szzxli711.workers.dev/quota").then(function(r){return r.json();}).then(function(q){
@@ -763,13 +768,20 @@ window.addEventListener("hashchange",openHashTarget);
 openHashTarget();
 $("key-save").addEventListener("click",function(){
  var k=$("api-key").value.trim();
+ if($("provider").value==="local"){
+  var base=($("local-base")&&$("local-base").value.trim())||"http://localhost:11434";
+  var model=($("local-model")&&$("local-model").value.trim())||"qwen2.5:0.5b";
+  try{localStorage.setItem("bt-prov","local");localStorage.setItem("bt-local-on","1");localStorage.setItem("bt-local-base",base);localStorage.setItem("bt-local-model",model);if(k)localStorage.setItem("bt-key",k);else localStorage.removeItem("bt-key");}catch(e){}
+  $("api-key").value="";keyStatus();go(2);return;
+ }
+ try{localStorage.removeItem("bt-local-on");}catch(e){}
  if(!k){$("key-status").textContent=t("先把钥匙粘贴进来，或点「没有钥匙」。","Paste your key first, or tap 'No key'.");return;}
  try{localStorage.setItem("bt-key",k);localStorage.setItem("bt-prov",$("provider").value);}catch(e){}
  $("api-key").value="";keyStatus();go(2);
 });
 $("key-skip").addEventListener("click",function(){go(2);});
 $("key-clear").addEventListener("click",function(){
- try{localStorage.removeItem("bt-key");}catch(e){}
+ try{localStorage.removeItem("bt-key");localStorage.removeItem("bt-local-on");}catch(e){}
  $("api-key").value="";keyStatus();
 });
 $("s2-start").addEventListener("click",function(){go(3);usageLine2(0);});
@@ -2422,12 +2434,23 @@ window.btMonitorScheduleSchema={
  autoPatch:false
 };
 function getModel(){
- try{var m=localStorage.getItem("bt-model")||"";var p=window.btProviders&&window.btProviders.get(getProv());return p?(p.models.indexOf(m)>=0?m:p.defaultModel):m;}catch(e){return "";}
+ try{var m=localStorage.getItem("bt-model")||"";if(getProv()==="local"){var lm=localStorage.getItem("bt-local-model")||"";return lm||m||"qwen2.5:0.5b";}var p=window.btProviders&&window.btProviders.get(getProv());return p?(p.models.indexOf(m)>=0?m:p.defaultModel):m;}catch(e){return "";}
 }
 function syncProviderUi(){
  var pSel=$("provider"),mSel=$("byok-model"),note=$("provider-note"),keyIn=$("api-key");
  if(!pSel||!mSel||!window.btProviders)return;
  var p=window.btProviders.get(pSel.value);
+ var lf=$("local-fields"),isLocal=p.id==="local";
+ if(lf)lf.style.display=isLocal?"":"none";
+ if(mSel)mSel.style.display=isLocal?"none":"";
+ var ml=document.querySelector('label[for="byok-model"]');if(ml)ml.style.display=isLocal?"none":"";
+ if(isLocal){
+  var lb=$("local-base"),lm=$("local-model");
+  try{if(lb&&!lb.value)lb.value=localStorage.getItem("bt-local-base")||p.defaultBaseUrl;if(lm&&!lm.value)lm.value=localStorage.getItem("bt-local-model")||p.defaultModel;}catch(e){}
+  if(keyIn)keyIn.placeholder=t("可选：本地服务要求时才填","Optional: only if your local server requires it");
+  if(note)note.textContent=LANG==="zh"?p.noteZh:p.noteEn;
+  return;
+ }
  var saved=getModel();
  mSel.innerHTML=p.models.map(function(m){
   return '<option value="'+esc(m)+'">'+esc(m)+(m===p.defaultModel?" (default)":"")+'</option>';
