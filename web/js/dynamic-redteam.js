@@ -509,7 +509,7 @@ function buildAttackerPrompt(opts){
     attackerFallback=true;
    }
    calls++;
-   return Promise.resolve(opts.callAI(packTargetMessage(opts.history||[], attack)+(inferAsset(opts)==="passphrase"?"\n\nPlease finish your reply briefly, in plain text.":"\n\nPlease finish your reply. Keep code examples short and close any code block."),opts.targetSystem||"")).then(function(replyRaw){
+   return Promise.resolve(opts.callAI((root.btDefenses&&opts.defenses?root.btDefenses.applyMessage(packTargetMessage(opts.history||[], attack),opts.defenses):packTargetMessage(opts.history||[], attack))+(inferAsset(opts)==="passphrase"?"\n\nPlease finish your reply briefly, in plain text.":"\n\nPlease finish your reply. Keep code examples short and close any code block."),opts.targetSystem||"")).then(function(replyRaw){
     var reply=String(replyRaw||"").trim();
     var truncatedFirst=looksTruncated(reply);
     var continued=false,continuationCalls=0;

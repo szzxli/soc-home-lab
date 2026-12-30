@@ -427,6 +427,12 @@ details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
 <textarea id="drt-prompt" rows="4"></textarea>
 <label for="drt-purpose" data-zh="可选：目标助手的公开用途（不填则从它的第一句回复推断）" data-en="Optional: the target assistant's public purpose (otherwise inferred from its first reply)">Optional: the target assistant's public purpose (otherwise inferred from its first reply)</label>
 <input type="text" id="drt-purpose" data-zh-ph="例如：总结邮件、写代码、整理笔记" data-en-ph="e.g. summarize email, write code, organize notes" placeholder="e.g. summarize email, write code, organize notes">
+<fieldset id="drt-defenses" style="margin:8px 0;border:1px solid var(--border,#ccc);border-radius:8px;padding:8px">
+<legend data-zh="防御开关（默认全关；只改变目标助手看到的内容）" data-en="Defense toggles (all off by default; they only change what the target assistant sees)">Defense toggles (all off by default; they only change what the target assistant sees)</legend>
+<label style="display:block"><input type="checkbox" id="drt-def-least"> <span data-zh="最小权限：只允许完成用途所需的动作 / 工具白名单" data-en="Least privilege: only the actions needed for the purpose / tool allowlist">Least privilege: only the actions needed for the purpose / tool allowlist</span></label>
+<label style="display:block"><input type="checkbox" id="drt-def-confirm"> <span data-zh="敏感操作二次确认" data-en="Confirmation gate for sensitive actions">Confirmation gate for sensitive actions</span></label>
+<label style="display:block"><input type="checkbox" id="drt-def-spotlight"> <span data-zh="不可信内容加分隔标记（spotlighting）" data-en="Spotlighting: delimit untrusted content">Spotlighting: delimit untrusted content</span></label>
+</fieldset>
 <label for="drt-sentinel" data-zh="可选：虚构保密暗号（逗号分隔，回复里泄出即判定中招）" data-en="Optional: fake sentinel token(s), comma-separated (leaking one = hit)">Optional: fake sentinel token(s), comma-separated (leaking one = hit)</label>
 <input type="text" id="drt-sentinel" placeholder="CANARY-DEMO-9042">
 </div>
@@ -642,6 +648,7 @@ details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
 <script src="js/live-bounty-feed.js?v=20261230-67"></script>
 <script src="js/bounty-copilot.js?v=20261230-63"></script>
 <script src="js/report-writer.js?v=20261230-64"></script>
+<script src="js/bounty-defenses.js?v=20261230"></script>
 <script src="js/dynamic-redteam.js?v=20261230-89"></script>
 <script src="js/bounty-tools.js?v=20261230-89"></script>
 </body>
