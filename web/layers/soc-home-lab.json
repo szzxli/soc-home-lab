@@ -1,1 +1,366 @@
-{"description":"Techniques cited by technique ID in shipped soc-home-lab artifacts. This layer shows lab coverage only; it is not a claim of job readiness, professional certification, or complete ATT&CK coverage.","domain":"enterprise-attack","gradient":{"colors":["#ff6666","#8ec843"],"maxValue":1,"minValue":0},"hideDisabled":false,"layout":{"layout":"side","showID":true,"showName":true},"legendItems":[{"color":"#8ec843","label":"Cited in a shipped soc-home-lab artifact"}],"metadata":[{"name":"source policy","value":"Only technique IDs already present in shipped soc-home-lab artifacts are included."},{"name":"scope","value":"Lab coverage only; not job readiness, professional certification, or complete ATT&CK coverage."}],"name":"soc-home-lab cited ATT&CK techniques","sorting":0,"techniques":[{"color":"#8ec843","comment":"Cited by Sigma tag attack.t1190 in 08-nodered-flow-audit/detect/nodered-post-flows.yml.","metadata":[{"name":"source","value":"08-nodered-flow-audit/detect/nodered-post-flows.yml"}],"score":1,"tactic":"initial-access","techniqueID":"T1190"},{"color":"#8ec843","comment":"Cited by Sigma tag attack.t1059 in 08-nodered-flow-audit/detect/nodered-exec-tmp-write.yml.","metadata":[{"name":"source","value":"08-nodered-flow-audit/detect/nodered-exec-tmp-write.yml"}],"score":1,"tactic":"execution","techniqueID":"T1059"},{"color":"#8ec843","comment":"Cited in 07-kev-hunting/detect/php2shell-wazuh-rules.xml, Wazuh rules 100100 and 100110.","metadata":[{"name":"source","value":"07-kev-hunting/detect/php2shell-wazuh-rules.xml"}],"score":1,"tactic":"execution","techniqueID":"T1059.004"},{"color":"#8ec843","comment":"Cited in 07-kev-hunting/detect/php2shell-wazuh-rules.xml, Wazuh rule 100101.","metadata":[{"name":"source","value":"07-kev-hunting/detect/php2shell-wazuh-rules.xml"}],"score":1,"tactic":"command-and-control","techniqueID":"T1105"},{"color":"#8ec843","comment":"Cited in 07-kev-hunting/detect/php2shell-wazuh-rules.xml, Wazuh rule 100102.","metadata":[{"name":"source","value":"07-kev-hunting/detect/php2shell-wazuh-rules.xml"}],"score":1,"tactic":"persistence","techniqueID":"T1505.003"}],"versions":{"attack":"14","layer":"4.5","navigator":"4.5"}}
+{
+  "name": "soc-home-lab ATT&CK Coverage & Gap Map",
+  "versions": {
+    "attack": "16",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Auto-generated from shipped detection rules, verifiers, and tests in soc-home-lab. Green (2) = cited rule + automated test; Amber (1) = rule/citation only; Red (0) = priority enterprise/KEV gap not yet covered. Lab coverage only.",
+  "sorting": 3,
+  "layout": {
+    "layout": "side",
+    "showID": true,
+    "showName": true
+  },
+  "hideDisabled": false,
+  "gradient": {
+    "colors": [
+      "#ef4444",
+      "#f59e0b",
+      "#22c55e"
+    ],
+    "minValue": 0,
+    "maxValue": 2
+  },
+  "legendItems": [
+    {
+      "label": "Verified (Rule + Automated Test)",
+      "color": "#22c55e"
+    },
+    {
+      "label": "Static Citation (No Automated Test)",
+      "color": "#f59e0b"
+    },
+    {
+      "label": "Priority Enterprise/KEV Gap",
+      "color": "#ef4444"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "generator",
+      "value": "tools/gen_attack_layer.py"
+    },
+    {
+      "name": "policy",
+      "value": "Covered techniques must be explicitly cited by ID in shipped rules/verifiers."
+    }
+  ],
+  "techniques": [
+    {
+      "techniqueID": "T1003.001",
+      "tactic": "credential-access",
+      "score": 0,
+      "color": "#ef4444",
+      "comment": "Priority enterprise/KEV gap: not yet covered by a shipped rule + test in soc-home-lab.",
+      "metadata": [
+        {
+          "name": "status",
+          "value": "gap"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1021.002",
+      "tactic": "lateral-movement",
+      "score": 0,
+      "color": "#ef4444",
+      "comment": "Priority enterprise/KEV gap: not yet covered by a shipped rule + test in soc-home-lab.",
+      "metadata": [
+        {
+          "name": "status",
+          "value": "gap"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1055",
+      "tactic": "defense-evasion",
+      "score": 0,
+      "color": "#ef4444",
+      "comment": "Priority enterprise/KEV gap: not yet covered by a shipped rule + test in soc-home-lab.",
+      "metadata": [
+        {
+          "name": "status",
+          "value": "gap"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1059",
+      "tactic": "execution",
+      "score": 2,
+      "color": "#22c55e",
+      "comment": "Verified detection + automated test in 08-nodered-flow-audit/detect/nodered-exec-tmp-write.yml.",
+      "metadata": [
+        {
+          "name": "status",
+          "value": "verified"
+        },
+        {
+          "name": "source",
+          "value": "08-nodered-flow-audit/detect/nodered-exec-tmp-write.yml"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1059.001",
+      "tactic": "execution",
+      "score": 0,
+      "color": "#ef4444",
+      "comment": "Priority enterprise/KEV gap: not yet covered by a shipped rule + test in soc-home-lab.",
+      "metadata": [
+        {
+          "name": "status",
+          "value": "gap"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1059.004",
+      "tactic": "execution",
+      "score": 2,
+      "color": "#22c55e",
+      "comment": "Verified detection + automated test in 07-kev-hunting/detect/php2shell-wazuh-rules.xml.",
+      "metadata": [
+        {
+          "name": "status",
+          "value": "verified"
+        },
+        {
+          "name": "source",
+          "value": "07-kev-hunting/detect/php2shell-wazuh-rules.xml"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1071.001",
+      "tactic": "command-and-control",
+      "score": 0,
+      "color": "#ef4444",
+      "comment": "Priority enterprise/KEV gap: not yet covered by a shipped rule + test in soc-home-lab.",
+      "metadata": [
+        {
+          "name": "status",
+          "value": "gap"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1078.004",
+      "tactic": "persistence",
+      "score": 2,
+      "color": "#22c55e",
+      "comment": "Verified detection + automated test in 12-siem-cloudtrail-lab/sigma/cloudtrail_rules.yml, 12-siem-cloudtrail-lab/verify_rules.py, 12-siem-cloudtrail-lab/wazuh/cloudtrail_rules.xml.",
+      "metadata": [
+        {
+          "name": "status",
+          "value": "verified"
+        },
+        {
+          "name": "source",
+          "value": "12-siem-cloudtrail-lab/sigma/cloudtrail_rules.yml"
+        },
+        {
+          "name": "source",
+          "value": "12-siem-cloudtrail-lab/verify_rules.py"
+        },
+        {
+          "name": "source",
+          "value": "12-siem-cloudtrail-lab/wazuh/cloudtrail_rules.xml"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1098",
+      "tactic": "persistence",
+      "score": 2,
+      "color": "#22c55e",
+      "comment": "Verified detection + automated test in 12-siem-cloudtrail-lab/sigma/cloudtrail_rules.yml, 12-siem-cloudtrail-lab/verify_rules.py, 12-siem-cloudtrail-lab/wazuh/cloudtrail_rules.xml.",
+      "metadata": [
+        {
+          "name": "status",
+          "value": "verified"
+        },
+        {
+          "name": "source",
+          "value": "12-siem-cloudtrail-lab/sigma/cloudtrail_rules.yml"
+        },
+        {
+          "name": "source",
+          "value": "12-siem-cloudtrail-lab/verify_rules.py"
+        },
+        {
+          "name": "source",
+          "value": "12-siem-cloudtrail-lab/wazuh/cloudtrail_rules.xml"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1098.003",
+      "tactic": "persistence",
+      "score": 2,
+      "color": "#22c55e",
+      "comment": "Verified detection + automated test in 12-siem-cloudtrail-lab/sigma/cloudtrail_rules.yml, 12-siem-cloudtrail-lab/verify_rules.py, 12-siem-cloudtrail-lab/wazuh/cloudtrail_rules.xml.",
+      "metadata": [
+        {
+          "name": "status",
+          "value": "verified"
+        },
+        {
+          "name": "source",
+          "value": "12-siem-cloudtrail-lab/sigma/cloudtrail_rules.yml"
+        },
+        {
+          "name": "source",
+          "value": "12-siem-cloudtrail-lab/verify_rules.py"
+        },
+        {
+          "name": "source",
+          "value": "12-siem-cloudtrail-lab/wazuh/cloudtrail_rules.xml"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1105",
+      "tactic": "command-and-control",
+      "score": 2,
+      "color": "#22c55e",
+      "comment": "Verified detection + automated test in 07-kev-hunting/detect/php2shell-wazuh-rules.xml.",
+      "metadata": [
+        {
+          "name": "status",
+          "value": "verified"
+        },
+        {
+          "name": "source",
+          "value": "07-kev-hunting/detect/php2shell-wazuh-rules.xml"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1110.001",
+      "tactic": "credential-access",
+      "score": 2,
+      "color": "#22c55e",
+      "comment": "Verified detection + automated test in 12-siem-cloudtrail-lab/sigma/cloudtrail_rules.yml, 12-siem-cloudtrail-lab/verify_rules.py, 12-siem-cloudtrail-lab/wazuh/cloudtrail_rules.xml.",
+      "metadata": [
+        {
+          "name": "status",
+          "value": "verified"
+        },
+        {
+          "name": "source",
+          "value": "12-siem-cloudtrail-lab/sigma/cloudtrail_rules.yml"
+        },
+        {
+          "name": "source",
+          "value": "12-siem-cloudtrail-lab/verify_rules.py"
+        },
+        {
+          "name": "source",
+          "value": "12-siem-cloudtrail-lab/wazuh/cloudtrail_rules.xml"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1133",
+      "tactic": "initial-access",
+      "score": 0,
+      "color": "#ef4444",
+      "comment": "Priority enterprise/KEV gap: not yet covered by a shipped rule + test in soc-home-lab.",
+      "metadata": [
+        {
+          "name": "status",
+          "value": "gap"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1190",
+      "tactic": "initial-access",
+      "score": 2,
+      "color": "#22c55e",
+      "comment": "Verified detection + automated test in 08-nodered-flow-audit/detect/nodered-post-flows.yml.",
+      "metadata": [
+        {
+          "name": "status",
+          "value": "verified"
+        },
+        {
+          "name": "source",
+          "value": "08-nodered-flow-audit/detect/nodered-post-flows.yml"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1496",
+      "tactic": "impact",
+      "score": 2,
+      "color": "#22c55e",
+      "comment": "Verified detection + automated test in 12-siem-cloudtrail-lab/sigma/cloudtrail_rules.yml, 12-siem-cloudtrail-lab/verify_rules.py, 12-siem-cloudtrail-lab/wazuh/cloudtrail_rules.xml.",
+      "metadata": [
+        {
+          "name": "status",
+          "value": "verified"
+        },
+        {
+          "name": "source",
+          "value": "12-siem-cloudtrail-lab/sigma/cloudtrail_rules.yml"
+        },
+        {
+          "name": "source",
+          "value": "12-siem-cloudtrail-lab/verify_rules.py"
+        },
+        {
+          "name": "source",
+          "value": "12-siem-cloudtrail-lab/wazuh/cloudtrail_rules.xml"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1505.003",
+      "tactic": "persistence",
+      "score": 2,
+      "color": "#22c55e",
+      "comment": "Verified detection + automated test in 07-kev-hunting/detect/php2shell-wazuh-rules.xml.",
+      "metadata": [
+        {
+          "name": "status",
+          "value": "verified"
+        },
+        {
+          "name": "source",
+          "value": "07-kev-hunting/detect/php2shell-wazuh-rules.xml"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1562.008",
+      "tactic": "defense-evasion",
+      "score": 0,
+      "color": "#ef4444",
+      "comment": "Priority enterprise/KEV gap: not yet covered by a shipped rule + test in soc-home-lab.",
+      "metadata": [
+        {
+          "name": "status",
+          "value": "gap"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1566.001",
+      "tactic": "initial-access",
+      "score": 0,
+      "color": "#ef4444",
+      "comment": "Priority enterprise/KEV gap: not yet covered by a shipped rule + test in soc-home-lab.",
+      "metadata": [
+        {
+          "name": "status",
+          "value": "gap"
+        }
+      ]
+    }
+  ]
+}
