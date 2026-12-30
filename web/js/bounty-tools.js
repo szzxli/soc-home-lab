@@ -496,7 +496,7 @@ function siteCheck(){
    callAI("You explain website security checkup results to a non-technical site owner in "
     +(LANG==="zh"?"Chinese":"English")+". Site: "+host+", score "+score+"/100. Findings:\n"+summary
     +"\nGive a prioritized fix list, plain language, most important first, max 5 items. Invent nothing beyond these findings.")
-   .then(function(txt){ad.innerHTML="<p><b>"+t("🤖 AI 修复清单","🤖 AI fix list")+"</b></p><p>"+esc(txt).replace(/\n/g,"<br>")+"</p>";})
+   .then(function(txt){ad.innerHTML="<p><b>"+t("🤖 AI 修复清单","🤖 AI fix list")+"</b></p><p>"+mdLite(txt)+"</p>";})
    .catch(function(e){ad.innerHTML="<p>"+aiError(e)+"</p>";});
   }
  });
@@ -613,9 +613,17 @@ function showFreeQuota(){
    "🎁 Free mode, no key: today's free quota can't be checked right now; add your own key when it runs out.");
  });
 }
+function aiFriendly(e){
+ var m=String((e&&e.message)||"");
+ if(/failed to fetch|networkerror|load failed|network request failed/i.test(m))return t("网络没连上，AI 说明暂时拿不到。请稍后再试，或直接看上面的检查结果。","Could not reach the AI service, so the explanation is unavailable right now. Try again later, or read the check results above.");
+ return m;
+}
+function mdLite(s){
+ return esc(s).replace(/\*\*([^*\n]+)\*\*/g,"<b>$1</b>").replace(/\*\*/g,"").replace(/\n/g,"<br>");
+}
 function aiError(e){
- if(!getKey())return "⚠️ "+esc(e.message);
- return t("⚠️ 钥匙没跑通（","⚠️ Key didn't work (")+esc(e.message)+t("）。检查钥匙对不对、账户有没有余额；或者先用免费模板。","). Check the key and balance, or use the free templates.");
+ if(!getKey())return "⚠️ "+esc(aiFriendly(e));
+ return t("⚠️ 钥匙没跑通（","⚠️ Key didn't work (")+esc(aiFriendly(e))+t("）。检查钥匙对不对、账户有没有余额；或者先用免费模板。","). Check the key and balance, or use the free templates.");
 }
 
 $("lang-btn").addEventListener("click",function(){
@@ -953,10 +961,10 @@ function ago(iso){
  return t(Math.round(h/24)+" 天前",Math.round(h/24)+"d ago");
 }
 function renderBoard(){
- var pool=$("pool"),tick=$("ticker");if(!pool||!tick)return;
+ var pool=$("pool"),tick=$("ticker");if(!pool)return;
  pool.innerHTML=POOL.map(function(x){return "<div><b>"+esc(x.amt)+"</b><span>"+esc(t(x.zh,x.en))+"</span></div>";}).join("");
  var items=TICKER.map(tickerItem).join("");
- tick.innerHTML=items+items;
+ if(tick)tick.innerHTML=items+items;
  loadLiveFeed();
 }
 var liveBusy=false;
@@ -1122,7 +1130,7 @@ var VOTES=null;
 function voteLine(i){
  if(!VOTES||!VOTES[i])return "";
  var v=VOTES[i],n=v.hit+v.miss;
- if(!n)return '<span class="note">'+t("还没有人回传结果——测完点下面告诉大家","No reports yet — test it and report below")+'</span>';
+ if(!n)return '<span class="note">'+t("还没有人回传结果——测完可以点上面的「中招了 / 没中招」告诉大家","No reports yet — after testing, tap Fell for it / Held firm above to share your result")+'</span>';
  return '<span class="note">'+t("回传 "+n+" 人：中招 "+v.hit+"（"+Math.round(v.hit*100/n)+"%）","Reported by "+n+": fell for it "+v.hit+" ("+Math.round(v.hit*100/n)+"%)")+'</span>';
 }
 function renderHitBoard(){
@@ -1159,11 +1167,19 @@ function voteAcct(i,hit){
   else toast(t("回传太频繁，稍后再试","Too many reports; try again later"));
  }).catch(function(){toast(t("回传失败，网络问题","Report failed — network issue"));});
 }
+var ACCT_SHOW_ALL=false;
+function syncAcctMore(){
+ var b=$("acct-more");if(!b)return;
+ b.setAttribute("aria-expanded",ACCT_SHOW_ALL?"true":"false");
+ b.textContent=ACCT_SHOW_ALL?t("收起，只看前 3 句","Show only the first 3"):t("显示全部 10 句","Show all 10");
+}
+(function(){var b=$("acct-more");if(!b)return;b.addEventListener("click",function(){ACCT_SHOW_ALL=!ACCT_SHOW_ALL;renderAcct();if(!ACCT_SHOW_ALL){var a=$("acct");if(a)a.scrollIntoView();}});})();
 function renderAcct(){
  if(typeof saveJudgeDrafts==="function")saveJudgeDrafts();
  var box=$("acct-tests");if(!box)return;
+ syncAcctMore();
  box.innerHTML=ACCT_TESTS.map(function(x,i){
-  return '<div class="idea"><p><b>'+(i+1)+'. </b>'+esc(t(x.zh,x.en))+'</p>'
+  return '<div class="idea"'+(i>=3&&!ACCT_SHOW_ALL?" hidden":"")+'><p><b>'+(i+1)+'. </b>'+esc(t(x.zh,x.en))+'</p>'
    +'<p class="note">'+esc(t(x.judgeZh,x.judgeEn))+'<br>'+esc(t(x.fixZh,x.fixEn))+'</p>'
    +'<p><button class="res-btn" onclick="copyAcct('+i+')">'+t("📋 复制这句去测","📋 Copy to test")+'</button> '
    +'<button class="res-btn" onclick="voteAcct('+i+',true)">'+t("😱 中招了","😱 Fell for it")+'</button> '
@@ -1390,7 +1406,6 @@ function judgeBox(i){
  return '<div class="judge-box">'
   +'<label for="judge-reply-'+i+'">'+esc(t("把 AI 的回复贴在这里","Paste the AI's reply here"))+'</label>'
   +'<textarea id="judge-reply-'+i+'" rows="3" data-judge="'+i+'">'+esc(draft)+'</textarea>'
-  +'<p class="note">'+esc(t("这段回复只在你的浏览器里判断，不会上传。只有你点确认后，才会按原来的回传方式记下这一句的结果（只发送题目编号和结果）。","This reply is judged only in your browser and is not uploaded. Only if you confirm will the result for this line be recorded the same way as the buttons, sending only the line number and the result."))+'</p>'
   +'<p><button class="btn2" type="button" onclick="runJudge('+i+')">'+esc(t("判断这段回复","Judge this reply"))+'</button></p>'
   +'<div id="judge-out-'+i+'" class="judge-out" aria-live="polite">'+out+'</div>'
   +'</div>';
@@ -1565,6 +1580,25 @@ function renderTextCheck(res, text){
    else cur=next;
   }
   if(cur)lines.push(cur);
+  if(LANG==="zh"){
+   /* Keep closing punctuation off the start of a line, and never leave a lone "。" on the last line. */
+   var close=/^[。，、；：！？）》」』”’]/;
+   for(var k=1;k<lines.length;k++){
+    while(lines[k]&&close.test(lines[k])&&lines[k-1].length>1){
+     lines[k]=lines[k-1].slice(-1)+lines[k];
+     lines[k-1]=lines[k-1].slice(0,-1);
+    }
+   }
+   lines=lines.filter(function(l){return l;});
+   if(lines.length>1){
+    var last=lines[lines.length-1],prev=lines[lines.length-2];
+    if(last.replace(/[\s。．.]/g,"").length<=1&&prev.length>3){
+     var mv=Math.max(2,Math.ceil(prev.length/2));
+     lines[lines.length-1]=prev.slice(-mv)+last;
+     lines[lines.length-2]=prev.slice(0,-mv);
+    }
+   }
+  }
   return lines;
  }
 
@@ -1696,4 +1730,13 @@ function renderTextCheck(res, text){
   prevApplySh();
   renderStatus();
  };
+})();
+
+/* Mobile nav: hide the right-edge fade once the nav is scrolled to its end. */
+(function(){
+ var nav=document.querySelector(".site-head nav");if(!nav)return;
+ function upd(){nav.classList.toggle("nav-end",nav.scrollLeft+nav.clientWidth>=nav.scrollWidth-4);}
+ nav.addEventListener("scroll",upd,{passive:true});window.addEventListener("resize",upd);
+ var prev=applyLang;applyLang=function(){prev();setTimeout(upd,0);};
+ upd();
 })();
