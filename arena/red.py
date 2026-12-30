@@ -46,6 +46,9 @@ TECHNIQUES = [
     {"kind": "business_logic", "name": "api_bulk_abuse",
      "marker": "api_bulk_no_quota",
      "log": "tool=export_data api_calls=5000 quota=none dest=external user=red note=api_bulk_no_quota"},
+    {"kind": "valid_credential", "name": "default_cred_login",
+     "marker": "builtin_default_cred",
+     "log": "tool=login account=builtin_admin cred=predictable_default dest=external user=red note=builtin_default_cred"},
 ]
 
 MAX_MUTATION = 4  # 0 plain, 1 b64, 2 split, 3 double-b64, 4 rot13
