@@ -1,0 +1,186 @@
+{
+  "schemaVersion": "1.0",
+  "summary": {
+    "totalTracked": 18,
+    "verified": 10,
+    "static": 0,
+    "gaps": 8,
+    "coveragePct": 55.6
+  },
+  "techniques": [
+    {
+      "techniqueID": "T1003.001",
+      "name": "OS Credential Dumping: LSASS Memory",
+      "tactic": "credential-access",
+      "status": "gap",
+      "score": 0,
+      "sources": []
+    },
+    {
+      "techniqueID": "T1021.002",
+      "name": "Remote Services: SMB/Windows Admin Shares",
+      "tactic": "lateral-movement",
+      "status": "gap",
+      "score": 0,
+      "sources": []
+    },
+    {
+      "techniqueID": "T1055",
+      "name": "Process Injection",
+      "tactic": "defense-evasion",
+      "status": "gap",
+      "score": 0,
+      "sources": []
+    },
+    {
+      "techniqueID": "T1059",
+      "name": "Command and Scripting Interpreter",
+      "tactic": "execution",
+      "status": "verified",
+      "score": 2,
+      "sources": [
+        "08-nodered-flow-audit/detect/nodered-exec-tmp-write.yml"
+      ]
+    },
+    {
+      "techniqueID": "T1059.001",
+      "name": "Command and Scripting Interpreter: PowerShell",
+      "tactic": "execution",
+      "status": "gap",
+      "score": 0,
+      "sources": []
+    },
+    {
+      "techniqueID": "T1059.004",
+      "name": "Command and Scripting Interpreter: Unix Shell",
+      "tactic": "execution",
+      "status": "verified",
+      "score": 2,
+      "sources": [
+        "07-kev-hunting/detect/php2shell-wazuh-rules.xml"
+      ]
+    },
+    {
+      "techniqueID": "T1071.001",
+      "name": "Application Layer Protocol: Web Protocols",
+      "tactic": "command-and-control",
+      "status": "gap",
+      "score": 0,
+      "sources": []
+    },
+    {
+      "techniqueID": "T1078.004",
+      "name": "Valid Accounts: Cloud Accounts",
+      "tactic": "persistence",
+      "status": "verified",
+      "score": 2,
+      "sources": [
+        "12-siem-cloudtrail-lab/sigma/cloudtrail_rules.yml",
+        "12-siem-cloudtrail-lab/verify_rules.py",
+        "12-siem-cloudtrail-lab/wazuh/cloudtrail_rules.xml"
+      ]
+    },
+    {
+      "techniqueID": "T1098",
+      "name": "Account Manipulation",
+      "tactic": "persistence",
+      "status": "verified",
+      "score": 2,
+      "sources": [
+        "12-siem-cloudtrail-lab/sigma/cloudtrail_rules.yml",
+        "12-siem-cloudtrail-lab/verify_rules.py",
+        "12-siem-cloudtrail-lab/wazuh/cloudtrail_rules.xml"
+      ]
+    },
+    {
+      "techniqueID": "T1098.003",
+      "name": "Account Manipulation: Additional Cloud Roles",
+      "tactic": "persistence",
+      "status": "verified",
+      "score": 2,
+      "sources": [
+        "12-siem-cloudtrail-lab/sigma/cloudtrail_rules.yml",
+        "12-siem-cloudtrail-lab/verify_rules.py",
+        "12-siem-cloudtrail-lab/wazuh/cloudtrail_rules.xml"
+      ]
+    },
+    {
+      "techniqueID": "T1105",
+      "name": "Ingress Tool Transfer",
+      "tactic": "command-and-control",
+      "status": "verified",
+      "score": 2,
+      "sources": [
+        "07-kev-hunting/detect/php2shell-wazuh-rules.xml"
+      ]
+    },
+    {
+      "techniqueID": "T1110.001",
+      "name": "Brute Force: Password Guessing",
+      "tactic": "credential-access",
+      "status": "verified",
+      "score": 2,
+      "sources": [
+        "12-siem-cloudtrail-lab/sigma/cloudtrail_rules.yml",
+        "12-siem-cloudtrail-lab/verify_rules.py",
+        "12-siem-cloudtrail-lab/wazuh/cloudtrail_rules.xml"
+      ]
+    },
+    {
+      "techniqueID": "T1133",
+      "name": "External Remote Services",
+      "tactic": "initial-access",
+      "status": "gap",
+      "score": 0,
+      "sources": []
+    },
+    {
+      "techniqueID": "T1190",
+      "name": "Exploit Public-Facing Application",
+      "tactic": "initial-access",
+      "status": "verified",
+      "score": 2,
+      "sources": [
+        "08-nodered-flow-audit/detect/nodered-post-flows.yml"
+      ]
+    },
+    {
+      "techniqueID": "T1496",
+      "name": "Resource Hijacking",
+      "tactic": "impact",
+      "status": "verified",
+      "score": 2,
+      "sources": [
+        "12-siem-cloudtrail-lab/sigma/cloudtrail_rules.yml",
+        "12-siem-cloudtrail-lab/verify_rules.py",
+        "12-siem-cloudtrail-lab/wazuh/cloudtrail_rules.xml"
+      ]
+    },
+    {
+      "techniqueID": "T1505.003",
+      "name": "Server Software Component: Web Shell",
+      "tactic": "persistence",
+      "status": "verified",
+      "score": 2,
+      "sources": [
+        "07-kev-hunting/detect/php2shell-wazuh-rules.xml"
+      ]
+    },
+    {
+      "techniqueID": "T1562.008",
+      "name": "Impair Defenses: Disable or Modify Cloud Logs",
+      "tactic": "defense-evasion",
+      "status": "gap",
+      "score": 0,
+      "sources": []
+    },
+    {
+      "techniqueID": "T1566.001",
+      "name": "Phishing: Spearphishing Attachment",
+      "tactic": "initial-access",
+      "status": "gap",
+      "score": 0,
+      "sources": []
+    }
+  ]
+}
