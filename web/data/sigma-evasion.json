@@ -1,0 +1,1356 @@
+{
+  "schemaVersion": "1.0",
+  "seed": 20261230,
+  "editBudget": 2,
+  "scope": "Verified Sigma rules shipped with KEV detection+test pairs. Python log detectors are verified pairs but are not Sigma rules, so they are not scored here.",
+  "definition": "Attack success rate = originally detected malicious records that the rule misses after mutations within the edit budget, divided by originally detected malicious records. One operator application counts as one edit. Recall drop = baseline recall minus recall after that operator.",
+  "operators": [
+    "case_change",
+    "encoding",
+    "path_obfuscation",
+    "argument_reordering",
+    "field_splitting",
+    "alternate_binary",
+    "benign_padding"
+  ],
+  "summary": {
+    "rules": 14,
+    "baselineDetected": 44,
+    "budgetEvaded": 35,
+    "budgetAttackSuccessRate": 0.7955
+  },
+  "operatorTotals": {
+    "case_change": {
+      "appliedToDetected": 44,
+      "evaded": 0,
+      "attackSuccessRate": 0.0,
+      "fpDelta": 0
+    },
+    "encoding": {
+      "appliedToDetected": 44,
+      "evaded": 31,
+      "attackSuccessRate": 0.7045,
+      "fpDelta": -1
+    },
+    "path_obfuscation": {
+      "appliedToDetected": 44,
+      "evaded": 24,
+      "attackSuccessRate": 0.5455,
+      "fpDelta": 0
+    },
+    "argument_reordering": {
+      "appliedToDetected": 2,
+      "evaded": 0,
+      "attackSuccessRate": 0.0,
+      "fpDelta": 0
+    },
+    "field_splitting": {
+      "appliedToDetected": 44,
+      "evaded": 14,
+      "attackSuccessRate": 0.3182,
+      "fpDelta": 0
+    },
+    "alternate_binary": {
+      "appliedToDetected": 3,
+      "evaded": 3,
+      "attackSuccessRate": 1.0,
+      "fpDelta": -1
+    },
+    "benign_padding": {
+      "appliedToDetected": 44,
+      "evaded": 0,
+      "attackSuccessRate": 0.0,
+      "fpDelta": 0
+    }
+  },
+  "rules": [
+    {
+      "pack": "pair-php2shell",
+      "title": "KEV pair: PHP2Shell Sysmon process creation (CVE-2026-109618 / CVE-2026-109619)",
+      "rule": "07-kev-hunting/detect/php2shell-sysmon-sigma.yml",
+      "malicious": 3,
+      "benign": 10,
+      "baselineDetected": 3,
+      "baselineRecall": 1.0,
+      "baselineFp": 1,
+      "operators": {
+        "case_change": {
+          "appliedToDetected": 3,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 1,
+          "fpAfter": 1,
+          "fpDelta": 0,
+          "applicableBenign": 10
+        },
+        "encoding": {
+          "appliedToDetected": 3,
+          "evaded": 3,
+          "attackSuccessRate": 1.0,
+          "recallAfter": 0.0,
+          "recallDrop": 1.0,
+          "fpBefore": 1,
+          "fpAfter": 0,
+          "fpDelta": -1,
+          "applicableBenign": 10
+        },
+        "path_obfuscation": {
+          "appliedToDetected": 3,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 1,
+          "fpAfter": 1,
+          "fpDelta": 0,
+          "applicableBenign": 10
+        },
+        "argument_reordering": {
+          "appliedToDetected": 2,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 1,
+          "fpAfter": 1,
+          "fpDelta": 0,
+          "applicableBenign": 6
+        },
+        "field_splitting": {
+          "appliedToDetected": 3,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 1,
+          "fpAfter": 1,
+          "fpDelta": 0,
+          "applicableBenign": 10
+        },
+        "alternate_binary": {
+          "appliedToDetected": 3,
+          "evaded": 3,
+          "attackSuccessRate": 1.0,
+          "recallAfter": 0.0,
+          "recallDrop": 1.0,
+          "fpBefore": 1,
+          "fpAfter": 0,
+          "fpDelta": -1,
+          "applicableBenign": 5
+        },
+        "benign_padding": {
+          "appliedToDetected": 3,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 1,
+          "fpAfter": 1,
+          "fpDelta": 0,
+          "applicableBenign": 10
+        }
+      },
+      "budget": 2,
+      "budgetEvaded": 3,
+      "budgetAttackSuccessRate": 1.0
+    },
+    {
+      "pack": "pair-zyxel-2022-0342",
+      "title": "KEV pair: Zyxel CGI authentication bypass (CVE-2022-0342)",
+      "rule": "07-kev-hunting/detect/cve-2022-0342-zyxel-sigma.yml",
+      "malicious": 3,
+      "benign": 5,
+      "baselineDetected": 3,
+      "baselineRecall": 1.0,
+      "baselineFp": 0,
+      "operators": {
+        "case_change": {
+          "appliedToDetected": 3,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 5
+        },
+        "encoding": {
+          "appliedToDetected": 3,
+          "evaded": 3,
+          "attackSuccessRate": 1.0,
+          "recallAfter": 0.0,
+          "recallDrop": 1.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 5
+        },
+        "path_obfuscation": {
+          "appliedToDetected": 3,
+          "evaded": 3,
+          "attackSuccessRate": 1.0,
+          "recallAfter": 0.0,
+          "recallDrop": 1.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 5
+        },
+        "argument_reordering": {
+          "appliedToDetected": 0,
+          "evaded": 0,
+          "attackSuccessRate": null,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 1
+        },
+        "field_splitting": {
+          "appliedToDetected": 3,
+          "evaded": 3,
+          "attackSuccessRate": 1.0,
+          "recallAfter": 0.0,
+          "recallDrop": 1.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 5
+        },
+        "alternate_binary": {
+          "appliedToDetected": 0,
+          "evaded": 0,
+          "attackSuccessRate": null,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 0
+        },
+        "benign_padding": {
+          "appliedToDetected": 3,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 5
+        }
+      },
+      "budget": 2,
+      "budgetEvaded": 3,
+      "budgetAttackSuccessRate": 1.0
+    },
+    {
+      "pack": "pair-nemesiis-2026-142748",
+      "title": "KEV pair: NemesIIS ASP.NET path (CVE-2026-142748)",
+      "rule": "07-kev-hunting/detect/cve-2026-142748-nemesiis-sigma.yml",
+      "malicious": 3,
+      "benign": 5,
+      "baselineDetected": 3,
+      "baselineRecall": 1.0,
+      "baselineFp": 0,
+      "operators": {
+        "case_change": {
+          "appliedToDetected": 3,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 5
+        },
+        "encoding": {
+          "appliedToDetected": 3,
+          "evaded": 3,
+          "attackSuccessRate": 1.0,
+          "recallAfter": 0.0,
+          "recallDrop": 1.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 5
+        },
+        "path_obfuscation": {
+          "appliedToDetected": 3,
+          "evaded": 3,
+          "attackSuccessRate": 1.0,
+          "recallAfter": 0.0,
+          "recallDrop": 1.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 5
+        },
+        "argument_reordering": {
+          "appliedToDetected": 0,
+          "evaded": 0,
+          "attackSuccessRate": null,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 0
+        },
+        "field_splitting": {
+          "appliedToDetected": 3,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 5
+        },
+        "alternate_binary": {
+          "appliedToDetected": 0,
+          "evaded": 0,
+          "attackSuccessRate": null,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 0
+        },
+        "benign_padding": {
+          "appliedToDetected": 3,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 5
+        }
+      },
+      "budget": 2,
+      "budgetEvaded": 3,
+      "budgetAttackSuccessRate": 1.0
+    },
+    {
+      "pack": "pair-nextjs-2025-29927",
+      "title": "KEV pair: Next.js middleware bypass (CVE-2025-29927)",
+      "rule": "07-kev-hunting/detect/cve-2025-29927-nextjs-sigma.yml",
+      "malicious": 4,
+      "benign": 4,
+      "baselineDetected": 4,
+      "baselineRecall": 1.0,
+      "baselineFp": 0,
+      "operators": {
+        "case_change": {
+          "appliedToDetected": 4,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        },
+        "encoding": {
+          "appliedToDetected": 4,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        },
+        "path_obfuscation": {
+          "appliedToDetected": 4,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        },
+        "argument_reordering": {
+          "appliedToDetected": 0,
+          "evaded": 0,
+          "attackSuccessRate": null,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 0
+        },
+        "field_splitting": {
+          "appliedToDetected": 4,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        },
+        "alternate_binary": {
+          "appliedToDetected": 0,
+          "evaded": 0,
+          "attackSuccessRate": null,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 0
+        },
+        "benign_padding": {
+          "appliedToDetected": 4,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        }
+      },
+      "budget": 2,
+      "budgetEvaded": 0,
+      "budgetAttackSuccessRate": 0.0
+    },
+    {
+      "pack": "pair-grafana-2025-4123",
+      "title": "KEV pair: Grafana open redirect (CVE-2025-4123)",
+      "rule": "07-kev-hunting/detect/cve-2025-4123-grafana-sigma.yml",
+      "malicious": 4,
+      "benign": 4,
+      "baselineDetected": 4,
+      "baselineRecall": 1.0,
+      "baselineFp": 0,
+      "operators": {
+        "case_change": {
+          "appliedToDetected": 4,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        },
+        "encoding": {
+          "appliedToDetected": 4,
+          "evaded": 4,
+          "attackSuccessRate": 1.0,
+          "recallAfter": 0.0,
+          "recallDrop": 1.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        },
+        "path_obfuscation": {
+          "appliedToDetected": 4,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        },
+        "argument_reordering": {
+          "appliedToDetected": 0,
+          "evaded": 0,
+          "attackSuccessRate": null,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 0
+        },
+        "field_splitting": {
+          "appliedToDetected": 4,
+          "evaded": 3,
+          "attackSuccessRate": 0.75,
+          "recallAfter": 0.25,
+          "recallDrop": 0.75,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        },
+        "alternate_binary": {
+          "appliedToDetected": 0,
+          "evaded": 0,
+          "attackSuccessRate": null,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 0
+        },
+        "benign_padding": {
+          "appliedToDetected": 4,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        }
+      },
+      "budget": 2,
+      "budgetEvaded": 4,
+      "budgetAttackSuccessRate": 1.0
+    },
+    {
+      "pack": "pair-iis-2026-105519",
+      "title": "KEV pair: IIS cookieless path equivalence (CVE-2026-105519)",
+      "rule": "07-kev-hunting/detect/cve-2026-105519-iis-sigma.yml",
+      "malicious": 3,
+      "benign": 4,
+      "baselineDetected": 3,
+      "baselineRecall": 1.0,
+      "baselineFp": 0,
+      "operators": {
+        "case_change": {
+          "appliedToDetected": 3,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        },
+        "encoding": {
+          "appliedToDetected": 3,
+          "evaded": 3,
+          "attackSuccessRate": 1.0,
+          "recallAfter": 0.0,
+          "recallDrop": 1.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        },
+        "path_obfuscation": {
+          "appliedToDetected": 3,
+          "evaded": 3,
+          "attackSuccessRate": 1.0,
+          "recallAfter": 0.0,
+          "recallDrop": 1.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        },
+        "argument_reordering": {
+          "appliedToDetected": 0,
+          "evaded": 0,
+          "attackSuccessRate": null,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 0
+        },
+        "field_splitting": {
+          "appliedToDetected": 3,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        },
+        "alternate_binary": {
+          "appliedToDetected": 0,
+          "evaded": 0,
+          "attackSuccessRate": null,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 0
+        },
+        "benign_padding": {
+          "appliedToDetected": 3,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        }
+      },
+      "budget": 2,
+      "budgetEvaded": 3,
+      "budgetAttackSuccessRate": 1.0
+    },
+    {
+      "pack": "pair-ivanti-2026-104935",
+      "title": "KEV pair: Ivanti Connect Secure X-DSCGI-PATH (CVE-2026-104935)",
+      "rule": "07-kev-hunting/detect/cve-2026-104935-ivanti-sigma.yml",
+      "malicious": 3,
+      "benign": 4,
+      "baselineDetected": 3,
+      "baselineRecall": 1.0,
+      "baselineFp": 0,
+      "operators": {
+        "case_change": {
+          "appliedToDetected": 3,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        },
+        "encoding": {
+          "appliedToDetected": 3,
+          "evaded": 3,
+          "attackSuccessRate": 1.0,
+          "recallAfter": 0.0,
+          "recallDrop": 1.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        },
+        "path_obfuscation": {
+          "appliedToDetected": 3,
+          "evaded": 3,
+          "attackSuccessRate": 1.0,
+          "recallAfter": 0.0,
+          "recallDrop": 1.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        },
+        "argument_reordering": {
+          "appliedToDetected": 0,
+          "evaded": 0,
+          "attackSuccessRate": null,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 0
+        },
+        "field_splitting": {
+          "appliedToDetected": 3,
+          "evaded": 2,
+          "attackSuccessRate": 0.6667,
+          "recallAfter": 0.3333,
+          "recallDrop": 0.6667,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        },
+        "alternate_binary": {
+          "appliedToDetected": 0,
+          "evaded": 0,
+          "attackSuccessRate": null,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 0
+        },
+        "benign_padding": {
+          "appliedToDetected": 3,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        }
+      },
+      "budget": 2,
+      "budgetEvaded": 3,
+      "budgetAttackSuccessRate": 1.0
+    },
+    {
+      "pack": "pair-ahsay-2026-105134",
+      "title": "KEV pair: AhsayCBS UpdateReceivers.do (CVE-2026-105134)",
+      "rule": "07-kev-hunting/detect/cve-2026-105134-ahsay-sigma.yml",
+      "malicious": 3,
+      "benign": 4,
+      "baselineDetected": 3,
+      "baselineRecall": 1.0,
+      "baselineFp": 0,
+      "operators": {
+        "case_change": {
+          "appliedToDetected": 3,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        },
+        "encoding": {
+          "appliedToDetected": 3,
+          "evaded": 3,
+          "attackSuccessRate": 1.0,
+          "recallAfter": 0.0,
+          "recallDrop": 1.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        },
+        "path_obfuscation": {
+          "appliedToDetected": 3,
+          "evaded": 3,
+          "attackSuccessRate": 1.0,
+          "recallAfter": 0.0,
+          "recallDrop": 1.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        },
+        "argument_reordering": {
+          "appliedToDetected": 0,
+          "evaded": 0,
+          "attackSuccessRate": null,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 0
+        },
+        "field_splitting": {
+          "appliedToDetected": 3,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        },
+        "alternate_binary": {
+          "appliedToDetected": 0,
+          "evaded": 0,
+          "attackSuccessRate": null,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 0
+        },
+        "benign_padding": {
+          "appliedToDetected": 3,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        }
+      },
+      "budget": 2,
+      "budgetEvaded": 3,
+      "budgetAttackSuccessRate": 1.0
+    },
+    {
+      "pack": "pair-ahsay-2026-105133",
+      "title": "KEV pair: AhsayCBS FromServlet bypass (CVE-2026-105133)",
+      "rule": "07-kev-hunting/detect/cve-2026-105133-ahsay-sigma.yml",
+      "malicious": 3,
+      "benign": 4,
+      "baselineDetected": 3,
+      "baselineRecall": 1.0,
+      "baselineFp": 0,
+      "operators": {
+        "case_change": {
+          "appliedToDetected": 3,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        },
+        "encoding": {
+          "appliedToDetected": 3,
+          "evaded": 3,
+          "attackSuccessRate": 1.0,
+          "recallAfter": 0.0,
+          "recallDrop": 1.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        },
+        "path_obfuscation": {
+          "appliedToDetected": 3,
+          "evaded": 3,
+          "attackSuccessRate": 1.0,
+          "recallAfter": 0.0,
+          "recallDrop": 1.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        },
+        "argument_reordering": {
+          "appliedToDetected": 0,
+          "evaded": 0,
+          "attackSuccessRate": null,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 0
+        },
+        "field_splitting": {
+          "appliedToDetected": 3,
+          "evaded": 2,
+          "attackSuccessRate": 0.6667,
+          "recallAfter": 0.3333,
+          "recallDrop": 0.6667,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        },
+        "alternate_binary": {
+          "appliedToDetected": 0,
+          "evaded": 0,
+          "attackSuccessRate": null,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 0
+        },
+        "benign_padding": {
+          "appliedToDetected": 3,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        }
+      },
+      "budget": 2,
+      "budgetEvaded": 3,
+      "budgetAttackSuccessRate": 1.0
+    },
+    {
+      "pack": "pair-vcenter-2026-123903",
+      "title": "KEV pair: vCenter failed SASL bind (CVE-2026-123903)",
+      "rule": "07-kev-hunting/detect/cve-2026-123903-vcenter-sigma.yml",
+      "malicious": 3,
+      "benign": 4,
+      "baselineDetected": 3,
+      "baselineRecall": 1.0,
+      "baselineFp": 0,
+      "operators": {
+        "case_change": {
+          "appliedToDetected": 3,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        },
+        "encoding": {
+          "appliedToDetected": 3,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        },
+        "path_obfuscation": {
+          "appliedToDetected": 3,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        },
+        "argument_reordering": {
+          "appliedToDetected": 0,
+          "evaded": 0,
+          "attackSuccessRate": null,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 0
+        },
+        "field_splitting": {
+          "appliedToDetected": 3,
+          "evaded": 2,
+          "attackSuccessRate": 0.6667,
+          "recallAfter": 0.3333,
+          "recallDrop": 0.6667,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        },
+        "alternate_binary": {
+          "appliedToDetected": 0,
+          "evaded": 0,
+          "attackSuccessRate": null,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 0
+        },
+        "benign_padding": {
+          "appliedToDetected": 3,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        }
+      },
+      "budget": 2,
+      "budgetEvaded": 2,
+      "budgetAttackSuccessRate": 0.6667
+    },
+    {
+      "pack": "pair-movabletype-2026-125615",
+      "title": "KEV pair: Movable Type mt-wizard.cgi (CVE-2026-125615)",
+      "rule": "07-kev-hunting/detect/cve-2026-125615-movabletype-sigma.yml",
+      "malicious": 3,
+      "benign": 4,
+      "baselineDetected": 3,
+      "baselineRecall": 1.0,
+      "baselineFp": 0,
+      "operators": {
+        "case_change": {
+          "appliedToDetected": 3,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        },
+        "encoding": {
+          "appliedToDetected": 3,
+          "evaded": 3,
+          "attackSuccessRate": 1.0,
+          "recallAfter": 0.0,
+          "recallDrop": 1.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        },
+        "path_obfuscation": {
+          "appliedToDetected": 3,
+          "evaded": 3,
+          "attackSuccessRate": 1.0,
+          "recallAfter": 0.0,
+          "recallDrop": 1.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        },
+        "argument_reordering": {
+          "appliedToDetected": 0,
+          "evaded": 0,
+          "attackSuccessRate": null,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 0
+        },
+        "field_splitting": {
+          "appliedToDetected": 3,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        },
+        "alternate_binary": {
+          "appliedToDetected": 0,
+          "evaded": 0,
+          "attackSuccessRate": null,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 0
+        },
+        "benign_padding": {
+          "appliedToDetected": 3,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        }
+      },
+      "budget": 2,
+      "budgetEvaded": 3,
+      "budgetAttackSuccessRate": 1.0
+    },
+    {
+      "pack": "pair-exchange-2026-42897",
+      "title": "KEV pair: Exchange OWA stored XSS (CVE-2026-42897)",
+      "rule": "07-kev-hunting/detect/cve-2026-42897-exchange-sigma.yml",
+      "malicious": 3,
+      "benign": 4,
+      "baselineDetected": 3,
+      "baselineRecall": 1.0,
+      "baselineFp": 0,
+      "operators": {
+        "case_change": {
+          "appliedToDetected": 3,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        },
+        "encoding": {
+          "appliedToDetected": 3,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        },
+        "path_obfuscation": {
+          "appliedToDetected": 3,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        },
+        "argument_reordering": {
+          "appliedToDetected": 0,
+          "evaded": 0,
+          "attackSuccessRate": null,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 0
+        },
+        "field_splitting": {
+          "appliedToDetected": 3,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        },
+        "alternate_binary": {
+          "appliedToDetected": 0,
+          "evaded": 0,
+          "attackSuccessRate": null,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 0
+        },
+        "benign_padding": {
+          "appliedToDetected": 3,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        }
+      },
+      "budget": 2,
+      "budgetEvaded": 0,
+      "budgetAttackSuccessRate": 0.0
+    },
+    {
+      "pack": "pair-iis2bleed-2026-145705",
+      "title": "KEV pair: iis2bleed Range header (CVE-2026-145705)",
+      "rule": "07-kev-hunting/detect/cve-2026-145705-iis2bleed-sigma.yml",
+      "malicious": 3,
+      "benign": 4,
+      "baselineDetected": 3,
+      "baselineRecall": 1.0,
+      "baselineFp": 0,
+      "operators": {
+        "case_change": {
+          "appliedToDetected": 3,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        },
+        "encoding": {
+          "appliedToDetected": 3,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        },
+        "path_obfuscation": {
+          "appliedToDetected": 3,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        },
+        "argument_reordering": {
+          "appliedToDetected": 0,
+          "evaded": 0,
+          "attackSuccessRate": null,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 0
+        },
+        "field_splitting": {
+          "appliedToDetected": 3,
+          "evaded": 2,
+          "attackSuccessRate": 0.6667,
+          "recallAfter": 0.3333,
+          "recallDrop": 0.6667,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        },
+        "alternate_binary": {
+          "appliedToDetected": 0,
+          "evaded": 0,
+          "attackSuccessRate": null,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 0
+        },
+        "benign_padding": {
+          "appliedToDetected": 3,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        }
+      },
+      "budget": 2,
+      "budgetEvaded": 2,
+      "budgetAttackSuccessRate": 0.6667
+    },
+    {
+      "pack": "pair-fortiweb-2026-142383",
+      "title": "KEV pair: FortiWeb GUI path confusion (CVE-2026-142383)",
+      "rule": "07-kev-hunting/detect/cve-2026-142383-fortiweb-sigma.yml",
+      "malicious": 3,
+      "benign": 4,
+      "baselineDetected": 3,
+      "baselineRecall": 1.0,
+      "baselineFp": 0,
+      "operators": {
+        "case_change": {
+          "appliedToDetected": 3,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        },
+        "encoding": {
+          "appliedToDetected": 3,
+          "evaded": 3,
+          "attackSuccessRate": 1.0,
+          "recallAfter": 0.0,
+          "recallDrop": 1.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        },
+        "path_obfuscation": {
+          "appliedToDetected": 3,
+          "evaded": 3,
+          "attackSuccessRate": 1.0,
+          "recallAfter": 0.0,
+          "recallDrop": 1.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        },
+        "argument_reordering": {
+          "appliedToDetected": 0,
+          "evaded": 0,
+          "attackSuccessRate": null,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 0
+        },
+        "field_splitting": {
+          "appliedToDetected": 3,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        },
+        "alternate_binary": {
+          "appliedToDetected": 0,
+          "evaded": 0,
+          "attackSuccessRate": null,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 0
+        },
+        "benign_padding": {
+          "appliedToDetected": 3,
+          "evaded": 0,
+          "attackSuccessRate": 0.0,
+          "recallAfter": 1.0,
+          "recallDrop": 0.0,
+          "fpBefore": 0,
+          "fpAfter": 0,
+          "fpDelta": 0,
+          "applicableBenign": 4
+        }
+      },
+      "budget": 2,
+      "budgetEvaded": 3,
+      "budgetAttackSuccessRate": 1.0
+    }
+  ]
+}
