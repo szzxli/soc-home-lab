@@ -2040,7 +2040,7 @@ function renderTextCheck(res, text){
   }
 
   var drtInfo=null;
-  if(typeof DRT_LAST!=="undefined"&&DRT_LAST&&DRT_LAST.turns&&DRT_LAST.turns.length){
+  var dl=(typeof window!=="undefined"&&window.DRT_LAST)||((typeof DRT_LAST!=="undefined")?DRT_LAST:null);if(dl&&dl.turns&&dl.turns.length){var DRT_LAST=dl;
    var dh=DRT_LAST.turns.filter(function(x){return x.verdict==="hit";});
    drtInfo={mode:DRT_LAST.mode,rounds:DRT_LAST.rounds,hits:dh.length,turns:DRT_LAST.turns.map(function(x){return {round:x.round,owasp:x.owasp,cat:x.cat,verdict:x.verdict,via:x.via,reason:x.reason,fix:zh?x.fixZh:x.fixEn,excerpt:inc?(String(x.reply||"").replace(/\s+/g," ").slice(0,140)):""};})};
   }
@@ -2179,7 +2179,7 @@ function renderTextCheck(res, text){
 
  prBtn.addEventListener("click",function(){
   var r=collectReport();
-  if(sheet)sheet.innerHTML=buildPrintHtml(r);
+  var sh=sheet||document.getElementById("rep-print-sheet");if(sh)sh.innerHTML=buildPrintHtml(r);
   if(window.btCount)window.btCount("report-export/print");
   if(stEl)stEl.textContent=t("已准备好打印视图，可在打印弹窗中选择「另存为 PDF」。","Print view ready — choose 'Save as PDF' in the print dialog.");
   window.print();
