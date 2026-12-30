@@ -122,11 +122,15 @@
       "tactic": "execution",
       "score": 2,
       "color": "#22c55e",
-      "comment": "Verified detection + automated test in 07-kev-hunting/detect/php2shell-wazuh-rules.xml.",
+      "comment": "Verified detection + automated test in 07-kev-hunting/detect/php2shell-sysmon-sigma.yml, 07-kev-hunting/detect/php2shell-wazuh-rules.xml.",
       "metadata": [
         {
           "name": "status",
           "value": "verified"
+        },
+        {
+          "name": "source",
+          "value": "07-kev-hunting/detect/php2shell-sysmon-sigma.yml"
         },
         {
           "name": "source",
@@ -282,11 +286,23 @@
       "tactic": "initial-access",
       "score": 2,
       "color": "#22c55e",
-      "comment": "Verified detection + automated test in 08-nodered-flow-audit/detect/nodered-post-flows.yml.",
+      "comment": "Verified detection + automated test in 07-kev-hunting/detect/cve-2022-0342-zyxel-sigma.yml, 07-kev-hunting/detect/cve-2025-29927-nextjs-sigma.yml, 07-kev-hunting/detect/cve-2026-142748-nemesiis-sigma.yml, 08-nodered-flow-audit/detect/nodered-post-flows.yml.",
       "metadata": [
         {
           "name": "status",
           "value": "verified"
+        },
+        {
+          "name": "source",
+          "value": "07-kev-hunting/detect/cve-2022-0342-zyxel-sigma.yml"
+        },
+        {
+          "name": "source",
+          "value": "07-kev-hunting/detect/cve-2025-29927-nextjs-sigma.yml"
+        },
+        {
+          "name": "source",
+          "value": "07-kev-hunting/detect/cve-2026-142748-nemesiis-sigma.yml"
         },
         {
           "name": "source",

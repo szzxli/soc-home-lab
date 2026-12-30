@@ -1,0 +1,52 @@
+title: PHP2Shell - PHP web worker spawned a shell or download tool (CVE-2026-109618 / CVE-2026-109619)
+id: 3f0c7a52-6b1e-4d8a-9c21-5e7b0a4d1c01
+status: experimental
+description: >
+  Sysmon-for-Linux process-creation view of the observable CISA names for
+  php2shell: "Monitor for suspicious activity, including PHP worker processes
+  launching shells or downloading tools." The triggering request itself has no
+  distinctive shape (memory corruption inside PHP before application code
+  runs), so this rule keys on post-trigger behaviour. Bare CLI php (cron) is
+  not treated as a web worker. Same logic as php2shell-detect.py and Wazuh
+  rules 100100/100101. A lone hit is suspicious, not proof: known application
+  shell-outs (document conversion) are the main false-positive source.
+references:
+  - https://www.cisa.gov/news-events/alerts/2026/10/21/critical-vulnerabilities-php-require-immediate-patching
+  - https://github.com/cisagov/Detection_Rules/blob/develop/Sigma_Rules/2026/Web/PHP/CVE-2026-109618%20and%20CVE-2026-109619/CISA_SIGMA_261429_r2v1_CVE_2026_109618-109619_PHP2Shell_TLP_CLEAR.yaml
+  - https://github.com/php/php-src/security/advisories/GHSA-w8hw-w9fx-j79w
+  - https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-109618
+author: soc-home-lab
+date: 2026-12-30
+tags:
+  - attack.execution
+  - attack.t1059.004
+  - cve.2026.109618
+  - cve.2026.109619
+logsource:
+  product: linux
+  service: sysmon
+  category: process_creation
+detection:
+  selection_worker_parent:
+    EventID: 1
+    ParentImage|contains:
+      - 'php-fpm'
+      - 'php-cgi'
+      - 'httpd'
+      - 'apache2'
+      - 'frankenphp'
+      - 'lsphp'
+  selection_shell:
+    Image|endswith:
+      - '/sh'
+      - '/bash'
+      - '/dash'
+      - '/zsh'
+  selection_download:
+    Image|endswith:
+      - '/curl'
+      - '/wget'
+  condition: selection_worker_parent and (selection_shell or selection_download)
+falsepositives:
+  - Applications that legitimately shell out from a PHP web worker (for example PDF text extraction)
+level: high
