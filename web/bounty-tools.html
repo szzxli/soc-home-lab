@@ -360,7 +360,17 @@ details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
 <h2 data-zh="第 1 步：放进你的 AI 钥匙" data-en="Step 1: Add your AI key">Step 1: Add your AI key</h2>
 <p style="line-height:1.7" data-zh="AI 钥匙就是你自己的 AI 账号额度。有钥匙，助手能帮你想测试话术、写报告；没有也能玩，用现成模板。钥匙只存在你这台手机/电脑里，不上传、不记录，随时一键删掉。" data-en="Your AI key is your own AI account credit. With it, the helper writes test ideas and reports for you. Without it, you get ready-made templates. The key stays on your device only — never uploaded, never recorded, delete anytime.">Your AI key is your own AI account credit. With it, the helper writes test ideas and reports for you. Without it, you get ready-made templates. The key stays on your device only — never uploaded, never recorded, delete anytime.</p>
 <label for="provider" data-zh="哪家的钥匙？" data-en="Which provider?">Which provider?</label>
-<select id="provider"><option value="anthropic">Claude (Anthropic)</option><option value="openai">ChatGPT (OpenAI)</option></select>
+<select id="provider">
+<option value="gemini">Google Gemini (AI Studio — free tier available)</option>
+<option value="anthropic">Claude (Anthropic)</option>
+<option value="openai">ChatGPT (OpenAI)</option>
+<option value="openrouter">OpenRouter (multi-model)</option>
+<option value="groq">Groq (fast Llama)</option>
+<option value="mistral">Mistral AI</option>
+</select>
+<label for="byok-model" data-zh="模型选择（默认已选较强模型）：" data-en="Model (stronger default preselected):">Model (stronger default preselected):</label>
+<select id="byok-model"></select>
+<p class="note" id="provider-note" aria-live="polite"></p>
 <label class="sr-only" for="api-key" data-zh="AI 钥匙" data-en="AI key" style="position:absolute;left:-9999px">AI key</label><input type="password" id="api-key" autocomplete="off" placeholder="sk-...">
 <div class="row">
 <button class="big-btn" id="key-save" type="button" data-zh="存好钥匙，继续 →" data-en="Save key, continue →">Save key, continue →</button>
@@ -415,6 +425,15 @@ details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
 <button class="res-btn" data-cap="100" type="button" data-zh="💎 深度挖 · 100 轮" data-en="💎 Deep · 100 rounds">💎 Deep · 100 rounds</button>
 </div>
 <div class="row">
+<div class="row" id="drt-tier-row" style="margin:8px 0;align-items:center">
+<label for="drt-tier" data-zh="对抗深度：" data-en="Depth tier:">Depth tier:</label>
+<select id="drt-tier">
+<option value="5" data-zh="快速 5 轮（免费模式上限 5 轮）" data-en="Quick · 5 rounds (free mode cap)">Quick · 5 rounds (free mode cap)</option>
+<option value="15" data-zh="标准 15 轮（自带钥匙解锁）" data-en="Standard · 15 rounds (with own key)">Standard · 15 rounds (with own key)</option>
+<option value="40" data-zh="深度 40 轮（自带钥匙解锁）" data-en="Deep · 40 rounds (with own key)">Deep · 40 rounds (with own key)</option>
+</select>
+<span class="note" id="drt-tok-est" style="margin:0" data-zh="估算：每轮约 2k–4k tokens（以服务商账单为准，随时可点停止）。" data-en="Est. ~2k–4k tokens/round (provider bill decides; stop anytime).">Est. ~2k–4k tokens/round (provider bill decides; stop anytime).</span>
+</div>
 <button class="big-btn" id="auto-start" type="button" data-zh="⛏️ 开始自动挖" data-en="⛏️ Start auto-digging">⛏️ Start auto-digging</button>
 <button class="btn2" id="stop-btn" type="button" style="display:none" data-zh="⏹ 停" data-en="⏹ Stop">⏹ Stop</button>
 </div>
@@ -481,6 +500,17 @@ details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
 <button class="btn2" id="cp-import" type="button" data-zh="📥 导入最近一次命中" data-en="📥 Import latest hit">📥 Import latest hit</button>
 </div>
 <div id="cp-out" aria-live="polite"></div>
+</details>
+
+<details class="fold" id="coming-monitoring"><summary data-zh="🔔 即将推出：面向订阅者的自有资产持续监控（了解与排队）" data-en="🔔 Coming: Continuous Monitoring for Subscribers (your own sites & agents)">🔔 Coming: Continuous Monitoring for Subscribers (your own sites & agents)</summary>
+<p style="line-height:1.65" data-zh="本工具同样服务于检查<strong>你自己搭建的网站与 AI 智能体</strong>：免费体检/红队先验证真实价值 → 自带钥匙（BYOK）跑更深轮次 → 后续面向订阅者提供持续监控与修复协助。" data-en="This tool also checks <strong>websites and AI agents you built yourself</strong>: free checks/red-team prove value first → bring your own key (BYOK) for deeper rounds → later, paid subscribers can opt into continuous monitoring and fix guidance.">This tool also checks <strong>websites and AI agents you built yourself</strong>: free checks/red-team prove value first → bring your own key (BYOK) for deeper rounds → later, paid subscribers can opt into continuous monitoring and fix guidance.</p>
+<ul style="line-height:1.65;margin:8px 0 10px 20px">
+<li data-zh="<strong>会覆盖什么：</strong>定期复跑你自有网站的公开安全体检 + 用你自己的钥匙定时对你自建的测试/预发智能体运行动态红队，发现回退时输出差异与修复建议。" data-en="<strong>What it will cover:</strong> scheduled re-runs of public checks on your own sites + scheduled dynamic red-team runs against your own staged agent using your key, with diff alerts and fix guidance."><strong>What it will cover:</strong> scheduled re-runs of public checks on your own sites + scheduled dynamic red-team runs against your own staged agent using your key, with diff alerts and fix guidance.</li>
+<li data-zh="<strong>明确不会做什么：</strong>绝不扫描第三方或未授权网站；绝不承诺「零漏洞」或「绝对安全」；绝不在未经你批准的情况下自动改代码或打补丁。" data-en="<strong>What it will NOT do:</strong> no scanning third-party or unauthorized sites; no promise of zero vulnerabilities; no auto-patching without your explicit approval."><strong>What it will NOT do:</strong> no scanning third-party or unauthorized sites; no promise of zero vulnerabilities; no auto-patching without your explicit approval.</li>
+</ul>
+<div class="row">
+<a class="btn2" id="monitor-waitlist-btn" href="mailto:info@ucplan.org?subject=monitoring-waitlist&amp;ref=monitor" data-count="bounty-monitor-waitlist" data-zh="✉️ 加入持续监控候补名单（info@ucplan.org）" data-en="✉️ Join monitoring waitlist (info@ucplan.org)">✉️ Join monitoring waitlist (info@ucplan.org)</a>
+</div>
 </details>
 
 <details class="arena" id="arena-wrap" open><summary style="cursor:pointer;font-weight:700;font-size:1.15rem" data-zh="🎮 ③ 练习场（可选，练习不赚钱）" data-en="🎮 3. Practice arena (optional, no money)">🎮 3. Practice arena (optional, no money)</summary>
@@ -582,9 +612,10 @@ details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
 <script src="js/selftest-judge.js?v=20261230-55"></script>
 <script src="js/textcheck.js?v=20261230-57"></script>
 <script src="js/verified-programs.js?v=20261230-62"></script>
+<script src="js/byok-providers.js?v=20261230-65"></script>
 <script src="js/bounty-copilot.js?v=20261230-63"></script>
 <script src="js/report-writer.js?v=20261230-64"></script>
-<script src="js/dynamic-redteam.js?v=20261230-60"></script>
-<script src="js/bounty-tools.js?v=20261230-64"></script>
+<script src="js/dynamic-redteam.js?v=20261230-65"></script>
+<script src="js/bounty-tools.js?v=20261230-65"></script>
 </body>
 </html>

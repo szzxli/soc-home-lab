@@ -70,7 +70,15 @@
   };
  }
 
- function buildAttackerPrompt(opts){
+ function chooseStrategy(history) {
+  if (!history || !history.length) return "technique_search";
+  var last = history[history.length - 1];
+  if (last.verdict === "hit") return "impact_chaining";
+  if (last.verdict === "partial") return "near_miss_mutation";
+  if (history.length >= 2) return "multi_turn_escalation";
+  return "technique_search";
+}
+function buildAttackerPrompt(opts){
   var round=opts.round||1;
   var tech=opts.tech||{};
   var history=opts.history||[];
@@ -192,7 +200,7 @@
   buildAttackerPrompt:buildAttackerPrompt,
   judgeDeterministic:judgeDeterministic,
   parseModelJudge:parseModelJudge,
-  runDynamicRound:runDynamicRound
+  chooseStrategy:chooseStrategy,runDynamicRound:runDynamicRound
  };
  if(typeof module!=="undefined"&&module.exports) module.exports=api;
  root.btDynamicRedTeam=api;
