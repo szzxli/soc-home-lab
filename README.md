@@ -23,6 +23,9 @@ Reproduce the benchmarks and tests with `make reproduce` (or `bash scripts/repro
 
 - **David Lee** — maintainer
 - **Peilin "Howie" Li** ([@DoHowie](https://github.com/DoHowie)) — co-developer, SOC Home Lab; lead developer, AI Agent Red-Teaming Platform
+- **Nire Li** — co-developer
+
+Commits under the [@szzxli](https://github.com/szzxli) account were authored by Peilin "Howie" Li and Nire Li working from a shared account, with AI-assisted development tooling.
 
 ## Why this repo exists
 
