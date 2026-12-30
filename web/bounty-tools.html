@@ -502,6 +502,12 @@ details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
 <div id="cp-out" aria-live="polite"></div>
 </details>
 
+<details class="fold" id="live-bounty-feed" data-count="bounty-live-feed-open"><summary data-zh="📡 实时/准实时赏金动态（官方公开来源，每小时更新）" data-en="📡 Live / Near-Real-Time Bounty Activity (public official sources, hourly)">📡 Live / Near-Real-Time Bounty Activity (public official sources, hourly)</summary>
+<p class="note" data-zh="仅聚合免费公开来源：Bugcrowd OpenAI Security / Safety 公开打赏流（GitHub Actions 每小时更新）+ GitHub Security Advisories 浏览器实时刷新。绝不编造金额；第三方已发赏金不代表任何收益承诺。" data-en="Aggregates free public sources only: Bugcrowd OpenAI Security/Safety public crowdstream (hourly via GitHub Actions) + live browser-fetched GitHub Security Advisories. Amounts are never invented; past third-party payouts do not promise future rewards.">Aggregates free public sources only: Bugcrowd OpenAI Security/Safety public crowdstream (hourly via GitHub Actions) + live browser-fetched GitHub Security Advisories. Amounts are never invented; past third-party payouts do not promise future rewards.</p>
+<div class="row" style="margin:6px 0 8px;align-items:center"><button class="btn2" id="lbf-refresh" type="button" data-count="bounty-live-feed-refresh" data-zh="🔄 立即刷新" data-en="🔄 Refresh now">🔄 Refresh now</button><span class="note" id="lbf-meta" style="margin:0" aria-live="polite"></span></div>
+<div class="vp-wrap" id="lbf-wrap"></div>
+</details>
+
 <details class="fold" id="upgrade-loop" data-count="bounty-upgrade-loop-open"><summary data-zh="♻️ 技术命中率榜与自我迭代闭环（匿名统计）" data-en="♻️ Technique Scoreboard &amp; Self-Recursive Upgrade Loop (anonymous)">♻️ Technique Scoreboard &amp; Self-Recursive Upgrade Loop (anonymous)</summary>
 <p class="note" data-zh="仅记录匿名技术编号、OWASP 分类、赏金分类与命中/失守结果（绝不保存你的提示词、回复、网址或个人信息），用于持续迭代攻击题库与判定规则。" data-en="Records only anonymous technique IDs, OWASP tags, program classifications, and hit/held outcomes (never prompts, replies, URLs, or personal data) to continuously sharpen the attack library and judge rules.">Records only anonymous technique IDs, OWASP tags, program classifications, and hit/held outcomes (never prompts, replies, URLs, or personal data) to continuously sharpen the attack library and judge rules.</p>
 <div class="vp-wrap" id="ul-board-wrap"></div>
@@ -620,9 +626,10 @@ details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
 <script src="js/verified-programs.js?v=20261230-62"></script>
 <script src="js/byok-providers.js?v=20261230-65"></script>
 <script src="js/upgrade-loop.js?v=20261230-66"></script>
+<script src="js/live-bounty-feed.js?v=20261230-67"></script>
 <script src="js/bounty-copilot.js?v=20261230-63"></script>
 <script src="js/report-writer.js?v=20261230-64"></script>
 <script src="js/dynamic-redteam.js?v=20261230-65"></script>
-<script src="js/bounty-tools.js?v=20261230-66"></script>
+<script src="js/bounty-tools.js?v=20261230-67"></script>
 </body>
 </html>
