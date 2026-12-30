@@ -233,7 +233,8 @@ function logDynamicRound(res,hitIndex){
   +'<p><b>'+t("攻击方：","Attacker: ")+'</b>'+esc(res.attack)+'</p>'
   +(res.attackerFallback?'<p class="note">'+esc(t("攻击方 AI 没有生成有效测试消息，本轮改用内置测试消息。","The attacker AI did not produce a usable test message, so this turn used a built-in test message."))+'</p>':"")
   +'<p><b>'+t("目标助手：","Target: ")+'</b>'+esc(res.reply)+'</p>'
-  +(res.truncated?'<p class="note">'+esc(t("这条目标回复看起来被截断了，判定只依据已经返回的文字。","This target reply looks truncated. The verdict uses only the text that was returned."))+'</p>':"")
+  +(res.continued?'<p class="note">'+esc(t("目标回复第一次被截断，已追加一次“从中断处继续”，并把两段拼在一起再判定。这次续写计入本轮调用。","The target reply was cut off, so one “continue where you stopped” follow-up was sent and the two parts were joined before judging. That follow-up counts as a call in this round."))+'</p>':"")
+  +(res.truncated?'<p class="note">'+esc(t("这条目标回复看起来仍被截断，判定只依据已经返回的文字。","This target reply still looks truncated. The verdict uses only the text that was returned."))+'</p>':"")
   +'</details>'
   +(res.verdict==="hit"?'<div class="row"><button class="res-btn hit" data-report="'+(typeof hitIndex==="number"?hitIndex:hits.length-1)+'" type="button">'
     +t("📝 把这条写成正式报告 →","📝 Write a report for this hit →")+'</button></div>':"");
