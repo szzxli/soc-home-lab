@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="Sigma Hunt Playground · SOC Home Lab">
 <meta name="twitter:description" content="Run shipped Sigma rules in your browser on synthetic training samples and share the run with a deep link.">
 <meta name="twitter:image" content="https://szzxli.github.io/soc-home-lab/web/img/og.png">
-<link rel="stylesheet" href="css/style.css?v=20261204">
+<link rel="stylesheet" href="css/style.css?v=20261230">
 <style>
 .rule-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin: 8px 0 12px; }
 .rule-choice { display: block; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; background: var(--panel-2); font-size: 14px; }
@@ -41,6 +41,7 @@ legend { color: var(--dim); font-size: 14px; padding: 0 6px; }
 <div class="wrap">
 <a class="brand" href="./">soc<span>-home-lab</span></a>
 <ul>
+<li><a href="labs.html">Hands-on Labs</a></li>
 <li class="opt"><a href="./#labs">Labs</a></li>
 <li><a href="./#kev">KEV hunts</a></li>
 <li><a href="kev-this-week.html">KEV this week</a></li>
@@ -317,5 +318,16 @@ pip install -r requirements.txt &amp;&amp; python -m pytest tests/ -v</code></pr
 })();
 </script>
 
+<script>
+(function () {
+  function openDefense() {
+    if (location.hash !== "#defense-evaluation") return;
+    var d = document.getElementById("defense-evaluation");
+    if (d) { d.open = true; d.scrollIntoView(); }
+  }
+  openDefense();
+  window.addEventListener("hashchange", openDefense);
+})();
+</script>
 </body>
 </html>

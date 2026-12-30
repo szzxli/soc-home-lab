@@ -254,3 +254,11 @@ h3.kev-group { font-size: 1rem; color: #fff; margin: 18px 0 10px; }
 @media (max-width: 600px) {
   .record-actions .btn { flex: 1 1 100%; justify-content: center; }
 }
+
+/* Keep the expanded navigation readable; scroll within the bar when needed. */
+.nav ul a { white-space: nowrap; }
+@media (min-width: 601px) {
+  .nav { overflow-x: auto; }
+  .nav .wrap { max-width: 1200px; gap: 12px; }
+  .nav ul { gap: 12px; flex-shrink: 0; }
+}

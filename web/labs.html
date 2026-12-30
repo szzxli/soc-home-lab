@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hands-on Labs · SOC Home Lab</title>
+<meta name="description" content="Two reproducible security labs: finding and fixing memory bugs in C, and comparing rule-based and anomaly detection on container network traffic.">
+<link rel="canonical" href="https://szzxli.github.io/soc-home-lab/web/labs.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="soc-home-lab">
+<meta property="og:title" content="Hands-on Labs · SOC Home Lab">
+<meta property="og:description" content="Two reproducible security labs: finding and fixing memory bugs in C, and comparing rule-based and anomaly detection on container network traffic.">
+<meta property="og:url" content="https://szzxli.github.io/soc-home-lab/web/labs.html">
+<meta property="og:image" content="https://szzxli.github.io/soc-home-lab/web/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hands-on Labs · SOC Home Lab">
+<meta name="twitter:image" content="https://szzxli.github.io/soc-home-lab/web/img/og.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="stylesheet" href="css/style.css?v=20261230">
+<style>
+.labs-main { max-width: 1120px; }
+.labs-hero { padding: 32px 0 28px; }
+.labs-hero h1 { font-size: 2.4rem; margin-bottom: 10px; }
+.labs-hero .lead { margin-bottom: 22px; }
+.labs-main section { scroll-margin-top: 64px; }
+.lab-problem { margin: 0 0 20px; }
+.pipeline { list-style: none; padding: 0; margin: 0 0 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; counter-reset: step; }
+.pipeline li { position: relative; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px; counter-increment: step; min-width: 0; }
+.pipeline li::before { content: "0" counter(step); display: block; font-family: var(--mono); color: var(--green); font-size: 12px; margin-bottom: 4px; }
+.pipeline li:not(:last-child)::after { content: "→"; position: absolute; right: -20px; top: 50%; transform: translateY(-50%); color: var(--green); width: 16px; text-align: center; }
+.pipeline h3 { font-size: 1rem; margin: 0 0 6px; color: #fff; line-height: 1.3; }
+.pipeline p { margin: 0; color: var(--dim); font-size: 14px; line-height: 1.45; }
+.labs-main table.sum { width: 100%; }
+.labs-main table.sum th[scope="row"] { color: var(--text); }
+.labs-main table.sum caption { text-align: left; padding: 8px 0; color: #fff; font-weight: 600; font-size: 15px; }
+.labs-main .good { color: var(--green); font-weight: 600; }
+.labs-main .limit { color: var(--dim); font-size: 14px; margin: 14px 0; }
+.labs-main h3.repro { font-size: 1.05rem; color: #fff; margin: 20px 0 6px; }
+.labs-main .repro-note { color: var(--dim); font-size: 14px; margin: 0 0 8px; }
+.labs-main pre { margin: 0; padding: 14px 16px; background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.lab-links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 16px 0 0; }
+.labs-related { border-top: 1px solid var(--border); padding: 24px 0 16px; }
+@media (max-width: 760px) {
+  .pipeline { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .pipeline li:not(:last-child)::after { display: none; }
+}
+@media (max-width: 600px) {
+  .labs-hero { padding: 24px 0 20px; }
+  .labs-hero h1 { font-size: 2rem; }
+  .pipeline { grid-template-columns: 1fr; gap: 10px; }
+  .pipeline li { padding: 10px 14px; }
+  .pipeline li::before { display: inline-block; margin-right: 8px; }
+  .pipeline h3 { display: inline-block; margin: 0 0 4px; }
+  .labs-main table.sum { font-size: 13px; }
+  .labs-main table.sum td, .labs-main table.sum th { padding: 6px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main">
+<div class="wrap">
+<a class="brand" href="./">soc<span>-home-lab</span></a>
+<ul>
+<li><a href="labs.html" aria-current="page">Hands-on Labs</a></li>
+<li><a href="kev-matrix.html">KEV×EPSS</a></li>
+<li><a href="sigma.html">Sigma</a></li>
+<li><a href="attack-layer.html">ATT&amp;CK gap</a></li>
+<li><a href="benchmark.html">Benchmark</a></li>
+<li><a href="arena.html">Arena</a></li>
+<li><a href="replay.html">Replay</a></li>
+<li><a href="https://github.com/szzxli/soc-home-lab">GitHub</a></li>
+</ul>
+</div>
+</nav>
+
+<main id="main" class="wrap labs-main">
+<header class="labs-hero">
+<h1>Hands-on Labs</h1>
+<p class="lead">Start by fixing a software bug, then analyze network attacks.</p>
+<div class="cta">
+<a class="btn btn-primary" href="#fuzzing">Start with fuzzing</a>
+<a href="#traffic">Jump to network traffic →</a>
+</div>
+</header>
+
+<section id="fuzzing" aria-labelledby="fuzzing-h">
+<h2 id="fuzzing-h">Fuzzing and reverse engineering</h2>
+<p class="lab-problem">Malformed input can make a C log parser read or write memory it should not, causing crashes or memory corruption.</p>
+<ol class="pipeline" aria-label="Fuzzing and reverse engineering workflow">
+<li><h3>Find the bug</h3><p><b>libFuzzer</b> generates test inputs to explore new code paths. <b>ASan</b> (AddressSanitizer) detects invalid memory reads and writes.</p></li>
+<li><h3>Root cause in binary</h3><p><b>Ghidra</b> converts a compiled binary into readable code, showing why it crashes without needing source code or symbol names.</p></li>
+<li><h3>Fix</h3><p>Add bounds checks, replay the saved crashing inputs, and repeat the test run.</p></li>
+<li><h3>Detect</h3><p>Write a <b>Sigma</b> rule (a common format for detection rules) that alerts on rejected inputs and crashes.</p></li>
+</ol>
+<div class="table-wrap">
+<table class="sum">
+<caption>Key results</caption>
+<thead><tr><th scope="col">Step</th><th scope="col">Measure</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><th scope="row">Find the bug</th><td>First crash; distinct bugs found in 30 seconds</td><td>105 ms; 3 / 3</td></tr>
+<tr><th scope="row">Root cause in binary</th><td>Bugs located from the stripped binary alone</td><td>3 / 3 (7 functions decompiled)</td></tr>
+<tr><th scope="row">Fix</th><td>Fixed parser, 30-second rerun</td><td class="good">0 crashes in 11,442,375 executions</td></tr>
+<tr><th scope="row">Fix</th><td>Saved inputs replayed on the fixed parser</td><td>3 / 3 crashing inputs rejected; 5 / 5 valid inputs accepted</td></tr>
+<tr><th scope="row">Fix</th><td>Lines and branches of the fixed parser exercised</td><td>92.18% lines; 90.91% branches</td></tr>
+<tr><th scope="row">Detect</th><td>Detection rule tests</td><td>4 / 4 attacks detected; 0 false positives</td></tr>
+</tbody>
+</table>
+</div>
+<p class="limit"><b>Limitations:</b> Three bugs were deliberately planted in a small (~195-line) C parser, and fuzzing ran for only 30 seconds; results may differ for large, real-world programs.</p>
+<h3 class="repro">Reproduce</h3>
+<p class="repro-note">Run from the repository root. Requires clang; the coverage step also needs LLVM tools, and the Ghidra step needs the path to your Ghidra launcher.</p>
+<pre><code>cd labs/fuzzing-re
+make all
+make test
+make re-ghidra GHIDRA_HEADLESS=/path/to/ghidra/support/analyzeHeadless
+make fuzz-fixed FUZZ_TIME=30
+make coverage</code></pre>
+<p class="lab-links"><a href="https://github.com/szzxli/soc-home-lab/blob/main/docs/reports/fuzzing-re-case-study.md">Full report</a><a href="https://github.com/szzxli/soc-home-lab/tree/main/labs/fuzzing-re">Source code</a><a href="https://github.com/szzxli/soc-home-lab/actions/workflows/tests.yml">CI (automated tests)</a></p>
+</section>
+
+<section id="traffic" aria-labelledby="traffic-h">
+<h2 id="traffic-h">Containerized network traffic</h2>
+<p class="lab-problem">Security teams need to know whether fixed detection rules or machine learning better identify attacks in network traffic.</p>
+<ol class="pipeline" aria-label="Network traffic workflow">
+<li><h3>Capture</h3><p><b>tcpdump</b> (a command-line packet recorder) saves normal and attack traffic inside isolated Docker containers.</p></li>
+<li><h3>Parse</h3><p><b>Zeek</b> (a network monitor that turns captured packets into structured logs) extracts connection, web, and DNS records.</p></li>
+<li><h3>Detect</h3><p>Sigma rules and <b>IsolationForest</b> (a machine-learning model that flags unusual data without being given attack labels) analyze five-second windows.</p></li>
+<li><h3>Compare</h3><p>Score both against known labels using <b>F1</b> (a 0–1 score balancing how many alerts are correct and how many attacks are caught; higher is better).</p></li>
+</ol>
+<div class="table-wrap">
+<table class="sum">
+<caption>Key results across 45 windows (36 normal, 9 attack)</caption>
+<thead><tr><th scope="col">Detector</th><th scope="col">Attacks detected</th><th scope="col">False positives</th><th scope="col">F1</th></tr></thead>
+<tbody>
+<tr><th scope="row">Sigma-style rules</th><td>8 / 9</td><td>0 / 36 (0%)</td><td class="good">0.9412</td></tr>
+<tr><th scope="row">IsolationForest</th><td>6 / 9</td><td>2 / 36 (5.56%)</td><td>0.7059</td></tr>
+</tbody>
+</table>
+</div>
+<p>Both detectors were weakest on <b>C2 beaconing</b> (periodic check-ins from a compromised machine to an attacker's server): Sigma caught 3 / 4 of these windows and IsolationForest caught 1 / 4.</p>
+<p class="limit"><b>Limitations:</b> The capture is a small amount of synthetic, unencrypted HTTP and DNS traffic (45 windows, about 45 seconds); encrypted or real enterprise traffic may give different results.</p>
+<h3 class="repro">Reproduce</h3>
+<p class="repro-note">Run from the repository root with Python, scikit-learn, and pytest. Capturing new traffic requires Docker and Docker Compose.</p>
+<pre><code>cd labs/traffic-lab
+make evaluate   # compare detectors on saved Zeek logs
+make test       # run validation tests
+make all        # optional: capture, parse, and evaluate again</code></pre>
+<p class="lab-links"><a href="https://github.com/szzxli/soc-home-lab/blob/main/docs/reports/traffic-lab-report.md">Full report</a><a href="https://github.com/szzxli/soc-home-lab/tree/main/labs/traffic-lab">Source code</a><a href="https://github.com/szzxli/soc-home-lab/actions/workflows/tests.yml">CI (automated tests)</a></p>
+</section>
+
+<p class="labs-related">Related: <a href="sigma.html#defense-evaluation">Sigma normalization-defense results</a> (<a href="https://github.com/szzxli/soc-home-lab/blob/main/docs/sigma-defense-evaluation.md">full report</a>).</p>
+</main>
+
+<footer>
+<div class="wrap">
+<p>SOC Home Lab · <a href="https://github.com/szzxli/soc-home-lab">github.com/szzxli/soc-home-lab</a> · MIT License</p>
+<p>Privacy: we use <a href="https://www.goatcounter.com" rel="noopener">GoatCounter</a>, a privacy-friendly, cookie-free page-view counter (no personal data, no cookies; its small script loads from gc.zgo.at).</p>
+</div>
+</footer>
+
+<script src="js/analytics.js" defer></script>
+<!-- GoatCounter: privacy-friendly, cookie-free page-view counter (no personal data). -->
+<script>/* GoatCounter loader: test visits are never counted. ?nocount=1 turns counting off in this browser (localStorage skipgc=t, GoatCounter's own flag; ?nocount=0 turns it back on); URLs with v=, cb=, cachebust, _= or nocount are skipped too. */
+(function(w,d,l){var q=l.search,skip=/[?&](v|cb|_|nocount)=|[?&]cachebust/i.test(q);try{var s=w.localStorage;if(/[?&]nocount=1(&|$)/.test(q))s.setItem('skipgc','t');if(/[?&]nocount=0(&|$)/.test(q))s.removeItem('skipgc');if(s.getItem('skipgc')==='t')skip=true}catch(e){}w.gcSkip=skip;if(skip)return;var g=d.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.setAttribute('data-goatcounter','https://szzxli.goatcounter.com/count');(d.head||d.documentElement).appendChild(g)})(window,document,location);</script>
+
+</body>
+</html>
