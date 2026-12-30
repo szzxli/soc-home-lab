@@ -31,7 +31,7 @@ jobs:
 
       - name: Install test dependencies
         run: |
-          python -m pip install --quiet pytest requests pysigma "pyelftools>=0.30"
+          python -m pip install --quiet pytest requests pysigma "pyelftools>=0.30" scikit-learn pyyaml
 
       # Each suite runs in its own pytest process: several suites reuse
       # module names, and collecting them together would collide.
@@ -49,7 +49,8 @@ jobs:
             09-pcap-forensics/tests \
             10-multi-agent-lab/tests \
             11-mcp-config-scan/tests \
-            labs/fuzzing-re/tests
+            labs/fuzzing-re/tests \
+            labs/traffic-lab/tests
           do
             echo "== $suite"
             python -m pytest -q "$suite"

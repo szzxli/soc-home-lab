@@ -1,0 +1,65 @@
+# Sigma-style detection rules over Zeek JSON logs (conn.log, http.log, dns.log)
+# Evaluated per (id.orig_h, 5-second window) by scripts/evaluate_detectors.py
+rules:
+  - id: shl-zeek-001
+    title: Zeek TCP Port Scan Burst
+    attack_class: port_scan
+    logsource:
+      product: zeek
+      service: conn
+    detection:
+      window_sec: 5
+      selection:
+        conn_state: ["S0", "REJ", "RSTO", "RSTR"]
+      condition:
+        unique_dst_ports_gte: 10
+        failed_conn_count_gte: 8
+    mitre_attack: ["T1046"]
+    level: high
+
+  - id: shl-zeek-002
+    title: Zeek HTTP Login Brute Force (401 Burst)
+    attack_class: brute_force
+    logsource:
+      product: zeek
+      service: http
+    detection:
+      window_sec: 5
+      selection:
+        method: "POST"
+        uri_startswith: "/login"
+        status_code: 401
+      condition:
+        http_401_count_gte: 6
+    mitre_attack: ["T1110"]
+    level: high
+
+  - id: shl-zeek-003
+    title: Zeek High-Entropy Long-Subdomain DNS Exfiltration
+    attack_class: dns_exfil
+    logsource:
+      product: zeek
+      service: dns
+    detection:
+      window_sec: 5
+      condition:
+        dns_count_gte: 5
+        dns_max_qlen_gte: 45
+        dns_max_entropy_gte: 3.3
+    mitre_attack: ["T1048.003"]
+    level: high
+
+  - id: shl-zeek-004
+    title: Zeek Low-Jitter Periodic HTTP C2 Beaconing
+    attack_class: c2_beacon
+    logsource:
+      product: zeek
+      service: http
+    detection:
+      window_sec: 5
+      condition:
+        http_count_gte: 5
+        http_inter_arrival_cv_lte: 0.12
+        http_resp_len_std_lte: 1.0
+    mitre_attack: ["T1071.001"]
+    level: medium

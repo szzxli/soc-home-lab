@@ -12,14 +12,15 @@ Hands-on cybersecurity lab projects: a mini-SOC on AWS, a Python IOC analyzer, a
 
 ## Project components
 
-This repository has two components.
+This repository has four components.
 
 1. **SOC Home Lab** — the detection labs, KEV hunting packs, and Sigma benchmarks in this repository. Live site: [szzxli.github.io/soc-home-lab](https://szzxli.github.io/soc-home-lab/web/).
 2. **AI Agent Red-Teaming Platform** — the agent security checkup and dynamic red-team, live at [bounty.ucplan.org](https://bounty.ucplan.org). Browser code: `web/bounty-tools.html`, `web/js/bounty-*.js`, and `web/js/dynamic-redteam.js`.
 
 3. **Fuzzing & Reverse Engineering Lab** (`labs/fuzzing-re/`) — C TLV binary log parser fuzzed with `libFuzzer` + ASan/UBSan, stripped `-O2` binary reverse-engineered headless with Ghidra 12.2, patched, regression-tested, and paired with a Sigma detection rule.
+4. **Containerized Traffic Lab** (`labs/traffic-lab/`) — Docker Compose + Zeek 9.0.2 traffic lab comparing Sigma-style rules against unsupervised `IsolationForest` across 4 synthetic attack classes.
 
-Reproduce the benchmarks and tests with `make reproduce` (or `bash scripts/reproduce.sh`). Reports: [detection engineering](docs/reports/detection-engineering-report.md), [agent red-teaming](docs/reports/agent-red-teaming-report.md), [Sigma evasion robustness](docs/sigma-evasion-benchmark.md), [Sigma defense evaluation](docs/sigma-defense-evaluation.md), [fuzzing & RE case study](docs/reports/fuzzing-re-case-study.md).
+Reproduce the benchmarks and tests with `make reproduce` (or `bash scripts/reproduce.sh`). Reports: [detection engineering](docs/reports/detection-engineering-report.md), [agent red-teaming](docs/reports/agent-red-teaming-report.md), [Sigma evasion robustness](docs/sigma-evasion-benchmark.md), [Sigma defense evaluation](docs/sigma-defense-evaluation.md), [fuzzing & RE case study](docs/reports/fuzzing-re-case-study.md), [containerized traffic lab](docs/reports/traffic-lab-report.md).
 
 ## Contributors
 

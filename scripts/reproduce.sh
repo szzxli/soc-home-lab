@@ -31,7 +31,8 @@ for suite in \
   09-pcap-forensics/tests \
   10-multi-agent-lab/tests \
   11-mcp-config-scan/tests \
-  labs/fuzzing-re/tests
+  labs/fuzzing-re/tests \
+  labs/traffic-lab/tests
 do
   echo "== $suite"
   out=$(python3 -m pytest -q -p no:cacheprovider "$suite" 2>&1) || true
