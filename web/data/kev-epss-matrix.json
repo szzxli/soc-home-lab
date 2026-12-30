@@ -7,11 +7,11 @@
   "kevSource": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
   "summary": {
     "totalInKev": 103,
-    "verifiedPair": 15,
+    "verifiedPair": 20,
     "detectorOnly": 5,
-    "checklistOnly": 66,
+    "checklistOnly": 61,
     "gap": 17,
-    "criticalUncovered": 9,
+    "criticalUncovered": 4,
     "epssScored": 102
   },
   "items": [
@@ -148,25 +148,6 @@
       ]
     },
     {
-      "cve": "CVE-2026-123903",
-      "vendor": "Broadcom",
-      "product": "VMware vCenter Server",
-      "name": "Broadcom VMware vCenter Server Improper Authentication Vulnerability",
-      "dateAdded": "2026-12-15",
-      "dueDate": "2026-12-18",
-      "epss": 0.83139,
-      "percentile": 0.99686,
-      "epssUnknown": false,
-      "coverage": "checklist_only",
-      "priorityScore": 84.2,
-      "tier": "critical",
-      "checklists": [
-        "07-kev-hunting/hunt-checklist-cve-2026-123903.md"
-      ],
-      "detectors": [],
-      "tests": []
-    },
-    {
       "cve": "CVE-2026-123158",
       "vendor": "OpenBSD",
       "product": "OpenSSH",
@@ -190,44 +171,6 @@
       ]
     },
     {
-      "cve": "CVE-2026-125615",
-      "vendor": "Six Apart",
-      "product": "Movable Type",
-      "name": "Six Apart Movable Type OS Command Injection Vulnerability",
-      "dateAdded": "2026-12-23",
-      "dueDate": "2026-12-26",
-      "epss": 0.8246,
-      "percentile": 0.99675,
-      "epssUnknown": false,
-      "coverage": "checklist_only",
-      "priorityScore": 83.7,
-      "tier": "critical",
-      "checklists": [
-        "07-kev-hunting/hunt-checklist-movable-type-december-2026.md"
-      ],
-      "detectors": [],
-      "tests": []
-    },
-    {
-      "cve": "CVE-2026-145705",
-      "vendor": "Microsoft",
-      "product": "Windows",
-      "name": "Microsoft Windows Out-of-bounds Read Vulnerability",
-      "dateAdded": "2026-12-16",
-      "dueDate": "2026-12-19",
-      "epss": 0.80786,
-      "percentile": 0.9964,
-      "epssUnknown": false,
-      "coverage": "checklist_only",
-      "priorityScore": 82.6,
-      "tier": "critical",
-      "checklists": [
-        "07-kev-hunting/hunt-checklist-iis-december-2026.md"
-      ],
-      "detectors": [],
-      "tests": []
-    },
-    {
       "cve": "CVE-2024-37152",
       "vendor": "Argo Project",
       "product": "Argo CD",
@@ -242,25 +185,6 @@
       "tier": "critical",
       "checklists": [
         "07-kev-hunting/hunt-checklist-cve-2024-37152.md"
-      ],
-      "detectors": [],
-      "tests": []
-    },
-    {
-      "cve": "CVE-2026-142383",
-      "vendor": "Fortinet",
-      "product": "FortiWeb",
-      "name": "Fortinet FortiWeb Path Traversal Vulnerability",
-      "dateAdded": "2026-12-16",
-      "dueDate": "2026-12-19",
-      "epss": 0.78185,
-      "percentile": 0.99594,
-      "epssUnknown": false,
-      "coverage": "checklist_only",
-      "priorityScore": 80.7,
-      "tier": "critical",
-      "checklists": [
-        "07-kev-hunting/hunt-checklist-cve-2026-142383.md"
       ],
       "detectors": [],
       "tests": []
@@ -322,6 +246,29 @@
       ]
     },
     {
+      "cve": "CVE-2026-123903",
+      "vendor": "Broadcom",
+      "product": "VMware vCenter Server",
+      "name": "Broadcom VMware vCenter Server Improper Authentication Vulnerability",
+      "dateAdded": "2026-12-15",
+      "dueDate": "2026-12-18",
+      "epss": 0.83139,
+      "percentile": 0.99686,
+      "epssUnknown": false,
+      "coverage": "verified_pair",
+      "priorityScore": 78.2,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2026-123903.md"
+      ],
+      "detectors": [
+        "07-kev-hunting/detect/cve-2026-123903-vcenter-sigma.yml"
+      ],
+      "tests": [
+        "07-kev-hunting/tests/test_kev_gap_pairs.py"
+      ]
+    },
+    {
       "cve": "CVE-2026-123890",
       "vendor": "Broadcom",
       "product": "VMware vCenter",
@@ -339,6 +286,52 @@
       ],
       "detectors": [],
       "tests": []
+    },
+    {
+      "cve": "CVE-2026-125615",
+      "vendor": "Six Apart",
+      "product": "Movable Type",
+      "name": "Six Apart Movable Type OS Command Injection Vulnerability",
+      "dateAdded": "2026-12-23",
+      "dueDate": "2026-12-26",
+      "epss": 0.8246,
+      "percentile": 0.99675,
+      "epssUnknown": false,
+      "coverage": "verified_pair",
+      "priorityScore": 77.7,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-movable-type-december-2026.md"
+      ],
+      "detectors": [
+        "07-kev-hunting/detect/cve-2026-125615-movabletype-sigma.yml"
+      ],
+      "tests": [
+        "07-kev-hunting/tests/test_kev_gap_pairs.py"
+      ]
+    },
+    {
+      "cve": "CVE-2026-145705",
+      "vendor": "Microsoft",
+      "product": "Windows",
+      "name": "Microsoft Windows Out-of-bounds Read Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19",
+      "epss": 0.80786,
+      "percentile": 0.9964,
+      "epssUnknown": false,
+      "coverage": "verified_pair",
+      "priorityScore": 76.6,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-iis-december-2026.md"
+      ],
+      "detectors": [
+        "07-kev-hunting/detect/cve-2026-145705-iis2bleed-sigma.yml"
+      ],
+      "tests": [
+        "07-kev-hunting/tests/test_kev_gap_pairs.py"
+      ]
     },
     {
       "cve": "CVE-2026-104935",
@@ -381,6 +374,29 @@
       ],
       "detectors": [],
       "tests": []
+    },
+    {
+      "cve": "CVE-2026-142383",
+      "vendor": "Fortinet",
+      "product": "FortiWeb",
+      "name": "Fortinet FortiWeb Path Traversal Vulnerability",
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19",
+      "epss": 0.78185,
+      "percentile": 0.99594,
+      "epssUnknown": false,
+      "coverage": "verified_pair",
+      "priorityScore": 74.7,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2026-142383.md"
+      ],
+      "detectors": [
+        "07-kev-hunting/detect/cve-2026-142383-fortiweb-sigma.yml"
+      ],
+      "tests": [
+        "07-kev-hunting/tests/test_kev_gap_pairs.py"
+      ]
     },
     {
       "cve": "CVE-2026-136858",
@@ -531,25 +547,6 @@
       "tests": []
     },
     {
-      "cve": "CVE-2026-42897",
-      "vendor": "Microsoft",
-      "product": "Microsoft",
-      "name": "Microsoft Exchange Server Cross-Site Scripting Vulnerability",
-      "dateAdded": "2026-05-15",
-      "dueDate": "2026-05-29",
-      "epss": 0.8154,
-      "percentile": 0.99654,
-      "epssUnknown": false,
-      "coverage": "checklist_only",
-      "priorityScore": 67.1,
-      "tier": "critical",
-      "checklists": [
-        "07-kev-hunting/hunt-checklist-cve-2026-145693.md"
-      ],
-      "detectors": [],
-      "tests": []
-    },
-    {
       "cve": "CVE-2026-110447",
       "vendor": "Collabora",
       "product": "Collabora Online \u2013 Built-in CODE Server",
@@ -571,6 +568,29 @@
       "tests": [
         "07-kev-hunting/tests/test_detectors.py",
         "07-kev-hunting/tests/test_noisy.py"
+      ]
+    },
+    {
+      "cve": "CVE-2026-42897",
+      "vendor": "Microsoft",
+      "product": "Microsoft",
+      "name": "Microsoft Exchange Server Cross-Site Scripting Vulnerability",
+      "dateAdded": "2026-05-15",
+      "dueDate": "2026-05-29",
+      "epss": 0.8154,
+      "percentile": 0.99654,
+      "epssUnknown": false,
+      "coverage": "verified_pair",
+      "priorityScore": 61.1,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-cve-2026-145693.md"
+      ],
+      "detectors": [
+        "07-kev-hunting/detect/cve-2026-42897-exchange-sigma.yml"
+      ],
+      "tests": [
+        "07-kev-hunting/tests/test_kev_gap_pairs.py"
       ]
     },
     {

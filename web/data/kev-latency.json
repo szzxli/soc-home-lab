@@ -3,16 +3,16 @@
   "definition": "Latency (days) = date the verified detection + test pair first appeared on main (git history, UTC) minus CISA KEV dateAdded. Negative = pair predated the KEV listing.",
   "kevCatalogVersion": "2026.12.30",
   "summary": {
-    "verifiedPairs": 15,
-    "withLatency": 15,
-    "medianLatencyDays": 14,
+    "verifiedPairs": 20,
+    "withLatency": 20,
+    "medianLatencyDays": 14.0,
     "minLatencyDays": -2,
-    "maxLatencyDays": 78,
+    "maxLatencyDays": 229,
     "verifiedMissingHistory": [],
     "weekStart": "2026-12-23",
     "weekEnd": "2026-12-30",
     "newThisWeek": 18,
-    "newThisWeekVerified": 0
+    "newThisWeekVerified": 1
   },
   "pairs": [
     {
@@ -170,6 +170,39 @@
       "latencyDays": 65
     },
     {
+      "cve": "CVE-2026-123903",
+      "vendor": "Broadcom",
+      "product": "VMware vCenter Server",
+      "dateAdded": "2026-12-15",
+      "coverage": "verified_pair",
+      "epss": 0.83139,
+      "pairDate": "2026-12-30",
+      "pairCommit": "dd2de4e",
+      "latencyDays": 15
+    },
+    {
+      "cve": "CVE-2026-125615",
+      "vendor": "Six Apart",
+      "product": "Movable Type",
+      "dateAdded": "2026-12-23",
+      "coverage": "verified_pair",
+      "epss": 0.8246,
+      "pairDate": "2026-12-30",
+      "pairCommit": "dd2de4e",
+      "latencyDays": 7
+    },
+    {
+      "cve": "CVE-2026-142383",
+      "vendor": "Fortinet",
+      "product": "FortiWeb",
+      "dateAdded": "2026-12-16",
+      "coverage": "verified_pair",
+      "epss": 0.78185,
+      "pairDate": "2026-12-30",
+      "pairCommit": "dd2de4e",
+      "latencyDays": 14
+    },
+    {
       "cve": "CVE-2026-142748",
       "vendor": "Microsoft",
       "product": ".NET Framework",
@@ -179,6 +212,28 @@
       "pairDate": "2026-12-30",
       "pairCommit": "34b00a7",
       "latencyDays": 21
+    },
+    {
+      "cve": "CVE-2026-145705",
+      "vendor": "Microsoft",
+      "product": "Windows",
+      "dateAdded": "2026-12-16",
+      "coverage": "verified_pair",
+      "epss": 0.80786,
+      "pairDate": "2026-12-30",
+      "pairCommit": "dd2de4e",
+      "latencyDays": 14
+    },
+    {
+      "cve": "CVE-2026-42897",
+      "vendor": "Microsoft",
+      "product": "Microsoft",
+      "dateAdded": "2026-05-15",
+      "coverage": "verified_pair",
+      "epss": 0.8154,
+      "pairDate": "2026-12-30",
+      "pairCommit": "dd2de4e",
+      "latencyDays": 229
     }
   ],
   "newThisWeek": [
@@ -374,11 +429,11 @@
       "vendor": "Six Apart",
       "product": "Movable Type",
       "dateAdded": "2026-12-23",
-      "coverage": "checklist_only",
+      "coverage": "verified_pair",
       "epss": 0.8246,
-      "pairDate": null,
-      "pairCommit": null,
-      "latencyDays": null
+      "pairDate": "2026-12-30",
+      "pairCommit": "dd2de4e",
+      "latencyDays": 7
     }
   ]
 }
