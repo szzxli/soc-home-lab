@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KEV × EPSS Risk Matrix &amp; Detection Gap Tracker · SOC Home Lab</title>
+<meta name="description" content="Live CISA KEV joined with FIRST.org EPSS exploitation probability and verified executable detection+test coverage in soc-home-lab.">
+<link rel="canonical" href="https://szzxli.github.io/soc-home-lab/web/kev-matrix.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="soc-home-lab">
+<meta property="og:title" content="KEV × EPSS Risk Matrix · SOC Home Lab">
+<meta property="og:description" content="See which actively exploited CISA KEV vulnerabilities have the highest EPSS probability and whether an executable detector + pytest pair exists.">
+<meta property="og:url" content="https://szzxli.github.io/soc-home-lab/web/kev-matrix.html">
+<meta property="og:image" content="https://szzxli.github.io/soc-home-lab/web/img/og.png">
+<link rel="stylesheet" href="css/style.css?v=20261216">
+<style>
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 18px 0; }
+.kpi { border: 1px solid var(--border); border-radius: 10px; padding: 14px; background: var(--panel-2); }
+.kpi b { display: block; font-size: 26px; color: var(--text); line-height: 1.15; }
+.kpi span { font-size: 13px; color: var(--dim); }
+.kpi.crit b { color: #f87171; }
+.kpi.ok b { color: #4ade80; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0; }
+.controls input, .controls select { background: #05070b; color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; font-size: 14px; }
+.controls input { flex: 1 1 220px; }
+.table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--panel); }
+table.matrix { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 680px; }
+table.matrix th, table.matrix td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+table.matrix th { background: var(--panel-2); color: var(--dim); font-weight: 600; position: sticky; top: 0; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.b-critical { background: rgba(248,113,113,.16); color: #fca5a5; border: 1px solid rgba(248,113,113,.4); }
+.b-high { background: rgba(251,191,36,.15); color: #fde68a; border: 1px solid rgba(251,191,36,.35); }
+.b-medium { background: rgba(96,165,250,.15); color: #bfdbfe; border: 1px solid rgba(96,165,250,.35); }
+.b-verified_pair { background: rgba(74,222,128,.15); color: #86efac; border: 1px solid rgba(74,222,128,.4); }
+.b-detector_only { background: rgba(56,189,248,.15); color: #7dd3fc; border: 1px solid rgba(56,189,248,.4); }
+.b-checklist_only { background: rgba(251,191,36,.12); color: #fcd34d; border: 1px solid rgba(251,191,36,.35); }
+.b-gap { background: rgba(248,113,113,.14); color: #fca5a5; border: 1px solid rgba(248,113,113,.35); }
+.drawer { margin: 18px 0; padding: 16px; border: 1px solid var(--accent, #38bdf8); border-radius: 10px; background: var(--panel-2); display: none; }
+.drawer pre { overflow-x: auto; padding: 12px; border-radius: 8px; background: #05070b; border: 1px solid var(--border); font-size: 13px; }
+.btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 6px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); cursor: pointer; }
+.btn-sm:hover { border-color: var(--accent, #38bdf8); }
+.meta-line { font-size: 13px; color: var(--dim); margin-top: 8px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main">
+<div class="wrap">
+<a class="brand" href="./">soc<span>-home-lab</span></a>
+<ul>
+<li class="opt"><a href="./#labs">Labs</a></li>
+<li><a href="kev-this-week.html">KEV this week</a></li>
+<li><a href="kev-matrix.html" aria-current="page">KEV×EPSS</a></li>
+<li><a href="demo.html">Demo</a></li>
+<li><a href="sigma.html">Sigma</a></li>
+<li><a href="attack-layer.html">ATT&amp;CK gap</a></li>
+<li><a href="benchmark.html">Benchmark</a></li>
+<li><a href="https://github.com/szzxli/soc-home-lab">GitHub</a></li>
+</ul>
+</div>
+</nav>
+
+<main id="main" class="wrap">
+<header class="page-head">
+<p class="eyebrow">$ python3 tools/kev_epss_matrix.py --write</p>
+<h1>KEV × EPSS Risk Matrix &amp; Detection Gap Tracker</h1>
+<p>Joins <strong>CISA KEV</strong> (Known Exploited Vulnerabilities confirmed in active attacks) with live <strong>EPSS</strong> (Exploit Prediction Scoring System — 30-day exploitation probability from <a href="https://www.first.org/epss/" target="_blank" rel="noopener">FIRST.org</a>) against actual shipped detectors and pytest suites in this repository.</p>
+<div class="actions" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+<button id="btn-crit-gaps" class="btn btn-primary" type="button">Filter Critical Uncovered Gaps</button>
+<a class="btn" href="sigma.html">Test Rules in Sigma FP Benchmark</a>
+<a class="btn" href="attack-layer.html">View ATT&amp;CK Gap Map</a>
+</div>
+<p class="meta-line" id="meta-line">Loading live matrix data…</p>
+</header>
+
+<section class="kpi-grid" aria-label="Coverage summary" id="kpi-grid"></section>
+
+<section class="drawer" id="scaffold-drawer" aria-live="polite">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+<h2 id="drawer-title" style="margin:0;font-size:18px;">Detection + Test Pair Scaffold</h2>
+<button id="drawer-close" class="btn-sm" type="button">Close</button>
+</div>
+<p style="font-size:14px;color:var(--dim);margin:8px 0;">Run this command in your clone to generate a Sigma YAML rule, positive+negative replay telemetry, and a runnable pytest precision/recall check:</p>
+<pre id="drawer-cmd"></pre>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px;">
+<button id="copy-cmd" class="btn-sm" type="button">Copy CLI command</button>
+<button id="copy-yaml" class="btn-sm" type="button">Copy Starter Sigma YAML</button>
+<span id="copy-status" style="font-size:13px;color:#86efac;"></span>
+</div>
+<details>
+<summary style="cursor:pointer;font-size:14px;">Preview starter Sigma YAML rule</summary>
+<pre id="drawer-yaml"></pre>
+</details>
+</section>
+
+<section aria-label="Filter KEV entries">
+<div class="controls">
+<input id="q" type="search" placeholder="Search CVE, vendor, product, or vulnerability…" aria-label="Search CVEs">
+<select id="f-tier" aria-label="Filter by risk tier">
+<option value="all">All Risk Tiers</option>
+<option value="critical">Critical (EPSS ≥ 70% or Score ≥ 75)</option>
+<option value="high">High (EPSS ≥ 30% or Score ≥ 50)</option>
+<option value="medium">Medium</option>
+</select>
+<select id="f-cov" aria-label="Filter by coverage status">
+<option value="all">All Coverage States</option>
+<option value="uncovered">All Uncovered (Not Verified Pair)</option>
+<option value="gap">Uncovered Gap (No checklist or detector)</option>
+<option value="checklist_only">Checklist Only (No executable detector)</option>
+<option value="detector_only">Detector Only (Missing pytest)</option>
+<option value="verified_pair">Verified Pair (Detector + Test)</option>
+</select>
+</div>
+<p class="meta-line" id="row-count"></p>
+<div class="table-wrap">
+<table class="matrix">
+<thead>
+<tr>
+<th>CVE</th>
+<th>Vendor / Product</th>
+<th>EPSS (30d)</th>
+<th>Priority</th>
+<th>Repo Coverage</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="matrix-body"></tbody>
+</table>
+</div>
+</section>
+
+<details style="margin:22px 0;">
+<summary style="cursor:pointer;font-weight:600;">How Priority Score &amp; Coverage Tiers are calculated (transparent formula)</summary>
+<ul style="margin-top:10px;line-height:1.6;color:var(--dim);font-size:14px;">
+<li><strong>EPSS weight (0–70 pts):</strong> <code>EPSS × 70</code>. If FIRST.org has no score for a CVE yet, it is marked <em>unknown</em> and given a neutral 35 pts rather than guessed.</li>
+<li><strong>Recency weight (4–20 pts):</strong> +20 if added to CISA KEV within 60 days, +10 within 180 days, +4 older.</li>
+<li><strong>Coverage-gap weight (0–10 pts):</strong> +10 for an uncovered gap, +6 checklist only, +3 detector without pytest, +0 verified detector+test pair.</li>
+<li><strong>Automated weekly refresh:</strong> Free GitHub Action <code>.github/workflows/kev-epss-matrix.yml</code> updates <code>web/data/kev-epss-matrix.json</code> every Monday and commits only when scores or coverage change.</li>
+</ul>
+</details>
+</main>
+
+<footer class="foot wrap">
+<p>Maintained by David Lee · <a href="https://github.com/szzxli/soc-home-lab">soc-home-lab</a> (MIT) · Sources: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA KEV</a>, <a href="https://www.first.org/epss/" target="_blank" rel="noopener">FIRST.org EPSS</a></p>
+</footer>
+
+<script src="js/analytics.js?v=20261216"></script>
+<script>
+(function () {
+  var DATA = null;
+  var REPO = "https://github.com/szzxli/soc-home-lab/blob/main/";
+  var COV_LABELS = {
+    verified_pair: "Verified Pair",
+    detector_only: "Detector Only",
+    checklist_only: "Checklist Only",
+    gap: "Uncovered Gap"
+  };
+
+  function esc(s) {
+    return String(s || "").replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+    });
+  }
+
+  function makeStarterYaml(item) {
+    var slug = item.cve.toLowerCase().replace(/-/g, "_");
+    var epssTxt = item.epssUnknown ? "unknown" : item.epss.toFixed(4);
+    return [
+      "title: " + item.cve + " — " + item.vendor + " " + item.product + " Exploitation Attempt",
+      "id: soc-home-lab-" + slug,
+      "status: experimental",
+      "description: Starter Sigma rule from KEV x EPSS matrix (EPSS=" + epssTxt + "). Replace placeholder URI with verified indicators.",
+      "author: David Lee (soc-home-lab)",
+      "logsource:",
+      "  category: webserver",
+      "detection:",
+      "  selection_exploit:",
+      "    cs-method: [POST, GET]",
+      "    cs-uri-query|contains:",
+      "      - '" + item.cve.toLowerCase() + "-exploit-marker'",
+      "      - '../'",
+      "    sc-status: [200, 302, 500]",
+      "  filter_healthcheck:",
+      "    cs-user-agent|startswith: ['HealthCheck/']",
+      "  condition: selection_exploit and not filter_healthcheck",
+      "level: high",
+      "tags: [attack.initial_access, attack.t1190, cve." + item.cve.toLowerCase() + "]"
+    ].join("\n");
+  }
+
+  function openScaffold(item) {
+    var drawer = document.getElementById("scaffold-drawer");
+    var cmd = "python3 tools/kev_epss_matrix.py --scaffold " + item.cve + " --out-dir 07-kev-hunting/detect/" + item.cve.toLowerCase();
+    document.getElementById("drawer-title").textContent = "Detection + Test Pair Scaffold: " + item.cve + " (" + item.vendor + " " + item.product + ")";
+    document.getElementById("drawer-cmd").textContent = cmd;
+    document.getElementById("drawer-yaml").textContent = makeStarterYaml(item);
+    document.getElementById("copy-status").textContent = "";
+    drawer.style.display = "block";
+    drawer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function render() {
+    if (!DATA) return;
+    var q = (document.getElementById("q").value || "").trim().toLowerCase();
+    var tier = document.getElementById("f-tier").value;
+    var cov = document.getElementById("f-cov").value;
+
+    var rows = DATA.items.filter(function (it) {
+      if (tier !== "all" && it.tier !== tier) return false;
+      if (cov === "uncovered" && it.coverage === "verified_pair") return false;
+      else if (cov !== "all" && cov !== "uncovered" && it.coverage !== cov) return false;
+      if (q) {
+        var hay = (it.cve + " " + it.vendor + " " + it.product + " " + it.name).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+
+    document.getElementById("row-count").textContent = "Showing " + rows.length + " of " + DATA.items.length + " CISA KEV vulnerabilities (sorted by Risk Priority Score).";
+
+    var tbody = document.getElementById("matrix-body");
+    tbody.innerHTML = rows.map(function (it) {
+      var epssCell = it.epssUnknown
+        ? '<span style="color:var(--dim)">unknown</span>'
+        : '<strong>' + (it.epss * 100).toFixed(1) + '%</strong><br><span style="font-size:12px;color:var(--dim)">P' + (it.percentile * 100).toFixed(0) + '</span>';
+      var links = [];
+      if (it.detectors.length) links.push('<a href="' + REPO + esc(it.detectors[0]) + '" target="_blank" rel="noopener">detector</a>');
+      if (it.tests.length) links.push('<a href="' + REPO + esc(it.tests[0]) + '" target="_blank" rel="noopener">pytest</a>');
+      if (it.checklists.length) links.push('<a href="' + REPO + esc(it.checklists[0]) + '" target="_blank" rel="noopener">checklist</a>');
+      var linkLine = links.length ? '<div style="margin-top:4px;font-size:12px;">' + links.join(" · ") + '</div>' : '';
+
+      return '<tr>' +
+        '<td><a href="https://nvd.nist.gov/vuln/detail/' + esc(it.cve) + '" target="_blank" rel="noopener"><strong>' + esc(it.cve) + '</strong></a><br><span style="font-size:12px;color:var(--dim)">KEV ' + esc(it.dateAdded) + '</span></td>' +
+        '<td><strong>' + esc(it.vendor) + '</strong> ' + esc(it.product) + '<br><span style="font-size:12px;color:var(--dim)">' + esc(it.name) + '</span></td>' +
+        '<td>' + epssCell + '</td>' +
+        '<td><span class="badge b-' + esc(it.tier) + '">' + esc(it.tier.toUpperCase()) + ' · ' + it.priorityScore + '</span></td>' +
+        '<td><span class="badge b-' + esc(it.coverage) + '">' + esc(COV_LABELS[it.coverage] || it.coverage) + '</span>' + linkLine + '</td>' +
+        '<td><button class="btn-sm scaffold-btn" data-cve="' + esc(it.cve) + '" type="button">Scaffold Pair</button></td>' +
+      '</tr>';
+    }).join("");
+
+    tbody.querySelectorAll(".scaffold-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var cve = btn.getAttribute("data-cve");
+        var item = DATA.items.find(function (x) { return x.cve === cve; });
+        if (item) openScaffold(item);
+      });
+    });
+  }
+
+  function init(data) {
+    DATA = data;
+    var s = data.summary;
+    document.getElementById("meta-line").textContent =
+      "CISA KEV catalog: " + data.kevCatalogVersion + " (verified " + data.kevVerifiedDate + ") · FIRST.org EPSS date: " + data.epssDate + " (" + s.epssScored + "/" + s.totalInKev + " scored).";
+    document.getElementById("kpi-grid").innerHTML = [
+      { cls: "", val: s.totalInKev, lbl: "In-KEV CVEs tracked" },
+      { cls: "ok", val: s.verifiedPair, lbl: "Verified Detector + Test" },
+      { cls: "", val: s.detectorOnly, lbl: "Detector Only (no pytest)" },
+      { cls: "", val: s.checklistOnly, lbl: "Checklist Only" },
+      { cls: "crit", val: s.criticalUncovered, lbl: "Critical Uncovered Gaps" }
+    ].map(function (k) {
+      return '<div class="kpi ' + k.cls + '"><b>' + k.val + '</b><span>' + k.lbl + '</span></div>';
+    }).join("");
+    render();
+  }
+
+  document.getElementById("q").addEventListener("input", render);
+  document.getElementById("f-tier").addEventListener("change", render);
+  document.getElementById("f-cov").addEventListener("change", render);
+  document.getElementById("btn-crit-gaps").addEventListener("click", function () {
+    document.getElementById("f-tier").value = "critical";
+    document.getElementById("f-cov").value = "uncovered";
+    render();
+  });
+  document.getElementById("drawer-close").addEventListener("click", function () {
+    document.getElementById("scaffold-drawer").style.display = "none";
+  });
+  document.getElementById("copy-cmd").addEventListener("click", function () {
+    navigator.clipboard && navigator.clipboard.writeText(document.getElementById("drawer-cmd").textContent);
+    document.getElementById("copy-status").textContent = "CLI command copied.";
+  });
+  document.getElementById("copy-yaml").addEventListener("click", function () {
+    navigator.clipboard && navigator.clipboard.writeText(document.getElementById("drawer-yaml").textContent);
+    document.getElementById("copy-status").textContent = "Starter Sigma YAML copied.";
+  });
+
+  fetch("data/kev-epss-matrix.json")
+    .then(function (r) { return r.json(); })
+    .then(init)
+    .catch(function (err) {
+      document.getElementById("meta-line").textContent = "Failed to load KEV×EPSS matrix: " + err;
+    });
+})();
+</script>
+</body>
+</html>
