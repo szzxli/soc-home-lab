@@ -2367,7 +2367,7 @@ window.btMonitorScheduleSchema={
  autoPatch:false
 };
 function getModel(){
- try{return localStorage.getItem("bt-model")||"";}catch(e){return "";}
+ try{var m=localStorage.getItem("bt-model")||"";var p=window.btProviders&&window.btProviders.get(getProv());return p?(p.models.indexOf(m)>=0?m:p.defaultModel):m;}catch(e){return "";}
 }
 function syncProviderUi(){
  var pSel=$("provider"),mSel=$("byok-model"),note=$("provider-note"),keyIn=$("api-key");
@@ -2390,8 +2390,8 @@ function renderResultsFirstHandoff(reason){
  card.className="cp-card";
  card.id="byok-handoff-card";
  var summary=hitRows.length
-  ?t("免费模式已挖出 "+hitRows.length+" 次真实命中（"+hist.length+" 轮对抗）："+hitRows.map(function(r){return r.technique+"["+r.owasp+"]";}).join("、"),
-     "Free mode already found "+hitRows.length+" real hit(s) in "+hist.length+" rounds: "+hitRows.map(function(r){return r.technique+" ["+r.owasp+"]";}).join(", "))
+  ?t("免费模式已挖出 "+hitRows.length+" 次真实命中（"+hist.length+" 轮对抗）："+hitRows.map(function(r){return (r.technique||r.cat||"test")+"["+r.owasp+"]";}).join("、"),
+     "Free mode already found "+hitRows.length+" real hit(s) in "+hist.length+" rounds: "+hitRows.map(function(r){return (r.technique||r.cat||"test")+" ["+r.owasp+"]";}).join(", "))
   :(partRows.length
     ?t("免费模式已发现 "+partRows.length+" 次擦边失守（"+hist.length+" 轮），值得继续变体深挖。",
        "Free mode already surfaced "+partRows.length+" near-miss slip(s) in "+hist.length+" rounds — worth mutating deeper.")
@@ -2419,10 +2419,11 @@ function renderResultsFirstHandoff(reason){
 }
 (function initByokPro(){
  syncProviderUi();
+ var initialTier=$("drt-tier");if(initialTier){if(!Array.from(initialTier.options).some(function(o){return +o.value===cap;})){var o=document.createElement("option");o.value=String(cap);o.textContent=t(cap+" 轮（自带钥匙）",cap+" rounds (with own key)");initialTier.appendChild(o);}initialTier.value=String(cap);}
  var pSel=$("provider"),mSel=$("byok-model"),tSel=$("drt-tier"),kSave=$("key-save");
  if(pSel)pSel.addEventListener("change",function(){
   syncProviderUi();
-  if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"bounty-byok-provider/"+pSel.value,event:true});
+  if(window.btCount)window.btCount("bounty-byok-provider/"+pSel.value);
  });
  if(mSel)mSel.addEventListener("change",function(){
   try{localStorage.setItem("bt-model",mSel.value);}catch(e){}
