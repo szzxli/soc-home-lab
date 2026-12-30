@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 import sys
+
+import pytest
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent.parent
@@ -79,6 +81,7 @@ def test_normalizer_cloudtrail_json(tmp_path):
 
 
 def test_all_new_real_telemetry_rules_parse_cleanly():
+    pytest.importorskip("sigma")
     rules_dir = REPO / "detections" / "real-telemetry-sigma"
     rules, problems = load_rules(str(rules_dir))
     assert problems == [], f"Sigma parse problems: {problems}"
@@ -89,6 +92,7 @@ def test_all_new_real_telemetry_rules_parse_cleanly():
 
 
 def test_real_telemetry_validation_matches_committed_json():
+    pytest.importorskip("sigma")
     assert OUT_JSON.exists(), "web/data/real-telemetry-validation.json missing"
     committed = json.loads(OUT_JSON.read_text(encoding="utf-8"))
     live = run_evaluation()
