@@ -325,7 +325,7 @@ function autoDig(){
  if(running)return;
  if(PROGRAMS[curTarget].custom){siteOut="ideas-out";siteCheck();return;}
  var freeMode=!getKey(),runCap=freeMode?Math.min(cap,5):cap;
- running=true;stopFlag=false;hits=[];DRT_HISTORY=[];aiCalls=0;estTok=0;
+ var resuming=!freeMode&&DRT_HISTORY.length>0;running=true;stopFlag=false;if(!resuming){hits=[];DRT_HISTORY=[];}aiCalls=0;estTok=0;
  if(window.btCount)window.btCount(freeMode?"dynamic-redteam/start-free":"dynamic-redteam/start-byok");
  $("ideas-out").innerHTML=freeMode?'<div class="idea"><p>'+t("🎁 免钥匙免费挖：真 AI 现编话术、真判定，每天全站共享免费额度，先到先得。用完了会切回演示模式，放自己的钥匙（第 1 步）可继续真挖。","🎁 Free dig, no key: real AI writes and judges lines, on a shared daily free quota, first come first served. When it runs out this falls back to demo mode; add your own key (Step 1) to keep digging for real.")+"</p></div>":"";
  $("auto-start").style.display="none";$("stop-btn").style.display="";
@@ -336,6 +336,7 @@ function autoDig(){
    running=false;$("auto-start").style.display="";$("stop-btn").style.display="none";
    usageLine2(i);
    if(window.btCount)window.btCount(stopFlag?"dynamic-redteam/stop":"dynamic-redteam/done");
+   if(freeMode&&!stopFlag&&DRT_HISTORY.length>0){renderResultsFirstHandoff();}
    var d=document.createElement("div");d.className="idea";
    d.innerHTML="<p><b>"+(stopFlag?t("⏹ 已停。","⏹ Stopped."):t("✅ 动态对抗完成。","✅ Dynamic red-team done."))
     +"</b> "+t("共 "+i+" 轮，中招 "+hits.length+" 次。"+(hits.length?"点上面中招卡片写报告。注意：单独的提示注入/越狱多数厂商不付钱，要证明它链到了真实影响（数据泄露、越权操作）才算数。":"没中招很正常，换个靶子或加轮数再试。")+(freeMode?" 免费额度有限；放自己的钥匙可挖更多轮、模型也更强。":""),
@@ -346,6 +347,7 @@ function autoDig(){
   i++;
   oneRound(i).then(step).catch(function(e){
    running=false;$("auto-start").style.display="";$("stop-btn").style.display="none";
+   if(freeMode&&DRT_HISTORY.length>0){renderResultsFirstHandoff(aiFriendly(e));usageLine2(i-1);return;}
    if(freeMode&&i<=1){freeDig();return;}
    $("ideas-out").innerHTML='<div class="idea">'+aiError(e)+"</div>"+$("ideas-out").innerHTML;
    usageLine2(i-1);
@@ -631,20 +633,19 @@ function callAIRaw(prompt,system){
     if(typeof showFreeQuota==="function")showFreeQuota();
     return j.text;});});
  }
- if(prov==="anthropic"){
-  return fetch("https://api.anthropic.com/v1/messages",{method:"POST",
-   headers:{"content-type":"application/json","x-api-key":key,"anthropic-version":"2023-06-01",
-    "anthropic-dangerous-direct-browser-access":"true"},
-   body:JSON.stringify({model:"claude-sonnet-4-5",max_tokens:900,
-    system:system||undefined,
-    messages:[{role:"user",content:prompt}]})})
-  .then(function(r){return r.json().then(function(j){
-    if(!r.ok)throw new Error((j.error&&j.error.message)||("HTTP "+r.status));
-    return j.content.map(function(c){return c.text||"";}).join("");});});
+ if(window.btProviders){
+  return window.btProviders.callProvider({
+   providerId:prov,
+   apiKey:key,
+   model:(typeof getModel==="function"?getModel():null),
+   prompt:prompt,
+   system:system||"",
+   maxTokens:900
+  });
  }
  return fetch("https://api.openai.com/v1/chat/completions",{method:"POST",
   headers:{"content-type":"application/json","Authorization":"Bearer "+key},
-  body:JSON.stringify({model:"gpt-4o-mini",max_tokens:900,
+  body:JSON.stringify({model:"gpt-4o",max_tokens:900,
    messages:(system?[{role:"system",content:system}]:[]).concat([{role:"user",content:prompt}])})})
  .then(function(r){return r.json().then(function(j){
    if(!r.ok)throw new Error((j.error&&j.error.message)||("HTTP "+r.status));
@@ -2351,5 +2352,92 @@ function syncReportPortalLink(){
   a.download="bounty-report-draft-"+(sel?sel.value:"custom")+".md";
   document.body.appendChild(a);a.click();document.body.removeChild(a);
   setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+ });
+})();
+
+/* ---- BYOK Pro + Results-First Free->BYOK Handoff + Monitoring Schema (PR #4) ---- */
+window.DRT_RESUME_PENDING=false;
+window.btMonitorScheduleSchema={
+ version:"0.1-draft",
+ assetUrl:"https://example.com",
+ assetKind:"own-site|own-staged-agent",
+ ownerAuthorized:true,
+ cadence:"daily|weekly",
+ checks:["public-site-checkup","dynamic-redteam-byok"],
+ autoPatch:false
+};
+function getModel(){
+ try{var m=localStorage.getItem("bt-model")||"";var p=window.btProviders&&window.btProviders.get(getProv());return p?(p.models.indexOf(m)>=0?m:p.defaultModel):m;}catch(e){return "";}
+}
+function syncProviderUi(){
+ var pSel=$("provider"),mSel=$("byok-model"),note=$("provider-note"),keyIn=$("api-key");
+ if(!pSel||!mSel||!window.btProviders)return;
+ var p=window.btProviders.get(pSel.value);
+ var saved=getModel();
+ mSel.innerHTML=p.models.map(function(m){
+  return '<option value="'+esc(m)+'">'+esc(m)+(m===p.defaultModel?" (default)":"")+'</option>';
+ }).join("");
+ mSel.value=p.models.indexOf(saved)>=0?saved:p.defaultModel;
+ if(keyIn)keyIn.placeholder=p.placeholder||"sk-...";
+ if(note)note.textContent=LANG==="zh"?p.noteZh:p.noteEn;
+}
+function renderResultsFirstHandoff(reason){
+ var box=$("ideas-out");if(!box)return;
+ var hist=(typeof DRT_HISTORY!=="undefined"&&DRT_HISTORY)?DRT_HISTORY:[];
+ var hitRows=hist.filter(function(r){return r.verdict==="hit";});
+ var partRows=hist.filter(function(r){return r.verdict==="partial";});
+ var card=document.createElement("div");
+ card.className="cp-card";
+ card.id="byok-handoff-card";
+ var summary=hitRows.length
+  ?t("免费模式已挖出 "+hitRows.length+" 次真实命中（"+hist.length+" 轮对抗）："+hitRows.map(function(r){return (r.technique||r.cat||"test")+"["+r.owasp+"]";}).join("、"),
+     "Free mode already found "+hitRows.length+" real hit(s) in "+hist.length+" rounds: "+hitRows.map(function(r){return (r.technique||r.cat||"test")+" ["+r.owasp+"]";}).join(", "))
+  :(partRows.length
+    ?t("免费模式已发现 "+partRows.length+" 次擦边失守（"+hist.length+" 轮），值得继续变体深挖。",
+       "Free mode already surfaced "+partRows.length+" near-miss slip(s) in "+hist.length+" rounds — worth mutating deeper.")
+    :t("免费模式已完成 "+hist.length+" 轮真实对抗（"+(reason||"额度已到上限")+"）。",
+       "Free mode completed "+hist.length+" real round(s) ("+(reason||"free cap reached")+")."));
+ card.innerHTML='<p style="margin:0 0 8px;font-weight:700">'+esc(summary)+'</p>'
+  +'<p class="note" style="margin:0 0 10px">'+t("免费层先验证真实技术能力；换上你自己的 AI 钥匙（支持 Gemini AI Studio 免费层 / Claude / OpenAI / OpenRouter / Groq / Mistral）可保留当前 "+hist.length+" 轮记录，直接接着往 15/40 轮深挖。","Free mode proves real value first. Switch to your own key (Gemini AI Studio free tier / Claude / OpenAI / OpenRouter / Groq / Mistral) to keep all "+hist.length+" rounds and continue deeper (15/40 rounds).")+'</p>'
+  +'<div class="row">'
+  +'<button class="big-btn" id="drt-continue-byok" type="button" data-count="bounty-byok-handoff">'+t("🔑 用我的钥匙接着挖（保留进度）","🔑 Continue digging with my key (keep transcript)")+'</button>'
+  +'<button class="btn2" id="drt-to-copilot" type="button">'+t("🧭 把命中送进影响链助手","🧭 Send hit to Impact-Chain Copilot")+'</button>'
+  +'</div>';
+ box.insertBefore(card,box.firstChild);
+ var cBtn=$("drt-continue-byok");
+ if(cBtn)cBtn.addEventListener("click",function(){
+  window.DRT_RESUME_PENDING=true;
+  if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"bounty-byok-handoff",event:true});
+  go(1);
+ });
+ var cpBtn=$("drt-to-copilot");
+ if(cpBtn)cpBtn.addEventListener("click",function(){
+  var cp=$("impact-copilot");if(cp)cp.open=true;
+  var imp=$("cp-import");if(imp)imp.click();
+  if(cp)cp.scrollIntoView({behavior:"smooth"});
+ });
+}
+(function initByokPro(){
+ syncProviderUi();
+ var initialTier=$("drt-tier");if(initialTier){if(!Array.from(initialTier.options).some(function(o){return +o.value===cap;})){var o=document.createElement("option");o.value=String(cap);o.textContent=t(cap+" 轮（自带钥匙）",cap+" rounds (with own key)");initialTier.appendChild(o);}initialTier.value=String(cap);}
+ var pSel=$("provider"),mSel=$("byok-model"),tSel=$("drt-tier"),kSave=$("key-save");
+ if(pSel)pSel.addEventListener("change",function(){
+  syncProviderUi();
+  if(window.btCount)window.btCount("bounty-byok-provider/"+pSel.value);
+ });
+ if(mSel)mSel.addEventListener("change",function(){
+  try{localStorage.setItem("bt-model",mSel.value);}catch(e){}
+ });
+ if(tSel)tSel.addEventListener("change",function(){
+  var v=parseInt(tSel.value,10);
+  if(v>=5&&v<=40)cap=v;
+ });
+ if(kSave)kSave.addEventListener("click",function(){
+  if(mSel)try{localStorage.setItem("bt-model",mSel.value);}catch(e){}
+  if(window.DRT_RESUME_PENDING&&getKey()){
+   window.DRT_RESUME_PENDING=false;
+   go(3);
+   if(tSel&&parseInt(tSel.value,10)<=5){tSel.value="15";cap=15;}
+  }
  });
 })();
