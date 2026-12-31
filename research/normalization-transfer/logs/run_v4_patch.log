@@ -1,0 +1,10 @@
+adapt_depth5_pct: {'raw': 0.1852, 'light': 0.179, 'medium': 0.179, 'strict': 0.4136} Suppressed
+BGL Signal-Loss tier=raw   : {'XuPCA': 0.0147, 'IsolationForest': 0.0147, 'LogCluster': 0.0, 'DeepLog': 0.0, 'LogAnomaly': 0.0123}
+BGL Signal-Loss tier=light : {'XuPCA': 0.0147, 'IsolationForest': 0.0147, 'LogCluster': 0.0, 'DeepLog': 0.0, 'LogAnomaly': 0.0123}
+BGL Signal-Loss tier=medium: {'XuPCA': 0.0787, 'IsolationForest': 0.0807, 'LogCluster': 0.0, 'DeepLog': 0.0, 'LogAnomaly': 0.049}
+BGL Signal-Loss tier=strict: {'XuPCA': 0.103, 'IsolationForest': 0.1057, 'LogCluster': 0.0, 'DeepLog': 0.0, 'LogAnomaly': 0.063, 'DeepLog_plus_delta': 1.0, 'LogAnomaly_plus_delta': 1.0}
+Sysmon Signal-Loss tier=raw   : {'XuPCA': 0.4571, 'IsolationForest': 0.464, 'LogCluster': 0.4381, 'DeepLog': 0.1692, 'LogAnomaly': 0.3186}
+Sysmon Signal-Loss tier=light : {'XuPCA': 0.4672, 'IsolationForest': 0.434, 'LogCluster': 0.4312, 'DeepLog': 0.1959, 'LogAnomaly': 0.3368}
+Sysmon Signal-Loss tier=medium: {'XuPCA': 0.1478, 'IsolationForest': 0.1935, 'LogCluster': 0.1247, 'DeepLog': 0.0895, 'LogAnomaly': 0.1243}
+Sysmon Signal-Loss tier=strict: {'XuPCA': 0.0729, 'IsolationForest': 0.0971, 'LogCluster': 0.0486, 'DeepLog': 0.0567, 'LogAnomaly': 0.0668, 'XuPCA_plus_delta': 0.1146, 'DeepLog_plus_delta': 0.1016}
+PATCH DONE!

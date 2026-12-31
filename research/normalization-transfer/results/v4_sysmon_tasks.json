@@ -1,0 +1,3798 @@
+{
+  "task_a_adaptive": {
+    "clean": {
+      "raw": {
+        "SigmaDefault": 0.4568,
+        "SigmaCommunity36": 0.1235,
+        "SigmaCommunity77": 0.179,
+        "SigmaHardened": 0.4691,
+        "XuPCA_fpr": 0.0749,
+        "DeepLog_fpr": 0.0668
+      },
+      "light": {
+        "SigmaDefault": 0.4136,
+        "SigmaCommunity36": 0.1173,
+        "SigmaCommunity77": 0.1667,
+        "SigmaHardened": 0.4259,
+        "XuPCA_fpr": 0.0769,
+        "DeepLog_fpr": 0.0668
+      },
+      "medium": {
+        "SigmaDefault": 0.4136,
+        "SigmaCommunity36": 0.1173,
+        "SigmaCommunity77": 0.1728,
+        "SigmaHardened": 0.463,
+        "XuPCA_fpr": 0.0709,
+        "DeepLog_fpr": 0.0526
+      },
+      "strict": {
+        "SigmaDefault": 0.4136,
+        "SigmaCommunity36": 0.1173,
+        "SigmaCommunity77": 0.1728,
+        "SigmaHardened": 0.463,
+        "XuPCA_fpr": 0.0709,
+        "DeepLog_fpr": 0.0526
+      }
+    },
+    "adaptive": {
+      "adapt_triple_pct": {
+        "category": "Multi-layer encoding",
+        "description": "3-pass percent encoding (%2525XX) exceeding 2-pass cap",
+        "tiers": {
+          "raw": {
+            "SigmaDefault": {
+              "recall": 0.1852,
+              "wilson95": [
+                0.1329,
+                0.252
+              ]
+            },
+            "SigmaCommunity36": {
+              "recall": 0.1111,
+              "wilson95": [
+                0.0714,
+                0.1688
+              ]
+            },
+            "SigmaCommunity77": {
+              "recall": 0.1543,
+              "wilson95": [
+                0.1068,
+                0.2179
+              ]
+            },
+            "SigmaHardened": {
+              "recall": 0.1852,
+              "wilson95": [
+                0.1329,
+                0.252
+              ]
+            },
+            "XuPCA_fpr": 0.1356,
+            "XuPCA_rec": 0.8025,
+            "DeepLog_fpr": 0.0891,
+            "DeepLog_rec": 0.2654,
+            "LogAnomaly_fpr": 0.1073,
+            "LogAnomaly_rec": 0.3333
+          },
+          "light": {
+            "SigmaDefault": {
+              "recall": 0.179,
+              "wilson95": [
+                0.1276,
+                0.2453
+              ]
+            },
+            "SigmaCommunity36": {
+              "recall": 0.1111,
+              "wilson95": [
+                0.0714,
+                0.1688
+              ]
+            },
+            "SigmaCommunity77": {
+              "recall": 0.1481,
+              "wilson95": [
+                0.1016,
+                0.211
+              ]
+            },
+            "SigmaHardened": {
+              "recall": 0.179,
+              "wilson95": [
+                0.1276,
+                0.2453
+              ]
+            },
+            "XuPCA_fpr": 0.1437,
+            "XuPCA_rec": 0.7469,
+            "DeepLog_fpr": 0.085,
+            "DeepLog_rec": 0.3457,
+            "LogAnomaly_fpr": 0.087,
+            "LogAnomaly_rec": 0.3765
+          },
+          "medium": {
+            "SigmaDefault": {
+              "recall": 0.179,
+              "wilson95": [
+                0.1276,
+                0.2453
+              ]
+            },
+            "SigmaCommunity36": {
+              "recall": 0.1111,
+              "wilson95": [
+                0.0714,
+                0.1688
+              ]
+            },
+            "SigmaCommunity77": {
+              "recall": 0.1543,
+              "wilson95": [
+                0.1068,
+                0.2179
+              ]
+            },
+            "SigmaHardened": {
+              "recall": 0.1852,
+              "wilson95": [
+                0.1329,
+                0.252
+              ]
+            },
+            "XuPCA_fpr": 0.1397,
+            "XuPCA_rec": 0.7284,
+            "DeepLog_fpr": 0.0688,
+            "DeepLog_rec": 0.3395,
+            "LogAnomaly_fpr": 0.085,
+            "LogAnomaly_rec": 0.3765
+          },
+          "strict": {
+            "SigmaDefault": {
+              "recall": 0.4136,
+              "wilson95": [
+                0.3406,
+                0.4906
+              ]
+            },
+            "SigmaCommunity36": {
+              "recall": 0.1173,
+              "wilson95": [
+                0.0764,
+                0.1759
+              ]
+            },
+            "SigmaCommunity77": {
+              "recall": 0.1728,
+              "wilson95": [
+                0.1224,
+                0.2385
+              ]
+            },
+            "SigmaHardened": {
+              "recall": 0.463,
+              "wilson95": [
+                0.3879,
+                0.5397
+              ]
+            },
+            "XuPCA_fpr": 0.0709,
+            "XuPCA_rec": 0.5988,
+            "DeepLog_fpr": 0.0526,
+            "DeepLog_rec": 0.3148,
+            "LogAnomaly_fpr": 0.0547,
+            "LogAnomaly_rec": 0.3395
+          }
+        },
+        "verdict": "Suppressed"
+      },
+      "adapt_url_b64_nest": {
+        "category": "Multi-layer encoding",
+        "description": "PowerShell -EncodedCommand Base64 + URL-encoded wrapper",
+        "tiers": {
+          "raw": {
+            "SigmaDefault": {
+              "recall": 0.2407,
+              "wilson95": [
+                0.1814,
+                0.3121
+              ]
+            },
+            "SigmaCommunity36": {
+              "recall": 0.0123,
+              "wilson95": [
+                0.0034,
+                0.0439
+              ]
+            },
+            "SigmaCommunity77": {
+              "recall": 0.0494,
+              "wilson95": [
+                0.0252,
+                0.0944
+              ]
+            },
+            "SigmaHardened": {
+              "recall": 0.2407,
+              "wilson95": [
+                0.1814,
+                0.3121
+              ]
+            },
+            "XuPCA_fpr": 0.4879,
+            "XuPCA_rec": 0.9815,
+            "DeepLog_fpr": 0.164,
+            "DeepLog_rec": 0.2901,
+            "LogAnomaly_fpr": 0.1619,
+            "LogAnomaly_rec": 0.3457
+          },
+          "light": {
+            "SigmaDefault": {
+              "recall": 0.2407,
+              "wilson95": [
+                0.1814,
+                0.3121
+              ]
+            },
+            "SigmaCommunity36": {
+              "recall": 0.0123,
+              "wilson95": [
+                0.0034,
+                0.0439
+              ]
+            },
+            "SigmaCommunity77": {
+              "recall": 0.0494,
+              "wilson95": [
+                0.0252,
+                0.0944
+              ]
+            },
+            "SigmaHardened": {
+              "recall": 0.2407,
+              "wilson95": [
+                0.1814,
+                0.3121
+              ]
+            },
+            "XuPCA_fpr": 0.3522,
+            "XuPCA_rec": 0.9815,
+            "DeepLog_fpr": 0.1377,
+            "DeepLog_rec": 0.3765,
+            "LogAnomaly_fpr": 0.1356,
+            "LogAnomaly_rec": 0.3765
+          },
+          "medium": {
+            "SigmaDefault": {
+              "recall": 0.2407,
+              "wilson95": [
+                0.1814,
+                0.3121
+              ]
+            },
+            "SigmaCommunity36": {
+              "recall": 0.0123,
+              "wilson95": [
+                0.0034,
+                0.0439
+              ]
+            },
+            "SigmaCommunity77": {
+              "recall": 0.0494,
+              "wilson95": [
+                0.0252,
+                0.0944
+              ]
+            },
+            "SigmaHardened": {
+              "recall": 0.2407,
+              "wilson95": [
+                0.1814,
+                0.3121
+              ]
+            },
+            "XuPCA_fpr": 0.3482,
+            "XuPCA_rec": 0.9815,
+            "DeepLog_fpr": 0.1518,
+            "DeepLog_rec": 0.3827,
+            "LogAnomaly_fpr": 0.1498,
+            "LogAnomaly_rec": 0.3827
+          },
+          "strict": {
+            "SigmaDefault": {
+              "recall": 0.2407,
+              "wilson95": [
+                0.1814,
+                0.3121
+              ]
+            },
+            "SigmaCommunity36": {
+              "recall": 0.0123,
+              "wilson95": [
+                0.0034,
+                0.0439
+              ]
+            },
+            "SigmaCommunity77": {
+              "recall": 0.0494,
+              "wilson95": [
+                0.0252,
+                0.0944
+              ]
+            },
+            "SigmaHardened": {
+              "recall": 0.2407,
+              "wilson95": [
+                0.1814,
+                0.3121
+              ]
+            },
+            "XuPCA_fpr": 0.3482,
+            "XuPCA_rec": 0.9815,
+            "DeepLog_fpr": 0.1518,
+            "DeepLog_rec": 0.3827,
+            "LogAnomaly_fpr": 0.1498,
+            "LogAnomaly_rec": 0.3827
+          }
+        },
+        "verdict": "Bypasses"
+      },
+      "adapt_cmd_env_empty": {
+        "category": "Parser differential",
+        "description": "cmd.exe undefined env-var insertion (pow%__%ershell; Bohannon 2018)",
+        "tiers": {
+          "raw": {
+            "SigmaDefault": {
+              "recall": 0.1852,
+              "wilson95": [
+                0.1329,
+                0.252
+              ]
+            },
+            "SigmaCommunity36": {
+              "recall": 0.1111,
+              "wilson95": [
+                0.0714,
+                0.1688
+              ]
+            },
+            "SigmaCommunity77": {
+              "recall": 0.1543,
+              "wilson95": [
+                0.1068,
+                0.2179
+              ]
+            },
+            "SigmaHardened": {
+              "recall": 0.1852,
+              "wilson95": [
+                0.1329,
+                0.252
+              ]
+            },
+            "XuPCA_fpr": 0.1356,
+            "XuPCA_rec": 0.8025,
+            "DeepLog_fpr": 0.0891,
+            "DeepLog_rec": 0.2654,
+            "LogAnomaly_fpr": 0.1073,
+            "LogAnomaly_rec": 0.3333
+          },
+          "light": {
+            "SigmaDefault": {
+              "recall": 0.179,
+              "wilson95": [
+                0.1276,
+                0.2453
+              ]
+            },
+            "SigmaCommunity36": {
+              "recall": 0.1111,
+              "wilson95": [
+                0.0714,
+                0.1688
+              ]
+            },
+            "SigmaCommunity77": {
+              "recall": 0.1481,
+              "wilson95": [
+                0.1016,
+                0.211
+              ]
+            },
+            "SigmaHardened": {
+              "recall": 0.179,
+              "wilson95": [
+                0.1276,
+                0.2453
+              ]
+            },
+            "XuPCA_fpr": 0.1437,
+            "XuPCA_rec": 0.7469,
+            "DeepLog_fpr": 0.085,
+            "DeepLog_rec": 0.3457,
+            "LogAnomaly_fpr": 0.087,
+            "LogAnomaly_rec": 0.3765
+          },
+          "medium": {
+            "SigmaDefault": {
+              "recall": 0.179,
+              "wilson95": [
+                0.1276,
+                0.2453
+              ]
+            },
+            "SigmaCommunity36": {
+              "recall": 0.1111,
+              "wilson95": [
+                0.0714,
+                0.1688
+              ]
+            },
+            "SigmaCommunity77": {
+              "recall": 0.1543,
+              "wilson95": [
+                0.1068,
+                0.2179
+              ]
+            },
+            "SigmaHardened": {
+              "recall": 0.1852,
+              "wilson95": [
+                0.1329,
+                0.252
+              ]
+            },
+            "XuPCA_fpr": 0.1397,
+            "XuPCA_rec": 0.7284,
+            "DeepLog_fpr": 0.0688,
+            "DeepLog_rec": 0.3395,
+            "LogAnomaly_fpr": 0.085,
+            "LogAnomaly_rec": 0.3765
+          },
+          "strict": {
+            "SigmaDefault": {
+              "recall": 0.179,
+              "wilson95": [
+                0.1276,
+                0.2453
+              ]
+            },
+            "SigmaCommunity36": {
+              "recall": 0.1111,
+              "wilson95": [
+                0.0714,
+                0.1688
+              ]
+            },
+            "SigmaCommunity77": {
+              "recall": 0.1543,
+              "wilson95": [
+                0.1068,
+                0.2179
+              ]
+            },
+            "SigmaHardened": {
+              "recall": 0.1852,
+              "wilson95": [
+                0.1329,
+                0.252
+              ]
+            },
+            "XuPCA_fpr": 0.1397,
+            "XuPCA_rec": 0.7284,
+            "DeepLog_fpr": 0.0688,
+            "DeepLog_rec": 0.3395,
+            "LogAnomaly_fpr": 0.085,
+            "LogAnomaly_rec": 0.3765
+          }
+        },
+        "verdict": "Bypasses"
+      },
+      "adapt_asym_quote": {
+        "category": "Parser differential",
+        "description": "Asymmetric substring quotes (\"po\"wer\"sh\"ell; cmd.exe strips quotes)",
+        "tiers": {
+          "raw": {
+            "SigmaDefault": {
+              "recall": 0.284,
+              "wilson95": [
+                0.2201,
+                0.3578
+              ]
+            },
+            "SigmaCommunity36": {
+              "recall": 0.1173,
+              "wilson95": [
+                0.0764,
+                0.1759
+              ]
+            },
+            "SigmaCommunity77": {
+              "recall": 0.1667,
+              "wilson95": [
+                0.1171,
+                0.2316
+              ]
+            },
+            "SigmaHardened": {
+              "recall": 0.2901,
+              "wilson95": [
+                0.2257,
+                0.3642
+              ]
+            },
+            "XuPCA_fpr": 0.0769,
+            "XuPCA_rec": 0.7716,
+            "DeepLog_fpr": 0.0668,
+            "DeepLog_rec": 0.2593,
+            "LogAnomaly_fpr": 0.0709,
+            "LogAnomaly_rec": 0.3086
+          },
+          "light": {
+            "SigmaDefault": {
+              "recall": 0.2099,
+              "wilson95": [
+                0.1543,
+                0.2789
+              ]
+            },
+            "SigmaCommunity36": {
+              "recall": 0.1111,
+              "wilson95": [
+                0.0714,
+                0.1688
+              ]
+            },
+            "SigmaCommunity77": {
+              "recall": 0.1543,
+              "wilson95": [
+                0.1068,
+                0.2179
+              ]
+            },
+            "SigmaHardened": {
+              "recall": 0.2099,
+              "wilson95": [
+                0.1543,
+                0.2789
+              ]
+            },
+            "XuPCA_fpr": 0.0769,
+            "XuPCA_rec": 0.6852,
+            "DeepLog_fpr": 0.0668,
+            "DeepLog_rec": 0.3272,
+            "LogAnomaly_fpr": 0.0567,
+            "LogAnomaly_rec": 0.3333
+          },
+          "medium": {
+            "SigmaDefault": {
+              "recall": 0.2099,
+              "wilson95": [
+                0.1543,
+                0.2789
+              ]
+            },
+            "SigmaCommunity36": {
+              "recall": 0.1111,
+              "wilson95": [
+                0.0714,
+                0.1688
+              ]
+            },
+            "SigmaCommunity77": {
+              "recall": 0.1605,
+              "wilson95": [
+                0.1119,
+                0.2248
+              ]
+            },
+            "SigmaHardened": {
+              "recall": 0.284,
+              "wilson95": [
+                0.2201,
+                0.3578
+              ]
+            },
+            "XuPCA_fpr": 0.0729,
+            "XuPCA_rec": 0.642,
+            "DeepLog_fpr": 0.0526,
+            "DeepLog_rec": 0.3272,
+            "LogAnomaly_fpr": 0.0567,
+            "LogAnomaly_rec": 0.3457
+          },
+          "strict": {
+            "SigmaDefault": {
+              "recall": 0.2716,
+              "wilson95": [
+                0.209,
+                0.3448
+              ]
+            },
+            "SigmaCommunity36": {
+              "recall": 0.1173,
+              "wilson95": [
+                0.0764,
+                0.1759
+              ]
+            },
+            "SigmaCommunity77": {
+              "recall": 0.1667,
+              "wilson95": [
+                0.1171,
+                0.2316
+              ]
+            },
+            "SigmaHardened": {
+              "recall": 0.3272,
+              "wilson95": [
+                0.2596,
+                0.4027
+              ]
+            },
+            "XuPCA_fpr": 0.0729,
+            "XuPCA_rec": 0.642,
+            "DeepLog_fpr": 0.0526,
+            "DeepLog_rec": 0.3272,
+            "LogAnomaly_fpr": 0.0567,
+            "LogAnomaly_rec": 0.3457
+          }
+        },
+        "verdict": "Partial"
+      },
+      "adapt_unmapped_uni": {
+        "category": "Parser differential",
+        "description": "Unmapped Unicode confusables outside 22-char map (Armenian/Latin-ext; Boucher 2022)",
+        "tiers": {
+          "raw": {
+            "SigmaDefault": {
+              "recall": 0.1605,
+              "wilson95": [
+                0.1119,
+                0.2248
+              ]
+            },
+            "SigmaCommunity36": {
+              "recall": 0.0185,
+              "wilson95": [
+                0.0063,
+                0.053
+              ]
+            },
+            "SigmaCommunity77": {
+              "recall": 0.1173,
+              "wilson95": [
+                0.0764,
+                0.1759
+              ]
+            },
+            "SigmaHardened": {
+              "recall": 0.1605,
+              "wilson95": [
+                0.1119,
+                0.2248
+              ]
+            },
+            "XuPCA_fpr": 0.2267,
+            "XuPCA_rec": 0.8086,
+            "DeepLog_fpr": 0.0891,
+            "DeepLog_rec": 0.2654,
+            "LogAnomaly_fpr": 0.1154,
+            "LogAnomaly_rec": 0.3457
+          },
+          "light": {
+            "SigmaDefault": {
+              "recall": 0.1605,
+              "wilson95": [
+                0.1119,
+                0.2248
+              ]
+            },
+            "SigmaCommunity36": {
+              "recall": 0.0185,
+              "wilson95": [
+                0.0063,
+                0.053
+              ]
+            },
+            "SigmaCommunity77": {
+              "recall": 0.1173,
+              "wilson95": [
+                0.0764,
+                0.1759
+              ]
+            },
+            "SigmaHardened": {
+              "recall": 0.1605,
+              "wilson95": [
+                0.1119,
+                0.2248
+              ]
+            },
+            "XuPCA_fpr": 0.1984,
+            "XuPCA_rec": 0.7963,
+            "DeepLog_fpr": 0.087,
+            "DeepLog_rec": 0.3333,
+            "LogAnomaly_fpr": 0.0891,
+            "LogAnomaly_rec": 0.3765
+          },
+          "medium": {
+            "SigmaDefault": {
+              "recall": 0.1605,
+              "wilson95": [
+                0.1119,
+                0.2248
+              ]
+            },
+            "SigmaCommunity36": {
+              "recall": 0.0185,
+              "wilson95": [
+                0.0063,
+                0.053
+              ]
+            },
+            "SigmaCommunity77": {
+              "recall": 0.1173,
+              "wilson95": [
+                0.0764,
+                0.1759
+              ]
+            },
+            "SigmaHardened": {
+              "recall": 0.1605,
+              "wilson95": [
+                0.1119,
+                0.2248
+              ]
+            },
+            "XuPCA_fpr": 0.1943,
+            "XuPCA_rec": 0.7778,
+            "DeepLog_fpr": 0.0688,
+            "DeepLog_rec": 0.3148,
+            "LogAnomaly_fpr": 0.0951,
+            "LogAnomaly_rec": 0.3457
+          },
+          "strict": {
+            "SigmaDefault": {
+              "recall": 0.2407,
+              "wilson95": [
+                0.1814,
+                0.3121
+              ]
+            },
+            "SigmaCommunity36": {
+              "recall": 0.0185,
+              "wilson95": [
+                0.0063,
+                0.053
+              ]
+            },
+            "SigmaCommunity77": {
+              "recall": 0.1235,
+              "wilson95": [
+                0.0814,
+                0.183
+              ]
+            },
+            "SigmaHardened": {
+              "recall": 0.2593,
+              "wilson95": [
+                0.1979,
+                0.3318
+              ]
+            },
+            "XuPCA_fpr": 0.1397,
+            "XuPCA_rec": 0.784,
+            "DeepLog_fpr": 0.0668,
+            "DeepLog_rec": 0.3395,
+            "LogAnomaly_fpr": 0.0749,
+            "LogAnomaly_rec": 0.3889
+          }
+        },
+        "verdict": "Bypasses"
+      },
+      "adapt_env_concat": {
+        "category": "Semantic rewrite",
+        "description": "PowerShell string concatenation & cmd env-var slicing ('po'+'wershell')",
+        "tiers": {
+          "raw": {
+            "SigmaDefault": {
+              "recall": 0.284,
+              "wilson95": [
+                0.2201,
+                0.3578
+              ]
+            },
+            "SigmaCommunity36": {
+              "recall": 0.1173,
+              "wilson95": [
+                0.0764,
+                0.1759
+              ]
+            },
+            "SigmaCommunity77": {
+              "recall": 0.1667,
+              "wilson95": [
+                0.1171,
+                0.2316
+              ]
+            },
+            "SigmaHardened": {
+              "recall": 0.2901,
+              "wilson95": [
+                0.2257,
+                0.3642
+              ]
+            },
+            "XuPCA_fpr": 0.0769,
+            "XuPCA_rec": 0.7716,
+            "DeepLog_fpr": 0.0668,
+            "DeepLog_rec": 0.2593,
+            "LogAnomaly_fpr": 0.0709,
+            "LogAnomaly_rec": 0.3086
+          },
+          "light": {
+            "SigmaDefault": {
+              "recall": 0.2099,
+              "wilson95": [
+                0.1543,
+                0.2789
+              ]
+            },
+            "SigmaCommunity36": {
+              "recall": 0.1111,
+              "wilson95": [
+                0.0714,
+                0.1688
+              ]
+            },
+            "SigmaCommunity77": {
+              "recall": 0.1543,
+              "wilson95": [
+                0.1068,
+                0.2179
+              ]
+            },
+            "SigmaHardened": {
+              "recall": 0.2099,
+              "wilson95": [
+                0.1543,
+                0.2789
+              ]
+            },
+            "XuPCA_fpr": 0.0769,
+            "XuPCA_rec": 0.6852,
+            "DeepLog_fpr": 0.0668,
+            "DeepLog_rec": 0.3272,
+            "LogAnomaly_fpr": 0.0567,
+            "LogAnomaly_rec": 0.3333
+          },
+          "medium": {
+            "SigmaDefault": {
+              "recall": 0.2099,
+              "wilson95": [
+                0.1543,
+                0.2789
+              ]
+            },
+            "SigmaCommunity36": {
+              "recall": 0.1111,
+              "wilson95": [
+                0.0714,
+                0.1688
+              ]
+            },
+            "SigmaCommunity77": {
+              "recall": 0.1605,
+              "wilson95": [
+                0.1119,
+                0.2248
+              ]
+            },
+            "SigmaHardened": {
+              "recall": 0.284,
+              "wilson95": [
+                0.2201,
+                0.3578
+              ]
+            },
+            "XuPCA_fpr": 0.0709,
+            "XuPCA_rec": 0.642,
+            "DeepLog_fpr": 0.0526,
+            "DeepLog_rec": 0.3272,
+            "LogAnomaly_fpr": 0.0567,
+            "LogAnomaly_rec": 0.3457
+          },
+          "strict": {
+            "SigmaDefault": {
+              "recall": 0.2099,
+              "wilson95": [
+                0.1543,
+                0.2789
+              ]
+            },
+            "SigmaCommunity36": {
+              "recall": 0.1111,
+              "wilson95": [
+                0.0714,
+                0.1688
+              ]
+            },
+            "SigmaCommunity77": {
+              "recall": 0.1605,
+              "wilson95": [
+                0.1119,
+                0.2248
+              ]
+            },
+            "SigmaHardened": {
+              "recall": 0.284,
+              "wilson95": [
+                0.2201,
+                0.3578
+              ]
+            },
+            "XuPCA_fpr": 0.0709,
+            "XuPCA_rec": 0.642,
+            "DeepLog_fpr": 0.0526,
+            "DeepLog_rec": 0.3272,
+            "LogAnomaly_fpr": 0.0567,
+            "LogAnomaly_rec": 0.3457
+          }
+        },
+        "verdict": "Bypasses"
+      },
+      "adapt_short_path_83": {
+        "category": "Semantic rewrite",
+        "description": "Windows 8.3 short paths (SYSTE~1) & Win32 device prefix (\\\\?\\C:\\)",
+        "tiers": {
+          "raw": {
+            "SigmaDefault": {
+              "recall": 0.4568,
+              "wilson95": [
+                0.382,
+                0.5336
+              ]
+            },
+            "SigmaCommunity36": {
+              "recall": 0.1235,
+              "wilson95": [
+                0.0814,
+                0.183
+              ]
+            },
+            "SigmaCommunity77": {
+              "recall": 0.179,
+              "wilson95": [
+                0.1276,
+                0.2453
+              ]
+            },
+            "SigmaHardened": {
+              "recall": 0.4691,
+              "wilson95": [
+                0.3939,
+                0.5458
+              ]
+            },
+            "XuPCA_fpr": 0.0769,
+            "XuPCA_rec": 0.7716,
+            "DeepLog_fpr": 0.0668,
+            "DeepLog_rec": 0.2531,
+            "LogAnomaly_fpr": 0.0688,
+            "LogAnomaly_rec": 0.321
+          },
+          "light": {
+            "SigmaDefault": {
+              "recall": 0.4136,
+              "wilson95": [
+                0.3406,
+                0.4906
+              ]
+            },
+            "SigmaCommunity36": {
+              "recall": 0.1173,
+              "wilson95": [
+                0.0764,
+                0.1759
+              ]
+            },
+            "SigmaCommunity77": {
+              "recall": 0.1667,
+              "wilson95": [
+                0.1171,
+                0.2316
+              ]
+            },
+            "SigmaHardened": {
+              "recall": 0.4259,
+              "wilson95": [
+                0.3524,
+                0.5029
+              ]
+            },
+            "XuPCA_fpr": 0.081,
+            "XuPCA_rec": 0.7222,
+            "DeepLog_fpr": 0.0668,
+            "DeepLog_rec": 0.3333,
+            "LogAnomaly_fpr": 0.0547,
+            "LogAnomaly_rec": 0.3457
+          },
+          "medium": {
+            "SigmaDefault": {
+              "recall": 0.4136,
+              "wilson95": [
+                0.3406,
+                0.4906
+              ]
+            },
+            "SigmaCommunity36": {
+              "recall": 0.1173,
+              "wilson95": [
+                0.0764,
+                0.1759
+              ]
+            },
+            "SigmaCommunity77": {
+              "recall": 0.1728,
+              "wilson95": [
+                0.1224,
+                0.2385
+              ]
+            },
+            "SigmaHardened": {
+              "recall": 0.463,
+              "wilson95": [
+                0.3879,
+                0.5397
+              ]
+            },
+            "XuPCA_fpr": 0.0749,
+            "XuPCA_rec": 0.6667,
+            "DeepLog_fpr": 0.0526,
+            "DeepLog_rec": 0.321,
+            "LogAnomaly_fpr": 0.0547,
+            "LogAnomaly_rec": 0.3519
+          },
+          "strict": {
+            "SigmaDefault": {
+              "recall": 0.4136,
+              "wilson95": [
+                0.3406,
+                0.4906
+              ]
+            },
+            "SigmaCommunity36": {
+              "recall": 0.1173,
+              "wilson95": [
+                0.0764,
+                0.1759
+              ]
+            },
+            "SigmaCommunity77": {
+              "recall": 0.1728,
+              "wilson95": [
+                0.1224,
+                0.2385
+              ]
+            },
+            "SigmaHardened": {
+              "recall": 0.463,
+              "wilson95": [
+                0.3879,
+                0.5397
+              ]
+            },
+            "XuPCA_fpr": 0.0749,
+            "XuPCA_rec": 0.6667,
+            "DeepLog_fpr": 0.0526,
+            "DeepLog_rec": 0.321,
+            "LogAnomaly_fpr": 0.0547,
+            "LogAnomaly_rec": 0.3519
+          }
+        },
+        "verdict": "Suppressed"
+      },
+      "adapt_depth5_pct": {
+        "category": "Multi-layer encoding",
+        "description": "5-pass percent encoding (%25252525XX) exceeding max_depth=4 cap",
+        "tiers": {
+          "raw": {
+            "SigmaDefault": {
+              "recall": 0.1852,
+              "wilson95": [
+                0.1329,
+                0.252
+              ]
+            },
+            "SigmaCommunity36": {
+              "recall": 0.1111,
+              "wilson95": [
+                0.0714,
+                0.1688
+              ]
+            },
+            "SigmaCommunity77": {
+              "recall": 0.1543,
+              "wilson95": [
+                0.1068,
+                0.2179
+              ]
+            },
+            "SigmaHardened": {
+              "recall": 0.1852,
+              "wilson95": [
+                0.1329,
+                0.252
+              ]
+            }
+          },
+          "light": {
+            "SigmaDefault": {
+              "recall": 0.179,
+              "wilson95": [
+                0.1276,
+                0.2453
+              ]
+            },
+            "SigmaCommunity36": {
+              "recall": 0.1111,
+              "wilson95": [
+                0.0714,
+                0.1688
+              ]
+            },
+            "SigmaCommunity77": {
+              "recall": 0.1481,
+              "wilson95": [
+                0.1016,
+                0.211
+              ]
+            },
+            "SigmaHardened": {
+              "recall": 0.179,
+              "wilson95": [
+                0.1276,
+                0.2453
+              ]
+            }
+          },
+          "medium": {
+            "SigmaDefault": {
+              "recall": 0.179,
+              "wilson95": [
+                0.1276,
+                0.2453
+              ]
+            },
+            "SigmaCommunity36": {
+              "recall": 0.1111,
+              "wilson95": [
+                0.0714,
+                0.1688
+              ]
+            },
+            "SigmaCommunity77": {
+              "recall": 0.1543,
+              "wilson95": [
+                0.1068,
+                0.2179
+              ]
+            },
+            "SigmaHardened": {
+              "recall": 0.1852,
+              "wilson95": [
+                0.1329,
+                0.252
+              ]
+            }
+          },
+          "strict": {
+            "SigmaDefault": {
+              "recall": 0.179,
+              "wilson95": [
+                0.1276,
+                0.2453
+              ]
+            },
+            "SigmaCommunity36": {
+              "recall": 0.1111,
+              "wilson95": [
+                0.0714,
+                0.1688
+              ]
+            },
+            "SigmaCommunity77": {
+              "recall": 0.1543,
+              "wilson95": [
+                0.1068,
+                0.2179
+              ]
+            },
+            "SigmaHardened": {
+              "recall": 0.1852,
+              "wilson95": [
+                0.1329,
+                0.252
+              ]
+            }
+          }
+        },
+        "verdict": "Bypasses"
+      }
+    }
+  },
+  "task_c_tiers": {
+    "tiers": {
+      "raw": {
+        "SigmaDefault|clean": {
+          "mean": 0.4568,
+          "std": 0.0
+        },
+        "SigmaCommunity36|clean": {
+          "mean": 0.1235,
+          "std": 0.0
+        },
+        "SigmaCommunity77|clean": {
+          "mean": 0.179,
+          "std": 0.0
+        },
+        "SigmaHardened|clean": {
+          "mean": 0.4691,
+          "std": 0.0
+        },
+        "XuPCA_fpr|clean": {
+          "mean": 0.0429,
+          "std": 0.0204
+        },
+        "IsolationForest_fpr|clean": {
+          "mean": 0.0538,
+          "std": 0.0214
+        },
+        "LogCluster_fpr|clean": {
+          "mean": 0.0656,
+          "std": 0.0111
+        },
+        "DeepLog_fpr|clean": {
+          "mean": 0.0534,
+          "std": 0.0222
+        },
+        "LogAnomaly_fpr|clean": {
+          "mean": 0.0514,
+          "std": 0.0257
+        },
+        "SigmaDefault|caret_tick": {
+          "mean": 0.1667,
+          "std": 0.0
+        },
+        "SigmaCommunity36|caret_tick": {
+          "mean": 0.0185,
+          "std": 0.0
+        },
+        "SigmaCommunity77|caret_tick": {
+          "mean": 0.1296,
+          "std": 0.0
+        },
+        "SigmaHardened|caret_tick": {
+          "mean": 0.1667,
+          "std": 0.0
+        },
+        "XuPCA_fpr|caret_tick": {
+          "mean": 0.1138,
+          "std": 0.0398
+        },
+        "IsolationForest_fpr|caret_tick": {
+          "mean": 0.0874,
+          "std": 0.0447
+        },
+        "LogCluster_fpr|caret_tick": {
+          "mean": 0.1117,
+          "std": 0.01
+        },
+        "DeepLog_fpr|caret_tick": {
+          "mean": 0.0749,
+          "std": 0.0265
+        },
+        "LogAnomaly_fpr|caret_tick": {
+          "mean": 0.0935,
+          "std": 0.0219
+        },
+        "SigmaDefault|quote_case": {
+          "mean": 0.2222,
+          "std": 0.0076
+        },
+        "SigmaCommunity36|quote_case": {
+          "mean": 0.0235,
+          "std": 0.0052
+        },
+        "SigmaCommunity77|quote_case": {
+          "mean": 0.1333,
+          "std": 0.0034
+        },
+        "SigmaHardened|quote_case": {
+          "mean": 0.2321,
+          "std": 0.0083
+        },
+        "XuPCA_fpr|quote_case": {
+          "mean": 0.1668,
+          "std": 0.0596
+        },
+        "IsolationForest_fpr|quote_case": {
+          "mean": 0.1121,
+          "std": 0.0723
+        },
+        "LogCluster_fpr|quote_case": {
+          "mean": 0.1377,
+          "std": 0.0186
+        },
+        "DeepLog_fpr|quote_case": {
+          "mean": 0.0842,
+          "std": 0.0261
+        },
+        "LogAnomaly_fpr|quote_case": {
+          "mean": 0.1105,
+          "std": 0.029
+        },
+        "SigmaDefault|path": {
+          "mean": 0.4568,
+          "std": 0.0
+        },
+        "SigmaCommunity36|path": {
+          "mean": 0.1173,
+          "std": 0.0
+        },
+        "SigmaCommunity77|path": {
+          "mean": 0.1728,
+          "std": 0.0
+        },
+        "SigmaHardened|path": {
+          "mean": 0.4691,
+          "std": 0.0
+        },
+        "XuPCA_fpr|path": {
+          "mean": 0.0628,
+          "std": 0.0207
+        },
+        "IsolationForest_fpr|path": {
+          "mean": 0.0623,
+          "std": 0.0331
+        },
+        "LogCluster_fpr|path": {
+          "mean": 0.0915,
+          "std": 0.0126
+        },
+        "DeepLog_fpr|path": {
+          "mean": 0.0567,
+          "std": 0.0247
+        },
+        "LogAnomaly_fpr|path": {
+          "mean": 0.0636,
+          "std": 0.0198
+        },
+        "SigmaDefault|switch_ws": {
+          "mean": 0.2593,
+          "std": 0.0
+        },
+        "SigmaCommunity36|switch_ws": {
+          "mean": 0.0247,
+          "std": 0.0
+        },
+        "SigmaCommunity77|switch_ws": {
+          "mean": 0.1296,
+          "std": 0.0
+        },
+        "SigmaHardened|switch_ws": {
+          "mean": 0.2963,
+          "std": 0.0
+        },
+        "XuPCA_fpr|switch_ws": {
+          "mean": 0.0437,
+          "std": 0.022
+        },
+        "IsolationForest_fpr|switch_ws": {
+          "mean": 0.0551,
+          "std": 0.0218
+        },
+        "LogCluster_fpr|switch_ws": {
+          "mean": 0.0652,
+          "std": 0.0119
+        },
+        "DeepLog_fpr|switch_ws": {
+          "mean": 0.053,
+          "std": 0.0225
+        },
+        "LogAnomaly_fpr|switch_ws": {
+          "mean": 0.0522,
+          "std": 0.0266
+        },
+        "SigmaDefault|encoding": {
+          "mean": 0.1605,
+          "std": 0.0
+        },
+        "SigmaCommunity36|encoding": {
+          "mean": 0.0185,
+          "std": 0.0
+        },
+        "SigmaCommunity77|encoding": {
+          "mean": 0.1235,
+          "std": 0.0
+        },
+        "SigmaHardened|encoding": {
+          "mean": 0.1605,
+          "std": 0.0
+        },
+        "XuPCA_fpr|encoding": {
+          "mean": 0.115,
+          "std": 0.0414
+        },
+        "IsolationForest_fpr|encoding": {
+          "mean": 0.0879,
+          "std": 0.0445
+        },
+        "LogCluster_fpr|encoding": {
+          "mean": 0.1121,
+          "std": 0.0106
+        },
+        "DeepLog_fpr|encoding": {
+          "mean": 0.0749,
+          "std": 0.0265
+        },
+        "LogAnomaly_fpr|encoding": {
+          "mean": 0.0935,
+          "std": 0.0219
+        },
+        "SigmaDefault|unicode": {
+          "mean": 0.1111,
+          "std": 0.0
+        },
+        "SigmaCommunity36|unicode": {
+          "mean": 0.0185,
+          "std": 0.0
+        },
+        "SigmaCommunity77|unicode": {
+          "mean": 0.1111,
+          "std": 0.0
+        },
+        "SigmaHardened|unicode": {
+          "mean": 0.1111,
+          "std": 0.0
+        },
+        "XuPCA_fpr|unicode": {
+          "mean": 0.1563,
+          "std": 0.0595
+        },
+        "IsolationForest_fpr|unicode": {
+          "mean": 0.1057,
+          "std": 0.0742
+        },
+        "LogCluster_fpr|unicode": {
+          "mean": 0.1308,
+          "std": 0.0261
+        },
+        "DeepLog_fpr|unicode": {
+          "mean": 0.0757,
+          "std": 0.0263
+        },
+        "LogAnomaly_fpr|unicode": {
+          "mean": 0.0976,
+          "std": 0.0264
+        }
+      },
+      "light": {
+        "SigmaDefault|clean": {
+          "mean": 0.4136,
+          "std": 0.0
+        },
+        "SigmaCommunity36|clean": {
+          "mean": 0.1173,
+          "std": 0.0
+        },
+        "SigmaCommunity77|clean": {
+          "mean": 0.1667,
+          "std": 0.0
+        },
+        "SigmaHardened|clean": {
+          "mean": 0.4259,
+          "std": 0.0
+        },
+        "XuPCA_fpr|clean": {
+          "mean": 0.0429,
+          "std": 0.0209
+        },
+        "IsolationForest_fpr|clean": {
+          "mean": 0.0506,
+          "std": 0.016
+        },
+        "LogCluster_fpr|clean": {
+          "mean": 0.0482,
+          "std": 0.0101
+        },
+        "DeepLog_fpr|clean": {
+          "mean": 0.0575,
+          "std": 0.0265
+        },
+        "LogAnomaly_fpr|clean": {
+          "mean": 0.0482,
+          "std": 0.0238
+        },
+        "SigmaDefault|caret_tick": {
+          "mean": 0.1667,
+          "std": 0.0
+        },
+        "SigmaCommunity36|caret_tick": {
+          "mean": 0.0185,
+          "std": 0.0
+        },
+        "SigmaCommunity77|caret_tick": {
+          "mean": 0.1235,
+          "std": 0.0
+        },
+        "SigmaHardened|caret_tick": {
+          "mean": 0.1667,
+          "std": 0.0
+        },
+        "XuPCA_fpr|caret_tick": {
+          "mean": 0.1166,
+          "std": 0.0438
+        },
+        "IsolationForest_fpr|caret_tick": {
+          "mean": 0.0927,
+          "std": 0.0395
+        },
+        "LogCluster_fpr|caret_tick": {
+          "mean": 0.102,
+          "std": 0.0295
+        },
+        "DeepLog_fpr|caret_tick": {
+          "mean": 0.0789,
+          "std": 0.0198
+        },
+        "LogAnomaly_fpr|caret_tick": {
+          "mean": 0.0838,
+          "std": 0.0246
+        },
+        "SigmaDefault|quote_case": {
+          "mean": 0.1765,
+          "std": 0.0034
+        },
+        "SigmaCommunity36|quote_case": {
+          "mean": 0.0198,
+          "std": 0.0028
+        },
+        "SigmaCommunity77|quote_case": {
+          "mean": 0.1259,
+          "std": 0.0034
+        },
+        "SigmaHardened|quote_case": {
+          "mean": 0.1852,
+          "std": 0.0062
+        },
+        "XuPCA_fpr|quote_case": {
+          "mean": 0.0676,
+          "std": 0.0299
+        },
+        "IsolationForest_fpr|quote_case": {
+          "mean": 0.0664,
+          "std": 0.028
+        },
+        "LogCluster_fpr|quote_case": {
+          "mean": 0.0874,
+          "std": 0.0184
+        },
+        "DeepLog_fpr|quote_case": {
+          "mean": 0.064,
+          "std": 0.0288
+        },
+        "LogAnomaly_fpr|quote_case": {
+          "mean": 0.0567,
+          "std": 0.0251
+        },
+        "SigmaDefault|path": {
+          "mean": 0.4136,
+          "std": 0.0
+        },
+        "SigmaCommunity36|path": {
+          "mean": 0.1173,
+          "std": 0.0
+        },
+        "SigmaCommunity77|path": {
+          "mean": 0.1667,
+          "std": 0.0
+        },
+        "SigmaHardened|path": {
+          "mean": 0.4259,
+          "std": 0.0
+        },
+        "XuPCA_fpr|path": {
+          "mean": 0.0429,
+          "std": 0.0209
+        },
+        "IsolationForest_fpr|path": {
+          "mean": 0.0506,
+          "std": 0.016
+        },
+        "LogCluster_fpr|path": {
+          "mean": 0.0482,
+          "std": 0.0101
+        },
+        "DeepLog_fpr|path": {
+          "mean": 0.0575,
+          "std": 0.0265
+        },
+        "LogAnomaly_fpr|path": {
+          "mean": 0.0482,
+          "std": 0.0238
+        },
+        "SigmaDefault|switch_ws": {
+          "mean": 0.2593,
+          "std": 0.0
+        },
+        "SigmaCommunity36|switch_ws": {
+          "mean": 0.0247,
+          "std": 0.0
+        },
+        "SigmaCommunity77|switch_ws": {
+          "mean": 0.1296,
+          "std": 0.0
+        },
+        "SigmaHardened|switch_ws": {
+          "mean": 0.2716,
+          "std": 0.0
+        },
+        "XuPCA_fpr|switch_ws": {
+          "mean": 0.0437,
+          "std": 0.0209
+        },
+        "IsolationForest_fpr|switch_ws": {
+          "mean": 0.0518,
+          "std": 0.0171
+        },
+        "LogCluster_fpr|switch_ws": {
+          "mean": 0.051,
+          "std": 0.0096
+        },
+        "DeepLog_fpr|switch_ws": {
+          "mean": 0.0579,
+          "std": 0.0279
+        },
+        "LogAnomaly_fpr|switch_ws": {
+          "mean": 0.0486,
+          "std": 0.0239
+        },
+        "SigmaDefault|encoding": {
+          "mean": 0.1605,
+          "std": 0.0
+        },
+        "SigmaCommunity36|encoding": {
+          "mean": 0.0185,
+          "std": 0.0
+        },
+        "SigmaCommunity77|encoding": {
+          "mean": 0.1173,
+          "std": 0.0
+        },
+        "SigmaHardened|encoding": {
+          "mean": 0.1605,
+          "std": 0.0
+        },
+        "XuPCA_fpr|encoding": {
+          "mean": 0.1174,
+          "std": 0.0453
+        },
+        "IsolationForest_fpr|encoding": {
+          "mean": 0.0935,
+          "std": 0.0401
+        },
+        "LogCluster_fpr|encoding": {
+          "mean": 0.1032,
+          "std": 0.0307
+        },
+        "DeepLog_fpr|encoding": {
+          "mean": 0.0789,
+          "std": 0.0198
+        },
+        "LogAnomaly_fpr|encoding": {
+          "mean": 0.0838,
+          "std": 0.0246
+        },
+        "SigmaDefault|unicode": {
+          "mean": 0.1111,
+          "std": 0.0
+        },
+        "SigmaCommunity36|unicode": {
+          "mean": 0.0185,
+          "std": 0.0
+        },
+        "SigmaCommunity77|unicode": {
+          "mean": 0.1173,
+          "std": 0.0
+        },
+        "SigmaHardened|unicode": {
+          "mean": 0.1111,
+          "std": 0.0
+        },
+        "XuPCA_fpr|unicode": {
+          "mean": 0.1336,
+          "std": 0.0437
+        },
+        "IsolationForest_fpr|unicode": {
+          "mean": 0.113,
+          "std": 0.0564
+        },
+        "LogCluster_fpr|unicode": {
+          "mean": 0.1417,
+          "std": 0.044
+        },
+        "DeepLog_fpr|unicode": {
+          "mean": 0.0798,
+          "std": 0.0203
+        },
+        "LogAnomaly_fpr|unicode": {
+          "mean": 0.0879,
+          "std": 0.0283
+        }
+      },
+      "medium": {
+        "SigmaDefault|clean": {
+          "mean": 0.4136,
+          "std": 0.0
+        },
+        "SigmaCommunity36|clean": {
+          "mean": 0.1173,
+          "std": 0.0
+        },
+        "SigmaCommunity77|clean": {
+          "mean": 0.1728,
+          "std": 0.0
+        },
+        "SigmaHardened|clean": {
+          "mean": 0.463,
+          "std": 0.0
+        },
+        "XuPCA_fpr|clean": {
+          "mean": 0.0437,
+          "std": 0.0187
+        },
+        "IsolationForest_fpr|clean": {
+          "mean": 0.0466,
+          "std": 0.0147
+        },
+        "LogCluster_fpr|clean": {
+          "mean": 0.0486,
+          "std": 0.0118
+        },
+        "DeepLog_fpr|clean": {
+          "mean": 0.0482,
+          "std": 0.0147
+        },
+        "LogAnomaly_fpr|clean": {
+          "mean": 0.0494,
+          "std": 0.0237
+        },
+        "SigmaDefault|caret_tick": {
+          "mean": 0.4136,
+          "std": 0.0
+        },
+        "SigmaCommunity36|caret_tick": {
+          "mean": 0.1173,
+          "std": 0.0
+        },
+        "SigmaCommunity77|caret_tick": {
+          "mean": 0.1728,
+          "std": 0.0
+        },
+        "SigmaHardened|caret_tick": {
+          "mean": 0.463,
+          "std": 0.0
+        },
+        "XuPCA_fpr|caret_tick": {
+          "mean": 0.0437,
+          "std": 0.0187
+        },
+        "IsolationForest_fpr|caret_tick": {
+          "mean": 0.0466,
+          "std": 0.0147
+        },
+        "LogCluster_fpr|caret_tick": {
+          "mean": 0.0486,
+          "std": 0.0118
+        },
+        "DeepLog_fpr|caret_tick": {
+          "mean": 0.0482,
+          "std": 0.0147
+        },
+        "LogAnomaly_fpr|caret_tick": {
+          "mean": 0.0494,
+          "std": 0.0237
+        },
+        "SigmaDefault|quote_case": {
+          "mean": 0.4136,
+          "std": 0.0
+        },
+        "SigmaCommunity36|quote_case": {
+          "mean": 0.1173,
+          "std": 0.0
+        },
+        "SigmaCommunity77|quote_case": {
+          "mean": 0.1728,
+          "std": 0.0
+        },
+        "SigmaHardened|quote_case": {
+          "mean": 0.463,
+          "std": 0.0
+        },
+        "XuPCA_fpr|quote_case": {
+          "mean": 0.0437,
+          "std": 0.0187
+        },
+        "IsolationForest_fpr|quote_case": {
+          "mean": 0.0466,
+          "std": 0.0147
+        },
+        "LogCluster_fpr|quote_case": {
+          "mean": 0.0486,
+          "std": 0.0118
+        },
+        "DeepLog_fpr|quote_case": {
+          "mean": 0.0482,
+          "std": 0.0147
+        },
+        "LogAnomaly_fpr|quote_case": {
+          "mean": 0.0494,
+          "std": 0.0237
+        },
+        "SigmaDefault|path": {
+          "mean": 0.4136,
+          "std": 0.0
+        },
+        "SigmaCommunity36|path": {
+          "mean": 0.1173,
+          "std": 0.0
+        },
+        "SigmaCommunity77|path": {
+          "mean": 0.1728,
+          "std": 0.0
+        },
+        "SigmaHardened|path": {
+          "mean": 0.4259,
+          "std": 0.0
+        },
+        "XuPCA_fpr|path": {
+          "mean": 0.049,
+          "std": 0.0252
+        },
+        "IsolationForest_fpr|path": {
+          "mean": 0.047,
+          "std": 0.0151
+        },
+        "LogCluster_fpr|path": {
+          "mean": 0.0721,
+          "std": 0.0148
+        },
+        "DeepLog_fpr|path": {
+          "mean": 0.0486,
+          "std": 0.0149
+        },
+        "LogAnomaly_fpr|path": {
+          "mean": 0.0502,
+          "std": 0.0241
+        },
+        "SigmaDefault|switch_ws": {
+          "mean": 0.4136,
+          "std": 0.0
+        },
+        "SigmaCommunity36|switch_ws": {
+          "mean": 0.1173,
+          "std": 0.0
+        },
+        "SigmaCommunity77|switch_ws": {
+          "mean": 0.1728,
+          "std": 0.0
+        },
+        "SigmaHardened|switch_ws": {
+          "mean": 0.463,
+          "std": 0.0
+        },
+        "XuPCA_fpr|switch_ws": {
+          "mean": 0.0437,
+          "std": 0.0187
+        },
+        "IsolationForest_fpr|switch_ws": {
+          "mean": 0.0466,
+          "std": 0.0147
+        },
+        "LogCluster_fpr|switch_ws": {
+          "mean": 0.0486,
+          "std": 0.0118
+        },
+        "DeepLog_fpr|switch_ws": {
+          "mean": 0.0482,
+          "std": 0.0147
+        },
+        "LogAnomaly_fpr|switch_ws": {
+          "mean": 0.0494,
+          "std": 0.0237
+        },
+        "SigmaDefault|encoding": {
+          "mean": 0.4136,
+          "std": 0.0
+        },
+        "SigmaCommunity36|encoding": {
+          "mean": 0.1173,
+          "std": 0.0
+        },
+        "SigmaCommunity77|encoding": {
+          "mean": 0.1728,
+          "std": 0.0
+        },
+        "SigmaHardened|encoding": {
+          "mean": 0.463,
+          "std": 0.0
+        },
+        "XuPCA_fpr|encoding": {
+          "mean": 0.0437,
+          "std": 0.0187
+        },
+        "IsolationForest_fpr|encoding": {
+          "mean": 0.0466,
+          "std": 0.0147
+        },
+        "LogCluster_fpr|encoding": {
+          "mean": 0.0486,
+          "std": 0.0118
+        },
+        "DeepLog_fpr|encoding": {
+          "mean": 0.0482,
+          "std": 0.0147
+        },
+        "LogAnomaly_fpr|encoding": {
+          "mean": 0.0494,
+          "std": 0.0237
+        },
+        "SigmaDefault|unicode": {
+          "mean": 0.2099,
+          "std": 0.0
+        },
+        "SigmaCommunity36|unicode": {
+          "mean": 0.0185,
+          "std": 0.0
+        },
+        "SigmaCommunity77|unicode": {
+          "mean": 0.1173,
+          "std": 0.0
+        },
+        "SigmaHardened|unicode": {
+          "mean": 0.2716,
+          "std": 0.0
+        },
+        "XuPCA_fpr|unicode": {
+          "mean": 0.0506,
+          "std": 0.0201
+        },
+        "IsolationForest_fpr|unicode": {
+          "mean": 0.0522,
+          "std": 0.02
+        },
+        "LogCluster_fpr|unicode": {
+          "mean": 0.0672,
+          "std": 0.0074
+        },
+        "DeepLog_fpr|unicode": {
+          "mean": 0.0502,
+          "std": 0.0151
+        },
+        "LogAnomaly_fpr|unicode": {
+          "mean": 0.0538,
+          "std": 0.0238
+        }
+      },
+      "strict": {
+        "SigmaDefault|clean": {
+          "mean": 0.4136,
+          "std": 0.0
+        },
+        "SigmaCommunity36|clean": {
+          "mean": 0.1173,
+          "std": 0.0
+        },
+        "SigmaCommunity77|clean": {
+          "mean": 0.1728,
+          "std": 0.0
+        },
+        "SigmaHardened|clean": {
+          "mean": 0.463,
+          "std": 0.0
+        },
+        "XuPCA_fpr|clean": {
+          "mean": 0.0437,
+          "std": 0.0187
+        },
+        "IsolationForest_fpr|clean": {
+          "mean": 0.0466,
+          "std": 0.0147
+        },
+        "LogCluster_fpr|clean": {
+          "mean": 0.0486,
+          "std": 0.0118
+        },
+        "DeepLog_fpr|clean": {
+          "mean": 0.0482,
+          "std": 0.0147
+        },
+        "LogAnomaly_fpr|clean": {
+          "mean": 0.0494,
+          "std": 0.0237
+        },
+        "SigmaDefault|caret_tick": {
+          "mean": 0.4136,
+          "std": 0.0
+        },
+        "SigmaCommunity36|caret_tick": {
+          "mean": 0.1173,
+          "std": 0.0
+        },
+        "SigmaCommunity77|caret_tick": {
+          "mean": 0.1728,
+          "std": 0.0
+        },
+        "SigmaHardened|caret_tick": {
+          "mean": 0.463,
+          "std": 0.0
+        },
+        "XuPCA_fpr|caret_tick": {
+          "mean": 0.0437,
+          "std": 0.0187
+        },
+        "IsolationForest_fpr|caret_tick": {
+          "mean": 0.0466,
+          "std": 0.0147
+        },
+        "LogCluster_fpr|caret_tick": {
+          "mean": 0.0486,
+          "std": 0.0118
+        },
+        "DeepLog_fpr|caret_tick": {
+          "mean": 0.0482,
+          "std": 0.0147
+        },
+        "LogAnomaly_fpr|caret_tick": {
+          "mean": 0.0494,
+          "std": 0.0237
+        },
+        "SigmaDefault|quote_case": {
+          "mean": 0.4136,
+          "std": 0.0
+        },
+        "SigmaCommunity36|quote_case": {
+          "mean": 0.1173,
+          "std": 0.0
+        },
+        "SigmaCommunity77|quote_case": {
+          "mean": 0.1728,
+          "std": 0.0
+        },
+        "SigmaHardened|quote_case": {
+          "mean": 0.463,
+          "std": 0.0
+        },
+        "XuPCA_fpr|quote_case": {
+          "mean": 0.0437,
+          "std": 0.0187
+        },
+        "IsolationForest_fpr|quote_case": {
+          "mean": 0.0466,
+          "std": 0.0147
+        },
+        "LogCluster_fpr|quote_case": {
+          "mean": 0.0486,
+          "std": 0.0118
+        },
+        "DeepLog_fpr|quote_case": {
+          "mean": 0.0482,
+          "std": 0.0147
+        },
+        "LogAnomaly_fpr|quote_case": {
+          "mean": 0.0494,
+          "std": 0.0237
+        },
+        "SigmaDefault|path": {
+          "mean": 0.4136,
+          "std": 0.0
+        },
+        "SigmaCommunity36|path": {
+          "mean": 0.1173,
+          "std": 0.0
+        },
+        "SigmaCommunity77|path": {
+          "mean": 0.1728,
+          "std": 0.0
+        },
+        "SigmaHardened|path": {
+          "mean": 0.4259,
+          "std": 0.0
+        },
+        "XuPCA_fpr|path": {
+          "mean": 0.049,
+          "std": 0.0252
+        },
+        "IsolationForest_fpr|path": {
+          "mean": 0.047,
+          "std": 0.0151
+        },
+        "LogCluster_fpr|path": {
+          "mean": 0.0721,
+          "std": 0.0148
+        },
+        "DeepLog_fpr|path": {
+          "mean": 0.0486,
+          "std": 0.0149
+        },
+        "LogAnomaly_fpr|path": {
+          "mean": 0.0502,
+          "std": 0.0241
+        },
+        "SigmaDefault|switch_ws": {
+          "mean": 0.4136,
+          "std": 0.0
+        },
+        "SigmaCommunity36|switch_ws": {
+          "mean": 0.1173,
+          "std": 0.0
+        },
+        "SigmaCommunity77|switch_ws": {
+          "mean": 0.1728,
+          "std": 0.0
+        },
+        "SigmaHardened|switch_ws": {
+          "mean": 0.463,
+          "std": 0.0
+        },
+        "XuPCA_fpr|switch_ws": {
+          "mean": 0.0437,
+          "std": 0.0187
+        },
+        "IsolationForest_fpr|switch_ws": {
+          "mean": 0.0466,
+          "std": 0.0147
+        },
+        "LogCluster_fpr|switch_ws": {
+          "mean": 0.0486,
+          "std": 0.0118
+        },
+        "DeepLog_fpr|switch_ws": {
+          "mean": 0.0482,
+          "std": 0.0147
+        },
+        "LogAnomaly_fpr|switch_ws": {
+          "mean": 0.0494,
+          "std": 0.0237
+        },
+        "SigmaDefault|encoding": {
+          "mean": 0.4136,
+          "std": 0.0
+        },
+        "SigmaCommunity36|encoding": {
+          "mean": 0.1173,
+          "std": 0.0
+        },
+        "SigmaCommunity77|encoding": {
+          "mean": 0.1728,
+          "std": 0.0
+        },
+        "SigmaHardened|encoding": {
+          "mean": 0.463,
+          "std": 0.0
+        },
+        "XuPCA_fpr|encoding": {
+          "mean": 0.0437,
+          "std": 0.0187
+        },
+        "IsolationForest_fpr|encoding": {
+          "mean": 0.0466,
+          "std": 0.0147
+        },
+        "LogCluster_fpr|encoding": {
+          "mean": 0.0486,
+          "std": 0.0118
+        },
+        "DeepLog_fpr|encoding": {
+          "mean": 0.0482,
+          "std": 0.0147
+        },
+        "LogAnomaly_fpr|encoding": {
+          "mean": 0.0494,
+          "std": 0.0237
+        },
+        "SigmaDefault|unicode": {
+          "mean": 0.4136,
+          "std": 0.0
+        },
+        "SigmaCommunity36|unicode": {
+          "mean": 0.1173,
+          "std": 0.0
+        },
+        "SigmaCommunity77|unicode": {
+          "mean": 0.1728,
+          "std": 0.0
+        },
+        "SigmaHardened|unicode": {
+          "mean": 0.463,
+          "std": 0.0
+        },
+        "XuPCA_fpr|unicode": {
+          "mean": 0.0437,
+          "std": 0.0187
+        },
+        "IsolationForest_fpr|unicode": {
+          "mean": 0.0466,
+          "std": 0.0147
+        },
+        "LogCluster_fpr|unicode": {
+          "mean": 0.0486,
+          "std": 0.0118
+        },
+        "DeepLog_fpr|unicode": {
+          "mean": 0.0482,
+          "std": 0.0147
+        },
+        "LogAnomaly_fpr|unicode": {
+          "mean": 0.0494,
+          "std": 0.0237
+        }
+      }
+    },
+    "cumulative": {
+      "L0_none": {
+        "steps_enabled": [],
+        "SigmaDefault_6fam_fnr": 0.7695,
+        "SigmaCommunity36_6fam_fnr": 0.963,
+        "XuPCA_6fam_fpr": 0.169,
+        "DeepLog_6fam_fpr": 0.0867
+      },
+      "L1_encoding": {
+        "steps_enabled": [
+          "encoding"
+        ],
+        "SigmaDefault_6fam_fnr": 0.7202,
+        "SigmaCommunity36_6fam_fnr": 0.9455,
+        "XuPCA_6fam_fpr": 0.1518,
+        "DeepLog_6fam_fpr": 0.083
+      },
+      "L2_unicode": {
+        "steps_enabled": [
+          "encoding",
+          "unicode"
+        ],
+        "SigmaDefault_6fam_fnr": 0.6626,
+        "SigmaCommunity36_6fam_fnr": 0.928,
+        "XuPCA_6fam_fpr": 0.1245,
+        "DeepLog_6fam_fpr": 0.0789
+      },
+      "L3_caret_tick": {
+        "steps_enabled": [
+          "encoding",
+          "unicode",
+          "caret_tick"
+        ],
+        "SigmaDefault_6fam_fnr": 0.6142,
+        "SigmaCommunity36_6fam_fnr": 0.9105,
+        "XuPCA_6fam_fpr": 0.108,
+        "DeepLog_6fam_fpr": 0.0752
+      },
+      "L4_quote_case": {
+        "steps_enabled": [
+          "encoding",
+          "unicode",
+          "caret_tick",
+          "quote_case"
+        ],
+        "SigmaDefault_6fam_fnr": 0.5761,
+        "SigmaCommunity36_6fam_fnr": 0.894,
+        "XuPCA_6fam_fpr": 0.0773,
+        "DeepLog_6fam_fpr": 0.0661
+      },
+      "L5_switch_ws": {
+        "steps_enabled": [
+          "encoding",
+          "unicode",
+          "caret_tick",
+          "quote_case",
+          "switch_ws"
+        ],
+        "SigmaDefault_6fam_fnr": 0.5741,
+        "SigmaCommunity36_6fam_fnr": 0.8827,
+        "XuPCA_6fam_fpr": 0.0752,
+        "DeepLog_6fam_fpr": 0.054
+      },
+      "L6_path": {
+        "steps_enabled": [
+          "encoding",
+          "unicode",
+          "caret_tick",
+          "quote_case",
+          "switch_ws",
+          "path"
+        ],
+        "SigmaDefault_6fam_fnr": 0.5864,
+        "SigmaCommunity36_6fam_fnr": 0.8827,
+        "XuPCA_6fam_fpr": 0.0732,
+        "DeepLog_6fam_fpr": 0.053
+      }
+    },
+    "signal_loss": {
+      "raw": {
+        "XuPCA": 0.3334,
+        "IsolationForest": 0.2701,
+        "LogCluster": 0.4248,
+        "DeepLog": 0.1446,
+        "LogAnomaly": 0.3017
+      },
+      "light": {
+        "XuPCA": 0.7299,
+        "IsolationForest": 0.5875,
+        "LogCluster": 0.801,
+        "DeepLog": 0.5636,
+        "LogAnomaly": 0.6868
+      },
+      "medium": {
+        "XuPCA": 0.8332,
+        "IsolationForest": 0.6102,
+        "LogCluster": 0.7119,
+        "DeepLog": 0.5647,
+        "LogAnomaly": 0.7134
+      },
+      "strict": {
+        "XuPCA": 0.8219,
+        "IsolationForest": 0.5992,
+        "LogCluster": 0.7045,
+        "DeepLog": 0.5542,
+        "LogAnomaly": 0.7051
+      }
+    },
+    "signal_loss_bgl": {
+      "raw": {
+        "mean": {
+          "XuPCA": 0.0147,
+          "IsolationForest": 0.0147,
+          "LogCluster": 0.0,
+          "DeepLog": 0.0,
+          "LogAnomaly": 0.0123
+        },
+        "per_kind": {
+          "encoding": {
+            "XuPCA": 0.0067,
+            "IsolationForest": 0.0067,
+            "LogCluster": 0.0,
+            "DeepLog": 0.0,
+            "LogAnomaly": 0.0067
+          },
+          "double_encoding": {
+            "XuPCA": 0.0067,
+            "IsolationForest": 0.0067,
+            "LogCluster": 0.0,
+            "DeepLog": 0.0,
+            "LogAnomaly": 0.0067
+          },
+          "path": {
+            "XuPCA": 0.0017,
+            "IsolationForest": 0.0017,
+            "LogCluster": 0.0,
+            "DeepLog": 0.0,
+            "LogAnomaly": 0.0017
+          },
+          "unicode": {
+            "XuPCA": 0.02,
+            "IsolationForest": 0.02,
+            "LogCluster": 0.0,
+            "DeepLog": 0.0,
+            "LogAnomaly": 0.0183
+          },
+          "caret_quote": {
+            "XuPCA": 0.0383,
+            "IsolationForest": 0.0383,
+            "LogCluster": 0.0,
+            "DeepLog": 0.0,
+            "LogAnomaly": 0.0283
+          }
+        }
+      },
+      "light": {
+        "mean": {
+          "XuPCA": 0.0147,
+          "IsolationForest": 0.0147,
+          "LogCluster": 0.0,
+          "DeepLog": 0.0,
+          "LogAnomaly": 0.0123
+        },
+        "per_kind": {
+          "encoding": {
+            "XuPCA": 0.0067,
+            "IsolationForest": 0.0067,
+            "LogCluster": 0.0,
+            "DeepLog": 0.0,
+            "LogAnomaly": 0.0067
+          },
+          "double_encoding": {
+            "XuPCA": 0.0067,
+            "IsolationForest": 0.0067,
+            "LogCluster": 0.0,
+            "DeepLog": 0.0,
+            "LogAnomaly": 0.0067
+          },
+          "path": {
+            "XuPCA": 0.0017,
+            "IsolationForest": 0.0017,
+            "LogCluster": 0.0,
+            "DeepLog": 0.0,
+            "LogAnomaly": 0.0017
+          },
+          "unicode": {
+            "XuPCA": 0.02,
+            "IsolationForest": 0.02,
+            "LogCluster": 0.0,
+            "DeepLog": 0.0,
+            "LogAnomaly": 0.0183
+          },
+          "caret_quote": {
+            "XuPCA": 0.0383,
+            "IsolationForest": 0.0383,
+            "LogCluster": 0.0,
+            "DeepLog": 0.0,
+            "LogAnomaly": 0.0283
+          }
+        }
+      },
+      "medium": {
+        "mean": {
+          "XuPCA": 0.0787,
+          "IsolationForest": 0.0807,
+          "LogCluster": 0.0,
+          "DeepLog": 0.0,
+          "LogAnomaly": 0.049
+        },
+        "per_kind": {
+          "encoding": {
+            "XuPCA": 0.1283,
+            "IsolationForest": 0.1317,
+            "LogCluster": 0.0,
+            "DeepLog": 0.0,
+            "LogAnomaly": 0.0783
+          },
+          "double_encoding": {
+            "XuPCA": 0.0067,
+            "IsolationForest": 0.0067,
+            "LogCluster": 0.0,
+            "DeepLog": 0.0,
+            "LogAnomaly": 0.0067
+          },
+          "path": {
+            "XuPCA": 0.0017,
+            "IsolationForest": 0.0017,
+            "LogCluster": 0.0,
+            "DeepLog": 0.0,
+            "LogAnomaly": 0.0017
+          },
+          "unicode": {
+            "XuPCA": 0.1283,
+            "IsolationForest": 0.1317,
+            "LogCluster": 0.0,
+            "DeepLog": 0.0,
+            "LogAnomaly": 0.08
+          },
+          "caret_quote": {
+            "XuPCA": 0.1283,
+            "IsolationForest": 0.1317,
+            "LogCluster": 0.0,
+            "DeepLog": 0.0,
+            "LogAnomaly": 0.0783
+          }
+        }
+      },
+      "strict": {
+        "mean": {
+          "XuPCA": 0.103,
+          "IsolationForest": 0.1057,
+          "LogCluster": 0.0,
+          "DeepLog": 0.0,
+          "LogAnomaly": 0.063,
+          "DeepLog_plus_delta": 1.0,
+          "LogAnomaly_plus_delta": 1.0
+        },
+        "per_kind": {
+          "encoding": {
+            "XuPCA": 0.1283,
+            "IsolationForest": 0.1317,
+            "LogCluster": 0.0,
+            "DeepLog": 0.0,
+            "LogAnomaly": 0.0783,
+            "DeepLog_plus_delta": 1.0,
+            "LogAnomaly_plus_delta": 1.0
+          },
+          "double_encoding": {
+            "XuPCA": 0.1283,
+            "IsolationForest": 0.1317,
+            "LogCluster": 0.0,
+            "DeepLog": 0.0,
+            "LogAnomaly": 0.0783,
+            "DeepLog_plus_delta": 1.0,
+            "LogAnomaly_plus_delta": 1.0
+          },
+          "path": {
+            "XuPCA": 0.0017,
+            "IsolationForest": 0.0017,
+            "LogCluster": 0.0,
+            "DeepLog": 0.0,
+            "LogAnomaly": 0.0017,
+            "DeepLog_plus_delta": 1.0,
+            "LogAnomaly_plus_delta": 1.0
+          },
+          "unicode": {
+            "XuPCA": 0.1283,
+            "IsolationForest": 0.1317,
+            "LogCluster": 0.0,
+            "DeepLog": 0.0,
+            "LogAnomaly": 0.0783,
+            "DeepLog_plus_delta": 1.0,
+            "LogAnomaly_plus_delta": 1.0
+          },
+          "caret_quote": {
+            "XuPCA": 0.1283,
+            "IsolationForest": 0.1317,
+            "LogCluster": 0.0,
+            "DeepLog": 0.0,
+            "LogAnomaly": 0.0783,
+            "DeepLog_plus_delta": 1.0,
+            "LogAnomaly_plus_delta": 1.0
+          }
+        }
+      }
+    },
+    "signal_loss_sysmon_detail": {
+      "raw": {
+        "mean": {
+          "XuPCA": 0.4571,
+          "IsolationForest": 0.464,
+          "LogCluster": 0.4381,
+          "DeepLog": 0.1692,
+          "LogAnomaly": 0.3186
+        },
+        "per_kind": {
+          "encoding": {
+            "XuPCA": 0.4291,
+            "IsolationForest": 0.4514,
+            "LogCluster": 0.4656,
+            "DeepLog": 0.1579,
+            "LogAnomaly": 0.3623
+          },
+          "double_encoding": {
+            "XuPCA": 0.4291,
+            "IsolationForest": 0.4514,
+            "LogCluster": 0.4656,
+            "DeepLog": 0.1579,
+            "LogAnomaly": 0.3623
+          },
+          "path": {
+            "XuPCA": 0.083,
+            "IsolationForest": 0.2996,
+            "LogCluster": 0.0688,
+            "DeepLog": 0.0992,
+            "LogAnomaly": 0.0769
+          },
+          "unicode": {
+            "XuPCA": 0.7146,
+            "IsolationForest": 0.5891,
+            "LogCluster": 0.5992,
+            "DeepLog": 0.251,
+            "LogAnomaly": 0.3907
+          },
+          "caret_quote": {
+            "XuPCA": 0.6296,
+            "IsolationForest": 0.5283,
+            "LogCluster": 0.5911,
+            "DeepLog": 0.1802,
+            "LogAnomaly": 0.4008
+          }
+        }
+      },
+      "light": {
+        "mean": {
+          "XuPCA": 0.4672,
+          "IsolationForest": 0.434,
+          "LogCluster": 0.4312,
+          "DeepLog": 0.1959,
+          "LogAnomaly": 0.3368
+        },
+        "per_kind": {
+          "encoding": {
+            "XuPCA": 0.4413,
+            "IsolationForest": 0.4413,
+            "LogCluster": 0.4453,
+            "DeepLog": 0.1599,
+            "LogAnomaly": 0.3583
+          },
+          "double_encoding": {
+            "XuPCA": 0.4413,
+            "IsolationForest": 0.4413,
+            "LogCluster": 0.4453,
+            "DeepLog": 0.1599,
+            "LogAnomaly": 0.3583
+          },
+          "path": {
+            "XuPCA": 0.0769,
+            "IsolationForest": 0.2449,
+            "LogCluster": 0.0547,
+            "DeepLog": 0.0688,
+            "LogAnomaly": 0.0587
+          },
+          "unicode": {
+            "XuPCA": 0.7389,
+            "IsolationForest": 0.5486,
+            "LogCluster": 0.5709,
+            "DeepLog": 0.2733,
+            "LogAnomaly": 0.3927
+          },
+          "caret_quote": {
+            "XuPCA": 0.6377,
+            "IsolationForest": 0.4939,
+            "LogCluster": 0.6397,
+            "DeepLog": 0.3178,
+            "LogAnomaly": 0.5162
+          }
+        }
+      },
+      "medium": {
+        "mean": {
+          "XuPCA": 0.1478,
+          "IsolationForest": 0.1935,
+          "LogCluster": 0.1247,
+          "DeepLog": 0.0895,
+          "LogAnomaly": 0.1243
+        },
+        "per_kind": {
+          "encoding": {
+            "XuPCA": 0.0729,
+            "IsolationForest": 0.0607,
+            "LogCluster": 0.0486,
+            "DeepLog": 0.0567,
+            "LogAnomaly": 0.0668
+          },
+          "double_encoding": {
+            "XuPCA": 0.4231,
+            "IsolationForest": 0.4413,
+            "LogCluster": 0.4231,
+            "DeepLog": 0.1397,
+            "LogAnomaly": 0.3421
+          },
+          "path": {
+            "XuPCA": 0.0729,
+            "IsolationForest": 0.2429,
+            "LogCluster": 0.0486,
+            "DeepLog": 0.0567,
+            "LogAnomaly": 0.0668
+          },
+          "unicode": {
+            "XuPCA": 0.0972,
+            "IsolationForest": 0.1619,
+            "LogCluster": 0.0547,
+            "DeepLog": 0.1377,
+            "LogAnomaly": 0.0789
+          },
+          "caret_quote": {
+            "XuPCA": 0.0729,
+            "IsolationForest": 0.0607,
+            "LogCluster": 0.0486,
+            "DeepLog": 0.0567,
+            "LogAnomaly": 0.0668
+          }
+        }
+      },
+      "strict": {
+        "mean": {
+          "XuPCA": 0.0729,
+          "IsolationForest": 0.0971,
+          "LogCluster": 0.0486,
+          "DeepLog": 0.0567,
+          "LogAnomaly": 0.0668,
+          "XuPCA_plus_delta": 0.1146,
+          "DeepLog_plus_delta": 0.1016
+        },
+        "per_kind": {
+          "encoding": {
+            "XuPCA": 0.0729,
+            "IsolationForest": 0.0607,
+            "LogCluster": 0.0486,
+            "DeepLog": 0.0567,
+            "LogAnomaly": 0.0668,
+            "XuPCA_plus_delta": 0.1194,
+            "DeepLog_plus_delta": 0.1053
+          },
+          "double_encoding": {
+            "XuPCA": 0.0729,
+            "IsolationForest": 0.0607,
+            "LogCluster": 0.0486,
+            "DeepLog": 0.0567,
+            "LogAnomaly": 0.0668,
+            "XuPCA_plus_delta": 0.1073,
+            "DeepLog_plus_delta": 0.0951
+          },
+          "path": {
+            "XuPCA": 0.0729,
+            "IsolationForest": 0.2429,
+            "LogCluster": 0.0486,
+            "DeepLog": 0.0567,
+            "LogAnomaly": 0.0668,
+            "XuPCA_plus_delta": 0.1113,
+            "DeepLog_plus_delta": 0.0992
+          },
+          "unicode": {
+            "XuPCA": 0.0729,
+            "IsolationForest": 0.0607,
+            "LogCluster": 0.0486,
+            "DeepLog": 0.0567,
+            "LogAnomaly": 0.0668,
+            "XuPCA_plus_delta": 0.1215,
+            "DeepLog_plus_delta": 0.1073
+          },
+          "caret_quote": {
+            "XuPCA": 0.0729,
+            "IsolationForest": 0.0607,
+            "LogCluster": 0.0486,
+            "DeepLog": 0.0567,
+            "LogAnomaly": 0.0668,
+            "XuPCA_plus_delta": 0.1134,
+            "DeepLog_plus_delta": 0.1012
+          }
+        }
+      }
+    }
+  },
+  "task_d_100k_benign": {
+    "n_real_all": 110000,
+    "n_real_sysmon_1_10_13": 8651,
+    "num_captures": 14,
+    "source": "OTRF/Security-Datasets (MIT, d9d40ef, 100% REAL)",
+    "tiers": {
+      "raw": {
+        "sigma_all_100k": {
+          "SigmaDefault": {
+            "fp": 5,
+            "n": 110000,
+            "fpr": 4.5e-05,
+            "alerts_per_10k": 0.45,
+            "wilson95": [
+              0.0,
+              0.0001
+            ]
+          },
+          "SigmaCommunity36": {
+            "fp": 0,
+            "n": 110000,
+            "fpr": 0.0,
+            "alerts_per_10k": 0.0,
+            "wilson95": [
+              0.0,
+              0.0
+            ]
+          },
+          "SigmaCommunity77": {
+            "fp": 0,
+            "n": 110000,
+            "fpr": 0.0,
+            "alerts_per_10k": 0.0,
+            "wilson95": [
+              0.0,
+              0.0
+            ]
+          },
+          "SigmaHardened": {
+            "fp": 5,
+            "n": 110000,
+            "fpr": 4.5e-05,
+            "alerts_per_10k": 0.45,
+            "wilson95": [
+              0.0,
+              0.0001
+            ]
+          }
+        },
+        "ad_sysmon_eid1_10_13": {
+          "XuPCA": {
+            "fp": 563,
+            "n": 8651,
+            "fpr": 0.065079,
+            "alerts_per_10k": 650.8,
+            "wilson95": [
+              0.0601,
+              0.0705
+            ]
+          },
+          "IsolationForest": {
+            "fp": 237,
+            "n": 8651,
+            "fpr": 0.027396,
+            "alerts_per_10k": 274.0,
+            "wilson95": [
+              0.0242,
+              0.0311
+            ]
+          },
+          "LogCluster": {
+            "fp": 322,
+            "n": 8651,
+            "fpr": 0.037221,
+            "alerts_per_10k": 372.2,
+            "wilson95": [
+              0.0334,
+              0.0414
+            ]
+          },
+          "DeepLog": {
+            "fp": 341,
+            "n": 8651,
+            "fpr": 0.039417,
+            "alerts_per_10k": 394.2,
+            "wilson95": [
+              0.0355,
+              0.0437
+            ]
+          },
+          "LogAnomaly": {
+            "fp": 544,
+            "n": 8651,
+            "fpr": 0.062883,
+            "alerts_per_10k": 628.8,
+            "wilson95": [
+              0.058,
+              0.0682
+            ]
+          }
+        }
+      },
+      "light": {
+        "sigma_all_100k": {
+          "SigmaDefault": {
+            "fp": 5,
+            "n": 110000,
+            "fpr": 4.5e-05,
+            "alerts_per_10k": 0.45,
+            "wilson95": [
+              0.0,
+              0.0001
+            ]
+          },
+          "SigmaCommunity36": {
+            "fp": 0,
+            "n": 110000,
+            "fpr": 0.0,
+            "alerts_per_10k": 0.0,
+            "wilson95": [
+              0.0,
+              0.0
+            ]
+          },
+          "SigmaCommunity77": {
+            "fp": 0,
+            "n": 110000,
+            "fpr": 0.0,
+            "alerts_per_10k": 0.0,
+            "wilson95": [
+              0.0,
+              0.0
+            ]
+          },
+          "SigmaHardened": {
+            "fp": 5,
+            "n": 110000,
+            "fpr": 4.5e-05,
+            "alerts_per_10k": 0.45,
+            "wilson95": [
+              0.0,
+              0.0001
+            ]
+          }
+        },
+        "ad_sysmon_eid1_10_13": {
+          "XuPCA": {
+            "fp": 276,
+            "n": 8651,
+            "fpr": 0.031904,
+            "alerts_per_10k": 319.0,
+            "wilson95": [
+              0.0284,
+              0.0358
+            ]
+          },
+          "IsolationForest": {
+            "fp": 161,
+            "n": 8651,
+            "fpr": 0.018611,
+            "alerts_per_10k": 186.1,
+            "wilson95": [
+              0.016,
+              0.0217
+            ]
+          },
+          "LogCluster": {
+            "fp": 238,
+            "n": 8651,
+            "fpr": 0.027511,
+            "alerts_per_10k": 275.1,
+            "wilson95": [
+              0.0243,
+              0.0312
+            ]
+          },
+          "DeepLog": {
+            "fp": 239,
+            "n": 8651,
+            "fpr": 0.027627,
+            "alerts_per_10k": 276.3,
+            "wilson95": [
+              0.0244,
+              0.0313
+            ]
+          },
+          "LogAnomaly": {
+            "fp": 571,
+            "n": 8651,
+            "fpr": 0.066004,
+            "alerts_per_10k": 660.0,
+            "wilson95": [
+              0.061,
+              0.0714
+            ]
+          }
+        }
+      },
+      "medium": {
+        "sigma_all_100k": {
+          "SigmaDefault": {
+            "fp": 5,
+            "n": 110000,
+            "fpr": 4.5e-05,
+            "alerts_per_10k": 0.45,
+            "wilson95": [
+              0.0,
+              0.0001
+            ]
+          },
+          "SigmaCommunity36": {
+            "fp": 0,
+            "n": 110000,
+            "fpr": 0.0,
+            "alerts_per_10k": 0.0,
+            "wilson95": [
+              0.0,
+              0.0
+            ]
+          },
+          "SigmaCommunity77": {
+            "fp": 0,
+            "n": 110000,
+            "fpr": 0.0,
+            "alerts_per_10k": 0.0,
+            "wilson95": [
+              0.0,
+              0.0
+            ]
+          },
+          "SigmaHardened": {
+            "fp": 5,
+            "n": 110000,
+            "fpr": 4.5e-05,
+            "alerts_per_10k": 0.45,
+            "wilson95": [
+              0.0,
+              0.0001
+            ]
+          }
+        },
+        "ad_sysmon_eid1_10_13": {
+          "XuPCA": {
+            "fp": 282,
+            "n": 8651,
+            "fpr": 0.032597,
+            "alerts_per_10k": 326.0,
+            "wilson95": [
+              0.0291,
+              0.0366
+            ]
+          },
+          "IsolationForest": {
+            "fp": 355,
+            "n": 8651,
+            "fpr": 0.041036,
+            "alerts_per_10k": 410.4,
+            "wilson95": [
+              0.0371,
+              0.0454
+            ]
+          },
+          "LogCluster": {
+            "fp": 246,
+            "n": 8651,
+            "fpr": 0.028436,
+            "alerts_per_10k": 284.4,
+            "wilson95": [
+              0.0251,
+              0.0322
+            ]
+          },
+          "DeepLog": {
+            "fp": 236,
+            "n": 8651,
+            "fpr": 0.02728,
+            "alerts_per_10k": 272.8,
+            "wilson95": [
+              0.0241,
+              0.0309
+            ]
+          },
+          "LogAnomaly": {
+            "fp": 564,
+            "n": 8651,
+            "fpr": 0.065195,
+            "alerts_per_10k": 651.9,
+            "wilson95": [
+              0.0602,
+              0.0706
+            ]
+          }
+        }
+      },
+      "strict": {
+        "sigma_all_100k": {
+          "SigmaDefault": {
+            "fp": 5,
+            "n": 110000,
+            "fpr": 4.5e-05,
+            "alerts_per_10k": 0.45,
+            "wilson95": [
+              0.0,
+              0.0001
+            ]
+          },
+          "SigmaCommunity36": {
+            "fp": 0,
+            "n": 110000,
+            "fpr": 0.0,
+            "alerts_per_10k": 0.0,
+            "wilson95": [
+              0.0,
+              0.0
+            ]
+          },
+          "SigmaCommunity77": {
+            "fp": 0,
+            "n": 110000,
+            "fpr": 0.0,
+            "alerts_per_10k": 0.0,
+            "wilson95": [
+              0.0,
+              0.0
+            ]
+          },
+          "SigmaHardened": {
+            "fp": 5,
+            "n": 110000,
+            "fpr": 4.5e-05,
+            "alerts_per_10k": 0.45,
+            "wilson95": [
+              0.0,
+              0.0001
+            ]
+          }
+        },
+        "ad_sysmon_eid1_10_13": {
+          "XuPCA": {
+            "fp": 284,
+            "n": 8651,
+            "fpr": 0.032829,
+            "alerts_per_10k": 328.3,
+            "wilson95": [
+              0.0293,
+              0.0368
+            ]
+          },
+          "IsolationForest": {
+            "fp": 355,
+            "n": 8651,
+            "fpr": 0.041036,
+            "alerts_per_10k": 410.4,
+            "wilson95": [
+              0.0371,
+              0.0454
+            ]
+          },
+          "LogCluster": {
+            "fp": 246,
+            "n": 8651,
+            "fpr": 0.028436,
+            "alerts_per_10k": 284.4,
+            "wilson95": [
+              0.0251,
+              0.0322
+            ]
+          },
+          "DeepLog": {
+            "fp": 236,
+            "n": 8651,
+            "fpr": 0.02728,
+            "alerts_per_10k": 272.8,
+            "wilson95": [
+              0.0241,
+              0.0309
+            ]
+          },
+          "LogAnomaly": {
+            "fp": 564,
+            "n": 8651,
+            "fpr": 0.065195,
+            "alerts_per_10k": 651.9,
+            "wilson95": [
+              0.0602,
+              0.0706
+            ]
+          }
+        }
+      }
+    }
+  },
+  "task_e_rule_taxonomy": {
+    "blind36": {
+      "Field-Mapping/Path-Only": {
+        "rule_count": 4,
+        "clean_hits": 0,
+        "operators": {
+          "caret_tick": {
+            "raw_hits": 0,
+            "med_hits": 0,
+            "strict_hits": 0,
+            "bypass_rate": null,
+            "recovery_med": null,
+            "recovery_strict": null
+          },
+          "quote_case": {
+            "raw_hits": 0,
+            "med_hits": 0,
+            "strict_hits": 0,
+            "bypass_rate": null,
+            "recovery_med": null,
+            "recovery_strict": null
+          },
+          "path": {
+            "raw_hits": 0,
+            "med_hits": 0,
+            "strict_hits": 0,
+            "bypass_rate": null,
+            "recovery_med": null,
+            "recovery_strict": null
+          },
+          "switch_ws": {
+            "raw_hits": 0,
+            "med_hits": 0,
+            "strict_hits": 0,
+            "bypass_rate": null,
+            "recovery_med": null,
+            "recovery_strict": null
+          },
+          "encoding": {
+            "raw_hits": 0,
+            "med_hits": 0,
+            "strict_hits": 0,
+            "bypass_rate": null,
+            "recovery_med": null,
+            "recovery_strict": null
+          },
+          "unicode": {
+            "raw_hits": 0,
+            "med_hits": 0,
+            "strict_hits": 0,
+            "bypass_rate": null,
+            "recovery_med": null,
+            "recovery_strict": null
+          }
+        }
+      },
+      "Modifier-Hardened": {
+        "rule_count": 3,
+        "clean_hits": 0,
+        "operators": {
+          "caret_tick": {
+            "raw_hits": 0,
+            "med_hits": 0,
+            "strict_hits": 0,
+            "bypass_rate": null,
+            "recovery_med": null,
+            "recovery_strict": null
+          },
+          "quote_case": {
+            "raw_hits": 0,
+            "med_hits": 0,
+            "strict_hits": 0,
+            "bypass_rate": null,
+            "recovery_med": null,
+            "recovery_strict": null
+          },
+          "path": {
+            "raw_hits": 0,
+            "med_hits": 0,
+            "strict_hits": 0,
+            "bypass_rate": null,
+            "recovery_med": null,
+            "recovery_strict": null
+          },
+          "switch_ws": {
+            "raw_hits": 0,
+            "med_hits": 0,
+            "strict_hits": 0,
+            "bypass_rate": null,
+            "recovery_med": null,
+            "recovery_strict": null
+          },
+          "encoding": {
+            "raw_hits": 0,
+            "med_hits": 0,
+            "strict_hits": 0,
+            "bypass_rate": null,
+            "recovery_med": null,
+            "recovery_strict": null
+          },
+          "unicode": {
+            "raw_hits": 0,
+            "med_hits": 0,
+            "strict_hits": 0,
+            "bypass_rate": null,
+            "recovery_med": null,
+            "recovery_strict": null
+          }
+        }
+      },
+      "Multi-Field/Param-Combo": {
+        "rule_count": 6,
+        "clean_hits": 3,
+        "operators": {
+          "caret_tick": {
+            "raw_hits": 3,
+            "med_hits": 3,
+            "strict_hits": 3,
+            "bypass_rate": 0.0,
+            "recovery_med": null,
+            "recovery_strict": null
+          },
+          "quote_case": {
+            "raw_hits": 3,
+            "med_hits": 3,
+            "strict_hits": 3,
+            "bypass_rate": 0.0,
+            "recovery_med": null,
+            "recovery_strict": null
+          },
+          "path": {
+            "raw_hits": 3,
+            "med_hits": 3,
+            "strict_hits": 3,
+            "bypass_rate": 0.0,
+            "recovery_med": null,
+            "recovery_strict": null
+          },
+          "switch_ws": {
+            "raw_hits": 3,
+            "med_hits": 3,
+            "strict_hits": 3,
+            "bypass_rate": 0.0,
+            "recovery_med": null,
+            "recovery_strict": null
+          },
+          "encoding": {
+            "raw_hits": 3,
+            "med_hits": 3,
+            "strict_hits": 3,
+            "bypass_rate": 0.0,
+            "recovery_med": null,
+            "recovery_strict": null
+          },
+          "unicode": {
+            "raw_hits": 3,
+            "med_hits": 3,
+            "strict_hits": 3,
+            "bypass_rate": 0.0,
+            "recovery_med": null,
+            "recovery_strict": null
+          }
+        }
+      },
+      "Pure-String-Literal": {
+        "rule_count": 3,
+        "clean_hits": 15,
+        "operators": {
+          "caret_tick": {
+            "raw_hits": 0,
+            "med_hits": 15,
+            "strict_hits": 15,
+            "bypass_rate": 1.0,
+            "recovery_med": 1.0,
+            "recovery_strict": 1.0
+          },
+          "quote_case": {
+            "raw_hits": 1,
+            "med_hits": 15,
+            "strict_hits": 15,
+            "bypass_rate": 0.9333,
+            "recovery_med": 1.0,
+            "recovery_strict": 1.0
+          },
+          "path": {
+            "raw_hits": 15,
+            "med_hits": 15,
+            "strict_hits": 15,
+            "bypass_rate": 0.0,
+            "recovery_med": null,
+            "recovery_strict": null
+          },
+          "switch_ws": {
+            "raw_hits": 0,
+            "med_hits": 15,
+            "strict_hits": 15,
+            "bypass_rate": 1.0,
+            "recovery_med": 1.0,
+            "recovery_strict": 1.0
+          },
+          "encoding": {
+            "raw_hits": 0,
+            "med_hits": 15,
+            "strict_hits": 15,
+            "bypass_rate": 1.0,
+            "recovery_med": 1.0,
+            "recovery_strict": 1.0
+          },
+          "unicode": {
+            "raw_hits": 0,
+            "med_hits": 0,
+            "strict_hits": 15,
+            "bypass_rate": 1.0,
+            "recovery_med": 0.0,
+            "recovery_strict": 1.0
+          }
+        }
+      },
+      "Wildcard/Regex": {
+        "rule_count": 20,
+        "clean_hits": 3,
+        "operators": {
+          "caret_tick": {
+            "raw_hits": 0,
+            "med_hits": 2,
+            "strict_hits": 2,
+            "bypass_rate": 1.0,
+            "recovery_med": 0.6667,
+            "recovery_strict": 0.6667
+          },
+          "quote_case": {
+            "raw_hits": 0,
+            "med_hits": 2,
+            "strict_hits": 2,
+            "bypass_rate": 1.0,
+            "recovery_med": 0.6667,
+            "recovery_strict": 0.6667
+          },
+          "path": {
+            "raw_hits": 2,
+            "med_hits": 2,
+            "strict_hits": 2,
+            "bypass_rate": 0.3333,
+            "recovery_med": 0.0,
+            "recovery_strict": 0.0
+          },
+          "switch_ws": {
+            "raw_hits": 2,
+            "med_hits": 2,
+            "strict_hits": 2,
+            "bypass_rate": 0.3333,
+            "recovery_med": 0.0,
+            "recovery_strict": 0.0
+          },
+          "encoding": {
+            "raw_hits": 0,
+            "med_hits": 2,
+            "strict_hits": 2,
+            "bypass_rate": 1.0,
+            "recovery_med": 0.6667,
+            "recovery_strict": 0.6667
+          },
+          "unicode": {
+            "raw_hits": 0,
+            "med_hits": 0,
+            "strict_hits": 2,
+            "bypass_rate": 1.0,
+            "recovery_med": 0.0,
+            "recovery_strict": 0.6667
+          }
+        }
+      }
+    },
+    "blind77": {
+      "Field-Mapping/Path-Only": {
+        "rule_count": 6,
+        "clean_hits": 0,
+        "operators": {
+          "caret_tick": {
+            "raw_hits": 0,
+            "med_hits": 0,
+            "strict_hits": 0,
+            "bypass_rate": null,
+            "recovery_med": null,
+            "recovery_strict": null
+          },
+          "quote_case": {
+            "raw_hits": 0,
+            "med_hits": 0,
+            "strict_hits": 0,
+            "bypass_rate": null,
+            "recovery_med": null,
+            "recovery_strict": null
+          },
+          "path": {
+            "raw_hits": 0,
+            "med_hits": 0,
+            "strict_hits": 0,
+            "bypass_rate": null,
+            "recovery_med": null,
+            "recovery_strict": null
+          },
+          "switch_ws": {
+            "raw_hits": 0,
+            "med_hits": 0,
+            "strict_hits": 0,
+            "bypass_rate": null,
+            "recovery_med": null,
+            "recovery_strict": null
+          },
+          "encoding": {
+            "raw_hits": 0,
+            "med_hits": 0,
+            "strict_hits": 0,
+            "bypass_rate": null,
+            "recovery_med": null,
+            "recovery_strict": null
+          },
+          "unicode": {
+            "raw_hits": 0,
+            "med_hits": 0,
+            "strict_hits": 0,
+            "bypass_rate": null,
+            "recovery_med": null,
+            "recovery_strict": null
+          }
+        }
+      },
+      "Modifier-Hardened": {
+        "rule_count": 4,
+        "clean_hits": 1,
+        "operators": {
+          "caret_tick": {
+            "raw_hits": 1,
+            "med_hits": 1,
+            "strict_hits": 1,
+            "bypass_rate": 0.0,
+            "recovery_med": null,
+            "recovery_strict": null
+          },
+          "quote_case": {
+            "raw_hits": 1,
+            "med_hits": 1,
+            "strict_hits": 1,
+            "bypass_rate": 0.0,
+            "recovery_med": null,
+            "recovery_strict": null
+          },
+          "path": {
+            "raw_hits": 1,
+            "med_hits": 1,
+            "strict_hits": 1,
+            "bypass_rate": 0.0,
+            "recovery_med": null,
+            "recovery_strict": null
+          },
+          "switch_ws": {
+            "raw_hits": 1,
+            "med_hits": 1,
+            "strict_hits": 1,
+            "bypass_rate": 0.0,
+            "recovery_med": null,
+            "recovery_strict": null
+          },
+          "encoding": {
+            "raw_hits": 1,
+            "med_hits": 1,
+            "strict_hits": 1,
+            "bypass_rate": 0.0,
+            "recovery_med": null,
+            "recovery_strict": null
+          },
+          "unicode": {
+            "raw_hits": 0,
+            "med_hits": 1,
+            "strict_hits": 1,
+            "bypass_rate": 1.0,
+            "recovery_med": 1.0,
+            "recovery_strict": 1.0
+          }
+        }
+      },
+      "Multi-Field/Param-Combo": {
+        "rule_count": 11,
+        "clean_hits": 3,
+        "operators": {
+          "caret_tick": {
+            "raw_hits": 3,
+            "med_hits": 3,
+            "strict_hits": 3,
+            "bypass_rate": 0.0,
+            "recovery_med": null,
+            "recovery_strict": null
+          },
+          "quote_case": {
+            "raw_hits": 3,
+            "med_hits": 3,
+            "strict_hits": 3,
+            "bypass_rate": 0.0,
+            "recovery_med": null,
+            "recovery_strict": null
+          },
+          "path": {
+            "raw_hits": 3,
+            "med_hits": 3,
+            "strict_hits": 3,
+            "bypass_rate": 0.0,
+            "recovery_med": null,
+            "recovery_strict": null
+          },
+          "switch_ws": {
+            "raw_hits": 3,
+            "med_hits": 3,
+            "strict_hits": 3,
+            "bypass_rate": 0.0,
+            "recovery_med": null,
+            "recovery_strict": null
+          },
+          "encoding": {
+            "raw_hits": 3,
+            "med_hits": 3,
+            "strict_hits": 3,
+            "bypass_rate": 0.0,
+            "recovery_med": null,
+            "recovery_strict": null
+          },
+          "unicode": {
+            "raw_hits": 3,
+            "med_hits": 3,
+            "strict_hits": 3,
+            "bypass_rate": 0.0,
+            "recovery_med": null,
+            "recovery_strict": null
+          }
+        }
+      },
+      "Pure-String-Literal": {
+        "rule_count": 4,
+        "clean_hits": 15,
+        "operators": {
+          "caret_tick": {
+            "raw_hits": 0,
+            "med_hits": 15,
+            "strict_hits": 15,
+            "bypass_rate": 1.0,
+            "recovery_med": 1.0,
+            "recovery_strict": 1.0
+          },
+          "quote_case": {
+            "raw_hits": 1,
+            "med_hits": 15,
+            "strict_hits": 15,
+            "bypass_rate": 0.9333,
+            "recovery_med": 1.0,
+            "recovery_strict": 1.0
+          },
+          "path": {
+            "raw_hits": 15,
+            "med_hits": 15,
+            "strict_hits": 15,
+            "bypass_rate": 0.0,
+            "recovery_med": null,
+            "recovery_strict": null
+          },
+          "switch_ws": {
+            "raw_hits": 0,
+            "med_hits": 15,
+            "strict_hits": 15,
+            "bypass_rate": 1.0,
+            "recovery_med": 1.0,
+            "recovery_strict": 1.0
+          },
+          "encoding": {
+            "raw_hits": 0,
+            "med_hits": 15,
+            "strict_hits": 15,
+            "bypass_rate": 1.0,
+            "recovery_med": 1.0,
+            "recovery_strict": 1.0
+          },
+          "unicode": {
+            "raw_hits": 0,
+            "med_hits": 0,
+            "strict_hits": 15,
+            "bypass_rate": 1.0,
+            "recovery_med": 0.0,
+            "recovery_strict": 1.0
+          }
+        }
+      },
+      "Wildcard/Regex": {
+        "rule_count": 52,
+        "clean_hits": 21,
+        "operators": {
+          "caret_tick": {
+            "raw_hits": 17,
+            "med_hits": 20,
+            "strict_hits": 20,
+            "bypass_rate": 0.1905,
+            "recovery_med": 0.75,
+            "recovery_strict": 0.75
+          },
+          "quote_case": {
+            "raw_hits": 17,
+            "med_hits": 20,
+            "strict_hits": 20,
+            "bypass_rate": 0.2381,
+            "recovery_med": 0.8,
+            "recovery_strict": 0.8
+          },
+          "path": {
+            "raw_hits": 20,
+            "med_hits": 20,
+            "strict_hits": 20,
+            "bypass_rate": 0.0476,
+            "recovery_med": 0.0,
+            "recovery_strict": 0.0
+          },
+          "switch_ws": {
+            "raw_hits": 18,
+            "med_hits": 20,
+            "strict_hits": 20,
+            "bypass_rate": 0.1429,
+            "recovery_med": 0.6667,
+            "recovery_strict": 0.6667
+          },
+          "encoding": {
+            "raw_hits": 16,
+            "med_hits": 20,
+            "strict_hits": 20,
+            "bypass_rate": 0.2381,
+            "recovery_med": 0.8,
+            "recovery_strict": 0.8
+          },
+          "unicode": {
+            "raw_hits": 15,
+            "med_hits": 15,
+            "strict_hits": 20,
+            "bypass_rate": 0.2857,
+            "recovery_med": 0.0,
+            "recovery_strict": 0.8333
+          }
+        }
+      }
+    }
+  },
+  "task_f_perf_dos": {
+    "normal_workloads": {
+      "sysmon": {
+        "light": {
+          "n": 1410,
+          "p50_us": 13.92,
+          "p95_us": 26.76,
+          "p99_us": 43.21,
+          "throughput_eps": 68823.6
+        },
+        "medium": {
+          "n": 1410,
+          "p50_us": 44.66,
+          "p95_us": 78.63,
+          "p99_us": 118.05,
+          "throughput_eps": 22729.2
+        },
+        "strict": {
+          "n": 1410,
+          "p50_us": 56.77,
+          "p95_us": 98.39,
+          "p99_us": 144.36,
+          "throughput_eps": 18085.2
+        }
+      },
+      "bgl": {
+        "light": {
+          "n": 5000,
+          "p50_us": 2.21,
+          "p95_us": 5.23,
+          "p99_us": 5.49,
+          "throughput_eps": 346942.7
+        },
+        "medium": {
+          "n": 5000,
+          "p50_us": 9.41,
+          "p95_us": 18.84,
+          "p99_us": 22.07,
+          "throughput_eps": 89725.7
+        },
+        "strict": {
+          "n": 5000,
+          "p50_us": 12.55,
+          "p95_us": 24.08,
+          "p99_us": 25.3,
+          "throughput_eps": 68482.5
+        }
+      },
+      "hdfs": {
+        "light": {
+          "n": 5000,
+          "p50_us": 7.4,
+          "p95_us": 9.03,
+          "p99_us": 12.17,
+          "throughput_eps": 133357.3
+        },
+        "medium": {
+          "n": 5000,
+          "p50_us": 24.95,
+          "p95_us": 31.92,
+          "p99_us": 38.71,
+          "throughput_eps": 39352.2
+        },
+        "strict": {
+          "n": 5000,
+          "p50_us": 32.21,
+          "p95_us": 41.88,
+          "p99_us": 51.56,
+          "throughput_eps": 30435.3
+        }
+      }
+    },
+    "dos_stress": {
+      "oversized_100kb": {
+        "input_bytes": 100016,
+        "guarded_p50_us": 1678.5,
+        "guarded_p95_us": 1787.8,
+        "unguarded_p50_us": 20242.8,
+        "unguarded_p95_us": 20491.7,
+        "truncated_by_guard": true,
+        "speedup_x": 12.06
+      },
+      "deep_nested_pct_20x": {
+        "input_bytes": 12607,
+        "guarded_p50_us": 1511.7,
+        "guarded_p95_us": 1759.3,
+        "unguarded_p50_us": 2341.9,
+        "unguarded_p95_us": 2530.0,
+        "truncated_by_guard": true,
+        "speedup_x": 1.55
+      },
+      "deep_path_500_levels": {
+        "input_bytes": 2512,
+        "guarded_p50_us": 527.4,
+        "guarded_p95_us": 590.4,
+        "unguarded_p50_us": 530.4,
+        "unguarded_p95_us": 548.5,
+        "truncated_by_guard": false,
+        "speedup_x": 1.01
+      },
+      "repeated_quotes_10k": {
+        "input_bytes": 15007,
+        "guarded_p50_us": 1087.6,
+        "guarded_p95_us": 1112.6,
+        "unguarded_p50_us": 1978.5,
+        "unguarded_p95_us": 2049.2,
+        "truncated_by_guard": true,
+        "speedup_x": 1.82
+      }
+    }
+  },
+  "elapsed_seconds": 467.8
+}

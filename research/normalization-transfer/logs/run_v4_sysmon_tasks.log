@@ -1,0 +1,27 @@
+Loaded Sysmon (162 attacks, 1410 benign) and 4 Sigma sets: Default=22, C36=36, C77=77, Hard=22
+=== Running Task A: White-Box Adaptive Attacker (7 families) ===
+  adapt_triple_pct     (Multi-layer encoding): SigmaD raw=0.185 -> med=0.179 -> strict=0.414 [Suppressed]
+  adapt_url_b64_nest   (Multi-layer encoding): SigmaD raw=0.241 -> med=0.241 -> strict=0.241 [Bypasses]
+  adapt_cmd_env_empty  (Parser differential ): SigmaD raw=0.185 -> med=0.179 -> strict=0.179 [Bypasses]
+  adapt_asym_quote     (Parser differential ): SigmaD raw=0.284 -> med=0.210 -> strict=0.272 [Partial]
+  adapt_unmapped_uni   (Parser differential ): SigmaD raw=0.161 -> med=0.161 -> strict=0.241 [Bypasses]
+  adapt_env_concat     (Semantic rewrite    ): SigmaD raw=0.284 -> med=0.210 -> strict=0.210 [Bypasses]
+  adapt_short_path_83  (Semantic rewrite    ): SigmaD raw=0.457 -> med=0.414 -> strict=0.414 [Suppressed]
+=== Running Task C: 3-Tier Trade-off (Light/Medium/Strict), Cumulative Ablation & Signal Loss ===
+  Tier raw   : SigmaD 6-fam FNR=0.771, XuPCA cleanFPR=0.043, XuPCA 6-fam FPR=0.110, Obf-only XuPCA rec=0.333
+  Tier light : SigmaD 6-fam FNR=0.785, XuPCA cleanFPR=0.043, XuPCA 6-fam FPR=0.087, Obf-only XuPCA rec=0.730
+  Tier medium: SigmaD 6-fam FNR=0.620, XuPCA cleanFPR=0.044, XuPCA 6-fam FPR=0.046, Obf-only XuPCA rec=0.833
+  Tier strict: SigmaD 6-fam FNR=0.586, XuPCA cleanFPR=0.044, XuPCA 6-fam FPR=0.045, Obf-only XuPCA rec=0.822
+=== Running Task D: >= 100,000 REAL Benign Windows Events Clean FPR ===
+  Loaded 110000 real benign events (8651 Sysmon EID 1/10/13) across 14 OTRF captures
+  Task D tier=raw    (67.7s): SigmaD FP=5/110000 (0.45/10k), SigmaC36 FP=0/110000 (0.0/10k), SigmaC77 FP=0/110000 (0.0/10k)
+  Task D tier=light  (65.9s): SigmaD FP=5/110000 (0.45/10k), SigmaC36 FP=0/110000 (0.0/10k), SigmaC77 FP=0/110000 (0.0/10k)
+  Task D tier=medium (8.2s): SigmaD FP=5/110000 (0.45/10k), SigmaC36 FP=0/110000 (0.0/10k), SigmaC77 FP=0/110000 (0.0/10k)
+  Task D tier=strict (8.0s): SigmaD FP=5/110000 (0.45/10k), SigmaC36 FP=0/110000 (0.0/10k), SigmaC77 FP=0/110000 (0.0/10k)
+=== Running Task E: Rule-Failure Taxonomy (36-rule & 77-rule blind sets) ===
+=== Running Task F: p50/p95/p99 Latency, Throughput & Adversarial DoS Bounds ===
+  DoS oversized_100kb        (100016B): unguarded p50=20242.8us -> guarded p50=1678.5us (12.06x)
+  DoS deep_nested_pct_20x    ( 12607B): unguarded p50=2341.9us -> guarded p50=1511.7us (1.55x)
+  DoS deep_path_500_levels   (  2512B): unguarded p50=530.4us -> guarded p50=527.4us (1.01x)
+  DoS repeated_quotes_10k    ( 15007B): unguarded p50=1978.5us -> guarded p50=1087.6us (1.82x)
+ALL SYSMON UPGRADE TASKS (A,C,D,E,F) DONE in 467.8s -> /workspace/paper-v3-work/results/v4_sysmon_tasks.json

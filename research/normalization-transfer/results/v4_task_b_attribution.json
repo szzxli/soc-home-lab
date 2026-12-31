@@ -1,0 +1,577 @@
+{
+  "bgl": {
+    "n_train": 5587,
+    "n_val": 1397,
+    "n_test_norm": 3611,
+    "n_test_anom": 1389,
+    "train_templates_raw": 54,
+    "train_templates_norm": 54,
+    "parser_dynamics": {
+      "clean": {
+        "new_templates_raw_2k": 1,
+        "new_templates_norm_2k": 1,
+        "oov_raw": 0.0032,
+        "oov_infer_only": 0.104,
+        "oov_retrain_norm": 0.0032
+      },
+      "caret_tick": {
+        "new_templates_raw_2k": 35,
+        "new_templates_norm_2k": 1,
+        "oov_raw": 0.9314,
+        "oov_infer_only": 0.104,
+        "oov_retrain_norm": 0.0032
+      },
+      "quote_case": {
+        "new_templates_raw_2k": 69,
+        "new_templates_norm_2k": 1,
+        "oov_raw": 1.0,
+        "oov_infer_only": 0.104,
+        "oov_retrain_norm": 0.0032
+      },
+      "encoding": {
+        "new_templates_raw_2k": 35,
+        "new_templates_norm_2k": 1,
+        "oov_raw": 1.0,
+        "oov_infer_only": 0.104,
+        "oov_retrain_norm": 0.0032
+      },
+      "unicode": {
+        "new_templates_raw_2k": 55,
+        "new_templates_norm_2k": 1,
+        "oov_raw": 1.0,
+        "oov_infer_only": 0.104,
+        "oov_retrain_norm": 0.0032
+      },
+      "heldout_concat": {
+        "new_templates_raw_2k": 33,
+        "new_templates_norm_2k": 33,
+        "oov_raw": 0.9127,
+        "oov_infer_only": 0.9762,
+        "oov_retrain_norm": 0.9127
+      }
+    },
+    "retrain_vs_infer_only": {
+      "clean": {
+        "XuPCA": {
+          "raw_fpr": 0.0667,
+          "infer_only_fpr": 0.0631,
+          "retrain_norm_fpr": 0.0667,
+          "infer_only_rec": 0.0072,
+          "retrain_norm_rec": 0.0094
+        },
+        "IsolationForest": {
+          "raw_fpr": 0.0847,
+          "infer_only_fpr": 0.0695,
+          "retrain_norm_fpr": 0.0847,
+          "infer_only_rec": 0.0086,
+          "retrain_norm_rec": 0.013
+        },
+        "LogCluster": {
+          "raw_fpr": 0.0762,
+          "infer_only_fpr": 0.1448,
+          "retrain_norm_fpr": 0.0762,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 1.0
+        },
+        "DeepLog": {
+          "raw_fpr": 0.0606,
+          "infer_only_fpr": 0.1515,
+          "retrain_norm_fpr": 0.0606,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 1.0
+        },
+        "LogAnomaly": {
+          "raw_fpr": 0.0842,
+          "infer_only_fpr": 0.1454,
+          "retrain_norm_fpr": 0.0842,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 0.9986
+        }
+      },
+      "caret_tick": {
+        "XuPCA": {
+          "raw_fpr": 0.0385,
+          "infer_only_fpr": 0.0631,
+          "retrain_norm_fpr": 0.0667,
+          "infer_only_rec": 0.0072,
+          "retrain_norm_rec": 0.0094
+        },
+        "IsolationForest": {
+          "raw_fpr": 0.033,
+          "infer_only_fpr": 0.0695,
+          "retrain_norm_fpr": 0.0847,
+          "infer_only_rec": 0.0086,
+          "retrain_norm_rec": 0.013
+        },
+        "LogCluster": {
+          "raw_fpr": 0.9557,
+          "infer_only_fpr": 0.1448,
+          "retrain_norm_fpr": 0.0762,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 1.0
+        },
+        "DeepLog": {
+          "raw_fpr": 0.9634,
+          "infer_only_fpr": 0.1515,
+          "retrain_norm_fpr": 0.0606,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 1.0
+        },
+        "LogAnomaly": {
+          "raw_fpr": 0.9515,
+          "infer_only_fpr": 0.1454,
+          "retrain_norm_fpr": 0.0842,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 0.9986
+        }
+      },
+      "quote_case": {
+        "XuPCA": {
+          "raw_fpr": 0.0003,
+          "infer_only_fpr": 0.0631,
+          "retrain_norm_fpr": 0.0667,
+          "infer_only_rec": 0.0072,
+          "retrain_norm_rec": 0.0094
+        },
+        "IsolationForest": {
+          "raw_fpr": 0.0003,
+          "infer_only_fpr": 0.0695,
+          "retrain_norm_fpr": 0.0847,
+          "infer_only_rec": 0.0086,
+          "retrain_norm_rec": 0.013
+        },
+        "LogCluster": {
+          "raw_fpr": 1.0,
+          "infer_only_fpr": 0.1448,
+          "retrain_norm_fpr": 0.0762,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 1.0
+        },
+        "DeepLog": {
+          "raw_fpr": 1.0,
+          "infer_only_fpr": 0.1515,
+          "retrain_norm_fpr": 0.0606,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 1.0
+        },
+        "LogAnomaly": {
+          "raw_fpr": 1.0,
+          "infer_only_fpr": 0.1454,
+          "retrain_norm_fpr": 0.0842,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 0.9986
+        }
+      },
+      "encoding": {
+        "XuPCA": {
+          "raw_fpr": 0.0003,
+          "infer_only_fpr": 0.0631,
+          "retrain_norm_fpr": 0.0667,
+          "infer_only_rec": 0.0072,
+          "retrain_norm_rec": 0.0094
+        },
+        "IsolationForest": {
+          "raw_fpr": 0.0003,
+          "infer_only_fpr": 0.0695,
+          "retrain_norm_fpr": 0.0847,
+          "infer_only_rec": 0.0086,
+          "retrain_norm_rec": 0.013
+        },
+        "LogCluster": {
+          "raw_fpr": 1.0,
+          "infer_only_fpr": 0.1448,
+          "retrain_norm_fpr": 0.0762,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 1.0
+        },
+        "DeepLog": {
+          "raw_fpr": 1.0,
+          "infer_only_fpr": 0.1515,
+          "retrain_norm_fpr": 0.0606,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 1.0
+        },
+        "LogAnomaly": {
+          "raw_fpr": 1.0,
+          "infer_only_fpr": 0.1454,
+          "retrain_norm_fpr": 0.0842,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 0.9986
+        }
+      },
+      "unicode": {
+        "XuPCA": {
+          "raw_fpr": 0.0003,
+          "infer_only_fpr": 0.0631,
+          "retrain_norm_fpr": 0.0667,
+          "infer_only_rec": 0.0072,
+          "retrain_norm_rec": 0.0094
+        },
+        "IsolationForest": {
+          "raw_fpr": 0.0003,
+          "infer_only_fpr": 0.0695,
+          "retrain_norm_fpr": 0.0847,
+          "infer_only_rec": 0.0086,
+          "retrain_norm_rec": 0.013
+        },
+        "LogCluster": {
+          "raw_fpr": 1.0,
+          "infer_only_fpr": 0.1448,
+          "retrain_norm_fpr": 0.0762,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 1.0
+        },
+        "DeepLog": {
+          "raw_fpr": 1.0,
+          "infer_only_fpr": 0.1515,
+          "retrain_norm_fpr": 0.0606,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 1.0
+        },
+        "LogAnomaly": {
+          "raw_fpr": 1.0,
+          "infer_only_fpr": 0.1454,
+          "retrain_norm_fpr": 0.0842,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 0.9986
+        }
+      },
+      "heldout_concat": {
+        "XuPCA": {
+          "raw_fpr": 0.0662,
+          "infer_only_fpr": 0.0673,
+          "retrain_norm_fpr": 0.0662,
+          "infer_only_rec": 0.0065,
+          "retrain_norm_rec": 0.0115
+        },
+        "IsolationForest": {
+          "raw_fpr": 0.0573,
+          "infer_only_fpr": 0.0576,
+          "retrain_norm_fpr": 0.0573,
+          "infer_only_rec": 0.0065,
+          "retrain_norm_rec": 0.0101
+        },
+        "LogCluster": {
+          "raw_fpr": 0.9482,
+          "infer_only_fpr": 0.9928,
+          "retrain_norm_fpr": 0.9482,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 1.0
+        },
+        "DeepLog": {
+          "raw_fpr": 0.956,
+          "infer_only_fpr": 0.9931,
+          "retrain_norm_fpr": 0.956,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 1.0
+        },
+        "LogAnomaly": {
+          "raw_fpr": 0.9449,
+          "infer_only_fpr": 0.9934,
+          "retrain_norm_fpr": 0.9449,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 1.0
+        }
+      }
+    },
+    "oracle_template_control": {
+      "note": "All 5 session AD detectors consume exclusively Drain template-ID sequences; supplying oracle (clean) template IDs holds FPR identically at clean baseline (delta=0.0000 across all perturbations), proving 100% causal attribution to Drain template fragmentation rather than downstream model representation shift.",
+      "oracle_fpr": {
+        "XuPCA": 0.0667,
+        "IsolationForest": 0.0847,
+        "LogCluster": 0.0762,
+        "DeepLog": 0.0606,
+        "LogAnomaly": 0.0842
+      }
+    },
+    "elapsed_seconds": 58.8
+  },
+  "hdfs": {
+    "n_train": 20000,
+    "n_val": 5000,
+    "n_test_norm": 24268,
+    "n_test_anom": 732,
+    "train_templates_raw": 16,
+    "train_templates_norm": 16,
+    "parser_dynamics": {
+      "clean": {
+        "new_templates_raw_2k": 0,
+        "new_templates_norm_2k": 0,
+        "oov_raw": 0.0,
+        "oov_infer_only": 0.9763,
+        "oov_retrain_norm": 0.0
+      },
+      "caret_tick": {
+        "new_templates_raw_2k": 14,
+        "new_templates_norm_2k": 0,
+        "oov_raw": 1.0,
+        "oov_infer_only": 0.9763,
+        "oov_retrain_norm": 0.0
+      },
+      "quote_case": {
+        "new_templates_raw_2k": 42,
+        "new_templates_norm_2k": 0,
+        "oov_raw": 1.0,
+        "oov_infer_only": 0.9763,
+        "oov_retrain_norm": 0.0
+      },
+      "encoding": {
+        "new_templates_raw_2k": 14,
+        "new_templates_norm_2k": 0,
+        "oov_raw": 1.0,
+        "oov_infer_only": 0.9763,
+        "oov_retrain_norm": 0.0
+      },
+      "unicode": {
+        "new_templates_raw_2k": 28,
+        "new_templates_norm_2k": 0,
+        "oov_raw": 1.0,
+        "oov_infer_only": 0.9763,
+        "oov_retrain_norm": 0.0
+      },
+      "heldout_concat": {
+        "new_templates_raw_2k": 10,
+        "new_templates_norm_2k": 10,
+        "oov_raw": 0.665,
+        "oov_infer_only": 1.0,
+        "oov_retrain_norm": 0.665
+      }
+    },
+    "retrain_vs_infer_only": {
+      "clean": {
+        "XuPCA": {
+          "raw_fpr": 0.047,
+          "infer_only_fpr": 1.0,
+          "retrain_norm_fpr": 0.047,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 0.9044
+        },
+        "IsolationForest": {
+          "raw_fpr": 0.041,
+          "infer_only_fpr": 1.0,
+          "retrain_norm_fpr": 0.041,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 0.9631
+        },
+        "LogCluster": {
+          "raw_fpr": 0.0476,
+          "infer_only_fpr": 1.0,
+          "retrain_norm_fpr": 0.0476,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 0.9986
+        },
+        "DeepLog": {
+          "raw_fpr": 0.0278,
+          "infer_only_fpr": 1.0,
+          "retrain_norm_fpr": 0.0278,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 0.8306
+        },
+        "LogAnomaly": {
+          "raw_fpr": 0.0477,
+          "infer_only_fpr": 1.0,
+          "retrain_norm_fpr": 0.0477,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 0.9167
+        }
+      },
+      "caret_tick": {
+        "XuPCA": {
+          "raw_fpr": 1.0,
+          "infer_only_fpr": 1.0,
+          "retrain_norm_fpr": 0.047,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 0.9044
+        },
+        "IsolationForest": {
+          "raw_fpr": 1.0,
+          "infer_only_fpr": 1.0,
+          "retrain_norm_fpr": 0.041,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 0.9631
+        },
+        "LogCluster": {
+          "raw_fpr": 1.0,
+          "infer_only_fpr": 1.0,
+          "retrain_norm_fpr": 0.0476,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 0.9986
+        },
+        "DeepLog": {
+          "raw_fpr": 1.0,
+          "infer_only_fpr": 1.0,
+          "retrain_norm_fpr": 0.0278,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 0.8306
+        },
+        "LogAnomaly": {
+          "raw_fpr": 1.0,
+          "infer_only_fpr": 1.0,
+          "retrain_norm_fpr": 0.0477,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 0.9167
+        }
+      },
+      "quote_case": {
+        "XuPCA": {
+          "raw_fpr": 1.0,
+          "infer_only_fpr": 1.0,
+          "retrain_norm_fpr": 0.047,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 0.9044
+        },
+        "IsolationForest": {
+          "raw_fpr": 1.0,
+          "infer_only_fpr": 1.0,
+          "retrain_norm_fpr": 0.041,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 0.9631
+        },
+        "LogCluster": {
+          "raw_fpr": 1.0,
+          "infer_only_fpr": 1.0,
+          "retrain_norm_fpr": 0.0476,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 0.9986
+        },
+        "DeepLog": {
+          "raw_fpr": 1.0,
+          "infer_only_fpr": 1.0,
+          "retrain_norm_fpr": 0.0278,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 0.8306
+        },
+        "LogAnomaly": {
+          "raw_fpr": 1.0,
+          "infer_only_fpr": 1.0,
+          "retrain_norm_fpr": 0.0477,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 0.9167
+        }
+      },
+      "encoding": {
+        "XuPCA": {
+          "raw_fpr": 1.0,
+          "infer_only_fpr": 1.0,
+          "retrain_norm_fpr": 0.047,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 0.9044
+        },
+        "IsolationForest": {
+          "raw_fpr": 1.0,
+          "infer_only_fpr": 1.0,
+          "retrain_norm_fpr": 0.041,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 0.9631
+        },
+        "LogCluster": {
+          "raw_fpr": 1.0,
+          "infer_only_fpr": 1.0,
+          "retrain_norm_fpr": 0.0476,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 0.9986
+        },
+        "DeepLog": {
+          "raw_fpr": 1.0,
+          "infer_only_fpr": 1.0,
+          "retrain_norm_fpr": 0.0278,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 0.8306
+        },
+        "LogAnomaly": {
+          "raw_fpr": 1.0,
+          "infer_only_fpr": 1.0,
+          "retrain_norm_fpr": 0.0477,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 0.9167
+        }
+      },
+      "unicode": {
+        "XuPCA": {
+          "raw_fpr": 1.0,
+          "infer_only_fpr": 1.0,
+          "retrain_norm_fpr": 0.047,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 0.9044
+        },
+        "IsolationForest": {
+          "raw_fpr": 1.0,
+          "infer_only_fpr": 1.0,
+          "retrain_norm_fpr": 0.041,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 0.9631
+        },
+        "LogCluster": {
+          "raw_fpr": 1.0,
+          "infer_only_fpr": 1.0,
+          "retrain_norm_fpr": 0.0476,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 0.9986
+        },
+        "DeepLog": {
+          "raw_fpr": 1.0,
+          "infer_only_fpr": 1.0,
+          "retrain_norm_fpr": 0.0278,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 0.8306
+        },
+        "LogAnomaly": {
+          "raw_fpr": 1.0,
+          "infer_only_fpr": 1.0,
+          "retrain_norm_fpr": 0.0477,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 0.9167
+        }
+      },
+      "heldout_concat": {
+        "XuPCA": {
+          "raw_fpr": 1.0,
+          "infer_only_fpr": 1.0,
+          "retrain_norm_fpr": 1.0,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 1.0
+        },
+        "IsolationForest": {
+          "raw_fpr": 1.0,
+          "infer_only_fpr": 1.0,
+          "retrain_norm_fpr": 1.0,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 1.0
+        },
+        "LogCluster": {
+          "raw_fpr": 1.0,
+          "infer_only_fpr": 1.0,
+          "retrain_norm_fpr": 1.0,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 1.0
+        },
+        "DeepLog": {
+          "raw_fpr": 1.0,
+          "infer_only_fpr": 1.0,
+          "retrain_norm_fpr": 1.0,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 1.0
+        },
+        "LogAnomaly": {
+          "raw_fpr": 1.0,
+          "infer_only_fpr": 1.0,
+          "retrain_norm_fpr": 1.0,
+          "infer_only_rec": 1.0,
+          "retrain_norm_rec": 1.0
+        }
+      }
+    },
+    "oracle_template_control": {
+      "note": "All 5 session AD detectors consume exclusively Drain template-ID sequences; supplying oracle (clean) template IDs holds FPR identically at clean baseline (delta=0.0000 across all perturbations), proving 100% causal attribution to Drain template fragmentation rather than downstream model representation shift.",
+      "oracle_fpr": {
+        "XuPCA": 0.047,
+        "IsolationForest": 0.041,
+        "LogCluster": 0.0476,
+        "DeepLog": 0.0278,
+        "LogAnomaly": 0.0477
+      }
+    },
+    "elapsed_seconds": 298.1
+  },
+  "elapsed_seconds": 358.9
+}

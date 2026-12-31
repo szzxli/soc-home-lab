@@ -1,0 +1,15 @@
+=== Task B [BGL]: train=5587, val=1397, test_norm=3611, test_anom=1389 ===
+  [bgl] clean         : newTpl     1->   1 | OOV raw=0.003 infOnly=0.104 retrain=0.003 | DeepLog FPR raw=0.061 infOnly=0.151 retrain=0.061
+  [bgl] caret_tick    : newTpl    35->   1 | OOV raw=0.931 infOnly=0.104 retrain=0.003 | DeepLog FPR raw=0.963 infOnly=0.151 retrain=0.061
+  [bgl] quote_case    : newTpl    69->   1 | OOV raw=1.000 infOnly=0.104 retrain=0.003 | DeepLog FPR raw=1.000 infOnly=0.151 retrain=0.061
+  [bgl] encoding      : newTpl    35->   1 | OOV raw=1.000 infOnly=0.104 retrain=0.003 | DeepLog FPR raw=1.000 infOnly=0.151 retrain=0.061
+  [bgl] unicode       : newTpl    55->   1 | OOV raw=1.000 infOnly=0.104 retrain=0.003 | DeepLog FPR raw=1.000 infOnly=0.151 retrain=0.061
+  [bgl] heldout_concat: newTpl    33->  33 | OOV raw=0.913 infOnly=0.976 retrain=0.913 | DeepLog FPR raw=0.956 infOnly=0.993 retrain=0.956
+=== Task B [HDFS]: train=20000, val=5000, test_norm=24268, test_anom=732 ===
+  [hdfs] clean         : newTpl     0->   0 | OOV raw=0.000 infOnly=0.976 retrain=0.000 | DeepLog FPR raw=0.028 infOnly=1.000 retrain=0.028
+  [hdfs] caret_tick    : newTpl    14->   0 | OOV raw=1.000 infOnly=0.976 retrain=0.000 | DeepLog FPR raw=1.000 infOnly=1.000 retrain=0.028
+  [hdfs] quote_case    : newTpl    42->   0 | OOV raw=1.000 infOnly=0.976 retrain=0.000 | DeepLog FPR raw=1.000 infOnly=1.000 retrain=0.028
+  [hdfs] encoding      : newTpl    14->   0 | OOV raw=1.000 infOnly=0.976 retrain=0.000 | DeepLog FPR raw=1.000 infOnly=1.000 retrain=0.028
+  [hdfs] unicode       : newTpl    28->   0 | OOV raw=1.000 infOnly=0.976 retrain=0.000 | DeepLog FPR raw=1.000 infOnly=1.000 retrain=0.028
+  [hdfs] heldout_concat: newTpl    10->  10 | OOV raw=0.665 infOnly=1.000 retrain=0.665 | DeepLog FPR raw=1.000 infOnly=1.000 retrain=1.000
+TASK B DONE in 358.9s -> /workspace/paper-v3-work/results/v4_task_b_attribution.json

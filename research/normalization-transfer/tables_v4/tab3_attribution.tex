@@ -1,0 +1,28 @@
+\begin{table}[t]
+\centering
+\caption{Task B: Causal attribution of AD false positives on real Loghub HDFS (50,000 blocks) and BGL (12,500 windows) under synthetic perturbations. Online Drain new templates are counted over 2,000 test sessions; OOV and FPR are over full test\_norm splits (24,268 HDFS; 3,611 BGL). Oracle template IDs hold FPR identically at the Clean Raw row (0.028 HDFS / 0.061 BGL DeepLog). Inference-only normalization without retraining causes catastrophic OOV/FPR on HDFS (1.000).}
+\label{tab:attribution}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}llccccccccc@{}}
+\toprule
+ & & New Tpl & \multicolumn{3}{c}{Frozen Drain OOV} & \multicolumn{3}{c}{DeepLog FPR ($\downarrow$)} & \multicolumn{2}{c}{LogAnom.\ FPR} \\
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}\cmidrule(lr){10-11}
+Dataset & Perturbation & Raw$\to$Norm & Raw & InfOnly & Retrain & Raw & InfOnly & Retrain & InfOnly & Retrain \\
+\midrule
+HDFS (50k) & Clean & 0 $\to$ 0 & 0.000 & 0.976 & 0.000 & 0.028 & 1.000 & 0.028 & 1.000 & 0.048 \\
+HDFS (50k) & Caret/Tick & 14 $\to$ 0 & 1.000 & 0.976 & 0.000 & 1.000 & 1.000 & 0.028 & 1.000 & 0.048 \\
+HDFS (50k) & Quote/Case & 42 $\to$ 0 & 1.000 & 0.976 & 0.000 & 1.000 & 1.000 & 0.028 & 1.000 & 0.048 \\
+HDFS (50k) & Encoding & 14 $\to$ 0 & 1.000 & 0.976 & 0.000 & 1.000 & 1.000 & 0.028 & 1.000 & 0.048 \\
+HDFS (50k) & Unicode & 28 $\to$ 0 & 1.000 & 0.976 & 0.000 & 1.000 & 1.000 & 0.028 & 1.000 & 0.048 \\
+HDFS (50k) & Held-out Concat & 10 $\to$ 10 & 0.665 & 1.000 & 0.665 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 \\
+\midrule
+BGL (12.5k) & Clean & 1 $\to$ 1 & 0.003 & 0.104 & 0.003 & 0.061 & 0.151 & 0.061 & 0.145 & 0.084 \\
+BGL (12.5k) & Caret/Tick & 35 $\to$ 1 & 0.931 & 0.104 & 0.003 & 0.963 & 0.151 & 0.061 & 0.145 & 0.084 \\
+BGL (12.5k) & Quote/Case & 69 $\to$ 1 & 1.000 & 0.104 & 0.003 & 1.000 & 0.151 & 0.061 & 0.145 & 0.084 \\
+BGL (12.5k) & Encoding & 35 $\to$ 1 & 1.000 & 0.104 & 0.003 & 1.000 & 0.151 & 0.061 & 0.145 & 0.084 \\
+BGL (12.5k) & Unicode & 55 $\to$ 1 & 1.000 & 0.104 & 0.003 & 1.000 & 0.151 & 0.061 & 0.145 & 0.084 \\
+BGL (12.5k) & Held-out Concat & 33 $\to$ 33 & 0.913 & 0.976 & 0.913 & 0.956 & 0.993 & 0.956 & 0.993 & 0.945 \\
+\bottomrule
+\end{tabular}}
+\end{table}

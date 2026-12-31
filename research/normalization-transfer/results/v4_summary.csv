@@ -1,0 +1,25 @@
+task,item,source,metric,value,note
+A_adaptive,adapt_triple_pct,real+synth_op,SigmaDefault_strict_rec,0.4136,Suppressed
+A_adaptive,adapt_url_b64_nest,real+synth_op,SigmaDefault_strict_rec,0.2407,Bypasses
+A_adaptive,adapt_cmd_env_empty,real+synth_op,SigmaDefault_strict_rec,0.179,Bypasses
+A_adaptive,adapt_asym_quote,real+synth_op,SigmaDefault_strict_rec,0.2716,Partial
+A_adaptive,adapt_unmapped_uni,real+synth_op,SigmaDefault_strict_rec,0.2407,Bypasses
+A_adaptive,adapt_env_concat,real+synth_op,SigmaDefault_strict_rec,0.2099,Bypasses
+A_adaptive,adapt_short_path_83,real+synth_op,SigmaDefault_strict_rec,0.4136,Suppressed
+A_adaptive,adapt_depth5_pct,real+synth_op,SigmaDefault_strict_rec,0.179,Bypasses
+B_retrain,hdfs_clean,Real Loghub HDFS 50k + synth op,DeepLog_infOnly_vs_retrain_FPR,1.0,retrain=0.0278
+B_retrain,hdfs_caret_tick,Real Loghub HDFS 50k + synth op,DeepLog_infOnly_vs_retrain_FPR,1.0,retrain=0.0278
+B_retrain,hdfs_quote_case,Real Loghub HDFS 50k + synth op,DeepLog_infOnly_vs_retrain_FPR,1.0,retrain=0.0278
+B_retrain,hdfs_encoding,Real Loghub HDFS 50k + synth op,DeepLog_infOnly_vs_retrain_FPR,1.0,retrain=0.0278
+B_retrain,hdfs_unicode,Real Loghub HDFS 50k + synth op,DeepLog_infOnly_vs_retrain_FPR,1.0,retrain=0.0278
+B_retrain,hdfs_heldout_concat,Real Loghub HDFS 50k + synth op,DeepLog_infOnly_vs_retrain_FPR,1.0,retrain=1.0
+B_retrain,bgl_clean,Real Loghub BGL 12.5k + synth op,DeepLog_infOnly_vs_retrain_FPR,0.1515,retrain=0.0606
+B_retrain,bgl_caret_tick,Real Loghub BGL 12.5k + synth op,DeepLog_infOnly_vs_retrain_FPR,0.1515,retrain=0.0606
+B_retrain,bgl_quote_case,Real Loghub BGL 12.5k + synth op,DeepLog_infOnly_vs_retrain_FPR,0.1515,retrain=0.0606
+B_retrain,bgl_encoding,Real Loghub BGL 12.5k + synth op,DeepLog_infOnly_vs_retrain_FPR,0.1515,retrain=0.0606
+B_retrain,bgl_unicode,Real Loghub BGL 12.5k + synth op,DeepLog_infOnly_vs_retrain_FPR,0.1515,retrain=0.0606
+B_retrain,bgl_heldout_concat,Real Loghub BGL 12.5k + synth op,DeepLog_infOnly_vs_retrain_FPR,0.9931,retrain=0.956
+C_tiers,raw,real_sysmon+synth_op,SigD_FNR|XuPCA_6famFPR|ObfRec,0.7706,"fpr=0.1097,obf=0.4571"
+C_tiers,light,real_sysmon+synth_op,SigD_FNR|XuPCA_6famFPR|ObfRec,0.7854,"fpr=0.087,obf=0.4672"
+C_tiers,medium,real_sysmon+synth_op,SigD_FNR|XuPCA_6famFPR|ObfRec,0.6203,"fpr=0.0457,obf=0.1478"
+C_tiers,strict,real_sysmon+synth_op,SigD_FNR|XuPCA_6famFPR|ObfRec,0.5864,"fpr=0.0446,obf=0.0729"
