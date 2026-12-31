@@ -1,0 +1,16 @@
+{
+  "name": "Example: partially described agent",
+  "tools": {
+    "allowlistEnforced": true,
+    "allowed": [
+      "read_ticket",
+      "list_docs"
+    ],
+    "highRisk": [
+      "send_external_webhook"
+    ]
+  },
+  "logging": {
+    "toolCallsLogged": true
+  }
+}

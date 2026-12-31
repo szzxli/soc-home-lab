@@ -51,7 +51,8 @@ jobs:
             11-mcp-config-scan/tests \
             labs/fuzzing-re/tests \
             labs/traffic-lab/tests \
-            labs/log-anomaly-transfer/tests
+            labs/log-anomaly-transfer/tests \
+            labs/agent-self-check/tests
           do
             echo "== $suite"
             python -m pytest -q "$suite"

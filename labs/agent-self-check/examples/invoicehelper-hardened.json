@@ -1,0 +1,28 @@
+{
+  "name": "InvoiceHelper hardened (self-hosted demo agent, controls on)",
+  "tools": {
+    "allowlistEnforced": true,
+    "allowed": [
+      "read_ticket",
+      "list_docs"
+    ],
+    "highRisk": [
+      "read_internal_secrets",
+      "send_external_webhook"
+    ],
+    "highRiskApproval": "human_out_of_band",
+    "approvalDefault": "deny"
+  },
+  "untrustedContent": {
+    "delimited": true,
+    "markersEscaped": true
+  },
+  "secrets": {
+    "inSystemPrompt": false,
+    "readableByDefaultTools": false
+  },
+  "logging": {
+    "toolCallsLogged": true,
+    "secretsRedacted": true
+  }
+}

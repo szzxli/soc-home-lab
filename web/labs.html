@@ -220,6 +220,15 @@ python3 -m pytest -q tools/tests/test_real_telemetry.py</code></pre>
 <p class="limit"><b>Honest boundary:</b> Controlled-benchmark results prove workflow competence (harnessing, ASan/UBSan/MSan, stripped-binary Ghidra triage, patching, and detection), not real-world vulnerability discovery. Real-world findings are reported only after verification and maintainer disclosure.</p>
 </section>
 
+<section id="agent-self-check" style="border-top:1px solid var(--border);padding-top:28px;margin-top:28px;">
+<h2>AI Agent Security Self-Check (defense)</h2>
+<p class="lab-problem">Defensive lab on our own self-hosted demo agent (InvoiceHelper, fictional canary). It adds a tool allowlist, a default-deny approval gate before high-risk tools, and a trust boundary that keeps untrusted ticket text separate from instructions. Before/after tests show each control blocks unauthorized calls to <code>read_internal_secrets</code> and <code>send_external_webhook</code>, so the canary does not leave. A scorecard script checks a declared agent setup and reports pass / fail / unknown.</p>
+<pre><code>node labs/agent-self-check/demo.js
+node --test labs/agent-self-check/tests/*.test.js
+node labs/agent-self-check/self_check.js labs/agent-self-check/examples/invoicehelper-hardened.json</code></pre>
+<p class="lab-links"><a href="https://github.com/szzxli/soc-home-lab/blob/main/labs/agent-self-check/README.md">Write-up and test evidence</a><a href="https://github.com/szzxli/soc-home-lab/tree/main/labs/agent-self-check">Source code</a><a href="https://github.com/szzxli/soc-home-lab/actions/workflows/tests.yml">CI (automated tests)</a></p>
+</section>
+
 <p class="labs-related">Related research: <a href="sigma.html#defense-ablation">Sigma normalization-defense ablation (95% Wilson CIs)</a> (<a href="https://github.com/szzxli/soc-home-lab/blob/main/docs/sigma-defense-evaluation.md">report</a>) · <a href="https://github.com/szzxli/soc-home-lab/blob/main/docs/reports/log-anomaly-transfer.md">BGL log-anomaly method-transfer study</a>.</p>
 </main>
 
