@@ -1,8 +1,8 @@
 {
   "_comment": "Single source of truth for every CVE / KEV claim in this repo. tools/verify_kev.py checks this file against the official CISA KEV JSON feed, then checks that every pack's generated 'kev-verify' block and every KEV claim on the site and in the READMEs agree with it. Edit this file, then run: python3 tools/verify_kev.py --write",
   "verified": {
-    "date": "2026-12-30",
-    "catalogVersion": "2026.12.30"
+    "date": "2026-12-31",
+    "catalogVersion": "2026.12.31"
   },
   "cves": {
     "CVE-2026-96652": {
@@ -1888,10 +1888,13 @@
       "dueDate": "2027-01-13"
     },
     "CVE-2026-160777": {
-      "inKev": false,
+      "inKev": true,
       "vendorProject": "Halo Service Solutions",
       "product": "HaloPSA",
-      "note": "Authentication bypass via Slack import flags in /api/Tickets (CWE-288), CVSS v3.1 9.8 / v4.0 9.3 (VulnCheck CNA, published 2026-12-28): HaloPSA before 2.250.115 and beta before 2.264.9 treats an anonymous request with _isimport/_importtype=slack as a trusted import; nested extra_actions sqllookup runs arbitrary SQL as the database login, creating an Administrator API application and resetting admin passwords (Halo2Shell chain to SYSTEM). Public exploit 2026-12-27; exploitation on unpatched self-hosted instances observed 2026-12-28 (Huntress/Halo). Hosted instances patched by Halo 2026-12-28 06:25 UTC. Not in CISA KEV at 2026-12-28 check (catalog 2026.12.28)."
+      "note": "Authentication bypass via Slack import flags in /api/Tickets (CWE-288), CVSS v3.1 9.8 / v4.0 9.3 (VulnCheck CNA, published 2026-12-28): HaloPSA before 2.250.115 and beta before 2.264.9 treats an anonymous request with _isimport/_importtype=slack as a trusted import; nested extra_actions sqllookup runs arbitrary SQL as the database login, creating an Administrator API application and resetting admin passwords (Halo2Shell chain to SYSTEM). Public exploit 2026-12-27; exploitation on unpatched self-hosted instances observed 2026-12-28 (Huntress/Halo). Hosted instances patched by Halo 2026-12-28 06:25 UTC. Not in CISA KEV at 2026-12-28 check (catalog 2026.12.28). Added to CISA KEV 2026-12-31, federal due 2027-01-03.",
+      "vulnerabilityName": "Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "dateAdded": "2026-12-31",
+      "dueDate": "2027-01-03"
     },
     "CVE-2026-161211": {
       "inKev": true,
