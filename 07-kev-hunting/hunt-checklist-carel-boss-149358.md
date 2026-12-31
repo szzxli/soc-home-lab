@@ -8,7 +8,7 @@ Work top to bottom. Check the box when done, note what you found.
 >
 > **Sources:** [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-149358) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-149358) · Vendor advisory: [CAREL advisory 26073](https://cmslr.carel.com/documents/d/global/202673_security_advisory)
 >
-> **Verified against CISA KEV on 2026-12-30 (catalog version 2026.12.30).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
+> **Verified against CISA KEV on 2026-12-31 (catalog version 2026.12.31).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
 <!-- kev-verify:end -->
 
 Detection and exposure review only — no exploit steps in this lab.
