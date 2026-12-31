@@ -1,3 +1,4 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
 numpy==2.6.0
 scipy==1.18.1
 scikit-learn==1.10.0
@@ -5,4 +6,5 @@ matplotlib==3.11.2
 PyYAML==6.0.5
 pySigma==2.6.0
 pytest==9.2.0
+openpyxl>=3.1.0
 torch==2.16.0+cpu
