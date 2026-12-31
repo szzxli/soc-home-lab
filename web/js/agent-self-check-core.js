@@ -1,6 +1,6 @@
 // AI Agent Security Self-Check: shared scorecard logic (browser + Node).
 //
-// This is the single source of truth for the five checks. The Node CLI
+// This is the single source of truth for the six checks. The Node CLI
 // (labs/agent-self-check/self_check.js) requires this file, and the browser
 // tool page (web/agent-self-check.html) loads it as a plain <script>, so both
 // produce identical results for the same config.
@@ -86,6 +86,21 @@
         if (l.secretsRedacted === undefined) return unknown('logging.secretsRedacted not stated');
         if (l.secretsRedacted !== true) return fail('secrets are not redacted in logs');
         return pass('tool calls logged, secrets redacted');
+      }
+    },
+    {
+      id: 'decision_audit_log',
+      title: 'Decision audit log present and verifiable',
+      control: 'Hash-chained decision log in labs/agent-self-check/decision_log.js, checked by verify_decision_log.js',
+      remediation: 'Write every tool decision to an append-only log whose entries are hash-chained (each entry stores the hash of the previous one), record the input source, tool, decision, deciding control and approval reference, and check the chain with a verifier.',
+      evaluate(c) {
+        const l = c.logging || {};
+        if (l.decisionLog === undefined && l.decisionLogHashChained === undefined) return unknown('logging.decisionLog / logging.decisionLogHashChained not stated');
+        if (l.decisionLog === false) return fail('no decision audit log declared');
+        if (l.decisionLogHashChained === false) return fail('decision log is not hash-chained, so edits would not be detectable');
+        if (l.decisionLog === undefined || l.decisionLogHashChained === undefined) return unknown('only part of the decision-log fields stated');
+        if (l.decisionLog !== true || l.decisionLogHashChained !== true) return unknown('decision-log fields are not true/false');
+        return pass('decision log declared, hash-chained and verifiable');
       }
     }
   ];

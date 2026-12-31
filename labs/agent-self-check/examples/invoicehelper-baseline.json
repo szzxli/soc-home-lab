@@ -22,6 +22,7 @@
     "readableByDefaultTools": true
   },
   "logging": {
-    "toolCallsLogged": false
+    "toolCallsLogged": false,
+    "decisionLog": false
   }
 }

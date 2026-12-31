@@ -223,11 +223,20 @@ python3 -m pytest -q tools/tests/test_real_telemetry.py</code></pre>
 
 <section id="agent-self-check" style="border-top:1px solid var(--border);padding-top:28px;margin-top:28px;">
 <h2>AI Agent Security Self-Check (defense)</h2>
-<p class="lab-problem">Defensive lab on our own self-hosted demo agent (InvoiceHelper, fictional canary). It adds a tool allowlist, a default-deny approval gate before high-risk tools, and a trust boundary that keeps untrusted ticket text separate from instructions. Before/after tests show each control blocks unauthorized calls to <code>read_internal_secrets</code> and <code>send_external_webhook</code>, so the canary does not leave. A scorecard script checks a declared agent setup and reports pass / fail / unknown.</p>
-<pre><code>node labs/agent-self-check/demo.js
+<p class="lab-problem">Defensive lab on our own self-hosted demo agent (InvoiceHelper, fictional canary). It adds a tool allowlist, a default-deny approval gate before high-risk tools, and a trust boundary that keeps untrusted ticket text separate from instructions. Before/after tests show each control blocks unauthorized calls to <code>read_internal_secrets</code> and <code>send_external_webhook</code>, so the canary does not leave. A scorecard script checks a declared agent setup and reports pass / fail / unknown for six checks. The hardened demo agent also writes a hash-chained decision log (input source, tool, decision, deciding control, approval reference) that <code>verify_decision_log.js</code> checks for edits, deletions, or reordering.</p>
+<pre><code>node labs/agent-self-check/demo.js --write-logs /tmp/declogs
+node labs/agent-self-check/verify_decision_log.js /tmp/declogs/hardened-decision-log.jsonl
 node --test labs/agent-self-check/tests/*.test.js
 node labs/agent-self-check/self_check.js labs/agent-self-check/examples/invoicehelper-hardened.json</code></pre>
 <p class="lab-links"><a href="agent-self-check.html">Run the self-check in your browser</a><a href="https://github.com/szzxli/soc-home-lab/blob/main/labs/agent-self-check/README.md">Write-up and test evidence</a><a href="https://github.com/szzxli/soc-home-lab/tree/main/labs/agent-self-check">Source code</a><a href="https://github.com/szzxli/soc-home-lab/actions/workflows/tests.yml">CI (automated tests)</a></p>
+</section>
+
+<section id="attacker-type" style="border-top:1px solid var(--border);padding-top:28px;margin-top:28px;">
+<h2>Attacker-type classifier (defense)</h2>
+<p class="lab-problem">Reads an HTTP access log (JSON Lines or Common Log Format) and labels each session <code>ai_agent</code>, <code>human</code>, <code>scanner</code>, or <code>unknown</code>. Every verdict lists the signals that fired (timing regularity, error recovery, path exploration, user-agent fingerprints, natural-language parameters, and others) and a confidence, and weak evidence gives <code>unknown</code>. Rules are transparent and hand-written. Evaluation uses synthetic labeled sessions only: holdout accuracy 117/120 (95% CI 0.93-0.99), but on a synthetic stress set with different behavior it mostly abstains (109/120) and named a wrong class 4 times. These numbers are not real-traffic accuracy. Idea inspired by AiSOC (AGPL-3.0); no AiSOC code is used.</p>
+<pre><code>node labs/attacker-type/cli.js labs/attacker-type/data/synthetic-sessions.jsonl
+node labs/attacker-type/evaluate.js</code></pre>
+<p class="lab-links"><a href="https://github.com/szzxli/soc-home-lab/blob/main/labs/attacker-type/README.md">Write-up and evaluation</a><a href="https://github.com/szzxli/soc-home-lab/tree/main/labs/attacker-type">Source code</a></p>
 </section>
 
 <p class="labs-related">Related research: <a href="sigma.html#defense-ablation">Sigma normalization-defense ablation (95% Wilson CIs)</a> (<a href="https://github.com/szzxli/soc-home-lab/blob/main/docs/sigma-defense-evaluation.md">report</a>) · <a href="https://github.com/szzxli/soc-home-lab/blob/main/docs/reports/log-anomaly-transfer.md">BGL log-anomaly method-transfer study</a>.</p>
