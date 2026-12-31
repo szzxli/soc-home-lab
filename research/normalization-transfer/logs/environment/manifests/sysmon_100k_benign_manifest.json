@@ -1,0 +1,82 @@
+{
+  "source": "OTRF/Security-Datasets",
+  "commit": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87",
+  "license": "MIT",
+  "per_capture_cap": 8000,
+  "archives": [
+    {
+      "path": "datasets/atomic/windows/persistence/host/empire_wmi_local_event_subscriptions_elevated_user.zip",
+      "benign_all": 8000,
+      "benign_sysmon_1_10_13": 1165
+    },
+    {
+      "path": "datasets/atomic/windows/persistence/host/empire_schtasks_creation_execution_elevated_user.zip",
+      "benign_all": 8000,
+      "benign_sysmon_1_10_13": 343
+    },
+    {
+      "path": "datasets/atomic/windows/persistence/host/empire_persistence_registry_modification_run_keys_standard_user.zip",
+      "benign_all": 8000,
+      "benign_sysmon_1_10_13": 609
+    },
+    {
+      "path": "datasets/atomic/windows/lateral_movement/host/covenant_dcom_iertutil_dll_hijack.zip",
+      "benign_all": 8000,
+      "benign_sysmon_1_10_13": 2028
+    },
+    {
+      "path": "datasets/atomic/windows/lateral_movement/host/empire_dcom_shellwindows_stager.zip",
+      "benign_all": 8000,
+      "benign_sysmon_1_10_13": 985
+    },
+    {
+      "path": "datasets/atomic/windows/lateral_movement/host/purplesharp_ad_playbook_I.zip",
+      "benign_all": 8000,
+      "benign_sysmon_1_10_13": 190
+    },
+    {
+      "path": "datasets/atomic/windows/defense_evasion/host/cmd_wevtutil_modify_security_eventlog_path.zip",
+      "benign_all": 8000,
+      "benign_sysmon_1_10_13": 1252
+    },
+    {
+      "path": "datasets/atomic/windows/defense_evasion/host/psh_metasploit_stop_netprofm_eventlog_before_reboot.zip",
+      "benign_all": 8000,
+      "benign_sysmon_1_10_13": 739
+    },
+    {
+      "path": "datasets/atomic/windows/lateral_movement/host/empire_wmic_add_user_backdoor.zip",
+      "benign_all": 8000,
+      "benign_sysmon_1_10_13": 249
+    },
+    {
+      "path": "datasets/atomic/windows/defense_evasion/host/empire_wmic_add_user_backdoor.zip",
+      "benign_all": 8000,
+      "benign_sysmon_1_10_13": 249
+    },
+    {
+      "path": "datasets/atomic/windows/defense_evasion/host/empire_dllinjection_LoadLibrary_CreateRemoteThread.zip",
+      "benign_all": 8000,
+      "benign_sysmon_1_10_13": 185
+    },
+    {
+      "path": "datasets/atomic/windows/credential_access/host/empire_mimikatz_extract_keys.zip",
+      "benign_all": 8000,
+      "benign_sysmon_1_10_13": 272
+    },
+    {
+      "path": "datasets/atomic/windows/defense_evasion/host/empire_powerview_ldap_ntsecuritydescriptor.zip",
+      "benign_all": 8000,
+      "benign_sysmon_1_10_13": 114
+    },
+    {
+      "path": "datasets/atomic/windows/credential_access/host/empire_ninjacopy_dumping_ntds_dit_file.zip",
+      "benign_all": 6000,
+      "benign_sysmon_1_10_13": 271
+    }
+  ],
+  "total_real_benign_all": 110000,
+  "total_real_benign_sysmon_1_10_13": 8651,
+  "num_captures": 14,
+  "elapsed_seconds": 9.6
+}

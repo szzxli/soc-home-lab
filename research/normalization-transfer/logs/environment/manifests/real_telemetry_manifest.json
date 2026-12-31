@@ -1,0 +1,329 @@
+{
+  "schemaVersion": "1.0",
+  "generatedDate": "2026-12-30",
+  "seed": 20261230,
+  "sources": [
+    {
+      "repo": "OTRF/Security-Datasets",
+      "url": "https://github.com/OTRF/Security-Datasets",
+      "license": "MIT",
+      "commit_sha": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87"
+    },
+    {
+      "repo": "splunk/attack_data",
+      "url": "https://github.com/splunk/attack_data",
+      "license": "Apache-2.0",
+      "commit_sha": "5950536c6392deaf5332da997ce41c48f4ac4e05"
+    }
+  ],
+  "summary": {
+    "total_datasets": 27,
+    "windows_attack_events": 62,
+    "windows_benign_baseline_events": 1000,
+    "cloudtrail_attack_events": 37,
+    "cloudtrail_benign_baseline_events": 2829
+  },
+  "benign_baseline_notes": {
+    "windows": "1,000 verbatim Sysmon events (450 EID 1, 300 EID 13, 250 EID 10) deterministically sampled (seed=20261230) from non-attack background host activity in the 23 OTRF and Splunk Windows lab captures, excluding known attack command lines/binaries.",
+    "cloudtrail": "Benign CloudTrail events from 02-python-ioc-analyzer/sample_data/sample_cloudtrail_noisy.json (synthetic-noisy baseline, because splunk/attack_data CloudTrail captures contain attack records only)."
+  },
+  "datasets": [
+    {
+      "dataset_id": "T1059.005_empire_launcher_vbs",
+      "source_repo": "OTRF/Security-Datasets",
+      "source_url": "https://github.com/OTRF/Security-Datasets/blob/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets/atomic/windows/execution/host/empire_launcher_vbs.zip",
+      "license": "MIT",
+      "commit_sha": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87",
+      "platform": "windows_sysmon",
+      "technique": "T1059.005",
+      "sysmon_1_10_13_total": 392,
+      "attack_slice_count": 2
+    },
+    {
+      "dataset_id": "T1218.005_mshta_vbscript_psh",
+      "source_repo": "OTRF/Security-Datasets",
+      "source_url": "https://github.com/OTRF/Security-Datasets/blob/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets/atomic/windows/defense_evasion/host/cmd_mshta_vbscript_execute_psh.zip",
+      "license": "MIT",
+      "commit_sha": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87",
+      "platform": "windows_sysmon",
+      "technique": "T1218.005",
+      "sysmon_1_10_13_total": 235,
+      "attack_slice_count": 2
+    },
+    {
+      "dataset_id": "T1197_bitsadmin_download",
+      "source_repo": "OTRF/Security-Datasets",
+      "source_url": "https://github.com/OTRF/Security-Datasets/blob/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets/atomic/windows/defense_evasion/host/cmd_bitsadmin_download_psh_script.zip",
+      "license": "MIT",
+      "commit_sha": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87",
+      "platform": "windows_sysmon",
+      "technique": "T1197",
+      "sysmon_1_10_13_total": 113,
+      "attack_slice_count": 1
+    },
+    {
+      "dataset_id": "T1562.002_wevtutil_eventlog",
+      "source_repo": "OTRF/Security-Datasets",
+      "source_url": "https://github.com/OTRF/Security-Datasets/blob/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets/atomic/windows/defense_evasion/host/cmd_wevtutil_modify_security_eventlog_path.zip",
+      "license": "MIT",
+      "commit_sha": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87",
+      "platform": "windows_sysmon",
+      "technique": "T1562.002",
+      "sysmon_1_10_13_total": 16477,
+      "attack_slice_count": 2
+    },
+    {
+      "dataset_id": "T1562.002_auditpol_mod",
+      "source_repo": "OTRF/Security-Datasets",
+      "source_url": "https://github.com/OTRF/Security-Datasets/blob/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets/atomic/windows/defense_evasion/host/auditpol_system_user_auditpolicy_modification.zip",
+      "license": "MIT",
+      "commit_sha": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87",
+      "platform": "windows_sysmon",
+      "technique": "T1562.002",
+      "sysmon_1_10_13_total": 11652,
+      "attack_slice_count": 5
+    },
+    {
+      "dataset_id": "T1562.004_netsh_fw_open",
+      "source_repo": "OTRF/Security-Datasets",
+      "source_url": "https://github.com/OTRF/Security-Datasets/blob/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets/atomic/windows/defense_evasion/host/cmd_netsh_fw_mod_open_ports.zip",
+      "license": "MIT",
+      "commit_sha": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87",
+      "platform": "windows_sysmon",
+      "technique": "T1562.004",
+      "sysmon_1_10_13_total": 371,
+      "attack_slice_count": 2
+    },
+    {
+      "dataset_id": "T1218.004_installutil",
+      "source_repo": "OTRF/Security-Datasets",
+      "source_url": "https://github.com/OTRF/Security-Datasets/blob/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets/atomic/windows/defense_evasion/host/covenant_installutil.zip",
+      "license": "MIT",
+      "commit_sha": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87",
+      "platform": "windows_sysmon",
+      "technique": "T1218.004",
+      "sysmon_1_10_13_total": 860,
+      "attack_slice_count": 1
+    },
+    {
+      "dataset_id": "T1003.003_ntdsutil_dump",
+      "source_repo": "OTRF/Security-Datasets",
+      "source_url": "https://github.com/OTRF/Security-Datasets/blob/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets/atomic/windows/credential_access/host/cmd_dumping_ntds_dit_file_ntdsutil.zip",
+      "license": "MIT",
+      "commit_sha": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87",
+      "platform": "windows_sysmon",
+      "technique": "T1003.003",
+      "sysmon_1_10_13_total": 7843,
+      "attack_slice_count": 1
+    },
+    {
+      "dataset_id": "T1003.002_esentutl_sam",
+      "source_repo": "OTRF/Security-Datasets",
+      "source_url": "https://github.com/OTRF/Security-Datasets/blob/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets/atomic/windows/credential_access/host/cmd_sam_copy_esentutl.zip",
+      "license": "MIT",
+      "commit_sha": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87",
+      "platform": "windows_sysmon",
+      "technique": "T1003.002",
+      "sysmon_1_10_13_total": 454,
+      "attack_slice_count": 1
+    },
+    {
+      "dataset_id": "T1003.001_mimikatz_logonpw",
+      "source_repo": "OTRF/Security-Datasets",
+      "source_url": "https://github.com/OTRF/Security-Datasets/blob/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets/atomic/windows/credential_access/host/empire_mimikatz_logonpasswords.zip",
+      "license": "MIT",
+      "commit_sha": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87",
+      "platform": "windows_sysmon",
+      "technique": "T1003.001",
+      "sysmon_1_10_13_total": 318,
+      "attack_slice_count": 1
+    },
+    {
+      "dataset_id": "T1053.005_schtasks_std",
+      "source_repo": "OTRF/Security-Datasets",
+      "source_url": "https://github.com/OTRF/Security-Datasets/blob/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets/atomic/windows/persistence/host/empire_schtasks_creation_standard_user.zip",
+      "license": "MIT",
+      "commit_sha": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87",
+      "platform": "windows_sysmon",
+      "technique": "T1053.005",
+      "sysmon_1_10_13_total": 609,
+      "attack_slice_count": 1
+    },
+    {
+      "dataset_id": "T1547.001_reg_run_key",
+      "source_repo": "OTRF/Security-Datasets",
+      "source_url": "https://github.com/OTRF/Security-Datasets/blob/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets/atomic/windows/persistence/host/empire_persistence_registry_modification_run_keys_standard_user.zip",
+      "license": "MIT",
+      "commit_sha": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87",
+      "platform": "windows_sysmon",
+      "technique": "T1547.001",
+      "sysmon_1_10_13_total": 7427,
+      "attack_slice_count": 1
+    },
+    {
+      "dataset_id": "T1505.003_proxylogon_rce",
+      "source_repo": "OTRF/Security-Datasets",
+      "source_url": "https://github.com/OTRF/Security-Datasets/blob/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets/atomic/windows/persistence/host/proxylogon_ssrf_rce_poc.zip",
+      "license": "MIT",
+      "commit_sha": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87",
+      "platform": "windows_sysmon",
+      "technique": "T1505.003",
+      "sysmon_1_10_13_total": 3676,
+      "attack_slice_count": 2
+    },
+    {
+      "dataset_id": "T1069.001_net_localgroup",
+      "source_repo": "OTRF/Security-Datasets",
+      "source_url": "https://github.com/OTRF/Security-Datasets/blob/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets/atomic/windows/discovery/host/empire_shell_net_localgroup_administrators.zip",
+      "license": "MIT",
+      "commit_sha": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87",
+      "platform": "windows_sysmon",
+      "technique": "T1069.001",
+      "sysmon_1_10_13_total": 415,
+      "attack_slice_count": 2
+    },
+    {
+      "dataset_id": "T1087.001_net_local_users",
+      "source_repo": "OTRF/Security-Datasets",
+      "source_url": "https://github.com/OTRF/Security-Datasets/blob/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets/atomic/windows/discovery/host/empire_shell_net_local_users.zip",
+      "license": "MIT",
+      "commit_sha": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87",
+      "platform": "windows_sysmon",
+      "technique": "T1087.001",
+      "sysmon_1_10_13_total": 864,
+      "attack_slice_count": 2
+    },
+    {
+      "dataset_id": "T1548.002_uac_fodhelper",
+      "source_repo": "OTRF/Security-Datasets",
+      "source_url": "https://github.com/OTRF/Security-Datasets/blob/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets/atomic/windows/privilege_escalation/host/empire_uac_shellapi_fodhelper.zip",
+      "license": "MIT",
+      "commit_sha": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87",
+      "platform": "windows_sysmon",
+      "technique": "T1548.002",
+      "sysmon_1_10_13_total": 1112,
+      "attack_slice_count": 2
+    },
+    {
+      "dataset_id": "T1059.001_encoded_powershell_sysmon",
+      "source_repo": "splunk/attack_data",
+      "source_url": "https://github.com/splunk/attack_data/blob/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1059.001/encoded_powershell/windows-sysmon.log",
+      "license": "Apache-2.0",
+      "commit_sha": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+      "platform": "windows_sysmon",
+      "technique": "T1059.001",
+      "sysmon_1_10_13_total": 1130,
+      "attack_slice_count": 1
+    },
+    {
+      "dataset_id": "T1059.001_hidden_powershell_sysmon",
+      "source_repo": "splunk/attack_data",
+      "source_url": "https://github.com/splunk/attack_data/blob/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1059.001/hidden_powershell/windows-sysmon.log",
+      "license": "Apache-2.0",
+      "commit_sha": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+      "platform": "windows_sysmon",
+      "technique": "T1059.001",
+      "sysmon_1_10_13_total": 16972,
+      "attack_slice_count": 12
+    },
+    {
+      "dataset_id": "T1218.010_regsvr32_sysmon",
+      "source_repo": "splunk/attack_data",
+      "source_url": "https://github.com/splunk/attack_data/blob/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1218.010/atomic_red_team/windows-sysmon.log",
+      "license": "Apache-2.0",
+      "commit_sha": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+      "platform": "windows_sysmon",
+      "technique": "T1218.010",
+      "sysmon_1_10_13_total": 3280,
+      "attack_slice_count": 7
+    },
+    {
+      "dataset_id": "T1218.011_rundll32_sysmon",
+      "source_repo": "splunk/attack_data",
+      "source_url": "https://github.com/splunk/attack_data/blob/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1218.011/atomic_red_team/windows-sysmon.log",
+      "license": "Apache-2.0",
+      "commit_sha": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+      "platform": "windows_sysmon",
+      "technique": "T1218.011",
+      "sysmon_1_10_13_total": 11999,
+      "attack_slice_count": 4
+    },
+    {
+      "dataset_id": "T1490_shadowcopy_del_sysmon",
+      "source_repo": "splunk/attack_data",
+      "source_url": "https://github.com/splunk/attack_data/blob/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1490/shadowcopy_del/wmicshadowcopydelete_sysmon.log",
+      "license": "Apache-2.0",
+      "commit_sha": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+      "platform": "windows_sysmon",
+      "technique": "T1490",
+      "sysmon_1_10_13_total": 1,
+      "attack_slice_count": 1
+    },
+    {
+      "dataset_id": "T1562.001_defender_exclusion_sysmon",
+      "source_repo": "splunk/attack_data",
+      "source_url": "https://github.com/splunk/attack_data/blob/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1562.001/defender_exclusion_sysmon/sysmon.log",
+      "license": "Apache-2.0",
+      "commit_sha": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+      "platform": "windows_sysmon",
+      "technique": "T1562.001",
+      "sysmon_1_10_13_total": 3749,
+      "attack_slice_count": 5
+    },
+    {
+      "dataset_id": "T1047_wmic_sysmon",
+      "source_repo": "splunk/attack_data",
+      "source_url": "https://github.com/splunk/attack_data/blob/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1047/atomic_red_team/windows-sysmon.log",
+      "license": "Apache-2.0",
+      "commit_sha": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+      "platform": "windows_sysmon",
+      "technique": "T1047",
+      "sysmon_1_10_13_total": 6085,
+      "attack_slice_count": 4
+    },
+    {
+      "dataset_id": "T1078.004_aws_login_sfa_cloudtrail",
+      "source_repo": "splunk/attack_data",
+      "source_url": "https://github.com/splunk/attack_data/blob/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1078.004/aws_login_sfa/cloudtrail.json",
+      "license": "Apache-2.0",
+      "commit_sha": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+      "platform": "aws_cloudtrail",
+      "technique": "T1078.004",
+      "total_events": 2,
+      "attack_slice_count": 2
+    },
+    {
+      "dataset_id": "T1110.001_aws_login_failure_cloudtrail",
+      "source_repo": "splunk/attack_data",
+      "source_url": "https://github.com/splunk/attack_data/blob/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1110.001/aws_login_failure/aws_cloudtrail_events.json",
+      "license": "Apache-2.0",
+      "commit_sha": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+      "platform": "aws_cloudtrail",
+      "technique": "T1110.001",
+      "total_events": 7,
+      "attack_slice_count": 7
+    },
+    {
+      "dataset_id": "T1562.008_aws_delete_sec_cloudtrail",
+      "source_repo": "splunk/attack_data",
+      "source_url": "https://github.com/splunk/attack_data/blob/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1562.008/aws_delete_security_services/aws_cloudtrail_events.json",
+      "license": "Apache-2.0",
+      "commit_sha": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+      "platform": "aws_cloudtrail",
+      "technique": "T1562.008",
+      "total_events": 8,
+      "attack_slice_count": 8
+    },
+    {
+      "dataset_id": "T1098_aws_iam_delete_policy_cloudtrail",
+      "source_repo": "splunk/attack_data",
+      "source_url": "https://github.com/splunk/attack_data/blob/5950536c6392deaf5332da997ce41c48f4ac4e05/datasets/attack_techniques/T1098/aws_iam_delete_policy/aws_iam_delete_policy.json",
+      "license": "Apache-2.0",
+      "commit_sha": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+      "platform": "aws_cloudtrail",
+      "technique": "T1098",
+      "total_events": 116,
+      "attack_slice_count": 20
+    }
+  ]
+}

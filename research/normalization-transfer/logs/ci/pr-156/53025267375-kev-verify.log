@@ -1,0 +1,200 @@
+verify	Set up job	﻿2026-12-31T19:27:17.0439440Z Current runner version: '2.338.2'
+verify	Set up job	2026-12-31T19:27:17.0465524Z ##[group]Runner Image Provisioner
+verify	Set up job	2026-12-31T19:27:17.0466655Z Hosted Compute Agent
+verify	Set up job	2026-12-31T19:27:17.0467276Z Version: 20261216.650
+verify	Set up job	2026-12-31T19:27:17.0467900Z Commit: 986ba954cf47196e0e30b8eb79190c7831863610
+verify	Set up job	2026-12-31T19:27:17.0468727Z Build Date: 2026-12-16T19:58:31Z
+verify	Set up job	2026-12-31T19:27:17.0469417Z Worker ID: {524fe359-0683-4602-b9a5-22aa2ea48854}
+verify	Set up job	2026-12-31T19:27:17.0470102Z Region: westus
+verify	Set up job	2026-12-31T19:27:17.0470729Z Cloud: Azure
+verify	Set up job	2026-12-31T19:27:17.0471292Z ##[endgroup]
+verify	Set up job	2026-12-31T19:27:17.0473004Z ##[group]Operating System
+verify	Set up job	2026-12-31T19:27:17.0473676Z Ubuntu
+verify	Set up job	2026-12-31T19:27:17.0474179Z 26.04.1
+verify	Set up job	2026-12-31T19:27:17.0474753Z LTS
+verify	Set up job	2026-12-31T19:27:17.0475258Z ##[endgroup]
+verify	Set up job	2026-12-31T19:27:17.0475863Z ##[group]Runner Image
+verify	Set up job	2026-12-31T19:27:17.0476480Z Image: ubuntu-26.04
+verify	Set up job	2026-12-31T19:27:17.0477066Z Version: 20261220.41.1
+verify	Set up job	2026-12-31T19:27:17.0478196Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261220.41/images/ubuntu/Ubuntu2604-Readme.md
+verify	Set up job	2026-12-31T19:27:17.0480110Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261220.41
+verify	Set up job	2026-12-31T19:27:17.0481125Z ##[endgroup]
+verify	Set up job	2026-12-31T19:27:17.0482356Z ##[group]GITHUB_TOKEN Permissions
+verify	Set up job	2026-12-31T19:27:17.0484844Z Contents: read
+verify	Set up job	2026-12-31T19:27:17.0485525Z Issues: write
+verify	Set up job	2026-12-31T19:27:17.0486204Z Metadata: read
+verify	Set up job	2026-12-31T19:27:17.0486754Z ##[endgroup]
+verify	Set up job	2026-12-31T19:27:17.0488885Z Secret source: Actions
+verify	Set up job	2026-12-31T19:27:17.0489844Z Cache mode: write
+verify	Set up job	2026-12-31T19:27:17.0491019Z Prepare workflow directory
+verify	Set up job	2026-12-31T19:27:17.0838245Z Prepare all required actions
+verify	Set up job	2026-12-31T19:27:17.0909361Z Getting action download info
+verify	Set up job	2026-12-31T19:27:17.5087191Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+verify	Set up job	2026-12-31T19:27:17.6336164Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+verify	Set up job	2026-12-31T19:27:17.8406942Z Complete job name: verify
+verify	Run actions/checkout@v4	﻿2026-12-31T19:27:17.9507371Z ##[group]Run actions/checkout@v4
+verify	Run actions/checkout@v4	2026-12-31T19:27:17.9508358Z with:
+verify	Run actions/checkout@v4	2026-12-31T19:27:17.9508868Z   persist-credentials: false
+verify	Run actions/checkout@v4	2026-12-31T19:27:17.9509467Z   repository: szzxli/soc-home-lab
+verify	Run actions/checkout@v4	2026-12-31T19:27:17.9513857Z   token: ***
+verify	Run actions/checkout@v4	2026-12-31T19:27:17.9514344Z   ssh-strict: true
+verify	Run actions/checkout@v4	2026-12-31T19:27:17.9514826Z   ssh-user: git
+verify	Run actions/checkout@v4	2026-12-31T19:27:17.9515278Z   clean: true
+verify	Run actions/checkout@v4	2026-12-31T19:27:17.9515753Z   sparse-checkout-cone-mode: true
+verify	Run actions/checkout@v4	2026-12-31T19:27:17.9516320Z   fetch-depth: 1
+verify	Run actions/checkout@v4	2026-12-31T19:27:17.9516786Z   fetch-tags: false
+verify	Run actions/checkout@v4	2026-12-31T19:27:17.9517265Z   show-progress: true
+verify	Run actions/checkout@v4	2026-12-31T19:27:17.9517761Z   lfs: false
+verify	Run actions/checkout@v4	2026-12-31T19:27:17.9518206Z   submodules: false
+verify	Run actions/checkout@v4	2026-12-31T19:27:17.9518690Z   set-safe-directory: true
+verify	Run actions/checkout@v4	2026-12-31T19:27:17.9519252Z   allow-unsafe-pr-checkout: false
+verify	Run actions/checkout@v4	2026-12-31T19:27:17.9520083Z ##[endgroup]
+verify	Run actions/checkout@v4	2026-12-31T19:27:18.0600297Z Syncing repository: szzxli/soc-home-lab
+verify	Run actions/checkout@v4	2026-12-31T19:27:18.0603725Z ##[group]Getting Git version info
+verify	Run actions/checkout@v4	2026-12-31T19:27:18.0605331Z Working directory is '/home/runner/work/soc-home-lab/soc-home-lab'
+verify	Run actions/checkout@v4	2026-12-31T19:27:18.0607710Z [command]/usr/bin/git version
+verify	Run actions/checkout@v4	2026-12-31T19:27:18.0623239Z git version 2.56.1
+verify	Run actions/checkout@v4	2026-12-31T19:27:18.0649574Z ##[endgroup]
+verify	Run actions/checkout@v4	2026-12-31T19:27:18.0665037Z Temporarily overriding HOME='/home/runner/work/_temp/7c25cc08-1278-4183-bb46-27caaeae235c' before making global git config changes
+verify	Run actions/checkout@v4	2026-12-31T19:27:18.0667915Z Adding repository directory to the temporary git global config as a safe directory
+verify	Run actions/checkout@v4	2026-12-31T19:27:18.0672321Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/soc-home-lab/soc-home-lab
+verify	Run actions/checkout@v4	2026-12-31T19:27:18.0747493Z Deleting the contents of '/home/runner/work/soc-home-lab/soc-home-lab'
+verify	Run actions/checkout@v4	2026-12-31T19:27:18.0753356Z ##[group]Initializing the repository
+verify	Run actions/checkout@v4	2026-12-31T19:27:18.0759728Z [command]/usr/bin/git init /home/runner/work/soc-home-lab/soc-home-lab
+verify	Run actions/checkout@v4	2026-12-31T19:27:18.0915142Z hint: Using 'master' as the name for the initial branch. This default branch name
+verify	Run actions/checkout@v4	2026-12-31T19:27:18.0916693Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+verify	Run actions/checkout@v4	2026-12-31T19:27:18.0918863Z hint: to use in all of your new repositories, which will suppress this warning,
+verify	Run actions/checkout@v4	2026-12-31T19:27:18.0919703Z hint: call:
+verify	Run actions/checkout@v4	2026-12-31T19:27:18.0920545Z hint:
+verify	Run actions/checkout@v4	2026-12-31T19:27:18.0921275Z hint: 	git config --global init.defaultBranch <name>
+verify	Run actions/checkout@v4	2026-12-31T19:27:18.0922399Z hint:
+verify	Run actions/checkout@v4	2026-12-31T19:27:18.0923500Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+verify	Run actions/checkout@v4	2026-12-31T19:27:18.0924806Z hint: 'development'. The just-created branch can be renamed via this command:
+verify	Run actions/checkout@v4	2026-12-31T19:27:18.0925884Z hint:
+verify	Run actions/checkout@v4	2026-12-31T19:27:18.0926401Z hint: 	git branch -m <name>
+verify	Run actions/checkout@v4	2026-12-31T19:27:18.0927044Z hint:
+verify	Run actions/checkout@v4	2026-12-31T19:27:18.0928307Z hint: Disable this message with "git config set advice.defaultBranchName false"
+verify	Run actions/checkout@v4	2026-12-31T19:27:18.0934271Z Initialized empty Git repository in /home/runner/work/soc-home-lab/soc-home-lab/.git/
+verify	Run actions/checkout@v4	2026-12-31T19:27:18.0947598Z [command]/usr/bin/git remote add origin https://github.com/szzxli/soc-home-lab
+verify	Run actions/checkout@v4	2026-12-31T19:27:18.1042398Z ##[endgroup]
+verify	Run actions/checkout@v4	2026-12-31T19:27:18.1044855Z ##[group]Disabling automatic garbage collection
+verify	Run actions/checkout@v4	2026-12-31T19:27:18.1046447Z [command]/usr/bin/git config --local gc.auto 0
+verify	Run actions/checkout@v4	2026-12-31T19:27:18.1065657Z ##[endgroup]
+verify	Run actions/checkout@v4	2026-12-31T19:27:18.1067641Z ##[group]Setting up auth
+verify	Run actions/checkout@v4	2026-12-31T19:27:18.1086721Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+verify	Run actions/checkout@v4	2026-12-31T19:27:18.1134318Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+verify	Run actions/checkout@v4	2026-12-31T19:27:18.1696325Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+verify	Run actions/checkout@v4	2026-12-31T19:27:18.1739223Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+verify	Run actions/checkout@v4	2026-12-31T19:27:18.2035291Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+verify	Run actions/checkout@v4	2026-12-31T19:27:18.2073052Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+verify	Run actions/checkout@v4	2026-12-31T19:27:18.2344831Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+verify	Run actions/checkout@v4	2026-12-31T19:27:18.2385941Z ##[endgroup]
+verify	Run actions/checkout@v4	2026-12-31T19:27:18.2387627Z ##[group]Fetching the repository
+verify	Run actions/checkout@v4	2026-12-31T19:27:18.2398253Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +9106c4559ca38cd084a68b43c0b4ddc893134e21:refs/remotes/pull/156/merge
+verify	Run actions/checkout@v4	2026-12-31T19:27:19.1781762Z From https://github.com/szzxli/soc-home-lab
+verify	Run actions/checkout@v4	2026-12-31T19:27:19.1784100Z  * [new ref]         9106c4559ca38cd084a68b43c0b4ddc893134e21 -> pull/156/merge
+verify	Run actions/checkout@v4	2026-12-31T19:27:19.1787401Z ##[endgroup]
+verify	Run actions/checkout@v4	2026-12-31T19:27:19.1788564Z ##[group]Determining the checkout info
+verify	Run actions/checkout@v4	2026-12-31T19:27:19.1789900Z ##[endgroup]
+verify	Run actions/checkout@v4	2026-12-31T19:27:19.1796268Z [command]/usr/bin/git sparse-checkout disable
+verify	Run actions/checkout@v4	2026-12-31T19:27:19.1856141Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+verify	Run actions/checkout@v4	2026-12-31T19:27:19.1885087Z ##[group]Checking out the ref
+verify	Run actions/checkout@v4	2026-12-31T19:27:19.1888013Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/156/merge
+verify	Run actions/checkout@v4	2026-12-31T19:27:19.2888074Z Note: switching to 'refs/remotes/pull/156/merge'.
+verify	Run actions/checkout@v4	2026-12-31T19:27:19.2889130Z 
+verify	Run actions/checkout@v4	2026-12-31T19:27:19.2889867Z You are in 'detached HEAD' state. You can look around, make experimental
+verify	Run actions/checkout@v4	2026-12-31T19:27:19.2891622Z changes and commit them, and you can discard any commits you make in this
+verify	Run actions/checkout@v4	2026-12-31T19:27:19.2893988Z state without impacting any branches by switching back to a branch.
+verify	Run actions/checkout@v4	2026-12-31T19:27:19.2895145Z 
+verify	Run actions/checkout@v4	2026-12-31T19:27:19.2895855Z If you want to create a new branch to retain commits you create, you may
+verify	Run actions/checkout@v4	2026-12-31T19:27:19.2897557Z do so (now or later) by using -c with the switch command. Example:
+verify	Run actions/checkout@v4	2026-12-31T19:27:19.2898539Z 
+verify	Run actions/checkout@v4	2026-12-31T19:27:19.2899444Z   git switch -c <new-branch-name>
+verify	Run actions/checkout@v4	2026-12-31T19:27:19.2900284Z 
+verify	Run actions/checkout@v4	2026-12-31T19:27:19.2900814Z Or undo this operation with:
+verify	Run actions/checkout@v4	2026-12-31T19:27:19.2901968Z 
+verify	Run actions/checkout@v4	2026-12-31T19:27:19.2902827Z   git switch -
+verify	Run actions/checkout@v4	2026-12-31T19:27:19.2903752Z 
+verify	Run actions/checkout@v4	2026-12-31T19:27:19.2905177Z Turn off this advice by setting config variable advice.detachedHead to false
+verify	Run actions/checkout@v4	2026-12-31T19:27:19.2907011Z 
+verify	Run actions/checkout@v4	2026-12-31T19:27:19.2908640Z HEAD is now at 9106c45 Merge 012f24a02e779a656c2ee79f0aefbef5493b6879 into 6287df6d5bcfee9616f3096ac8416ebb6f1e1787
+verify	Run actions/checkout@v4	2026-12-31T19:27:19.2914191Z ##[endgroup]
+verify	Run actions/checkout@v4	2026-12-31T19:27:19.2956686Z [command]/usr/bin/git log -1 --format=%H
+verify	Run actions/checkout@v4	2026-12-31T19:27:19.2981136Z 9106c4559ca38cd084a68b43c0b4ddc893134e21
+verify	Run actions/checkout@v4	2026-12-31T19:27:19.2991240Z ##[group]Removing auth
+verify	Run actions/checkout@v4	2026-12-31T19:27:19.2994733Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+verify	Run actions/checkout@v4	2026-12-31T19:27:19.3025991Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+verify	Run actions/checkout@v4	2026-12-31T19:27:19.3299727Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+verify	Run actions/checkout@v4	2026-12-31T19:27:19.3322100Z http.https://github.com/.extraheader
+verify	Run actions/checkout@v4	2026-12-31T19:27:19.3330332Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+verify	Run actions/checkout@v4	2026-12-31T19:27:19.3363747Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+verify	Run actions/checkout@v4	2026-12-31T19:27:19.3630500Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+verify	Run actions/checkout@v4	2026-12-31T19:27:19.3665026Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+verify	Run actions/checkout@v4	2026-12-31T19:27:19.3930413Z ##[endgroup]
+verify	Run actions/setup-python@v5	﻿2026-12-31T19:27:19.4444749Z ##[group]Run actions/setup-python@v5
+verify	Run actions/setup-python@v5	2026-12-31T19:27:19.4446423Z with:
+verify	Run actions/setup-python@v5	2026-12-31T19:27:19.4447634Z   python-version: 3.12
+verify	Run actions/setup-python@v5	2026-12-31T19:27:19.4449031Z   check-latest: false
+verify	Run actions/setup-python@v5	2026-12-31T19:27:19.4464938Z   token: ***
+verify	Run actions/setup-python@v5	2026-12-31T19:27:19.4466219Z   update-environment: true
+verify	Run actions/setup-python@v5	2026-12-31T19:27:19.4467714Z   allow-prereleases: false
+verify	Run actions/setup-python@v5	2026-12-31T19:27:19.4469171Z   freethreaded: false
+verify	Run actions/setup-python@v5	2026-12-31T19:27:19.4470476Z ##[endgroup]
+verify	Run actions/setup-python@v5	2026-12-31T19:27:19.5837685Z ##[group]Installed versions
+verify	Run actions/setup-python@v5	2026-12-31T19:27:19.7585634Z (node:2445) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+verify	Run actions/setup-python@v5	2026-12-31T19:27:19.7588863Z (Use `node --trace-deprecation ...` to show where the warning was created)
+verify	Run actions/setup-python@v5	2026-12-31T19:27:19.7591021Z Successfully set up CPython (3.12.16)
+verify	Run actions/setup-python@v5	2026-12-31T19:27:19.7593778Z ##[endgroup]
+verify	Unit tests for the verifier and the noisy-data scorecard	﻿2026-12-31T19:27:19.7819919Z ##[group]Run python -m pip install --quiet pytest requests pysigma
+verify	Unit tests for the verifier and the noisy-data scorecard	2026-12-31T19:27:19.7823984Z ^[[36;1mpython -m pip install --quiet pytest requests pysigma^[[0m
+verify	Unit tests for the verifier and the noisy-data scorecard	2026-12-31T19:27:19.7827146Z ^[[36;1mpython -m pytest -q tools/tests^[[0m
+verify	Unit tests for the verifier and the noisy-data scorecard	2026-12-31T19:27:19.8085742Z shell: /usr/bin/bash -e {0}
+verify	Unit tests for the verifier and the noisy-data scorecard	2026-12-31T19:27:19.8086879Z env:
+verify	Unit tests for the verifier and the noisy-data scorecard	2026-12-31T19:27:19.8087982Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+verify	Unit tests for the verifier and the noisy-data scorecard	2026-12-31T19:27:19.8089819Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+verify	Unit tests for the verifier and the noisy-data scorecard	2026-12-31T19:27:19.8091670Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+verify	Unit tests for the verifier and the noisy-data scorecard	2026-12-31T19:27:19.8093592Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+verify	Unit tests for the verifier and the noisy-data scorecard	2026-12-31T19:27:19.8095286Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+verify	Unit tests for the verifier and the noisy-data scorecard	2026-12-31T19:27:19.8096986Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+verify	Unit tests for the verifier and the noisy-data scorecard	2026-12-31T19:27:19.8098409Z ##[endgroup]
+verify	Unit tests for the verifier and the noisy-data scorecard	2026-12-31T19:27:28.6633572Z ........................................................................ [ 59%]
+verify	Unit tests for the verifier and the noisy-data scorecard	2026-12-31T19:27:34.2573804Z ..................................................                       [100%]
+verify	Unit tests for the verifier and the noisy-data scorecard	2026-12-31T19:27:34.2574740Z 122 passed in 7.47s
+verify	Check every KEV claim against the live CISA feed	﻿2026-12-31T19:27:34.3075828Z ##[group]Run set +e
+verify	Check every KEV claim against the live CISA feed	2026-12-31T19:27:34.3076310Z ^[[36;1mset +e^[[0m
+verify	Check every KEV claim against the live CISA feed	2026-12-31T19:27:34.3076612Z ^[[36;1mpython tools/verify_kev.py --report kev-report.md^[[0m
+verify	Check every KEV claim against the live CISA feed	2026-12-31T19:27:34.3076962Z ^[[36;1mcode=$?^[[0m
+verify	Check every KEV claim against the live CISA feed	2026-12-31T19:27:34.3077206Z ^[[36;1mecho "code=$code" >> "$GITHUB_OUTPUT"^[[0m
+verify	Check every KEV claim against the live CISA feed	2026-12-31T19:27:34.3077545Z ^[[36;1mcat kev-report.md >> "$GITHUB_STEP_SUMMARY"^[[0m
+verify	Check every KEV claim against the live CISA feed	2026-12-31T19:27:34.3077849Z ^[[36;1mexit 0^[[0m
+verify	Check every KEV claim against the live CISA feed	2026-12-31T19:27:34.3120640Z shell: /usr/bin/bash -e {0}
+verify	Check every KEV claim against the live CISA feed	2026-12-31T19:27:34.3120911Z env:
+verify	Check every KEV claim against the live CISA feed	2026-12-31T19:27:34.3121189Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+verify	Check every KEV claim against the live CISA feed	2026-12-31T19:27:34.3121646Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+verify	Check every KEV claim against the live CISA feed	2026-12-31T19:27:34.3122091Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+verify	Check every KEV claim against the live CISA feed	2026-12-31T19:27:34.3122518Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+verify	Check every KEV claim against the live CISA feed	2026-12-31T19:27:34.3123119Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+verify	Check every KEV claim against the live CISA feed	2026-12-31T19:27:34.3123517Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+verify	Check every KEV claim against the live CISA feed	2026-12-31T19:27:34.3123889Z ##[endgroup]
+verify	Check every KEV claim against the live CISA feed	2026-12-31T19:27:34.6741732Z feed source: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+verify	Check every KEV claim against the live CISA feed	2026-12-31T19:27:34.6742952Z ## KEV verification: all claims match
+verify	Check every KEV claim against the live CISA feed	2026-12-31T19:27:34.6743366Z 
+verify	Check every KEV claim against the live CISA feed	2026-12-31T19:27:34.6744164Z CISA KEV feed: catalog version **2026.12.31**, released 2026-12-31T16:00:17.7836Z, 1883 entries. Repo last verified 2026-12-31 (catalog 2026.12.31). Tracked CVEs: 285.
+verify	Check every KEV claim against the live CISA feed	2026-12-31T19:27:34.6745067Z 
+verify	Post Run actions/setup-python@v5	﻿2026-12-31T19:27:34.7070690Z Post job cleanup.
+verify	Post Run actions/setup-python@v5	2026-12-31T19:27:34.8345751Z (node:2503) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+verify	Post Run actions/setup-python@v5	2026-12-31T19:27:34.8346760Z (Use `node --trace-deprecation ...` to show where the warning was created)
+verify	Post Run actions/checkout@v4	﻿2026-12-31T19:27:34.8561561Z Post job cleanup.
+verify	Post Run actions/checkout@v4	2026-12-31T19:27:34.9583770Z [command]/usr/bin/git version
+verify	Post Run actions/checkout@v4	2026-12-31T19:27:34.9621385Z git version 2.56.1
+verify	Post Run actions/checkout@v4	2026-12-31T19:27:34.9666739Z Temporarily overriding HOME='/home/runner/work/_temp/c9731953-fe69-41ac-8763-7751989ff7ac' before making global git config changes
+verify	Post Run actions/checkout@v4	2026-12-31T19:27:34.9667920Z Adding repository directory to the temporary git global config as a safe directory
+verify	Post Run actions/checkout@v4	2026-12-31T19:27:34.9673196Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/soc-home-lab/soc-home-lab
+verify	Post Run actions/checkout@v4	2026-12-31T19:27:34.9733705Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+verify	Post Run actions/checkout@v4	2026-12-31T19:27:34.9808950Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+verify	Post Run actions/checkout@v4	2026-12-31T19:27:35.0289729Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+verify	Post Run actions/checkout@v4	2026-12-31T19:27:35.0348975Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+verify	Post Run actions/checkout@v4	2026-12-31T19:27:35.0785643Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+verify	Post Run actions/checkout@v4	2026-12-31T19:27:35.0828921Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+verify	Complete job	﻿2026-12-31T19:27:35.1334032Z Cleaning up orphan processes
+verify	Complete job	2026-12-31T19:27:35.1731988Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

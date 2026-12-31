@@ -1,0 +1,1124 @@
+fuzz-smoke	Set up job	﻿2026-12-31T19:27:16.6313091Z Current runner version: '2.338.2'
+fuzz-smoke	Set up job	2026-12-31T19:27:16.6339737Z ##[group]Runner Image Provisioner
+fuzz-smoke	Set up job	2026-12-31T19:27:16.6340907Z Hosted Compute Agent
+fuzz-smoke	Set up job	2026-12-31T19:27:16.6341557Z Version: 20261216.650
+fuzz-smoke	Set up job	2026-12-31T19:27:16.6342280Z Commit: 986ba954cf47196e0e30b8eb79190c7831863610
+fuzz-smoke	Set up job	2026-12-31T19:27:16.6343042Z Build Date: 2026-12-16T19:58:31Z
+fuzz-smoke	Set up job	2026-12-31T19:27:16.6343740Z Worker ID: {2a1a1d01-36eb-49e7-a57e-c631afdfcde4}
+fuzz-smoke	Set up job	2026-12-31T19:27:16.6344514Z Region: eastus
+fuzz-smoke	Set up job	2026-12-31T19:27:16.6345067Z Cloud: Azure
+fuzz-smoke	Set up job	2026-12-31T19:27:16.6345679Z ##[endgroup]
+fuzz-smoke	Set up job	2026-12-31T19:27:16.6347520Z ##[group]Operating System
+fuzz-smoke	Set up job	2026-12-31T19:27:16.6348253Z Ubuntu
+fuzz-smoke	Set up job	2026-12-31T19:27:16.6348773Z 26.04.1
+fuzz-smoke	Set up job	2026-12-31T19:27:16.6349262Z LTS
+fuzz-smoke	Set up job	2026-12-31T19:27:16.6349865Z ##[endgroup]
+fuzz-smoke	Set up job	2026-12-31T19:27:16.6350407Z ##[group]Runner Image
+fuzz-smoke	Set up job	2026-12-31T19:27:16.6351401Z Image: ubuntu-26.04
+fuzz-smoke	Set up job	2026-12-31T19:27:16.6351990Z Version: 20261220.41.1
+fuzz-smoke	Set up job	2026-12-31T19:27:16.6353028Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261220.41/images/ubuntu/Ubuntu2604-Readme.md
+fuzz-smoke	Set up job	2026-12-31T19:27:16.6354798Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261220.41
+fuzz-smoke	Set up job	2026-12-31T19:27:16.6355841Z ##[endgroup]
+fuzz-smoke	Set up job	2026-12-31T19:27:16.6356937Z ##[group]GITHUB_TOKEN Permissions
+fuzz-smoke	Set up job	2026-12-31T19:27:16.6359037Z Contents: read
+fuzz-smoke	Set up job	2026-12-31T19:27:16.6359684Z Metadata: read
+fuzz-smoke	Set up job	2026-12-31T19:27:16.6360341Z ##[endgroup]
+fuzz-smoke	Set up job	2026-12-31T19:27:16.6362711Z Secret source: Actions
+fuzz-smoke	Set up job	2026-12-31T19:27:16.6363737Z Cache mode: write
+fuzz-smoke	Set up job	2026-12-31T19:27:16.6364800Z Prepare workflow directory
+fuzz-smoke	Set up job	2026-12-31T19:27:16.6687460Z Prepare all required actions
+fuzz-smoke	Set up job	2026-12-31T19:27:16.6756276Z Getting action download info
+fuzz-smoke	Set up job	2026-12-31T19:27:16.9287100Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+fuzz-smoke	Set up job	2026-12-31T19:27:17.1324802Z Complete job name: fuzz-smoke
+fuzz-smoke	Run actions/checkout@v4	﻿2026-12-31T19:27:17.2222000Z ##[group]Run actions/checkout@v4
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.2222905Z with:
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.2223375Z   persist-credentials: false
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.2223931Z   repository: szzxli/soc-home-lab
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.2227841Z   token: ***
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.2228314Z   ssh-strict: true
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.2228776Z   ssh-user: git
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.2229210Z   clean: true
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.2229663Z   sparse-checkout-cone-mode: true
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.2230191Z   fetch-depth: 1
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.2230855Z   fetch-tags: false
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.2231335Z   show-progress: true
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.2231793Z   lfs: false
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.2232223Z   submodules: false
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.2232691Z   set-safe-directory: true
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.2233212Z   allow-unsafe-pr-checkout: false
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.2234068Z ##[endgroup]
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.3262169Z Syncing repository: szzxli/soc-home-lab
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.3264091Z ##[group]Getting Git version info
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.3265252Z Working directory is '/home/runner/work/soc-home-lab/soc-home-lab'
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.3266735Z [command]/usr/bin/git version
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.3267357Z git version 2.56.1
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.3302665Z ##[endgroup]
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.3309718Z Temporarily overriding HOME='/home/runner/work/_temp/7cf8c4c5-618b-4ff3-8c4c-1fbcfc9b07b3' before making global git config changes
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.3312547Z Adding repository directory to the temporary git global config as a safe directory
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.3314713Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/soc-home-lab/soc-home-lab
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.3380026Z Deleting the contents of '/home/runner/work/soc-home-lab/soc-home-lab'
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.3386007Z ##[group]Initializing the repository
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.3391346Z [command]/usr/bin/git init /home/runner/work/soc-home-lab/soc-home-lab
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.3568603Z hint: Using 'master' as the name for the initial branch. This default branch name
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.3570959Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.3572682Z hint: to use in all of your new repositories, which will suppress this warning,
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.3574505Z hint: call:
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.3575352Z hint:
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.3576297Z hint: 	git config --global init.defaultBranch <name>
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.3577516Z hint:
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.3578643Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.3580360Z hint: 'development'. The just-created branch can be renamed via this command:
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.3581993Z hint:
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.3583107Z hint: 	git branch -m <name>
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.3584342Z hint:
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.3585913Z hint: Disable this message with "git config set advice.defaultBranchName false"
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.3588480Z Initialized empty Git repository in /home/runner/work/soc-home-lab/soc-home-lab/.git/
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.3609396Z [command]/usr/bin/git remote add origin https://github.com/szzxli/soc-home-lab
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.3661709Z ##[endgroup]
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.3662637Z ##[group]Disabling automatic garbage collection
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.3666431Z [command]/usr/bin/git config --local gc.auto 0
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.3699609Z ##[endgroup]
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.3700455Z ##[group]Setting up auth
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.3709718Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.3756183Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.4278338Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.4313311Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.4583376Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.4621455Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.4885438Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.4925251Z ##[endgroup]
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.4926118Z ##[group]Fetching the repository
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:17.4935248Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +9106c4559ca38cd084a68b43c0b4ddc893134e21:refs/remotes/pull/156/merge
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:18.1741584Z From https://github.com/szzxli/soc-home-lab
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:18.1744480Z  * [new ref]         9106c4559ca38cd084a68b43c0b4ddc893134e21 -> pull/156/merge
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:18.1751227Z ##[endgroup]
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:18.1753979Z ##[group]Determining the checkout info
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:18.1756971Z ##[endgroup]
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:18.1758619Z [command]/usr/bin/git sparse-checkout disable
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:18.1812916Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:18.1842939Z ##[group]Checking out the ref
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:18.1845389Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/156/merge
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:18.2839857Z Note: switching to 'refs/remotes/pull/156/merge'.
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:18.2841643Z 
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:18.2843020Z You are in 'detached HEAD' state. You can look around, make experimental
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:18.2846242Z changes and commit them, and you can discard any commits you make in this
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:18.2849411Z state without impacting any branches by switching back to a branch.
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:18.2851516Z 
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:18.2852804Z If you want to create a new branch to retain commits you create, you may
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:18.2855050Z do so (now or later) by using -c with the switch command. Example:
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:18.2856573Z 
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:18.2857386Z   git switch -c <new-branch-name>
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:18.2858286Z 
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:18.2859108Z Or undo this operation with:
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:18.2860195Z 
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:18.2861826Z   git switch -
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:18.2862899Z 
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:18.2864314Z Turn off this advice by setting config variable advice.detachedHead to false
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:18.2866079Z 
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:18.2868215Z HEAD is now at 9106c45 Merge 012f24a02e779a656c2ee79f0aefbef5493b6879 into 6287df6d5bcfee9616f3096ac8416ebb6f1e1787
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:18.2875216Z ##[endgroup]
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:18.2911893Z [command]/usr/bin/git log -1 --format=%H
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:18.2942177Z 9106c4559ca38cd084a68b43c0b4ddc893134e21
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:18.2956793Z ##[group]Removing auth
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:18.2959465Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:18.2995069Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:18.3288754Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:18.3314994Z http.https://github.com/.extraheader
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:18.3322436Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:18.3355546Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:18.3621633Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:18.3654114Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+fuzz-smoke	Run actions/checkout@v4	2026-12-31T19:27:18.3912912Z ##[endgroup]
+fuzz-smoke	Install clang	﻿2026-12-31T19:27:18.4129735Z ##[group]Run sudo apt-get update -qq
+fuzz-smoke	Install clang	2026-12-31T19:27:18.4130317Z ^[[36;1msudo apt-get update -qq^[[0m
+fuzz-smoke	Install clang	2026-12-31T19:27:18.4131030Z ^[[36;1msudo apt-get install -y -qq clang^[[0m
+fuzz-smoke	Install clang	2026-12-31T19:27:18.4205405Z shell: /usr/bin/bash -e {0}
+fuzz-smoke	Install clang	2026-12-31T19:27:18.4205818Z ##[endgroup]
+fuzz-smoke	Install clang	2026-12-31T19:27:23.6430099Z Selecting previously unselected package clang.
+fuzz-smoke	Install clang	2026-12-31T19:27:23.6697690Z (Reading database ... 
+fuzz-smoke	Install clang	2026-12-31T19:27:23.6698571Z (Reading database ... 5%
+fuzz-smoke	Install clang	2026-12-31T19:27:23.6699342Z (Reading database ... 10%
+fuzz-smoke	Install clang	2026-12-31T19:27:23.6699823Z (Reading database ... 15%
+fuzz-smoke	Install clang	2026-12-31T19:27:23.6700262Z (Reading database ... 20%
+fuzz-smoke	Install clang	2026-12-31T19:27:23.6701010Z (Reading database ... 25%
+fuzz-smoke	Install clang	2026-12-31T19:27:23.6701828Z (Reading database ... 30%
+fuzz-smoke	Install clang	2026-12-31T19:27:23.6702453Z (Reading database ... 35%
+fuzz-smoke	Install clang	2026-12-31T19:27:23.6702757Z (Reading database ... 40%
+fuzz-smoke	Install clang	2026-12-31T19:27:23.6703044Z (Reading database ... 45%
+fuzz-smoke	Install clang	2026-12-31T19:27:23.6703320Z (Reading database ... 50%
+fuzz-smoke	Install clang	2026-12-31T19:27:23.7471858Z (Reading database ... 55%
+fuzz-smoke	Install clang	2026-12-31T19:27:23.7856010Z (Reading database ... 60%
+fuzz-smoke	Install clang	2026-12-31T19:27:23.8188433Z (Reading database ... 65%
+fuzz-smoke	Install clang	2026-12-31T19:27:23.8525798Z (Reading database ... 70%
+fuzz-smoke	Install clang	2026-12-31T19:27:23.8941981Z (Reading database ... 75%
+fuzz-smoke	Install clang	2026-12-31T19:27:23.9463526Z (Reading database ... 80%
+fuzz-smoke	Install clang	2026-12-31T19:27:24.0631789Z (Reading database ... 85%
+fuzz-smoke	Install clang	2026-12-31T19:27:24.2598953Z (Reading database ... 90%
+fuzz-smoke	Install clang	2026-12-31T19:27:24.4105075Z (Reading database ... 95%
+fuzz-smoke	Install clang	2026-12-31T19:27:24.4147703Z (Reading database ... 100%
+fuzz-smoke	Install clang	2026-12-31T19:27:24.4148355Z (Reading database ... 214915 files and directories currently installed.)
+fuzz-smoke	Install clang	2026-12-31T19:27:24.4149368Z Preparing to unpack .../clang_1%3a21.1.6-71_amd64v3.deb ...
+fuzz-smoke	Install clang	2026-12-31T19:27:24.4175068Z Unpacking clang (1:21.1.6-71) ...
+fuzz-smoke	Install clang	2026-12-31T19:27:24.4624810Z Setting up clang (1:21.1.6-71) ...
+fuzz-smoke	Install clang	2026-12-31T19:27:24.4846231Z Processing triggers for man-db (2.13.1-1build1) ...
+fuzz-smoke	Install clang	2026-12-31T19:27:24.4870989Z Not building database; man-db/auto-update is not 'true'.
+fuzz-smoke	Install clang	2026-12-31T19:27:25.1291033Z 
+fuzz-smoke	Install clang	2026-12-31T19:27:25.1292475Z Running kernel seems to be up-to-date.
+fuzz-smoke	Install clang	2026-12-31T19:27:25.1293199Z 
+fuzz-smoke	Install clang	2026-12-31T19:27:25.1293701Z Restarting services...
+fuzz-smoke	Install clang	2026-12-31T19:27:25.1383521Z 
+fuzz-smoke	Install clang	2026-12-31T19:27:25.1384081Z Service restarts being deferred:
+fuzz-smoke	Install clang	2026-12-31T19:27:25.1387778Z  systemctl restart hosted-compute-agent.service
+fuzz-smoke	Install clang	2026-12-31T19:27:25.1388234Z 
+fuzz-smoke	Install clang	2026-12-31T19:27:25.1411555Z No containers need to be restarted.
+fuzz-smoke	Install clang	2026-12-31T19:27:25.1411898Z 
+fuzz-smoke	Install clang	2026-12-31T19:27:25.1412106Z No user sessions are running outdated binaries.
+fuzz-smoke	Install clang	2026-12-31T19:27:25.9979952Z 
+fuzz-smoke	Install clang	2026-12-31T19:27:25.9980289Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	﻿2026-12-31T19:27:26.0103325Z ##[group]Run make -C labs/fuzzing-re fuzz-fixed FUZZ_TIME=60
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:26.0103832Z ^[[36;1mmake -C labs/fuzzing-re fuzz-fixed FUZZ_TIME=60^[[0m
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:26.0146730Z shell: /usr/bin/bash -e {0}
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:26.0146998Z ##[endgroup]
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:26.0235712Z make: Entering directory '/home/runner/work/soc-home-lab/soc-home-lab/labs/fuzzing-re'
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:26.0236447Z python3 fuzz/make_seeds.py
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:26.0354242Z Wrote 5 seed files to /home/runner/work/soc-home-lab/soc-home-lab/labs/fuzzing-re/fuzz/../corpus
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:26.0376627Z mkdir -p bin
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:26.0403395Z clang -Wall -Wextra -Isrc -g -O1 -fsanitize=fuzzer,address,undefined -fno-omit-frame-pointer src/tlv_parser.c fuzz/fuzz_tlv.c -o bin/fuzz_tlv_fixed
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:35.7445754Z clang -Wall -Wextra -Isrc -g -O1 -fsanitize=address,undefined src/tlv_parser.c src/tlv_parse_cli.c -o bin/tlv_cli_fixed_asan
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1687350Z ./bin/fuzz_tlv_fixed -max_total_time=60 -seed=42 corpus/
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1745282Z INFO: Running with entropic power schedule (0xFF, 100).
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1745859Z INFO: Seed: 42
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1855438Z INFO: Loaded 1 modules   (264 inline 8-bit counters): 264 [0x559002563b80, 0x559002563c88), 
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1856698Z INFO: Loaded 1 PC tables (264 PCs): 264 [0x559002563c88,0x559002564d08), 
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1863201Z INFO:        5 files found in corpus/
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1864153Z INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 4096 bytes
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1865518Z INFO: seed corpus: files: 5 min: 20b max: 66b total: 176b rss: 32Mb
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1877222Z #6	INITED cov: 72 ft: 87 corp: 5/176b exec/s: 0 rss: 33Mb
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1879924Z #7	NEW    cov: 72 ft: 88 corp: 6/198b lim: 66 exec/s: 0 rss: 33Mb L: 22/66 MS: 1 InsertByte-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1885005Z #8	NEW    cov: 73 ft: 90 corp: 7/227b lim: 66 exec/s: 0 rss: 33Mb L: 29/66 MS: 1 CMP- DE: "\001\000\000\000"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1886205Z #9	NEW    cov: 77 ft: 94 corp: 8/254b lim: 66 exec/s: 0 rss: 33Mb L: 27/66 MS: 1 CrossOver-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1887488Z #10	NEW    cov: 77 ft: 95 corp: 9/275b lim: 66 exec/s: 0 rss: 33Mb L: 21/66 MS: 1 ChangeBit-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1889965Z #11	NEW    cov: 81 ft: 99 corp: 10/298b lim: 66 exec/s: 0 rss: 33Mb L: 23/66 MS: 1 InsertByte-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1894092Z #17	NEW    cov: 89 ft: 107 corp: 11/338b lim: 66 exec/s: 0 rss: 33Mb L: 40/66 MS: 1 PersAutoDict- DE: "\001\000\000\000"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1899374Z #21	NEW    cov: 93 ft: 111 corp: 12/385b lim: 66 exec/s: 0 rss: 33Mb L: 47/66 MS: 4 CMP-PersAutoDict-InsertByte-ChangeBinInt- DE: "\001\000"-"\001\000\000\000"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1902718Z #28	NEW    cov: 93 ft: 116 corp: 13/451b lim: 66 exec/s: 0 rss: 33Mb L: 66/66 MS: 2 ChangeASCIIInt-ShuffleBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1908040Z #39	REDUCE cov: 93 ft: 116 corp: 13/434b lim: 66 exec/s: 0 rss: 33Mb L: 23/66 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1909835Z #50	REDUCE cov: 93 ft: 116 corp: 13/413b lim: 66 exec/s: 0 rss: 33Mb L: 45/66 MS: 1 CrossOver-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1912576Z #87	NEW    cov: 97 ft: 120 corp: 14/440b lim: 66 exec/s: 0 rss: 33Mb L: 27/66 MS: 2 PersAutoDict-ShuffleBytes- DE: "\001\000\000\000"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1915073Z #145	REDUCE cov: 97 ft: 120 corp: 14/435b lim: 66 exec/s: 0 rss: 33Mb L: 24/66 MS: 3 ChangeASCIIInt-CopyPart-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1916803Z #157	REDUCE cov: 97 ft: 120 corp: 14/423b lim: 66 exec/s: 0 rss: 33Mb L: 15/66 MS: 2 PersAutoDict-EraseBytes- DE: "\001\000"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1919049Z #209	NEW    cov: 101 ft: 124 corp: 15/424b lim: 66 exec/s: 0 rss: 33Mb L: 1/66 MS: 2 EraseBytes-CrossOver-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1920340Z #215	NEW    cov: 105 ft: 128 corp: 16/444b lim: 66 exec/s: 0 rss: 33Mb L: 20/66 MS: 1 ChangeBinInt-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1923752Z #266	REDUCE cov: 105 ft: 128 corp: 16/438b lim: 66 exec/s: 0 rss: 33Mb L: 17/66 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1925620Z #278	NEW    cov: 106 ft: 129 corp: 17/458b lim: 66 exec/s: 0 rss: 33Mb L: 20/66 MS: 2 ChangeBinInt-ChangeBinInt-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1927008Z #285	NEW    cov: 106 ft: 136 corp: 18/524b lim: 66 exec/s: 0 rss: 34Mb L: 66/66 MS: 2 ChangeBinInt-CopyPart-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1930084Z #347	REDUCE cov: 106 ft: 136 corp: 18/520b lim: 66 exec/s: 0 rss: 34Mb L: 23/66 MS: 2 CMP-EraseBytes- DE: "\377\377"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1932349Z #362	NEW    cov: 110 ft: 140 corp: 19/565b lim: 66 exec/s: 0 rss: 34Mb L: 45/66 MS: 5 ChangeBinInt-CrossOver-CopyPart-ChangeBit-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1934928Z #406	NEW    cov: 114 ft: 144 corp: 20/622b lim: 66 exec/s: 0 rss: 34Mb L: 57/66 MS: 4 ChangeBit-ChangeASCIIInt-CMP-CMP- DE: "7\000\000\000\000\000\000\000"-"\001\000\000\000"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1936299Z #442	NEW    cov: 114 ft: 146 corp: 21/688b lim: 66 exec/s: 0 rss: 34Mb L: 66/66 MS: 1 CopyPart-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1937876Z #450	REDUCE cov: 114 ft: 146 corp: 21/678b lim: 66 exec/s: 0 rss: 34Mb L: 13/66 MS: 3 ChangeByte-ShuffleBytes-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1940103Z #506	REDUCE cov: 114 ft: 146 corp: 21/675b lim: 66 exec/s: 0 rss: 34Mb L: 12/66 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1942606Z #525	NEW    cov: 118 ft: 150 corp: 22/729b lim: 66 exec/s: 0 rss: 34Mb L: 54/66 MS: 4 CrossOver-InsertRepeatedBytes-CMP-InsertRepeatedBytes- DE: "\256\377\377\377"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1944191Z #526	REDUCE cov: 118 ft: 150 corp: 22/724b lim: 66 exec/s: 0 rss: 34Mb L: 12/66 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1945645Z #562	REDUCE cov: 118 ft: 150 corp: 22/715b lim: 66 exec/s: 0 rss: 34Mb L: 36/66 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1949497Z #689	REDUCE cov: 118 ft: 150 corp: 22/710b lim: 66 exec/s: 0 rss: 34Mb L: 7/66 MS: 2 ShuffleBytes-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1953080Z #763	REDUCE cov: 118 ft: 150 corp: 22/706b lim: 66 exec/s: 0 rss: 34Mb L: 8/66 MS: 4 ChangeBit-ChangeBit-ChangeBinInt-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1955148Z #794	REDUCE cov: 118 ft: 150 corp: 22/695b lim: 66 exec/s: 0 rss: 34Mb L: 55/66 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1958600Z #941	NEW    cov: 120 ft: 152 corp: 23/737b lim: 66 exec/s: 0 rss: 34Mb L: 42/66 MS: 2 CopyPart-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1959780Z #947	NEW    cov: 120 ft: 153 corp: 24/771b lim: 66 exec/s: 0 rss: 34Mb L: 34/66 MS: 1 CopyPart-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1963824Z #1048	REDUCE cov: 120 ft: 153 corp: 24/765b lim: 66 exec/s: 0 rss: 34Mb L: 41/66 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1965606Z #1061	REDUCE cov: 120 ft: 153 corp: 24/760b lim: 66 exec/s: 0 rss: 34Mb L: 52/66 MS: 3 InsertByte-CopyPart-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1968238Z #1148	REDUCE cov: 120 ft: 153 corp: 24/750b lim: 66 exec/s: 0 rss: 34Mb L: 24/66 MS: 2 CopyPart-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1970463Z #1181	REDUCE cov: 120 ft: 153 corp: 24/747b lim: 66 exec/s: 0 rss: 34Mb L: 21/66 MS: 3 ChangeBit-ChangeASCIIInt-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1974805Z #1323	REDUCE cov: 120 ft: 153 corp: 24/735b lim: 66 exec/s: 0 rss: 34Mb L: 24/66 MS: 2 ChangeBit-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1976845Z #1360	REDUCE cov: 120 ft: 153 corp: 24/734b lim: 66 exec/s: 0 rss: 34Mb L: 20/66 MS: 2 CopyPart-CrossOver-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1980209Z #1492	NEW    cov: 120 ft: 155 corp: 25/791b lim: 66 exec/s: 0 rss: 34Mb L: 57/66 MS: 2 CrossOver-CrossOver-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1982366Z #1533	NEW    cov: 120 ft: 161 corp: 26/811b lim: 66 exec/s: 0 rss: 34Mb L: 20/66 MS: 1 ChangeBinInt-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1984776Z #1594	REDUCE cov: 120 ft: 161 corp: 26/810b lim: 66 exec/s: 0 rss: 34Mb L: 19/66 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1990287Z #1812	REDUCE cov: 120 ft: 161 corp: 26/808b lim: 66 exec/s: 0 rss: 34Mb L: 52/66 MS: 3 InsertByte-CrossOver-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1995762Z #2044	REDUCE cov: 120 ft: 161 corp: 26/804b lim: 66 exec/s: 0 rss: 34Mb L: 15/66 MS: 2 ChangeByte-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.1999516Z #2215	REDUCE cov: 120 ft: 161 corp: 26/780b lim: 66 exec/s: 0 rss: 34Mb L: 28/66 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2001703Z #2241	REDUCE cov: 120 ft: 161 corp: 26/779b lim: 66 exec/s: 0 rss: 34Mb L: 7/66 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2003820Z #2297	REDUCE cov: 124 ft: 165 corp: 27/803b lim: 66 exec/s: 0 rss: 35Mb L: 24/66 MS: 1 CopyPart-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2005916Z #2320	REDUCE cov: 124 ft: 165 corp: 27/795b lim: 66 exec/s: 0 rss: 35Mb L: 44/66 MS: 3 InsertRepeatedBytes-ChangeByte-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2012877Z #2606	NEW    cov: 124 ft: 170 corp: 28/849b lim: 66 exec/s: 0 rss: 35Mb L: 54/66 MS: 1 CrossOver-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2014334Z #2607	REDUCE cov: 124 ft: 170 corp: 28/842b lim: 66 exec/s: 0 rss: 35Mb L: 17/66 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2015800Z #2619	NEW    cov: 124 ft: 176 corp: 29/862b lim: 66 exec/s: 0 rss: 35Mb L: 20/66 MS: 2 ChangeBit-ChangeBit-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2019675Z #2748	NEW    cov: 124 ft: 178 corp: 30/915b lim: 66 exec/s: 0 rss: 35Mb L: 53/66 MS: 4 ChangeByte-InsertRepeatedBytes-ChangeBinInt-ChangeBinInt-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2021335Z #2760	REDUCE cov: 124 ft: 178 corp: 30/909b lim: 66 exec/s: 0 rss: 35Mb L: 48/66 MS: 2 CopyPart-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2022816Z #2776	REDUCE cov: 124 ft: 178 corp: 30/908b lim: 66 exec/s: 0 rss: 35Mb L: 23/66 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2028497Z #2958	REDUCE cov: 124 ft: 178 corp: 30/896b lim: 66 exec/s: 0 rss: 35Mb L: 41/66 MS: 2 ChangeBinInt-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2031138Z #3021	REDUCE cov: 124 ft: 178 corp: 30/891b lim: 66 exec/s: 0 rss: 35Mb L: 8/66 MS: 3 ChangeBit-InsertByte-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2033458Z #3034	REDUCE cov: 124 ft: 178 corp: 30/867b lim: 66 exec/s: 0 rss: 35Mb L: 21/66 MS: 3 ChangeByte-PersAutoDict-CrossOver- DE: "7\000\000\000\000\000\000\000"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2036906Z #3150	REDUCE cov: 124 ft: 178 corp: 30/865b lim: 66 exec/s: 0 rss: 35Mb L: 13/66 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2038507Z #3156	REDUCE cov: 124 ft: 178 corp: 30/852b lim: 66 exec/s: 0 rss: 35Mb L: 29/66 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2044532Z #3379	REDUCE cov: 124 ft: 178 corp: 30/831b lim: 66 exec/s: 0 rss: 35Mb L: 36/66 MS: 3 ChangeBit-ChangeBit-CrossOver-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2046640Z #3403	REDUCE cov: 124 ft: 178 corp: 30/828b lim: 66 exec/s: 0 rss: 35Mb L: 52/66 MS: 4 InsertRepeatedBytes-ChangeByte-ChangeBit-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2049918Z #3514	REDUCE cov: 124 ft: 178 corp: 30/826b lim: 66 exec/s: 0 rss: 35Mb L: 11/66 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2052649Z #3556	REDUCE cov: 124 ft: 178 corp: 30/825b lim: 66 exec/s: 0 rss: 35Mb L: 27/66 MS: 2 ChangeBinInt-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2055938Z #3629	REDUCE cov: 124 ft: 178 corp: 30/810b lim: 66 exec/s: 0 rss: 35Mb L: 33/66 MS: 3 PersAutoDict-ShuffleBytes-EraseBytes- DE: "\377\377"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2057546Z #3645	REDUCE cov: 124 ft: 178 corp: 30/809b lim: 66 exec/s: 0 rss: 35Mb L: 21/66 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2060716Z #3706	REDUCE cov: 124 ft: 178 corp: 30/801b lim: 66 exec/s: 0 rss: 35Mb L: 21/66 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2073860Z #3837	NEW    cov: 128 ft: 182 corp: 31/821b lim: 66 exec/s: 0 rss: 35Mb L: 20/66 MS: 1 CrossOver-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2075334Z #4038	REDUCE cov: 128 ft: 182 corp: 31/806b lim: 66 exec/s: 0 rss: 35Mb L: 26/66 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2076652Z #4149	REDUCE cov: 128 ft: 182 corp: 31/805b lim: 66 exec/s: 0 rss: 36Mb L: 26/66 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2078069Z #4232	REDUCE cov: 128 ft: 188 corp: 32/821b lim: 66 exec/s: 0 rss: 36Mb L: 16/66 MS: 3 ChangeByte-EraseBytes-CopyPart-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2087252Z #4564	REDUCE cov: 128 ft: 188 corp: 32/817b lim: 66 exec/s: 0 rss: 36Mb L: 13/66 MS: 2 ShuffleBytes-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2101946Z #4715	REDUCE cov: 128 ft: 188 corp: 32/813b lim: 66 exec/s: 0 rss: 36Mb L: 40/66 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2103310Z #4719	REDUCE cov: 129 ft: 189 corp: 33/860b lim: 66 exec/s: 0 rss: 36Mb L: 47/66 MS: 4 ChangeBinInt-CrossOver-ChangeASCIIInt-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2104860Z #4990	REDUCE cov: 129 ft: 189 corp: 33/855b lim: 66 exec/s: 0 rss: 36Mb L: 42/66 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2105900Z #5001	REDUCE cov: 129 ft: 189 corp: 33/851b lim: 66 exec/s: 0 rss: 36Mb L: 29/66 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2106993Z #5063	REDUCE cov: 129 ft: 189 corp: 33/849b lim: 66 exec/s: 0 rss: 36Mb L: 50/66 MS: 2 InsertByte-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2108438Z #5084	REDUCE cov: 129 ft: 189 corp: 33/841b lim: 66 exec/s: 0 rss: 36Mb L: 18/66 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2109905Z #5086	REDUCE cov: 129 ft: 189 corp: 33/839b lim: 66 exec/s: 0 rss: 36Mb L: 34/66 MS: 2 InsertRepeatedBytes-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2116732Z #5369	REDUCE cov: 129 ft: 189 corp: 33/838b lim: 66 exec/s: 0 rss: 36Mb L: 17/66 MS: 3 InsertRepeatedBytes-ChangeByte-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2123462Z #5646	REDUCE cov: 129 ft: 189 corp: 33/833b lim: 66 exec/s: 0 rss: 36Mb L: 29/66 MS: 2 CMP-EraseBytes- DE: "\000\000\000\000"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2125805Z #5722	REDUCE cov: 129 ft: 189 corp: 33/832b lim: 66 exec/s: 0 rss: 36Mb L: 15/66 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2130378Z #5889	REDUCE cov: 129 ft: 189 corp: 33/829b lim: 66 exec/s: 0 rss: 36Mb L: 14/66 MS: 2 ShuffleBytes-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2134739Z #6036	REDUCE cov: 129 ft: 189 corp: 33/828b lim: 66 exec/s: 0 rss: 36Mb L: 40/66 MS: 2 ChangeBit-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2137532Z #6100	REDUCE cov: 129 ft: 189 corp: 33/821b lim: 66 exec/s: 0 rss: 36Mb L: 14/66 MS: 4 ShuffleBytes-CrossOver-CopyPart-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2146639Z #6516	REDUCE cov: 129 ft: 189 corp: 33/819b lim: 66 exec/s: 0 rss: 36Mb L: 9/66 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2148528Z #6563	REDUCE cov: 129 ft: 189 corp: 33/818b lim: 66 exec/s: 0 rss: 36Mb L: 39/66 MS: 2 ShuffleBytes-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2152401Z #6656	NEW    cov: 129 ft: 195 corp: 34/838b lim: 66 exec/s: 0 rss: 36Mb L: 20/66 MS: 3 PersAutoDict-ChangeBit-ChangeBit- DE: "\000\000\000\000"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2155607Z #6762	REDUCE cov: 129 ft: 195 corp: 34/831b lim: 66 exec/s: 0 rss: 36Mb L: 59/66 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2167184Z #7354	REDUCE cov: 129 ft: 195 corp: 34/827b lim: 66 exec/s: 0 rss: 37Mb L: 36/66 MS: 2 ChangeBinInt-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2169209Z #7415	REDUCE cov: 129 ft: 197 corp: 35/851b lim: 66 exec/s: 0 rss: 37Mb L: 24/66 MS: 1 ChangeBit-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2185697Z #8316	REDUCE cov: 129 ft: 197 corp: 35/845b lim: 72 exec/s: 0 rss: 37Mb L: 14/66 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2187745Z #8362	REDUCE cov: 129 ft: 197 corp: 35/843b lim: 72 exec/s: 0 rss: 37Mb L: 22/66 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2197503Z #8763	REDUCE cov: 129 ft: 199 corp: 36/869b lim: 72 exec/s: 0 rss: 37Mb L: 26/66 MS: 1 CMP- DE: "\010\000\000\000\000\000\000\000"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2201866Z #8830	REDUCE cov: 129 ft: 199 corp: 36/863b lim: 72 exec/s: 0 rss: 37Mb L: 17/66 MS: 2 CMP-EraseBytes- DE: "\377\377\377\377"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2204791Z #8931	REDUCE cov: 129 ft: 199 corp: 36/853b lim: 72 exec/s: 0 rss: 37Mb L: 26/66 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2216093Z #9513	REDUCE cov: 129 ft: 200 corp: 37/875b lim: 72 exec/s: 0 rss: 37Mb L: 22/66 MS: 2 ChangeByte-CMP- DE: "\001\000"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2222439Z #9824	REDUCE cov: 129 ft: 200 corp: 37/871b lim: 72 exec/s: 0 rss: 37Mb L: 22/66 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2226053Z #9923	REDUCE cov: 129 ft: 200 corp: 37/870b lim: 72 exec/s: 0 rss: 37Mb L: 38/66 MS: 4 EraseBytes-ChangeBit-ChangeBinInt-CopyPart-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2238662Z #10664	NEW    cov: 129 ft: 206 corp: 38/890b lim: 78 exec/s: 0 rss: 37Mb L: 20/66 MS: 1 ChangeByte-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2248369Z #11152	REDUCE cov: 129 ft: 206 corp: 38/888b lim: 78 exec/s: 0 rss: 37Mb L: 40/66 MS: 3 ChangeByte-ChangeBit-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2267116Z #12190	NEW    cov: 129 ft: 209 corp: 39/926b lim: 84 exec/s: 0 rss: 38Mb L: 38/66 MS: 3 ChangeBinInt-ChangeBit-CrossOver-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2271962Z #12322	REDUCE cov: 129 ft: 209 corp: 39/921b lim: 84 exec/s: 0 rss: 38Mb L: 17/66 MS: 2 ChangeBit-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2280931Z #12629	REDUCE cov: 129 ft: 209 corp: 39/920b lim: 84 exec/s: 0 rss: 38Mb L: 13/66 MS: 2 CrossOver-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2286427Z #12820	REDUCE cov: 129 ft: 209 corp: 39/917b lim: 84 exec/s: 0 rss: 38Mb L: 14/66 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2295543Z #13162	REDUCE cov: 129 ft: 209 corp: 39/902b lim: 84 exec/s: 0 rss: 38Mb L: 23/66 MS: 2 EraseBytes-InsertByte-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2301984Z #13413	NEW    cov: 129 ft: 220 corp: 40/940b lim: 84 exec/s: 0 rss: 38Mb L: 38/66 MS: 1 CopyPart-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2310971Z #13844	REDUCE cov: 129 ft: 222 corp: 41/999b lim: 84 exec/s: 0 rss: 38Mb L: 59/66 MS: 1 ChangeBit-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2327557Z #14690	REDUCE cov: 129 ft: 222 corp: 41/996b lim: 90 exec/s: 0 rss: 39Mb L: 23/66 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2336078Z #15086	REDUCE cov: 129 ft: 222 corp: 41/991b lim: 90 exec/s: 0 rss: 39Mb L: 33/66 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2337939Z #15093	REDUCE cov: 129 ft: 222 corp: 41/988b lim: 90 exec/s: 0 rss: 39Mb L: 35/66 MS: 2 InsertByte-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2339952Z #15119	REDUCE cov: 129 ft: 225 corp: 42/1041b lim: 90 exec/s: 0 rss: 39Mb L: 53/66 MS: 1 CopyPart-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2350471Z #15585	NEW    cov: 129 ft: 226 corp: 43/1107b lim: 90 exec/s: 0 rss: 39Mb L: 66/66 MS: 1 ChangeBinInt-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2357957Z #15919	REDUCE cov: 129 ft: 226 corp: 43/1106b lim: 90 exec/s: 0 rss: 39Mb L: 13/66 MS: 4 CrossOver-InsertByte-InsertRepeatedBytes-CrossOver-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2380472Z #16295	REDUCE cov: 129 ft: 226 corp: 43/1101b lim: 90 exec/s: 0 rss: 40Mb L: 48/66 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2381834Z #16352	REDUCE cov: 129 ft: 240 corp: 44/1176b lim: 90 exec/s: 0 rss: 40Mb L: 75/75 MS: 2 ChangeByte-CopyPart-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2393349Z #16950	REDUCE cov: 129 ft: 248 corp: 45/1262b lim: 90 exec/s: 0 rss: 40Mb L: 86/86 MS: 3 ShuffleBytes-PersAutoDict-CopyPart- DE: "\377\377\377\377"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2413023Z #17902	REDUCE cov: 129 ft: 248 corp: 45/1254b lim: 96 exec/s: 0 rss: 41Mb L: 67/86 MS: 2 InsertRepeatedBytes-CrossOver-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2421495Z #18240	REDUCE cov: 129 ft: 248 corp: 45/1253b lim: 96 exec/s: 0 rss: 41Mb L: 13/86 MS: 3 ChangeBit-EraseBytes-ChangeBit-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2466076Z #20291	REDUCE cov: 129 ft: 248 corp: 45/1252b lim: 114 exec/s: 0 rss: 41Mb L: 13/86 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2472665Z #20583	REDUCE cov: 129 ft: 248 corp: 45/1238b lim: 114 exec/s: 0 rss: 41Mb L: 72/72 MS: 2 ChangeBit-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2505909Z #22386	REDUCE cov: 129 ft: 248 corp: 45/1234b lim: 126 exec/s: 0 rss: 42Mb L: 25/72 MS: 3 ChangeBit-EraseBytes-PersAutoDict- DE: "\001\000"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2531126Z #23670	REDUCE cov: 129 ft: 249 corp: 46/1272b lim: 132 exec/s: 0 rss: 42Mb L: 38/72 MS: 4 ChangeBit-PersAutoDict-CMP-ChangeBit- DE: "\010\000\000\000\000\000\000\000"-"\000\000\000\361"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2539634Z #24006	REDUCE cov: 129 ft: 249 corp: 46/1270b lim: 132 exec/s: 0 rss: 42Mb L: 36/72 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2543083Z #24097	REDUCE cov: 129 ft: 249 corp: 46/1269b lim: 132 exec/s: 0 rss: 42Mb L: 14/72 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2547938Z #24257	REDUCE cov: 129 ft: 249 corp: 46/1268b lim: 132 exec/s: 0 rss: 42Mb L: 21/72 MS: 5 CopyPart-InsertByte-PersAutoDict-CrossOver-EraseBytes- DE: "7\000\000\000\000\000\000\000"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2556259Z #24626	REDUCE cov: 129 ft: 249 corp: 46/1267b lim: 132 exec/s: 0 rss: 42Mb L: 21/72 MS: 4 ChangeByte-PersAutoDict-InsertByte-EraseBytes- DE: "\010\000\000\000\000\000\000\000"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2576076Z #25625	REDUCE cov: 129 ft: 249 corp: 46/1266b lim: 139 exec/s: 0 rss: 42Mb L: 39/72 MS: 4 ShuffleBytes-PersAutoDict-PersAutoDict-EraseBytes- DE: "\000\000\000\361"-"\000\000\000\361"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2589411Z #26270	REDUCE cov: 129 ft: 249 corp: 46/1241b lim: 139 exec/s: 0 rss: 43Mb L: 34/72 MS: 5 ChangeBit-ChangeByte-ChangeBinInt-ChangeBit-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2609970Z #27372	REDUCE cov: 129 ft: 249 corp: 46/1239b lim: 146 exec/s: 0 rss: 43Mb L: 23/72 MS: 2 CMP-EraseBytes- DE: "#\000\000\000\000\000\000\000"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2612880Z #27449	REDUCE cov: 129 ft: 249 corp: 46/1237b lim: 146 exec/s: 0 rss: 43Mb L: 70/70 MS: 2 EraseBytes-InsertByte-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2617181Z #27605	REDUCE cov: 129 ft: 249 corp: 46/1235b lim: 146 exec/s: 0 rss: 43Mb L: 65/70 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2620020Z #27662	REDUCE cov: 129 ft: 249 corp: 46/1233b lim: 146 exec/s: 0 rss: 43Mb L: 11/70 MS: 2 PersAutoDict-EraseBytes- DE: "\377\377"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2634196Z #28363	REDUCE cov: 129 ft: 249 corp: 46/1232b lim: 146 exec/s: 0 rss: 43Mb L: 38/70 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2663418Z #29974	REDUCE cov: 129 ft: 249 corp: 46/1231b lim: 160 exec/s: 0 rss: 44Mb L: 22/70 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2672120Z #30353	REDUCE cov: 129 ft: 249 corp: 46/1220b lim: 160 exec/s: 0 rss: 44Mb L: 25/70 MS: 4 CopyPart-CopyPart-EraseBytes-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2685985Z #31105	REDUCE cov: 129 ft: 249 corp: 46/1218b lim: 167 exec/s: 0 rss: 44Mb L: 22/70 MS: 2 ChangeByte-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2704573Z #32101	REDUCE cov: 129 ft: 249 corp: 46/1217b lim: 174 exec/s: 0 rss: 44Mb L: 7/70 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2708317Z #32232	REDUCE cov: 129 ft: 249 corp: 46/1214b lim: 174 exec/s: 0 rss: 44Mb L: 22/70 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2714127Z #32479	REDUCE cov: 129 ft: 249 corp: 46/1212b lim: 174 exec/s: 0 rss: 44Mb L: 48/70 MS: 2 CrossOver-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2725414Z #32988	NEW    cov: 130 ft: 250 corp: 47/1328b lim: 174 exec/s: 0 rss: 44Mb L: 116/116 MS: 4 PersAutoDict-ChangeByte-InsertByte-InsertRepeatedBytes- DE: "\000\000\000\000"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2735113Z #33408	REDUCE cov: 130 ft: 250 corp: 47/1288b lim: 174 exec/s: 0 rss: 44Mb L: 76/76 MS: 5 ShuffleBytes-PersAutoDict-ChangeBinInt-InsertByte-EraseBytes- DE: "\010\000\000\000\000\000\000\000"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2739997Z #33660	REDUCE cov: 130 ft: 250 corp: 47/1287b lim: 174 exec/s: 0 rss: 44Mb L: 75/75 MS: 2 CopyPart-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2749116Z #34086	REDUCE cov: 130 ft: 250 corp: 47/1286b lim: 174 exec/s: 0 rss: 45Mb L: 12/75 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2761554Z #34683	REDUCE cov: 130 ft: 250 corp: 47/1283b lim: 174 exec/s: 0 rss: 45Mb L: 35/75 MS: 2 ChangeASCIIInt-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2776187Z #35410	REDUCE cov: 130 ft: 250 corp: 47/1282b lim: 181 exec/s: 0 rss: 45Mb L: 21/75 MS: 2 CopyPart-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2809379Z #37217	REDUCE cov: 130 ft: 250 corp: 47/1281b lim: 195 exec/s: 0 rss: 45Mb L: 20/75 MS: 2 CopyPart-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2815984Z #37508	REDUCE cov: 130 ft: 250 corp: 47/1280b lim: 195 exec/s: 0 rss: 45Mb L: 10/75 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2828910Z #38185	REDUCE cov: 130 ft: 250 corp: 47/1272b lim: 195 exec/s: 0 rss: 46Mb L: 15/75 MS: 2 CopyPart-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2864983Z #40036	REDUCE cov: 130 ft: 250 corp: 47/1269b lim: 209 exec/s: 0 rss: 46Mb L: 12/75 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2870052Z #40218	REDUCE cov: 130 ft: 261 corp: 48/1392b lim: 209 exec/s: 0 rss: 46Mb L: 123/123 MS: 2 ChangeByte-CopyPart-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2875219Z #40333	REDUCE cov: 130 ft: 261 corp: 48/1388b lim: 209 exec/s: 0 rss: 46Mb L: 119/119 MS: 5 CrossOver-CopyPart-ChangeBinInt-InsertByte-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2884037Z #40745	REDUCE cov: 130 ft: 261 corp: 48/1374b lim: 209 exec/s: 0 rss: 46Mb L: 105/105 MS: 2 InsertByte-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2892613Z #41067	REDUCE cov: 130 ft: 261 corp: 48/1373b lim: 209 exec/s: 0 rss: 46Mb L: 22/105 MS: 2 ChangeByte-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2916217Z #42228	REDUCE cov: 130 ft: 263 corp: 49/1396b lim: 216 exec/s: 0 rss: 47Mb L: 23/105 MS: 1 PersAutoDict- DE: "\001\000"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2938910Z #43384	REDUCE cov: 130 ft: 263 corp: 49/1393b lim: 223 exec/s: 0 rss: 47Mb L: 62/105 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2976487Z #44520	REDUCE cov: 130 ft: 263 corp: 49/1384b lim: 230 exec/s: 0 rss: 48Mb L: 13/105 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2983749Z #44642	REDUCE cov: 130 ft: 263 corp: 49/1382b lim: 230 exec/s: 0 rss: 48Mb L: 57/105 MS: 2 ChangeByte-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2987961Z #44713	REDUCE cov: 130 ft: 263 corp: 49/1380b lim: 230 exec/s: 0 rss: 48Mb L: 27/105 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.2995808Z #44884	REDUCE cov: 130 ft: 263 corp: 49/1379b lim: 230 exec/s: 0 rss: 48Mb L: 12/105 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3023524Z #46051	REDUCE cov: 131 ft: 264 corp: 50/1484b lim: 237 exec/s: 0 rss: 48Mb L: 105/105 MS: 2 ChangeByte-ChangeByte-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3027298Z #46137	REDUCE cov: 131 ft: 264 corp: 50/1457b lim: 237 exec/s: 0 rss: 48Mb L: 78/105 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3032726Z #46324	REDUCE cov: 131 ft: 264 corp: 50/1425b lim: 237 exec/s: 0 rss: 48Mb L: 73/78 MS: 2 ChangeByte-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3038729Z #46546	REDUCE cov: 131 ft: 264 corp: 50/1415b lim: 237 exec/s: 0 rss: 48Mb L: 25/78 MS: 2 ChangeBit-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3069278Z #48142	REDUCE cov: 131 ft: 264 corp: 50/1413b lim: 251 exec/s: 0 rss: 49Mb L: 76/76 MS: 1 CrossOver-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3075490Z #48368	REDUCE cov: 131 ft: 264 corp: 50/1406b lim: 251 exec/s: 0 rss: 49Mb L: 69/75 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3114443Z #50380	REDUCE cov: 131 ft: 264 corp: 50/1401b lim: 266 exec/s: 0 rss: 50Mb L: 64/75 MS: 2 InsertRepeatedBytes-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3134191Z #51373	REDUCE cov: 131 ft: 264 corp: 50/1400b lim: 274 exec/s: 0 rss: 50Mb L: 63/75 MS: 3 PersAutoDict-CrossOver-EraseBytes- DE: "\001\000"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3141366Z #51662	REDUCE cov: 131 ft: 264 corp: 50/1395b lim: 274 exec/s: 0 rss: 50Mb L: 58/75 MS: 4 PersAutoDict-CopyPart-EraseBytes-ChangeByte- DE: "\000\000\000\000"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3145257Z #51775	REDUCE cov: 131 ft: 264 corp: 50/1393b lim: 274 exec/s: 0 rss: 50Mb L: 27/75 MS: 3 ChangeByte-CMP-EraseBytes- DE: "\377\377\377\377\377\377\377\011"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3148263Z #51841	REDUCE cov: 131 ft: 264 corp: 50/1392b lim: 274 exec/s: 0 rss: 50Mb L: 11/75 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3162661Z #52475	REDUCE cov: 131 ft: 264 corp: 50/1389b lim: 274 exec/s: 0 rss: 50Mb L: 55/75 MS: 4 CrossOver-CrossOver-ChangeByte-PersAutoDict- DE: "\010\000\000\000\000\000\000\000"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3233670Z #56278	REDUCE cov: 131 ft: 264 corp: 50/1388b lim: 306 exec/s: 0 rss: 51Mb L: 21/75 MS: 3 InsertByte-EraseBytes-InsertByte-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3238950Z #56489	REDUCE cov: 131 ft: 264 corp: 50/1385b lim: 306 exec/s: 0 rss: 51Mb L: 31/75 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3252450Z #57081	REDUCE cov: 131 ft: 264 corp: 50/1384b lim: 306 exec/s: 0 rss: 52Mb L: 21/75 MS: 2 ChangeBinInt-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3259663Z #57412	REDUCE cov: 131 ft: 273 corp: 51/1425b lim: 306 exec/s: 0 rss: 52Mb L: 41/75 MS: 1 CrossOver-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3263399Z #57513	REDUCE cov: 131 ft: 273 corp: 51/1420b lim: 306 exec/s: 0 rss: 52Mb L: 50/75 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3291201Z #58929	REDUCE cov: 131 ft: 273 corp: 51/1418b lim: 314 exec/s: 0 rss: 52Mb L: 10/75 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3296348Z #59106	REDUCE cov: 131 ft: 273 corp: 51/1412b lim: 314 exec/s: 0 rss: 52Mb L: 35/75 MS: 2 ShuffleBytes-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3307502Z #59588	REDUCE cov: 131 ft: 273 corp: 51/1402b lim: 314 exec/s: 0 rss: 52Mb L: 63/75 MS: 2 ChangeBit-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3312762Z #59766	REDUCE cov: 131 ft: 274 corp: 52/1457b lim: 314 exec/s: 0 rss: 52Mb L: 55/75 MS: 3 ChangeBinInt-CrossOver-PersAutoDict- DE: "\010\000\000\000\000\000\000\000"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3328507Z #60552	REDUCE cov: 131 ft: 274 corp: 52/1438b lim: 314 exec/s: 0 rss: 53Mb L: 36/75 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3352702Z #61723	REDUCE cov: 131 ft: 275 corp: 53/1478b lim: 322 exec/s: 0 rss: 53Mb L: 40/75 MS: 1 PersAutoDict- DE: "\000\000\000\361"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3361667Z #62134	REDUCE cov: 131 ft: 275 corp: 53/1475b lim: 322 exec/s: 0 rss: 53Mb L: 60/75 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3382958Z #63185	REDUCE cov: 131 ft: 278 corp: 54/1517b lim: 330 exec/s: 0 rss: 54Mb L: 42/75 MS: 1 CopyPart-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3388435Z #63401	REDUCE cov: 131 ft: 278 corp: 54/1504b lim: 330 exec/s: 0 rss: 54Mb L: 18/75 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3433643Z #65803	REDUCE cov: 131 ft: 278 corp: 54/1502b lim: 346 exec/s: 0 rss: 54Mb L: 38/75 MS: 2 ShuffleBytes-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3443888Z #66227	REDUCE cov: 131 ft: 278 corp: 54/1497b lim: 346 exec/s: 0 rss: 54Mb L: 65/75 MS: 4 ChangeBit-CopyPart-PersAutoDict-EraseBytes- DE: "\001\000\000\000"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3449062Z #66413	REDUCE cov: 131 ft: 292 corp: 55/1564b lim: 346 exec/s: 0 rss: 54Mb L: 67/75 MS: 1 CopyPart-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3453181Z #66525	NEW    cov: 131 ft: 301 corp: 56/1625b lim: 346 exec/s: 0 rss: 55Mb L: 61/75 MS: 2 ChangeBinInt-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3463725Z #67031	NEW    cov: 131 ft: 303 corp: 57/1688b lim: 346 exec/s: 0 rss: 55Mb L: 63/75 MS: 1 CopyPart-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3522160Z #69946	REDUCE cov: 131 ft: 304 corp: 58/1915b lim: 370 exec/s: 0 rss: 55Mb L: 227/227 MS: 5 ChangeBinInt-InsertRepeatedBytes-PersAutoDict-InsertRepeatedBytes-ChangeBit- DE: "\000\000\000\000"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3534850Z #70520	REDUCE cov: 131 ft: 304 corp: 58/1892b lim: 370 exec/s: 0 rss: 55Mb L: 204/204 MS: 4 ChangeByte-CrossOver-CrossOver-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3537198Z #70559	REDUCE cov: 131 ft: 305 corp: 59/1989b lim: 370 exec/s: 0 rss: 55Mb L: 97/204 MS: 4 CrossOver-CrossOver-EraseBytes-ChangeBit-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3539469Z #70562	REDUCE cov: 131 ft: 305 corp: 59/1983b lim: 370 exec/s: 0 rss: 55Mb L: 198/198 MS: 3 CMP-ChangeBit-EraseBytes- DE: "\377\377\377\377\377\377\377\006"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3542820Z #70630	REDUCE cov: 131 ft: 305 corp: 59/1975b lim: 370 exec/s: 0 rss: 56Mb L: 89/198 MS: 3 ChangeByte-CrossOver-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3552775Z #71031	REDUCE cov: 131 ft: 305 corp: 59/1962b lim: 370 exec/s: 0 rss: 56Mb L: 185/185 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3575406Z #72132	REDUCE cov: 131 ft: 305 corp: 59/1941b lim: 378 exec/s: 0 rss: 56Mb L: 164/164 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3579447Z #72237	REDUCE cov: 131 ft: 305 corp: 59/1939b lim: 378 exec/s: 0 rss: 56Mb L: 87/164 MS: 5 ChangeByte-CrossOver-InsertByte-EraseBytes-InsertRepeatedBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3593804Z #72881	REDUCE cov: 131 ft: 305 corp: 59/1936b lim: 378 exec/s: 0 rss: 56Mb L: 84/164 MS: 4 ChangeBinInt-ChangeBinInt-PersAutoDict-EraseBytes- DE: "\010\000\000\000\000\000\000\000"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3605573Z #73447	REDUCE cov: 131 ft: 305 corp: 59/1925b lim: 378 exec/s: 0 rss: 56Mb L: 153/153 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3635999Z #75018	REDUCE cov: 131 ft: 305 corp: 59/1921b lim: 386 exec/s: 0 rss: 57Mb L: 61/153 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3646950Z #75560	NEW    cov: 131 ft: 307 corp: 60/2017b lim: 386 exec/s: 0 rss: 57Mb L: 96/153 MS: 2 CopyPart-CrossOver-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3650224Z #75641	REDUCE cov: 131 ft: 307 corp: 60/2010b lim: 386 exec/s: 0 rss: 57Mb L: 89/153 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3665638Z #76312	REDUCE cov: 131 ft: 307 corp: 60/2005b lim: 386 exec/s: 0 rss: 57Mb L: 58/153 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3673909Z #76645	REDUCE cov: 131 ft: 307 corp: 60/2000b lim: 386 exec/s: 0 rss: 57Mb L: 84/153 MS: 3 ChangeByte-CMP-EraseBytes- DE: "\377\377\377\377"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3682115Z #76954	REDUCE cov: 131 ft: 307 corp: 60/1995b lim: 386 exec/s: 0 rss: 57Mb L: 148/148 MS: 4 ChangeBit-PersAutoDict-EraseBytes-CMP- DE: "\377\377\377\377"-"\316\377\377\377"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3687008Z #77123	REDUCE cov: 131 ft: 307 corp: 60/1992b lim: 386 exec/s: 0 rss: 57Mb L: 81/148 MS: 4 EraseBytes-ChangeBit-CrossOver-CrossOver-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3693827Z #77379	REDUCE cov: 131 ft: 307 corp: 60/1991b lim: 386 exec/s: 0 rss: 58Mb L: 57/148 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3714222Z #78255	REDUCE cov: 131 ft: 307 corp: 60/1990b lim: 394 exec/s: 0 rss: 58Mb L: 60/148 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3724702Z #78662	REDUCE cov: 131 ft: 307 corp: 60/1989b lim: 394 exec/s: 0 rss: 58Mb L: 34/148 MS: 2 CrossOver-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3733505Z #79048	REDUCE cov: 131 ft: 307 corp: 60/1980b lim: 394 exec/s: 0 rss: 58Mb L: 52/148 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3875767Z #86779	REDUCE cov: 131 ft: 307 corp: 60/1975b lim: 466 exec/s: 0 rss: 60Mb L: 52/148 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3944237Z #90445	REDUCE cov: 131 ft: 307 corp: 60/1974b lim: 498 exec/s: 0 rss: 61Mb L: 16/148 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.3976344Z #92092	REDUCE cov: 131 ft: 307 corp: 60/1970b lim: 514 exec/s: 0 rss: 62Mb L: 56/148 MS: 2 PersAutoDict-EraseBytes- DE: "\001\000\000\000"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.4000979Z #93313	REDUCE cov: 131 ft: 307 corp: 60/1969b lim: 523 exec/s: 0 rss: 62Mb L: 22/148 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.4013176Z #93794	REDUCE cov: 131 ft: 307 corp: 60/1967b lim: 523 exec/s: 0 rss: 62Mb L: 11/148 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.4046197Z #95566	REDUCE cov: 131 ft: 307 corp: 60/1966b lim: 532 exec/s: 0 rss: 63Mb L: 59/148 MS: 2 ShuffleBytes-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.4052075Z #95767	REDUCE cov: 131 ft: 307 corp: 60/1965b lim: 532 exec/s: 0 rss: 63Mb L: 26/148 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.4153796Z #101273	REDUCE cov: 131 ft: 307 corp: 60/1964b lim: 586 exec/s: 0 rss: 64Mb L: 12/148 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.4325543Z #110594	REDUCE cov: 131 ft: 314 corp: 61/2001b lim: 676 exec/s: 0 rss: 67Mb L: 37/148 MS: 1 CopyPart-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.4340307Z #111262	NEW    cov: 131 ft: 315 corp: 62/2107b lim: 676 exec/s: 0 rss: 67Mb L: 106/148 MS: 3 ChangeByte-ChangeBinInt-CrossOver-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.4437906Z #116502	NEW    cov: 131 ft: 317 corp: 63/2375b lim: 721 exec/s: 0 rss: 69Mb L: 268/268 MS: 5 ChangeByte-InsertRepeatedBytes-ChangeBit-PersAutoDict-CopyPart- DE: "\316\377\377\377"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.4439400Z #116508	REDUCE cov: 131 ft: 317 corp: 63/2343b lim: 721 exec/s: 0 rss: 69Mb L: 236/236 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.4453645Z #117130	REDUCE cov: 131 ft: 317 corp: 63/2342b lim: 721 exec/s: 0 rss: 69Mb L: 17/236 MS: 2 ChangeBit-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.4462578Z #117457	REDUCE cov: 131 ft: 317 corp: 63/2227b lim: 721 exec/s: 0 rss: 69Mb L: 121/148 MS: 2 ChangeBinInt-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.4469597Z #117748	NEW    cov: 131 ft: 324 corp: 64/2268b lim: 721 exec/s: 0 rss: 69Mb L: 41/148 MS: 1 CMP- DE: "\377\377\377\377"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.4487809Z #118589	NEW    cov: 131 ft: 325 corp: 65/2390b lim: 721 exec/s: 0 rss: 69Mb L: 122/148 MS: 1 CrossOver-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.4498699Z #119051	REDUCE cov: 131 ft: 325 corp: 65/2382b lim: 721 exec/s: 0 rss: 69Mb L: 114/148 MS: 2 ChangeByte-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.4511369Z #119622	NEW    cov: 131 ft: 345 corp: 66/2505b lim: 721 exec/s: 0 rss: 70Mb L: 123/148 MS: 1 CopyPart-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.4514414Z #119673	REDUCE cov: 131 ft: 345 corp: 66/2501b lim: 721 exec/s: 0 rss: 70Mb L: 110/148 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.4517148Z #119709	REDUCE cov: 131 ft: 345 corp: 66/2477b lim: 721 exec/s: 0 rss: 70Mb L: 86/148 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.4558510Z #121880	REDUCE cov: 131 ft: 345 corp: 66/2470b lim: 739 exec/s: 0 rss: 70Mb L: 19/148 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.4577733Z #122781	REDUCE cov: 131 ft: 345 corp: 66/2469b lim: 739 exec/s: 0 rss: 71Mb L: 11/148 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.4585219Z #123058	REDUCE cov: 131 ft: 345 corp: 66/2467b lim: 739 exec/s: 0 rss: 71Mb L: 35/148 MS: 2 ShuffleBytes-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.4614000Z #124455	REDUCE cov: 131 ft: 347 corp: 67/2550b lim: 748 exec/s: 0 rss: 71Mb L: 83/148 MS: 2 PersAutoDict-ChangeBit- DE: "\001\000"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.4621477Z #124721	REDUCE cov: 131 ft: 347 corp: 67/2548b lim: 748 exec/s: 0 rss: 71Mb L: 60/148 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.4642122Z #125689	REDUCE cov: 131 ft: 352 corp: 68/2843b lim: 757 exec/s: 0 rss: 71Mb L: 295/295 MS: 3 InsertRepeatedBytes-ChangeByte-InsertRepeatedBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.4651136Z #126012	REDUCE cov: 131 ft: 352 corp: 68/2822b lim: 757 exec/s: 0 rss: 72Mb L: 274/274 MS: 3 CopyPart-CMP-EraseBytes- DE: "\001\000\000\000"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.4657073Z #126224	REDUCE cov: 131 ft: 352 corp: 68/2793b lim: 757 exec/s: 0 rss: 72Mb L: 245/245 MS: 2 PersAutoDict-EraseBytes- DE: "\000\000\000\000"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.4676642Z #127095	REDUCE cov: 131 ft: 352 corp: 68/2791b lim: 757 exec/s: 0 rss: 72Mb L: 33/245 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.4685844Z #127468	REDUCE cov: 131 ft: 352 corp: 68/2788b lim: 757 exec/s: 0 rss: 72Mb L: 83/245 MS: 3 ChangeByte-CopyPart-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.4708002Z #128513	REDUCE cov: 131 ft: 352 corp: 68/2780b lim: 766 exec/s: 0 rss: 73Mb L: 237/237 MS: 5 CopyPart-CopyPart-CopyPart-InsertRepeatedBytes-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.4756764Z #130908	REDUCE cov: 131 ft: 352 corp: 68/2779b lim: 784 exec/s: 0 rss: 73Mb L: 82/237 MS: 5 CrossOver-CrossOver-EraseBytes-InsertByte-CMP- DE: "haTL"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.4779769Z #131981	REDUCE cov: 131 ft: 352 corp: 68/2777b lim: 793 exec/s: 0 rss: 74Mb L: 81/237 MS: 3 ShuffleBytes-PersAutoDict-EraseBytes- DE: "\000\000\000\361"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.4783172Z #132050	REDUCE cov: 131 ft: 362 corp: 69/2917b lim: 793 exec/s: 0 rss: 74Mb L: 140/237 MS: 4 CrossOver-InsertByte-ChangeBit-CopyPart-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.4864658Z #136016	REDUCE cov: 131 ft: 362 corp: 69/2901b lim: 829 exec/s: 0 rss: 75Mb L: 124/237 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.4869660Z #136147	REDUCE cov: 131 ft: 362 corp: 69/2891b lim: 829 exec/s: 0 rss: 75Mb L: 114/237 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.4915824Z #138348	REDUCE cov: 131 ft: 362 corp: 69/2890b lim: 847 exec/s: 0 rss: 76Mb L: 66/237 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.4962403Z #140439	REDUCE cov: 131 ft: 362 corp: 69/2880b lim: 865 exec/s: 0 rss: 77Mb L: 111/237 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.4994273Z #141935	REDUCE cov: 131 ft: 362 corp: 69/2879b lim: 874 exec/s: 0 rss: 78Mb L: 8/237 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.4999329Z #142076	REDUCE cov: 131 ft: 362 corp: 69/2878b lim: 874 exec/s: 0 rss: 78Mb L: 16/237 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.5016699Z #142664	REDUCE cov: 131 ft: 362 corp: 69/2874b lim: 874 exec/s: 0 rss: 78Mb L: 233/233 MS: 3 InsertByte-ShuffleBytes-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.5179792Z #146845	REDUCE cov: 131 ft: 366 corp: 70/2988b lim: 910 exec/s: 0 rss: 80Mb L: 114/233 MS: 1 ChangeBinInt-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.5198091Z #147277	NEW    cov: 131 ft: 368 corp: 71/3102b lim: 910 exec/s: 0 rss: 80Mb L: 114/233 MS: 2 CrossOver-ChangeBit-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.5210728Z #147773	REDUCE cov: 131 ft: 368 corp: 71/3100b lim: 910 exec/s: 0 rss: 80Mb L: 17/233 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.5279049Z #150732	NEW    cov: 131 ft: 369 corp: 72/3215b lim: 937 exec/s: 0 rss: 82Mb L: 115/233 MS: 4 CopyPart-InsertByte-CMP-ChangeByte- DE: "\001\000\000\000\000\000\000\033"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.5310729Z #151984	REDUCE cov: 131 ft: 390 corp: 73/3437b lim: 946 exec/s: 0 rss: 82Mb L: 222/233 MS: 2 ChangeByte-CopyPart-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.5329287Z #152615	REDUCE cov: 131 ft: 390 corp: 73/3436b lim: 946 exec/s: 0 rss: 83Mb L: 114/233 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.5360900Z #153806	REDUCE cov: 131 ft: 390 corp: 73/3432b lim: 955 exec/s: 0 rss: 84Mb L: 110/233 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.5503029Z #159212	REDUCE cov: 131 ft: 390 corp: 73/3428b lim: 1000 exec/s: 0 rss: 88Mb L: 107/233 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.5563744Z #161540	REDUCE cov: 131 ft: 390 corp: 73/3427b lim: 1018 exec/s: 0 rss: 90Mb L: 109/233 MS: 3 InsertByte-ShuffleBytes-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.5682774Z #166186	REDUCE cov: 131 ft: 390 corp: 73/3425b lim: 1057 exec/s: 0 rss: 93Mb L: 39/233 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.5821878Z #171447	REDUCE cov: 131 ft: 390 corp: 73/3423b lim: 1107 exec/s: 0 rss: 97Mb L: 40/233 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.5866746Z #173063	REDUCE cov: 131 ft: 390 corp: 73/3421b lim: 1117 exec/s: 0 rss: 99Mb L: 112/233 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.5907257Z #174664	REDUCE cov: 131 ft: 390 corp: 73/3416b lim: 1127 exec/s: 0 rss: 100Mb L: 101/233 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.6036374Z #179560	REDUCE cov: 131 ft: 398 corp: 74/3468b lim: 1167 exec/s: 0 rss: 103Mb L: 52/233 MS: 1 ChangeBinInt-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.6072081Z #180916	REDUCE cov: 131 ft: 399 corp: 75/3692b lim: 1177 exec/s: 0 rss: 104Mb L: 224/233 MS: 1 CrossOver-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.6125530Z #182859	REDUCE cov: 131 ft: 399 corp: 75/3680b lim: 1187 exec/s: 0 rss: 106Mb L: 100/233 MS: 3 ChangeBit-InsertByte-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.6133867Z #183055	REDUCE cov: 131 ft: 399 corp: 75/3679b lim: 1187 exec/s: 0 rss: 106Mb L: 15/233 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.6157614Z #183946	REDUCE cov: 131 ft: 399 corp: 75/3678b lim: 1187 exec/s: 0 rss: 106Mb L: 24/233 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.6232660Z #186927	REDUCE cov: 131 ft: 399 corp: 75/3670b lim: 1207 exec/s: 0 rss: 108Mb L: 99/233 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.6275130Z #188489	REDUCE cov: 131 ft: 400 corp: 76/3770b lim: 1217 exec/s: 0 rss: 109Mb L: 100/233 MS: 2 ShuffleBytes-ShuffleBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.6281414Z #188620	REDUCE cov: 131 ft: 400 corp: 76/3745b lim: 1217 exec/s: 0 rss: 109Mb L: 75/233 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.6387764Z #192826	REDUCE cov: 131 ft: 400 corp: 76/3723b lim: 1257 exec/s: 0 rss: 112Mb L: 202/233 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.6400437Z #193272	REDUCE cov: 131 ft: 400 corp: 76/3721b lim: 1257 exec/s: 0 rss: 113Mb L: 36/233 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.6407410Z #193420	REDUCE cov: 131 ft: 400 corp: 76/3719b lim: 1257 exec/s: 0 rss: 113Mb L: 73/233 MS: 3 ChangeByte-PersAutoDict-EraseBytes- DE: "\377\377\377\377"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.6509025Z #197637	REDUCE cov: 131 ft: 400 corp: 76/3718b lim: 1297 exec/s: 0 rss: 115Mb L: 35/233 MS: 2 ShuffleBytes-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.6625086Z #202593	REDUCE cov: 131 ft: 400 corp: 76/3708b lim: 1337 exec/s: 0 rss: 118Mb L: 63/233 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.6673480Z #204415	REDUCE cov: 131 ft: 400 corp: 76/3706b lim: 1347 exec/s: 0 rss: 119Mb L: 112/233 MS: 2 ShuffleBytes-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.6756649Z #207712	REDUCE cov: 131 ft: 400 corp: 76/3705b lim: 1377 exec/s: 0 rss: 122Mb L: 33/233 MS: 2 InsertByte-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.6803569Z #209484	REDUCE cov: 131 ft: 400 corp: 76/3704b lim: 1387 exec/s: 0 rss: 123Mb L: 35/233 MS: 2 CrossOver-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.6838429Z #210830	REDUCE cov: 131 ft: 401 corp: 77/3791b lim: 1397 exec/s: 0 rss: 124Mb L: 87/233 MS: 1 CopyPart-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.6857793Z #211446	REDUCE cov: 131 ft: 401 corp: 77/3777b lim: 1397 exec/s: 0 rss: 124Mb L: 73/233 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.7094647Z #221368	REDUCE cov: 131 ft: 401 corp: 77/3775b lim: 1487 exec/s: 0 rss: 130Mb L: 46/233 MS: 2 ShuffleBytes-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.7169070Z #224364	REDUCE cov: 131 ft: 401 corp: 77/3774b lim: 1507 exec/s: 0 rss: 132Mb L: 7/233 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.7178378Z #224626	REDUCE cov: 131 ft: 401 corp: 77/3766b lim: 1507 exec/s: 0 rss: 132Mb L: 65/233 MS: 2 ChangeBinInt-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.7211425Z #225832	REDUCE cov: 131 ft: 402 corp: 78/3829b lim: 1517 exec/s: 0 rss: 133Mb L: 63/233 MS: 1 ShuffleBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.7230372Z #226440	NEW    cov: 131 ft: 410 corp: 79/3930b lim: 1517 exec/s: 0 rss: 134Mb L: 101/233 MS: 3 CrossOver-ChangeASCIIInt-CopyPart-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.7269700Z #227849	REDUCE cov: 131 ft: 410 corp: 79/3927b lim: 1527 exec/s: 0 rss: 135Mb L: 45/233 MS: 4 ChangeASCIIInt-EraseBytes-ChangeBit-CrossOver-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.7301563Z #229068	REDUCE cov: 131 ft: 410 corp: 79/3912b lim: 1537 exec/s: 0 rss: 135Mb L: 48/233 MS: 4 EraseBytes-EraseBytes-ChangeBit-ShuffleBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.7337930Z #230469	REDUCE cov: 131 ft: 410 corp: 79/3900b lim: 1547 exec/s: 0 rss: 136Mb L: 36/233 MS: 1 CrossOver-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.7441430Z #234729	REDUCE cov: 131 ft: 410 corp: 79/3899b lim: 1587 exec/s: 0 rss: 139Mb L: 100/233 MS: 5 ChangeBinInt-ChangeASCIIInt-ShuffleBytes-ChangeASCIIInt-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.7520328Z #237970	REDUCE cov: 131 ft: 410 corp: 79/3881b lim: 1617 exec/s: 0 rss: 141Mb L: 82/233 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.7551045Z #239086	REDUCE cov: 131 ft: 410 corp: 79/3877b lim: 1627 exec/s: 0 rss: 142Mb L: 78/233 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.7555159Z #239151	REDUCE cov: 131 ft: 410 corp: 79/3871b lim: 1627 exec/s: 0 rss: 142Mb L: 39/233 MS: 5 CopyPart-CrossOver-ChangeBinInt-CopyPart-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.7602259Z #240974	REDUCE cov: 131 ft: 410 corp: 79/3867b lim: 1637 exec/s: 0 rss: 143Mb L: 19/233 MS: 3 CopyPart-CrossOver-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.7671835Z #243880	REDUCE cov: 131 ft: 410 corp: 79/3864b lim: 1657 exec/s: 0 rss: 144Mb L: 75/233 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.7739915Z #246586	REDUCE cov: 131 ft: 410 corp: 79/3863b lim: 1677 exec/s: 0 rss: 146Mb L: 11/233 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.7795800Z #248798	REDUCE cov: 131 ft: 410 corp: 79/3861b lim: 1697 exec/s: 0 rss: 147Mb L: 17/233 MS: 2 ChangeBit-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.7801181Z #248930	REDUCE cov: 131 ft: 410 corp: 79/3851b lim: 1697 exec/s: 0 rss: 147Mb L: 65/233 MS: 2 ChangeBit-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.7942515Z #254813	REDUCE cov: 131 ft: 410 corp: 79/3848b lim: 1747 exec/s: 0 rss: 151Mb L: 33/233 MS: 3 CrossOver-CMP-EraseBytes- DE: "\001\000\000\000\000\000\001\002"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.8202299Z #265460	REDUCE cov: 131 ft: 410 corp: 79/3846b lim: 1847 exec/s: 0 rss: 157Mb L: 61/233 MS: 2 ChangeBit-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.8240736Z #267143	REDUCE cov: 131 ft: 410 corp: 79/3843b lim: 1857 exec/s: 0 rss: 158Mb L: 36/233 MS: 3 InsertByte-ShuffleBytes-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.8259776Z #267814	REDUCE cov: 131 ft: 410 corp: 79/3842b lim: 1857 exec/s: 0 rss: 159Mb L: 25/233 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.8278973Z #268475	REDUCE cov: 131 ft: 410 corp: 79/3829b lim: 1857 exec/s: 0 rss: 159Mb L: 87/233 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.8284112Z #268576	REDUCE cov: 131 ft: 410 corp: 79/3827b lim: 1857 exec/s: 0 rss: 159Mb L: 37/233 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.8585981Z #281642	REDUCE cov: 131 ft: 411 corp: 80/3926b lim: 1987 exec/s: 0 rss: 166Mb L: 99/233 MS: 1 CopyPart-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.8612016Z #282618	REDUCE cov: 131 ft: 411 corp: 80/3915b lim: 1987 exec/s: 0 rss: 167Mb L: 88/233 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.8654758Z #284369	REDUCE cov: 131 ft: 411 corp: 80/3914b lim: 1997 exec/s: 0 rss: 168Mb L: 32/233 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.8786626Z #289832	REDUCE cov: 131 ft: 411 corp: 80/3912b lim: 2047 exec/s: 0 rss: 171Mb L: 86/233 MS: 3 ShuffleBytes-ShuffleBytes-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.8791347Z #289924	REDUCE cov: 131 ft: 411 corp: 80/3907b lim: 2047 exec/s: 0 rss: 171Mb L: 81/233 MS: 2 ShuffleBytes-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.8803895Z #290315	REDUCE cov: 131 ft: 411 corp: 80/3906b lim: 2047 exec/s: 0 rss: 171Mb L: 16/233 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.9087895Z #302066	REDUCE cov: 131 ft: 411 corp: 80/3903b lim: 2156 exec/s: 0 rss: 179Mb L: 78/233 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.9274791Z #309819	REDUCE cov: 131 ft: 411 corp: 80/3902b lim: 2233 exec/s: 0 rss: 183Mb L: 56/233 MS: 3 ShuffleBytes-ShuffleBytes-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.9283203Z #310060	REDUCE cov: 131 ft: 411 corp: 80/3900b lim: 2233 exec/s: 0 rss: 184Mb L: 54/233 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.9385001Z #314436	REDUCE cov: 131 ft: 411 corp: 80/3896b lim: 2266 exec/s: 0 rss: 186Mb L: 97/233 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.9542671Z #321152	REDUCE cov: 131 ft: 411 corp: 80/3895b lim: 2332 exec/s: 0 rss: 190Mb L: 10/233 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.9773330Z #330869	REDUCE cov: 131 ft: 411 corp: 80/3894b lim: 2420 exec/s: 0 rss: 195Mb L: 35/233 MS: 2 ChangeBit-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.9785341Z #331251	REDUCE cov: 131 ft: 411 corp: 80/3892b lim: 2420 exec/s: 0 rss: 196Mb L: 25/233 MS: 2 InsertByte-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:36.9920822Z #336923	REDUCE cov: 131 ft: 411 corp: 80/3891b lim: 2475 exec/s: 0 rss: 199Mb L: 34/233 MS: 2 ChangeByte-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:37.0123931Z #344219	REDUCE cov: 131 ft: 411 corp: 80/3884b lim: 2541 exec/s: 0 rss: 206Mb L: 215/233 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:37.0516811Z #354186	REDUCE cov: 131 ft: 411 corp: 80/3876b lim: 2640 exec/s: 0 rss: 223Mb L: 194/233 MS: 2 ChangeBinInt-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:37.0789236Z #360762	REDUCE cov: 131 ft: 411 corp: 80/3874b lim: 2695 exec/s: 0 rss: 235Mb L: 50/233 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:37.1459049Z #377563	REDUCE cov: 131 ft: 411 corp: 80/3872b lim: 2860 exec/s: 0 rss: 264Mb L: 59/233 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:37.1845132Z #388386	REDUCE cov: 131 ft: 411 corp: 80/3869b lim: 2959 exec/s: 0 rss: 279Mb L: 51/233 MS: 3 InsertRepeatedBytes-PersAutoDict-EraseBytes- DE: "\010\000\000\000\000\000\000\000"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:37.2406793Z #403668	REDUCE cov: 131 ft: 411 corp: 80/3866b lim: 3102 exec/s: 403668 rss: 300Mb L: 49/233 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:37.2459930Z #404934	REDUCE cov: 131 ft: 411 corp: 80/3864b lim: 3113 exec/s: 404934 rss: 302Mb L: 121/233 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:37.2516106Z #406600	REDUCE cov: 131 ft: 411 corp: 80/3854b lim: 3124 exec/s: 406600 rss: 304Mb L: 184/233 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:37.2788690Z #413926	REDUCE cov: 131 ft: 411 corp: 80/3852b lim: 3190 exec/s: 413926 rss: 315Mb L: 14/233 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:37.3203830Z #426352	REDUCE cov: 131 ft: 411 corp: 80/3848b lim: 3311 exec/s: 426352 rss: 329Mb L: 180/233 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:37.3426276Z #432953	REDUCE cov: 131 ft: 411 corp: 80/3846b lim: 3366 exec/s: 432953 rss: 337Mb L: 178/233 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:37.3438604Z #433189	REDUCE cov: 131 ft: 422 corp: 81/4111b lim: 3366 exec/s: 433189 rss: 338Mb L: 265/265 MS: 1 CopyPart-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:37.3869916Z #445940	REDUCE cov: 131 ft: 422 corp: 81/4098b lim: 3487 exec/s: 445940 rss: 352Mb L: 99/265 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:37.3896587Z #446701	REDUCE cov: 131 ft: 422 corp: 81/4095b lim: 3487 exec/s: 446701 rss: 353Mb L: 175/265 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:37.3925002Z #447553	REDUCE cov: 131 ft: 422 corp: 81/4081b lim: 3487 exec/s: 447553 rss: 354Mb L: 161/265 MS: 2 ChangeBinInt-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:37.4340710Z #460225	REDUCE cov: 131 ft: 422 corp: 81/4080b lim: 3608 exec/s: 460225 rss: 369Mb L: 98/265 MS: 2 CopyPart-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:37.4357736Z #460631	REDUCE cov: 131 ft: 422 corp: 81/4079b lim: 3608 exec/s: 460631 rss: 369Mb L: 50/265 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:37.4392066Z #461602	NEW    cov: 131 ft: 426 corp: 82/4494b lim: 3608 exec/s: 461602 rss: 370Mb L: 415/415 MS: 1 CopyPart-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:37.4586816Z #467409	REDUCE cov: 131 ft: 426 corp: 82/4471b lim: 3663 exec/s: 467409 rss: 377Mb L: 75/415 MS: 2 EraseBytes-ChangeByte-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:37.4679911Z #470190	REDUCE cov: 131 ft: 426 corp: 82/4464b lim: 3685 exec/s: 470190 rss: 380Mb L: 92/415 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:37.4692102Z #470444	REDUCE cov: 131 ft: 426 corp: 82/4450b lim: 3685 exec/s: 470444 rss: 381Mb L: 147/415 MS: 4 ChangeByte-ChangeBit-ShuffleBytes-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:37.4840259Z #474955	REDUCE cov: 131 ft: 426 corp: 82/4436b lim: 3729 exec/s: 474955 rss: 386Mb L: 61/415 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:37.5437422Z #491061	REDUCE cov: 131 ft: 426 corp: 82/4435b lim: 3883 exec/s: 491061 rss: 403Mb L: 77/415 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:37.5684440Z #500219	REDUCE cov: 131 ft: 444 corp: 83/4915b lim: 3971 exec/s: 500219 rss: 403Mb L: 480/480 MS: 3 ChangeByte-ChangeBinInt-CrossOver-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:37.6181141Z #516836	REDUCE cov: 131 ft: 444 corp: 83/4911b lim: 4096 exec/s: 516836 rss: 410Mb L: 78/480 MS: 2 ChangeByte-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:37.6625275Z #530232	REDUCE cov: 131 ft: 444 corp: 83/4908b lim: 4096 exec/s: 530232 rss: 415Mb L: 94/480 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:37.7073624Z #546808	REDUCE cov: 131 ft: 444 corp: 83/4907b lim: 4096 exec/s: 546808 rss: 416Mb L: 31/480 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:37.7088257Z #547251	REDUCE cov: 131 ft: 444 corp: 83/4901b lim: 4096 exec/s: 547251 rss: 416Mb L: 72/480 MS: 3 ChangeBit-CopyPart-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:37.7131129Z #548682	REDUCE cov: 131 ft: 444 corp: 83/4887b lim: 4096 exec/s: 548682 rss: 416Mb L: 133/480 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:37.7433954Z #557065	REDUCE cov: 131 ft: 444 corp: 83/4886b lim: 4096 exec/s: 557065 rss: 418Mb L: 58/480 MS: 3 InsertRepeatedBytes-CopyPart-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:37.7565923Z #562109	REDUCE cov: 131 ft: 444 corp: 83/4868b lim: 4096 exec/s: 562109 rss: 418Mb L: 22/480 MS: 4 ChangeBit-ChangeBinInt-EraseBytes-ChangeByte-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:37.7862054Z #573331	REDUCE cov: 131 ft: 444 corp: 83/4867b lim: 4096 exec/s: 573331 rss: 419Mb L: 57/480 MS: 2 PersAutoDict-EraseBytes- DE: "\001\000\000\000"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:37.8146269Z #583520	REDUCE cov: 131 ft: 445 corp: 84/4989b lim: 4096 exec/s: 583520 rss: 420Mb L: 122/480 MS: 4 InsertByte-ChangeBinInt-ChangeBinInt-CopyPart-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:37.8434106Z #591031	REDUCE cov: 131 ft: 445 corp: 84/4988b lim: 4096 exec/s: 591031 rss: 422Mb L: 15/480 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:37.8758542Z #603183	REDUCE cov: 131 ft: 445 corp: 84/4984b lim: 4096 exec/s: 603183 rss: 423Mb L: 53/480 MS: 2 CMP-EraseBytes- DE: "TLO:"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:37.8933930Z #609604	REDUCE cov: 131 ft: 445 corp: 84/4983b lim: 4096 exec/s: 609604 rss: 423Mb L: 21/480 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:37.9271280Z #619315	REDUCE cov: 131 ft: 445 corp: 84/4969b lim: 4096 exec/s: 619315 rss: 426Mb L: 80/480 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:37.9454934Z #626318	REDUCE cov: 131 ft: 445 corp: 84/4968b lim: 4096 exec/s: 626318 rss: 427Mb L: 24/480 MS: 3 ChangeBit-ShuffleBytes-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:37.9945330Z #644725	REDUCE cov: 131 ft: 445 corp: 84/4965b lim: 4096 exec/s: 644725 rss: 427Mb L: 63/480 MS: 2 CMP-EraseBytes- DE: "\371\377\377\377"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:38.0027321Z #647781	REDUCE cov: 131 ft: 445 corp: 84/4964b lim: 4096 exec/s: 647781 rss: 427Mb L: 49/480 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:38.0188301Z #651737	REDUCE cov: 131 ft: 445 corp: 84/4962b lim: 4096 exec/s: 651737 rss: 428Mb L: 54/480 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:38.0477455Z #662853	REDUCE cov: 131 ft: 445 corp: 84/4948b lim: 4096 exec/s: 662853 rss: 428Mb L: 58/480 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:38.0852865Z #677149	REDUCE cov: 131 ft: 445 corp: 84/4934b lim: 4096 exec/s: 677149 rss: 429Mb L: 119/480 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:38.1387977Z #695125	REDUCE cov: 131 ft: 445 corp: 84/4920b lim: 4096 exec/s: 695125 rss: 430Mb L: 78/480 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:38.1584844Z #702791	REDUCE cov: 131 ft: 445 corp: 84/4916b lim: 4096 exec/s: 702791 rss: 430Mb L: 476/476 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:38.1964624Z #716857	REDUCE cov: 131 ft: 445 corp: 84/4915b lim: 4096 exec/s: 358428 rss: 430Mb L: 60/476 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:38.2161431Z #721818	REDUCE cov: 131 ft: 445 corp: 84/4913b lim: 4096 exec/s: 360909 rss: 431Mb L: 78/476 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:38.2397939Z #730659	REDUCE cov: 131 ft: 445 corp: 84/4912b lim: 4096 exec/s: 365329 rss: 431Mb L: 76/476 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:38.3724471Z #778515	REDUCE cov: 131 ft: 445 corp: 84/4907b lim: 4096 exec/s: 389257 rss: 432Mb L: 471/471 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:38.3731549Z #778682	REDUCE cov: 131 ft: 445 corp: 84/4902b lim: 4096 exec/s: 389341 rss: 432Mb L: 260/471 MS: 2 InsertByte-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:38.4220812Z #795543	REDUCE cov: 131 ft: 445 corp: 84/4898b lim: 4096 exec/s: 397771 rss: 432Mb L: 49/471 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:38.4949505Z #821280	REDUCE cov: 131 ft: 445 corp: 84/4897b lim: 4096 exec/s: 410640 rss: 432Mb L: 64/471 MS: 2 PersAutoDict-EraseBytes- DE: "\377\377\377\377\377\377\377\011"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:38.5326582Z #836526	REDUCE cov: 131 ft: 445 corp: 84/4896b lim: 4096 exec/s: 418263 rss: 432Mb L: 23/471 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:38.5793687Z #853547	REDUCE cov: 131 ft: 446 corp: 85/5029b lim: 4096 exec/s: 426773 rss: 432Mb L: 133/471 MS: 1 CopyPart-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:38.6035091Z #863743	REDUCE cov: 131 ft: 447 corp: 86/5710b lim: 4096 exec/s: 431871 rss: 433Mb L: 681/681 MS: 1 CopyPart-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:38.6130467Z #867454	REDUCE cov: 131 ft: 447 corp: 86/5708b lim: 4096 exec/s: 433727 rss: 433Mb L: 50/681 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:38.6248206Z #872295	REDUCE cov: 131 ft: 447 corp: 86/5681b lim: 4096 exec/s: 436147 rss: 433Mb L: 233/681 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:38.6653711Z #886164	NEW    cov: 131 ft: 448 corp: 87/6777b lim: 4096 exec/s: 443082 rss: 433Mb L: 1096/1096 MS: 4 ChangeBit-ChangeBit-ShuffleBytes-CopyPart-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:38.6752675Z #890186	REDUCE cov: 131 ft: 448 corp: 87/6577b lim: 4096 exec/s: 445093 rss: 433Mb L: 896/896 MS: 2 ShuffleBytes-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:38.7344142Z #914364	REDUCE cov: 131 ft: 462 corp: 88/7003b lim: 4096 exec/s: 457182 rss: 434Mb L: 426/896 MS: 3 ChangeByte-ChangeBinInt-CopyPart-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:38.7394288Z #916240	REDUCE cov: 131 ft: 462 corp: 88/7000b lim: 4096 exec/s: 458120 rss: 434Mb L: 130/896 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:38.7604126Z #922026	REDUCE cov: 131 ft: 462 corp: 88/6983b lim: 4096 exec/s: 461013 rss: 434Mb L: 398/896 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:38.7712330Z #926183	REDUCE cov: 131 ft: 462 corp: 88/6970b lim: 4096 exec/s: 463091 rss: 434Mb L: 37/896 MS: 2 ChangeBinInt-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:38.7909158Z #934145	REDUCE cov: 131 ft: 462 corp: 88/6890b lim: 4096 exec/s: 467072 rss: 434Mb L: 816/816 MS: 2 PersAutoDict-EraseBytes- DE: "\001\000\000\000\000\000\001\002"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:38.8083913Z #941088	REDUCE cov: 131 ft: 462 corp: 88/6887b lim: 4096 exec/s: 470544 rss: 434Mb L: 31/816 MS: 3 EraseBytes-InsertByte-CrossOver-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:38.8598379Z #959689	REDUCE cov: 131 ft: 462 corp: 88/6886b lim: 4096 exec/s: 479844 rss: 435Mb L: 113/816 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:38.9374878Z #987930	REDUCE cov: 131 ft: 462 corp: 88/6884b lim: 4096 exec/s: 493965 rss: 436Mb L: 11/816 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:38.9993013Z #1009131	REDUCE cov: 131 ft: 462 corp: 88/6882b lim: 4096 exec/s: 504565 rss: 436Mb L: 119/816 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:39.0231701Z #1016160	REDUCE cov: 131 ft: 463 corp: 89/7631b lim: 4096 exec/s: 508080 rss: 436Mb L: 749/816 MS: 4 CrossOver-ChangeBinInt-CMP-CopyPart- DE: "\377\377\377\377\377\377\377\253"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:39.0363142Z #1021157	REDUCE cov: 131 ft: 463 corp: 89/7607b lim: 4096 exec/s: 510578 rss: 436Mb L: 725/816 MS: 2 InsertByte-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:39.0451212Z #1024598	REDUCE cov: 131 ft: 463 corp: 89/7606b lim: 4096 exec/s: 512299 rss: 436Mb L: 63/816 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:39.0533213Z #1027804	REDUCE cov: 131 ft: 463 corp: 89/7586b lim: 4096 exec/s: 513902 rss: 437Mb L: 378/816 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:39.1021672Z #1044736	REDUCE cov: 131 ft: 463 corp: 89/7570b lim: 4096 exec/s: 522368 rss: 437Mb L: 709/816 MS: 2 PersAutoDict-EraseBytes- DE: "\001\000"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:39.1123232Z #1048576	pulse  cov: 131 ft: 463 corp: 89/7570b lim: 4096 exec/s: 524288 rss: 437Mb
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:39.1367683Z #1058287	REDUCE cov: 131 ft: 463 corp: 89/7547b lim: 4096 exec/s: 529143 rss: 438Mb L: 793/793 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:39.1681182Z #1068238	REDUCE cov: 131 ft: 463 corp: 89/7545b lim: 4096 exec/s: 534119 rss: 438Mb L: 47/793 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:39.2237150Z #1089659	REDUCE cov: 131 ft: 463 corp: 89/7542b lim: 4096 exec/s: 363219 rss: 439Mb L: 28/793 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:39.2256765Z #1090362	REDUCE cov: 131 ft: 463 corp: 89/7540b lim: 4096 exec/s: 363454 rss: 439Mb L: 20/793 MS: 3 CopyPart-ChangeBit-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:39.2362836Z #1094523	REDUCE cov: 131 ft: 463 corp: 89/7525b lim: 4096 exec/s: 364841 rss: 439Mb L: 778/778 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:39.2604079Z #1101273	REDUCE cov: 131 ft: 463 corp: 89/7515b lim: 4096 exec/s: 367091 rss: 439Mb L: 18/778 MS: 5 ChangeBinInt-ChangeASCIIInt-PersAutoDict-ShuffleBytes-EraseBytes- DE: "7\000\000\000\000\000\000\000"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:39.2993299Z #1116849	REDUCE cov: 131 ft: 463 corp: 89/7513b lim: 4096 exec/s: 372283 rss: 440Mb L: 74/778 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:39.3352346Z #1128495	REDUCE cov: 131 ft: 463 corp: 89/7512b lim: 4096 exec/s: 376165 rss: 440Mb L: 46/778 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:39.3750965Z #1142287	REDUCE cov: 131 ft: 463 corp: 89/7476b lim: 4096 exec/s: 380762 rss: 440Mb L: 742/742 MS: 2 ChangeByte-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:39.3766727Z #1142848	REDUCE cov: 131 ft: 463 corp: 89/7475b lim: 4096 exec/s: 380949 rss: 440Mb L: 59/742 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:39.4512150Z #1168249	REDUCE cov: 131 ft: 463 corp: 89/7472b lim: 4096 exec/s: 389416 rss: 441Mb L: 468/742 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:39.4723730Z #1175960	REDUCE cov: 131 ft: 463 corp: 89/7464b lim: 4096 exec/s: 391986 rss: 441Mb L: 701/742 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:39.5521628Z #1204561	REDUCE cov: 131 ft: 463 corp: 89/7463b lim: 4096 exec/s: 401520 rss: 442Mb L: 77/742 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:39.5629082Z #1208385	REDUCE cov: 131 ft: 463 corp: 89/7436b lim: 4096 exec/s: 402795 rss: 442Mb L: 715/715 MS: 4 ShuffleBytes-CopyPart-InsertByte-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:39.6244198Z #1229353	REDUCE cov: 131 ft: 463 corp: 89/7404b lim: 4096 exec/s: 409784 rss: 442Mb L: 669/715 MS: 3 CMP-InsertByte-EraseBytes- DE: "\001\003"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:39.6581703Z #1241719	REDUCE cov: 131 ft: 463 corp: 89/7401b lim: 4096 exec/s: 413906 rss: 442Mb L: 375/715 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:39.6643031Z #1243903	REDUCE cov: 131 ft: 463 corp: 89/7400b lim: 4096 exec/s: 414634 rss: 442Mb L: 57/715 MS: 4 EraseBytes-PersAutoDict-CopyPart-InsertByte- DE: "\256\377\377\377"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:39.6972835Z #1254250	REDUCE cov: 131 ft: 463 corp: 89/7372b lim: 4096 exec/s: 418083 rss: 442Mb L: 687/687 MS: 2 ChangeByte-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:39.8950874Z #1324381	REDUCE cov: 131 ft: 463 corp: 89/7366b lim: 4096 exec/s: 441460 rss: 444Mb L: 663/687 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:39.9357463Z #1340118	REDUCE cov: 131 ft: 463 corp: 89/7365b lim: 4096 exec/s: 446706 rss: 444Mb L: 17/687 MS: 2 ChangeBit-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:40.0211974Z #1370245	REDUCE cov: 131 ft: 463 corp: 89/7364b lim: 4096 exec/s: 456748 rss: 445Mb L: 59/687 MS: 2 ChangeBinInt-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:40.1097622Z #1402231	REDUCE cov: 131 ft: 463 corp: 89/7363b lim: 4096 exec/s: 467410 rss: 445Mb L: 77/687 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:40.1174276Z #1405129	REDUCE cov: 131 ft: 463 corp: 89/7355b lim: 4096 exec/s: 468376 rss: 445Mb L: 655/687 MS: 3 EraseBytes-ChangeByte-CrossOver-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:40.1500037Z #1417306	REDUCE cov: 131 ft: 463 corp: 89/7354b lim: 4096 exec/s: 472435 rss: 446Mb L: 36/687 MS: 2 ChangeByte-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:40.2005325Z #1434671	NEW    cov: 131 ft: 464 corp: 90/8093b lim: 4096 exec/s: 358667 rss: 446Mb L: 739/739 MS: 5 InsertRepeatedBytes-ShuffleBytes-ChangeByte-ChangeByte-ShuffleBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:40.2041763Z #1436032	REDUCE cov: 131 ft: 464 corp: 90/8064b lim: 4096 exec/s: 359008 rss: 446Mb L: 710/710 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:40.2048191Z #1436185	REDUCE cov: 131 ft: 464 corp: 90/7950b lim: 4096 exec/s: 359046 rss: 446Mb L: 596/687 MS: 3 InsertRepeatedBytes-PersAutoDict-EraseBytes- DE: "\001\000\000\000\000\000\001\002"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:40.2188463Z #1441477	REDUCE cov: 131 ft: 464 corp: 90/7936b lim: 4096 exec/s: 360369 rss: 446Mb L: 673/681 MS: 2 ChangeBinInt-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:40.2288562Z #1445303	REDUCE cov: 131 ft: 464 corp: 90/7935b lim: 4096 exec/s: 361325 rss: 446Mb L: 73/681 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:40.2625307Z #1456168	REDUCE cov: 131 ft: 465 corp: 91/8539b lim: 4096 exec/s: 364042 rss: 446Mb L: 604/681 MS: 5 CMP-ShuffleBytes-ChangeBinInt-ChangeBit-ShuffleBytes- DE: "\000\000\000\000\000\000\000\000"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:40.2663199Z #1457535	REDUCE cov: 131 ft: 465 corp: 91/8518b lim: 4096 exec/s: 364383 rss: 446Mb L: 575/681 MS: 2 ChangeBit-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:40.2703006Z #1459077	REDUCE cov: 131 ft: 465 corp: 91/8508b lim: 4096 exec/s: 364769 rss: 446Mb L: 594/681 MS: 2 ChangeBinInt-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:40.2844178Z #1464681	REDUCE cov: 131 ft: 465 corp: 91/8450b lim: 4096 exec/s: 366170 rss: 446Mb L: 536/681 MS: 4 InsertRepeatedBytes-InsertByte-ShuffleBytes-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:40.2956083Z #1469067	REDUCE cov: 131 ft: 465 corp: 91/8449b lim: 4096 exec/s: 367266 rss: 446Mb L: 72/681 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:40.3034587Z #1472123	REDUCE cov: 131 ft: 465 corp: 91/8436b lim: 4096 exec/s: 368030 rss: 446Mb L: 562/681 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:40.3226250Z #1480128	REDUCE cov: 131 ft: 465 corp: 91/8425b lim: 4096 exec/s: 370032 rss: 446Mb L: 61/681 MS: 5 CMP-ChangeBit-ShuffleBytes-InsertByte-EraseBytes- DE: "\000\000\000\357"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:40.3230085Z #1480172	REDUCE cov: 131 ft: 465 corp: 91/8423b lim: 4096 exec/s: 370043 rss: 446Mb L: 63/681 MS: 4 ChangeBinInt-ChangeBinInt-ShuffleBytes-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:40.3567941Z #1492225	REDUCE cov: 131 ft: 465 corp: 91/8421b lim: 4096 exec/s: 373056 rss: 447Mb L: 59/681 MS: 3 InsertRepeatedBytes-ShuffleBytes-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:40.4727798Z #1538543	REDUCE cov: 131 ft: 465 corp: 91/8412b lim: 4096 exec/s: 384635 rss: 447Mb L: 553/681 MS: 3 PersAutoDict-InsertByte-EraseBytes- DE: "\377\377\377\377\377\377\377\253"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:40.5714107Z #1578654	REDUCE cov: 131 ft: 465 corp: 91/8410b lim: 4096 exec/s: 394663 rss: 447Mb L: 128/681 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:40.5925618Z #1587676	REDUCE cov: 131 ft: 465 corp: 91/8408b lim: 4096 exec/s: 396919 rss: 447Mb L: 373/681 MS: 2 ShuffleBytes-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:40.5967677Z #1589375	REDUCE cov: 131 ft: 465 corp: 91/8402b lim: 4096 exec/s: 397343 rss: 447Mb L: 547/681 MS: 4 ChangeByte-ChangeByte-ShuffleBytes-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:40.6975838Z #1627801	REDUCE cov: 131 ft: 465 corp: 91/8400b lim: 4096 exec/s: 406950 rss: 447Mb L: 466/681 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:40.7666412Z #1658139	REDUCE cov: 131 ft: 465 corp: 91/8391b lim: 4096 exec/s: 414534 rss: 447Mb L: 538/681 MS: 3 CopyPart-ChangeByte-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:40.9478920Z #1731501	REDUCE cov: 131 ft: 465 corp: 91/8352b lim: 4096 exec/s: 432875 rss: 447Mb L: 616/681 MS: 2 InsertRepeatedBytes-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:40.9527679Z #1733499	REDUCE cov: 131 ft: 465 corp: 91/8343b lim: 4096 exec/s: 433374 rss: 447Mb L: 11/681 MS: 3 ShuffleBytes-PersAutoDict-EraseBytes- DE: "\000\000\000\357"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:41.2685723Z #1848770	REDUCE cov: 131 ft: 466 corp: 92/8363b lim: 4096 exec/s: 369754 rss: 447Mb L: 20/681 MS: 1 CopyPart-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:41.3318603Z #1874036	NEW    cov: 131 ft: 467 corp: 93/8387b lim: 4096 exec/s: 374807 rss: 447Mb L: 24/681 MS: 1 CopyPart-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:41.3622456Z #1883372	REDUCE cov: 131 ft: 467 corp: 93/8386b lim: 4096 exec/s: 376674 rss: 447Mb L: 86/681 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:41.3665329Z #1884983	REDUCE cov: 131 ft: 467 corp: 93/8384b lim: 4096 exec/s: 376996 rss: 447Mb L: 18/681 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:41.4220452Z #1906269	REDUCE cov: 131 ft: 467 corp: 93/8370b lim: 4096 exec/s: 381253 rss: 447Mb L: 63/681 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:41.4511246Z #1915415	REDUCE cov: 131 ft: 467 corp: 93/8367b lim: 4096 exec/s: 383083 rss: 447Mb L: 21/681 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:41.4830378Z #1927941	REDUCE cov: 131 ft: 467 corp: 93/8365b lim: 4096 exec/s: 385588 rss: 447Mb L: 19/681 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:41.5817155Z #1965933	REDUCE cov: 131 ft: 467 corp: 93/8364b lim: 4096 exec/s: 393186 rss: 447Mb L: 17/681 MS: 2 CrossOver-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:41.6149913Z #1979380	REDUCE cov: 131 ft: 467 corp: 93/8351b lim: 4096 exec/s: 395876 rss: 447Mb L: 603/681 MS: 2 ChangeASCIIInt-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:41.6481866Z #1990386	REDUCE cov: 131 ft: 467 corp: 93/8350b lim: 4096 exec/s: 398077 rss: 447Mb L: 30/681 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:41.6506268Z #1991243	REDUCE cov: 131 ft: 467 corp: 93/8346b lim: 4096 exec/s: 398248 rss: 447Mb L: 13/681 MS: 2 CMP-EraseBytes- DE: "\270\000\000\000"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:41.6808837Z #2003729	REDUCE cov: 131 ft: 468 corp: 94/8365b lim: 4096 exec/s: 400745 rss: 447Mb L: 19/681 MS: 1 CopyPart-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:41.6896182Z #2007395	REDUCE cov: 131 ft: 468 corp: 94/8363b lim: 4096 exec/s: 401479 rss: 447Mb L: 17/681 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:41.7165327Z #2018386	REDUCE cov: 131 ft: 468 corp: 94/8362b lim: 4096 exec/s: 403677 rss: 447Mb L: 10/681 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:41.8128056Z #2055597	REDUCE cov: 131 ft: 468 corp: 94/8348b lim: 4096 exec/s: 411119 rss: 447Mb L: 63/681 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:41.8298970Z #2059944	REDUCE cov: 131 ft: 468 corp: 94/8334b lim: 4096 exec/s: 411988 rss: 447Mb L: 667/673 MS: 2 PersAutoDict-EraseBytes- DE: "\316\377\377\377"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:41.9257312Z #2097152	pulse  cov: 131 ft: 468 corp: 94/8334b lim: 4096 exec/s: 419430 rss: 447Mb
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:42.0717490Z #2155110	REDUCE cov: 131 ft: 468 corp: 94/8321b lim: 4096 exec/s: 431022 rss: 447Mb L: 590/673 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:42.2726600Z #2235862	REDUCE cov: 131 ft: 468 corp: 94/8320b lim: 4096 exec/s: 372643 rss: 447Mb L: 23/673 MS: 2 CopyPart-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:42.4030019Z #2286623	REDUCE cov: 131 ft: 468 corp: 94/8319b lim: 4096 exec/s: 381103 rss: 447Mb L: 589/673 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:42.6579962Z #2387708	REDUCE cov: 131 ft: 468 corp: 94/8318b lim: 4096 exec/s: 397951 rss: 447Mb L: 537/673 MS: 5 CopyPart-CopyPart-ChangeBinInt-ChangeByte-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:42.7496451Z #2425549	REDUCE cov: 131 ft: 469 corp: 95/9487b lim: 4096 exec/s: 404258 rss: 447Mb L: 1169/1169 MS: 1 CopyPart-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:42.8040367Z #2448097	REDUCE cov: 131 ft: 469 corp: 95/9486b lim: 4096 exec/s: 408016 rss: 447Mb L: 58/1169 MS: 3 ChangeByte-CrossOver-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:42.8564909Z #2467518	REDUCE cov: 131 ft: 469 corp: 95/9483b lim: 4096 exec/s: 411253 rss: 447Mb L: 664/1169 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:42.9323946Z #2497139	REDUCE cov: 131 ft: 469 corp: 95/9482b lim: 4096 exec/s: 416189 rss: 447Mb L: 536/1169 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:42.9391445Z #2499875	REDUCE cov: 131 ft: 469 corp: 95/9481b lim: 4096 exec/s: 416645 rss: 447Mb L: 57/1169 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:43.1582432Z #2585087	REDUCE cov: 131 ft: 469 corp: 95/9469b lim: 4096 exec/s: 430847 rss: 447Mb L: 37/1169 MS: 2 ShuffleBytes-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:43.5261957Z #2722893	REDUCE cov: 131 ft: 469 corp: 95/9427b lim: 4096 exec/s: 388984 rss: 447Mb L: 631/1169 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:43.5413207Z #2728824	REDUCE cov: 131 ft: 469 corp: 95/9349b lim: 4096 exec/s: 389832 rss: 447Mb L: 1091/1091 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:43.6362026Z #2764940	REDUCE cov: 131 ft: 469 corp: 95/9337b lim: 4096 exec/s: 394991 rss: 447Mb L: 24/1091 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:44.1061489Z #2937501	REDUCE cov: 131 ft: 469 corp: 95/9336b lim: 4096 exec/s: 419643 rss: 447Mb L: 16/1091 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:44.4443069Z #3070482	REDUCE cov: 131 ft: 469 corp: 95/9335b lim: 4096 exec/s: 383810 rss: 447Mb L: 465/1091 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:44.6337547Z #3146623	REDUCE cov: 131 ft: 469 corp: 95/9309b lim: 4096 exec/s: 393327 rss: 447Mb L: 563/1091 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:44.8452494Z #3228689	REDUCE cov: 131 ft: 469 corp: 95/9307b lim: 4096 exec/s: 403586 rss: 447Mb L: 120/1091 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:45.1274854Z #3336746	REDUCE cov: 131 ft: 469 corp: 95/9297b lim: 4096 exec/s: 417093 rss: 447Mb L: 455/1091 MS: 2 ChangeByte-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:45.2487314Z #3383017	REDUCE cov: 131 ft: 469 corp: 95/9271b lim: 4096 exec/s: 375890 rss: 447Mb L: 1065/1065 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:45.5765628Z #3504468	REDUCE cov: 131 ft: 469 corp: 95/9270b lim: 4096 exec/s: 389385 rss: 447Mb L: 10/1065 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:45.7464611Z #3568385	REDUCE cov: 131 ft: 469 corp: 95/9269b lim: 4096 exec/s: 396487 rss: 447Mb L: 80/1065 MS: 2 ChangeBit-CrossOver-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:45.8835102Z #3620941	REDUCE cov: 131 ft: 469 corp: 95/9258b lim: 4096 exec/s: 402326 rss: 447Mb L: 653/1065 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:46.3614841Z #3808233	REDUCE cov: 131 ft: 469 corp: 95/9249b lim: 4096 exec/s: 380823 rss: 447Mb L: 1056/1056 MS: 2 ChangeBinInt-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:46.3647427Z #3809454	REDUCE cov: 131 ft: 469 corp: 95/9246b lim: 4096 exec/s: 380945 rss: 447Mb L: 125/1056 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:46.8955502Z #4014690	REDUCE cov: 131 ft: 469 corp: 95/9245b lim: 4096 exec/s: 401469 rss: 447Mb L: 49/1056 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:46.9733116Z #4043702	REDUCE cov: 131 ft: 469 corp: 95/9230b lim: 4096 exec/s: 404370 rss: 447Mb L: 1041/1041 MS: 2 EraseBytes-InsertRepeatedBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:47.3273224Z #4176591	REDUCE cov: 131 ft: 469 corp: 95/9226b lim: 4096 exec/s: 379690 rss: 447Mb L: 62/1041 MS: 4 ChangeBit-CopyPart-ChangeByte-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:47.3473625Z #4184527	REDUCE cov: 131 ft: 469 corp: 95/9212b lim: 4096 exec/s: 380411 rss: 447Mb L: 49/1041 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:47.3782435Z #4194304	pulse  cov: 131 ft: 469 corp: 95/9212b lim: 4096 exec/s: 381300 rss: 447Mb
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:47.8188476Z #4366146	REDUCE cov: 131 ft: 469 corp: 95/9199b lim: 4096 exec/s: 396922 rss: 447Mb L: 96/1041 MS: 4 ShuffleBytes-InsertByte-ChangeByte-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:48.0296681Z #4448464	REDUCE cov: 131 ft: 469 corp: 95/9186b lim: 4096 exec/s: 404405 rss: 447Mb L: 49/1041 MS: 3 ShuffleBytes-ChangeBit-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:48.8528168Z #4783059	REDUCE cov: 131 ft: 469 corp: 95/9153b lim: 4096 exec/s: 398588 rss: 447Mb L: 598/1041 MS: 4 ChangeBinInt-ChangeBit-ChangeBinInt-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:49.0318736Z #4856561	REDUCE cov: 131 ft: 469 corp: 95/9146b lim: 4096 exec/s: 404713 rss: 447Mb L: 13/1041 MS: 2 PersAutoDict-EraseBytes- DE: "\001\003"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:49.5867761Z #5072227	REDUCE cov: 131 ft: 469 corp: 95/9144b lim: 4096 exec/s: 390171 rss: 447Mb L: 38/1041 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:49.8570374Z #5178488	REDUCE cov: 131 ft: 469 corp: 95/9143b lim: 4096 exec/s: 398345 rss: 447Mb L: 112/1041 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:49.9045209Z #5195430	REDUCE cov: 131 ft: 469 corp: 95/9139b lim: 4096 exec/s: 399648 rss: 447Mb L: 9/1041 MS: 2 CMP-EraseBytes- DE: "\001\000"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:50.1723573Z #5299277	REDUCE cov: 131 ft: 469 corp: 95/9136b lim: 4096 exec/s: 407636 rss: 447Mb L: 46/1041 MS: 2 CrossOver-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:51.0541722Z #5631318	REDUCE cov: 131 ft: 469 corp: 95/9135b lim: 4096 exec/s: 402237 rss: 447Mb L: 111/1041 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:51.1484347Z #5666251	REDUCE cov: 131 ft: 469 corp: 95/9133b lim: 4096 exec/s: 404732 rss: 447Mb L: 7/1041 MS: 3 ChangeBinInt-CopyPart-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:51.5786900Z #5826593	REDUCE cov: 131 ft: 469 corp: 95/9119b lim: 4096 exec/s: 388439 rss: 447Mb L: 639/1041 MS: 2 ChangeByte-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:51.6944984Z #5871509	REDUCE cov: 131 ft: 469 corp: 95/9063b lim: 4096 exec/s: 391433 rss: 447Mb L: 542/1041 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:51.7298655Z #5883371	REDUCE cov: 131 ft: 469 corp: 95/9049b lim: 4096 exec/s: 392224 rss: 447Mb L: 528/1041 MS: 2 ShuffleBytes-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:51.7816051Z #5904842	REDUCE cov: 131 ft: 469 corp: 95/9035b lim: 4096 exec/s: 393656 rss: 447Mb L: 625/1041 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:51.8021251Z #5913358	REDUCE cov: 131 ft: 469 corp: 95/9021b lim: 4096 exec/s: 394223 rss: 447Mb L: 514/1041 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:51.8071069Z #5915380	REDUCE cov: 131 ft: 469 corp: 95/8949b lim: 4096 exec/s: 394358 rss: 447Mb L: 442/1041 MS: 2 EraseBytes-ShuffleBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:51.9765069Z #5980773	REDUCE cov: 131 ft: 469 corp: 95/8935b lim: 4096 exec/s: 398718 rss: 447Mb L: 428/1041 MS: 3 CMP-PersAutoDict-EraseBytes- DE: "\001\000|a\212\362\247C"-"\001\003"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:52.0541797Z #6011060	REDUCE cov: 131 ft: 469 corp: 95/8934b lim: 4096 exec/s: 400737 rss: 447Mb L: 48/1041 MS: 2 ChangeByte-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:52.2906079Z #6104481	REDUCE cov: 131 ft: 469 corp: 95/8906b lim: 4096 exec/s: 381530 rss: 447Mb L: 400/1041 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:52.3202528Z #6114147	REDUCE cov: 131 ft: 469 corp: 95/8878b lim: 4096 exec/s: 382134 rss: 447Mb L: 372/1041 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:52.5410484Z #6197233	REDUCE cov: 131 ft: 469 corp: 95/8864b lim: 4096 exec/s: 387327 rss: 447Mb L: 358/1041 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:52.6599967Z #6243120	REDUCE cov: 131 ft: 469 corp: 95/8861b lim: 4096 exec/s: 390195 rss: 447Mb L: 45/1041 MS: 2 ChangeBit-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:53.2752175Z #6480085	REDUCE cov: 131 ft: 469 corp: 95/8796b lim: 4096 exec/s: 381181 rss: 447Mb L: 498/1041 MS: 5 CopyPart-CrossOver-CopyPart-PersAutoDict-EraseBytes- DE: "\010\000\000\000\000\000\000\000"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:54.1003790Z #6815166	REDUCE cov: 131 ft: 469 corp: 95/8782b lim: 4096 exec/s: 400892 rss: 447Mb L: 344/1041 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:54.1987505Z #6855097	REDUCE cov: 131 ft: 469 corp: 95/8780b lim: 4096 exec/s: 380838 rss: 447Mb L: 43/1041 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:54.5776166Z #7002209	REDUCE cov: 131 ft: 469 corp: 95/8767b lim: 4096 exec/s: 389011 rss: 447Mb L: 523/1041 MS: 2 InsertByte-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:55.1153676Z #7210331	REDUCE cov: 131 ft: 469 corp: 95/8766b lim: 4096 exec/s: 400573 rss: 447Mb L: 62/1041 MS: 2 ChangeBinInt-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:55.1732837Z #7233734	REDUCE cov: 131 ft: 469 corp: 95/8762b lim: 4096 exec/s: 401874 rss: 447Mb L: 62/1041 MS: 3 CrossOver-PersAutoDict-EraseBytes- DE: "\316\377\377\377"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:55.2308191Z #7254700	REDUCE cov: 131 ft: 469 corp: 95/8761b lim: 4096 exec/s: 381826 rss: 447Mb L: 61/1041 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:55.2355850Z #7256392	REDUCE cov: 131 ft: 469 corp: 95/8751b lim: 4096 exec/s: 381915 rss: 447Mb L: 36/1041 MS: 2 EraseBytes-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:55.2413158Z #7258543	REDUCE cov: 131 ft: 469 corp: 95/8750b lim: 4096 exec/s: 382028 rss: 447Mb L: 60/1041 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:55.2549020Z #7263921	REDUCE cov: 131 ft: 469 corp: 95/8748b lim: 4096 exec/s: 382311 rss: 447Mb L: 58/1041 MS: 3 InsertByte-ChangeBinInt-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:55.3605271Z #7305079	REDUCE cov: 131 ft: 469 corp: 95/8747b lim: 4096 exec/s: 384477 rss: 447Mb L: 522/1041 MS: 3 CrossOver-CMP-EraseBytes- DE: "\300\377\377\377"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:55.7686742Z #7465835	REDUCE cov: 131 ft: 469 corp: 95/8746b lim: 4096 exec/s: 392938 rss: 447Mb L: 57/1041 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:56.3622009Z #7702526	REDUCE cov: 131 ft: 469 corp: 95/8718b lim: 4096 exec/s: 385126 rss: 447Mb L: 316/1041 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:56.3650923Z #7703495	REDUCE cov: 131 ft: 469 corp: 95/8704b lim: 4096 exec/s: 385174 rss: 447Mb L: 302/1041 MS: 4 ChangeByte-ChangeByte-CopyPart-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:56.6596962Z #7811931	REDUCE cov: 131 ft: 469 corp: 95/8690b lim: 4096 exec/s: 390596 rss: 447Mb L: 288/1041 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:57.3802887Z #8089012	REDUCE cov: 131 ft: 469 corp: 95/8689b lim: 4096 exec/s: 385191 rss: 447Mb L: 287/1041 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:57.7005134Z #8214726	REDUCE cov: 131 ft: 469 corp: 95/8688b lim: 4096 exec/s: 391177 rss: 447Mb L: 58/1041 MS: 4 PersAutoDict-EraseBytes-ShuffleBytes-CrossOver- DE: "\001\000|a\212\362\247C"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:57.7366788Z #8230349	REDUCE cov: 131 ft: 469 corp: 95/8687b lim: 4096 exec/s: 391921 rss: 447Mb L: 53/1041 MS: 3 CopyPart-InsertByte-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:57.9561328Z #8318451	REDUCE cov: 131 ft: 469 corp: 95/8685b lim: 4096 exec/s: 396116 rss: 447Mb L: 19/1041 MS: 2 ChangeBinInt-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:58.1331373Z #8388608	pulse  cov: 131 ft: 469 corp: 95/8685b lim: 4096 exec/s: 399457 rss: 447Mb
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:58.1651914Z #8402247	REDUCE cov: 131 ft: 469 corp: 95/8684b lim: 4096 exec/s: 400107 rss: 447Mb L: 57/1041 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:59.6219618Z #8927589	REDUCE cov: 131 ft: 469 corp: 95/8670b lim: 4096 exec/s: 388156 rss: 447Mb L: 273/1041 MS: 2 ChangeBit-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:59.9553754Z #9042372	REDUCE cov: 131 ft: 469 corp: 95/8656b lim: 4096 exec/s: 393146 rss: 451Mb L: 611/1041 MS: 3 ChangeByte-CopyPart-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:27:59.9716612Z #9048328	REDUCE cov: 131 ft: 469 corp: 95/8642b lim: 4096 exec/s: 393405 rss: 451Mb L: 597/1041 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:00.1715555Z #9114224	REDUCE cov: 131 ft: 469 corp: 95/8638b lim: 4096 exec/s: 396270 rss: 452Mb L: 269/1041 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:00.4454454Z #9207106	REDUCE cov: 131 ft: 469 corp: 95/8624b lim: 4096 exec/s: 383629 rss: 452Mb L: 255/1041 MS: 2 ShuffleBytes-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:01.1088784Z #9434884	REDUCE cov: 131 ft: 469 corp: 95/8622b lim: 4096 exec/s: 393120 rss: 452Mb L: 61/1041 MS: 3 ShuffleBytes-EraseBytes-ChangeBinInt-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:01.1549295Z #9452186	REDUCE cov: 131 ft: 469 corp: 95/8620b lim: 4096 exec/s: 393841 rss: 452Mb L: 59/1041 MS: 2 ChangeBit-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:01.2032398Z #9468114	REDUCE cov: 131 ft: 469 corp: 95/8618b lim: 4096 exec/s: 378724 rss: 452Mb L: 424/1041 MS: 3 ChangeByte-InsertRepeatedBytes-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:01.2726523Z #9491740	REDUCE cov: 131 ft: 469 corp: 95/8604b lim: 4096 exec/s: 379669 rss: 452Mb L: 241/1041 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:01.3760250Z #9528827	REDUCE cov: 131 ft: 469 corp: 95/8590b lim: 4096 exec/s: 381153 rss: 452Mb L: 583/1041 MS: 2 ShuffleBytes-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:01.7612285Z #9652893	REDUCE cov: 131 ft: 469 corp: 95/8589b lim: 4096 exec/s: 386115 rss: 453Mb L: 85/1041 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:02.6716278Z #9963616	REDUCE cov: 131 ft: 469 corp: 95/8586b lim: 4096 exec/s: 383216 rss: 453Mb L: 145/1041 MS: 3 ChangeBit-ChangeBinInt-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:03.0702908Z #10102493	REDUCE cov: 131 ft: 469 corp: 95/8585b lim: 4096 exec/s: 388557 rss: 453Mb L: 144/1041 MS: 2 EraseBytes-CrossOver-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:03.1000060Z #10111411	REDUCE cov: 131 ft: 469 corp: 95/8583b lim: 4096 exec/s: 388900 rss: 453Mb L: 142/1041 MS: 3 CMP-InsertRepeatedBytes-EraseBytes- DE: "\244\001\000\000\000\000\000\000"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:03.1102142Z #10114999	REDUCE cov: 131 ft: 469 corp: 95/8581b lim: 4096 exec/s: 389038 rss: 453Mb L: 140/1041 MS: 3 InsertByte-EraseBytes-CrossOver-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:03.6133266Z #10284725	REDUCE cov: 131 ft: 469 corp: 95/8580b lim: 4096 exec/s: 380915 rss: 453Mb L: 423/1041 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:04.2247490Z #10496412	REDUCE cov: 131 ft: 469 corp: 95/8575b lim: 4096 exec/s: 374871 rss: 453Mb L: 52/1041 MS: 2 EraseBytes-ChangeBit-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:04.3316143Z #10534636	REDUCE cov: 131 ft: 469 corp: 95/8573b lim: 4096 exec/s: 376237 rss: 453Mb L: 50/1041 MS: 4 ChangeBit-ShuffleBytes-PersAutoDict-EraseBytes- DE: "\377\377\377\377\377\377\377\253"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:04.8755442Z #10725877	REDUCE cov: 131 ft: 469 corp: 95/8572b lim: 4096 exec/s: 383067 rss: 453Mb L: 49/1041 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:05.2371650Z #10848548	REDUCE cov: 131 ft: 469 corp: 95/8558b lim: 4096 exec/s: 374087 rss: 453Mb L: 227/1041 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:05.4839278Z #10934915	REDUCE cov: 131 ft: 469 corp: 95/8545b lim: 4096 exec/s: 377066 rss: 453Mb L: 44/1041 MS: 2 CopyPart-CrossOver-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:05.5790952Z #10969451	REDUCE cov: 131 ft: 469 corp: 95/8544b lim: 4096 exec/s: 378256 rss: 453Mb L: 43/1041 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:05.9962000Z #11120036	REDUCE cov: 131 ft: 470 corp: 96/10058b lim: 4096 exec/s: 383449 rss: 453Mb L: 1514/1514 MS: 5 ChangeBinInt-CopyPart-ChangeBit-CopyPart-CopyPart-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:06.0037153Z #11122794	REDUCE cov: 131 ft: 470 corp: 96/9480b lim: 4096 exec/s: 383544 rss: 453Mb L: 936/1041 MS: 3 PersAutoDict-InsertByte-EraseBytes- DE: "\001\000\000\000"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:06.0326345Z #11131600	REDUCE cov: 131 ft: 470 corp: 96/9397b lim: 4096 exec/s: 383848 rss: 453Mb L: 853/1041 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:06.1528524Z #11175707	REDUCE cov: 131 ft: 470 corp: 96/9249b lim: 4096 exec/s: 385369 rss: 453Mb L: 705/1041 MS: 2 PersAutoDict-EraseBytes- DE: "\270\000\000\000"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:06.1986063Z #11191078	REDUCE cov: 131 ft: 470 corp: 96/9041b lim: 4096 exec/s: 373035 rss: 453Mb L: 497/1041 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:06.8257454Z #11409639	REDUCE cov: 131 ft: 470 corp: 96/9027b lim: 4096 exec/s: 380321 rss: 453Mb L: 569/1041 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:07.2313771Z #11550969	REDUCE cov: 131 ft: 470 corp: 96/9026b lim: 4096 exec/s: 372611 rss: 453Mb L: 45/1041 MS: 5 EraseBytes-InsertByte-InsertByte-PersAutoDict-CrossOver- DE: "#\000\000\000\000\000\000\000"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:07.3472518Z #11591415	REDUCE cov: 131 ft: 470 corp: 96/9025b lim: 4096 exec/s: 373916 rss: 453Mb L: 44/1041 MS: 1 CrossOver-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:07.5753030Z #11673326	REDUCE cov: 131 ft: 470 corp: 96/8986b lim: 4096 exec/s: 376558 rss: 453Mb L: 459/1041 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:07.8857711Z #11783124	REDUCE cov: 131 ft: 470 corp: 96/8984b lim: 4096 exec/s: 380100 rss: 453Mb L: 41/1041 MS: 3 CopyPart-ChangeBinInt-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:07.8914906Z #11785150	REDUCE cov: 131 ft: 470 corp: 96/8966b lim: 4096 exec/s: 380166 rss: 453Mb L: 479/1041 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:10.7149178Z #12781440	REDUCE cov: 131 ft: 470 corp: 96/8963b lim: 4096 exec/s: 375924 rss: 453Mb L: 17/1041 MS: 5 InsertByte-InsertByte-ChangeBinInt-EraseBytes-ChangeBinInt-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:10.8318696Z #12821669	REDUCE cov: 131 ft: 470 corp: 96/8945b lim: 4096 exec/s: 377107 rss: 453Mb L: 63/1041 MS: 4 ChangeByte-CopyPart-ChangeByte-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:11.0417494Z #12895085	REDUCE cov: 131 ft: 470 corp: 96/8943b lim: 4096 exec/s: 379267 rss: 453Mb L: 15/1041 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:11.1500100Z #12932529	REDUCE cov: 131 ft: 470 corp: 96/8939b lim: 4096 exec/s: 380368 rss: 453Mb L: 15/1041 MS: 4 ChangeByte-CrossOver-ChangeBinInt-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:11.1535301Z #12933619	REDUCE cov: 131 ft: 470 corp: 96/8933b lim: 4096 exec/s: 380400 rss: 453Mb L: 57/1041 MS: 5 InsertByte-PersAutoDict-ChangeBinInt-PersAutoDict-EraseBytes- DE: "\001\000\000\000\000\000\001\002"-"7\000\000\000\000\000\000\000"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:11.3642444Z #13004661	REDUCE cov: 131 ft: 470 corp: 96/8929b lim: 4096 exec/s: 371561 rss: 453Mb L: 53/1041 MS: 2 InsertByte-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:11.4188530Z #13024392	REDUCE cov: 131 ft: 470 corp: 96/8928b lim: 4096 exec/s: 372125 rss: 453Mb L: 14/1041 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:12.4381730Z #13381028	REDUCE cov: 131 ft: 470 corp: 96/8927b lim: 4096 exec/s: 371695 rss: 453Mb L: 52/1041 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:12.5271256Z #13413039	REDUCE cov: 131 ft: 470 corp: 96/8926b lim: 4096 exec/s: 372584 rss: 453Mb L: 226/1041 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:14.3769505Z #14062708	REDUCE cov: 131 ft: 470 corp: 96/8924b lim: 4096 exec/s: 370071 rss: 453Mb L: 42/1041 MS: 4 ChangeByte-ShuffleBytes-CopyPart-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:14.4242033Z #14080530	REDUCE cov: 131 ft: 470 corp: 96/8919b lim: 4096 exec/s: 370540 rss: 453Mb L: 52/1041 MS: 2 ChangeBinInt-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:14.7188043Z #14184076	REDUCE cov: 131 ft: 470 corp: 96/8905b lim: 4096 exec/s: 373265 rss: 453Mb L: 555/1041 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:16.0170496Z #14654222	REDUCE cov: 131 ft: 470 corp: 96/8904b lim: 4096 exec/s: 375749 rss: 453Mb L: 225/1041 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:16.6389333Z #14869533	REDUCE cov: 131 ft: 470 corp: 96/8903b lim: 4096 exec/s: 371738 rss: 453Mb L: 51/1041 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:16.7963813Z #14924685	REDUCE cov: 131 ft: 470 corp: 96/8895b lim: 4096 exec/s: 373117 rss: 453Mb L: 22/1041 MS: 2 CopyPart-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:17.5307400Z #15191403	REDUCE cov: 131 ft: 470 corp: 96/8893b lim: 4096 exec/s: 370522 rss: 453Mb L: 40/1041 MS: 3 InsertRepeatedBytes-ChangeBit-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:18.2235143Z #15441665	REDUCE cov: 131 ft: 470 corp: 96/8891b lim: 4096 exec/s: 367658 rss: 453Mb L: 55/1041 MS: 2 ChangeBit-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:19.2380823Z #15814913	REDUCE cov: 131 ft: 470 corp: 96/8887b lim: 4096 exec/s: 367788 rss: 453Mb L: 17/1041 MS: 3 EraseBytes-ChangeBinInt-ChangeBinInt-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:19.6305100Z #15959100	REDUCE cov: 131 ft: 470 corp: 96/8881b lim: 4096 exec/s: 371141 rss: 453Mb L: 35/1041 MS: 2 CrossOver-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:19.6526511Z #15965281	REDUCE cov: 131 ft: 470 corp: 96/8878b lim: 4096 exec/s: 371285 rss: 453Mb L: 32/1041 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:20.7365739Z #16362877	REDUCE cov: 131 ft: 470 corp: 96/8866b lim: 4096 exec/s: 371883 rss: 453Mb L: 467/1041 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:21.8854373Z #16777216	pulse  cov: 131 ft: 470 corp: 96/8866b lim: 4096 exec/s: 372827 rss: 453Mb
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:22.2157137Z #16898113	REDUCE cov: 131 ft: 470 corp: 96/8852b lim: 4096 exec/s: 367350 rss: 453Mb L: 541/1041 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:23.1789556Z #17249965	REDUCE cov: 131 ft: 470 corp: 96/8840b lim: 4096 exec/s: 374999 rss: 453Mb L: 50/1041 MS: 2 EraseBytes-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:23.2404551Z #17273702	REDUCE cov: 131 ft: 470 corp: 96/8826b lim: 4096 exec/s: 367525 rss: 453Mb L: 527/1041 MS: 2 ChangeBinInt-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:24.4643882Z #17718204	REDUCE cov: 131 ft: 470 corp: 96/8761b lim: 4096 exec/s: 369129 rss: 453Mb L: 976/976 MS: 2 ChangeASCIIInt-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:25.2692296Z #17984356	REDUCE cov: 131 ft: 470 corp: 96/8760b lim: 4096 exec/s: 367027 rss: 453Mb L: 58/976 MS: 2 ChangeBit-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:25.7329860Z #18146158	REDUCE cov: 131 ft: 470 corp: 96/8754b lim: 4096 exec/s: 370329 rss: 453Mb L: 52/976 MS: 2 ChangeBit-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:25.9392860Z #18217576	REDUCE cov: 131 ft: 470 corp: 96/8749b lim: 4096 exec/s: 371787 rss: 453Mb L: 19/976 MS: 3 EraseBytes-ChangeByte-ChangeBinInt-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:26.2412156Z #18319017	REDUCE cov: 131 ft: 470 corp: 96/8748b lim: 4096 exec/s: 366380 rss: 453Mb L: 14/976 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:26.6172206Z #18443894	REDUCE cov: 131 ft: 470 corp: 96/8747b lim: 4096 exec/s: 368877 rss: 453Mb L: 18/976 MS: 2 EraseBytes-ChangeBit-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:27.6820446Z #18809860	REDUCE cov: 131 ft: 470 corp: 96/8746b lim: 4096 exec/s: 368820 rss: 453Mb L: 51/976 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:27.9125341Z #18886403	REDUCE cov: 131 ft: 470 corp: 96/8732b lim: 4096 exec/s: 370321 rss: 453Mb L: 513/976 MS: 3 ChangeBit-ShuffleBytes-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:30.2758415Z #19693094	REDUCE cov: 131 ft: 470 corp: 96/8693b lim: 4096 exec/s: 364686 rss: 453Mb L: 937/937 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:30.4893781Z #19767529	REDUCE cov: 131 ft: 470 corp: 96/8685b lim: 4096 exec/s: 366065 rss: 453Mb L: 76/937 MS: 5 ChangeBit-CMP-CopyPart-EraseBytes-ChangeBit- DE: "\000\000{\201\200\360\027\307"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:31.2213975Z #20017630	REDUCE cov: 131 ft: 470 corp: 96/8683b lim: 4096 exec/s: 363956 rss: 453Mb L: 371/937 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:31.2366610Z #20023031	REDUCE cov: 131 ft: 470 corp: 96/8657b lim: 4096 exec/s: 364055 rss: 453Mb L: 911/911 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:31.5571609Z #20136924	REDUCE cov: 131 ft: 470 corp: 96/8652b lim: 4096 exec/s: 366125 rss: 453Mb L: 27/911 MS: 3 ChangeBinInt-EraseBytes-CopyPart-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:31.5582318Z #20137290	REDUCE cov: 131 ft: 470 corp: 96/8650b lim: 4096 exec/s: 366132 rss: 453Mb L: 25/911 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:31.8244397Z #20232936	REDUCE cov: 131 ft: 470 corp: 96/8649b lim: 4096 exec/s: 367871 rss: 453Mb L: 24/911 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:32.0935852Z #20331656	REDUCE cov: 135 ft: 474 corp: 97/9970b lim: 4096 exec/s: 369666 rss: 453Mb L: 1321/1321 MS: 5 ChangeBinInt-EraseBytes-CrossOver-ShuffleBytes-CrossOver-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:32.1026616Z #20335089	REDUCE cov: 135 ft: 474 corp: 97/9723b lim: 4096 exec/s: 369728 rss: 453Mb L: 1074/1074 MS: 3 CMP-EraseBytes-InsertRepeatedBytes- DE: "\234\177a\213a|\000\000"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:32.1435983Z #20348597	REDUCE cov: 135 ft: 474 corp: 97/9698b lim: 4096 exec/s: 369974 rss: 453Mb L: 1049/1049 MS: 3 EraseBytes-CMP-CopyPart- DE: "\001\000\000\221"-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:32.2012904Z #20368898	REDUCE cov: 135 ft: 474 corp: 97/9697b lim: 4096 exec/s: 363730 rss: 453Mb L: 23/1049 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:33.2971356Z #20760154	REDUCE cov: 135 ft: 474 corp: 97/9693b lim: 4096 exec/s: 364213 rss: 453Mb L: 1045/1045 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:34.1466131Z #21059550	REDUCE cov: 135 ft: 474 corp: 97/9689b lim: 4096 exec/s: 369465 rss: 453Mb L: 1041/1041 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:35.3993097Z #21497813	REDUCE cov: 135 ft: 474 corp: 97/9688b lim: 4096 exec/s: 364369 rss: 453Mb L: 48/1041 MS: 3 CopyPart-ChangeBit-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:35.4451433Z #21513314	REDUCE cov: 135 ft: 474 corp: 97/9687b lim: 4096 exec/s: 364632 rss: 453Mb L: 16/1041 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:35.4742992Z #21524591	REDUCE cov: 135 ft: 474 corp: 97/9680b lim: 4096 exec/s: 364823 rss: 453Mb L: 16/1041 MS: 2 ShuffleBytes-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:35.9591122Z #21697458	REDUCE cov: 135 ft: 474 corp: 97/9677b lim: 4096 exec/s: 367753 rss: 453Mb L: 1038/1038 MS: 2 ChangeByte-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:36.3037396Z #21819449	REDUCE cov: 135 ft: 474 corp: 97/9676b lim: 4096 exec/s: 363657 rss: 453Mb L: 15/1038 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:36.4077707Z #21856847	REDUCE cov: 135 ft: 474 corp: 97/9674b lim: 4096 exec/s: 364280 rss: 453Mb L: 23/1038 MS: 3 EraseBytes-EraseBytes-CopyPart-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:36.7626336Z #21981523	REDUCE cov: 135 ft: 474 corp: 97/9673b lim: 4096 exec/s: 366358 rss: 453Mb L: 14/1038 MS: 1 EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:37.1143084Z #22107365	REDUCE cov: 135 ft: 474 corp: 97/9671b lim: 4096 exec/s: 368456 rss: 453Mb L: 21/1038 MS: 2 CopyPart-EraseBytes-
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:37.1855334Z #22135880	DONE   cov: 135 ft: 474 corp: 97/9671b lim: 4096 exec/s: 362883 rss: 453Mb
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:37.1856073Z ###### Recommended dictionary. ######
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:37.1856523Z "\001\000\000\000" # Uses: 85186
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:37.1857407Z "\001\000" # Uses: 84325
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:37.1857907Z "\377\377" # Uses: 85501
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:37.1858267Z "7\000\000\000\000\000\000\000" # Uses: 85173
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:37.1858737Z "\256\377\377\377" # Uses: 85093
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:37.1859129Z "\000\000\000\000" # Uses: 84918
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:37.1859545Z "\010\000\000\000\000\000\000\000" # Uses: 84869
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:37.1859988Z "\377\377\377\377" # Uses: 84706
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:37.1860361Z "\000\000\000\361" # Uses: 84247
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:37.1860957Z "#\000\000\000\000\000\000\000" # Uses: 84221
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:37.1861265Z "\377\377\377\377\377\377\377\011" # Uses: 84226
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:37.1861572Z "\377\377\377\377\377\377\377\006" # Uses: 84122
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:37.1861878Z "\316\377\377\377" # Uses: 84149
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:37.1862114Z "haTL" # Uses: 83811
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:37.1862326Z "\001\000\000\000\000\000\000\033" # Uses: 83632
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:37.1862591Z "\001\000\000\000\000\000\001\002" # Uses: 83044
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:37.1862849Z "TLO:" # Uses: 81072
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:37.1863054Z "\371\377\377\377" # Uses: 80929
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:37.1863307Z "\377\377\377\377\377\377\377\253" # Uses: 78850
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:37.1863560Z "\001\003" # Uses: 77739
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:37.1863778Z "\000\000\000\000\000\000\000\000" # Uses: 76661
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:37.1864029Z "\000\000\000\357" # Uses: 76311
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:37.1864250Z "\270\000\000\000" # Uses: 74363
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:37.1864475Z "\001\000|a\212\362\247C" # Uses: 57800
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:37.1864719Z "\300\377\377\377" # Uses: 53379
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:37.1864962Z "\244\001\000\000\000\000\000\000" # Uses: 42113
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:37.1865231Z "\000\000{\201\200\360\027\307" # Uses: 7865
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:37.1865486Z "\234\177a\213a|\000\000" # Uses: 5814
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:37.1865731Z "\001\000\000\221" # Uses: 5681
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:37.1865981Z ###### End of recommended dictionary. ######
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:37.1866268Z Done 22135880 runs in 61 second(s)
+fuzz-smoke	Build patched parser and run 60s libFuzzer smoke test	2026-12-31T19:28:37.2984263Z make: Leaving directory '/home/runner/work/soc-home-lab/soc-home-lab/labs/fuzzing-re'
+fuzz-smoke	Post Run actions/checkout@v4	﻿2026-12-31T19:28:37.3109681Z Post job cleanup.
+fuzz-smoke	Post Run actions/checkout@v4	2026-12-31T19:28:37.4002788Z [command]/usr/bin/git version
+fuzz-smoke	Post Run actions/checkout@v4	2026-12-31T19:28:37.4048779Z git version 2.56.1
+fuzz-smoke	Post Run actions/checkout@v4	2026-12-31T19:28:37.4092485Z Temporarily overriding HOME='/home/runner/work/_temp/46275f31-bc31-46cc-81c1-da0282f520de' before making global git config changes
+fuzz-smoke	Post Run actions/checkout@v4	2026-12-31T19:28:37.4093485Z Adding repository directory to the temporary git global config as a safe directory
+fuzz-smoke	Post Run actions/checkout@v4	2026-12-31T19:28:37.4097820Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/soc-home-lab/soc-home-lab
+fuzz-smoke	Post Run actions/checkout@v4	2026-12-31T19:28:37.4141129Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+fuzz-smoke	Post Run actions/checkout@v4	2026-12-31T19:28:37.4179461Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+fuzz-smoke	Post Run actions/checkout@v4	2026-12-31T19:28:37.4486889Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+fuzz-smoke	Post Run actions/checkout@v4	2026-12-31T19:28:37.4533205Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+fuzz-smoke	Post Run actions/checkout@v4	2026-12-31T19:28:37.4846168Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+fuzz-smoke	Post Run actions/checkout@v4	2026-12-31T19:28:37.4885931Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+fuzz-smoke	Complete job	﻿2026-12-31T19:28:37.5416447Z Cleaning up orphan processes
+fuzz-smoke	Complete job	2026-12-31T19:28:37.5914416Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+pytest	Set up job	﻿2026-12-31T19:27:17.2123300Z Current runner version: '2.338.2'
+pytest	Set up job	2026-12-31T19:27:17.2147644Z ##[group]Runner Image Provisioner
+pytest	Set up job	2026-12-31T19:27:17.2148603Z Hosted Compute Agent
+pytest	Set up job	2026-12-31T19:27:17.2149208Z Version: 20261216.650
+pytest	Set up job	2026-12-31T19:27:17.2149813Z Commit: 986ba954cf47196e0e30b8eb79190c7831863610
+pytest	Set up job	2026-12-31T19:27:17.2150515Z Build Date: 2026-12-16T19:58:31Z
+pytest	Set up job	2026-12-31T19:27:17.2151423Z Worker ID: {7ac87524-da82-473d-8091-7a58f5e8ee66}
+pytest	Set up job	2026-12-31T19:27:17.2152329Z Region: westus2
+pytest	Set up job	2026-12-31T19:27:17.2152873Z Cloud: Azure
+pytest	Set up job	2026-12-31T19:27:17.2153386Z ##[endgroup]
+pytest	Set up job	2026-12-31T19:27:17.2154746Z ##[group]Operating System
+pytest	Set up job	2026-12-31T19:27:17.2155323Z Ubuntu
+pytest	Set up job	2026-12-31T19:27:17.2155835Z 26.04.1
+pytest	Set up job	2026-12-31T19:27:17.2156346Z LTS
+pytest	Set up job	2026-12-31T19:27:17.2156824Z ##[endgroup]
+pytest	Set up job	2026-12-31T19:27:17.2157373Z ##[group]Runner Image
+pytest	Set up job	2026-12-31T19:27:17.2157948Z Image: ubuntu-26.04
+pytest	Set up job	2026-12-31T19:27:17.2158529Z Version: 20261220.41.1
+pytest	Set up job	2026-12-31T19:27:17.2159540Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261220.41/images/ubuntu/Ubuntu2604-Readme.md
+pytest	Set up job	2026-12-31T19:27:17.2161238Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261220.41
+pytest	Set up job	2026-12-31T19:27:17.2162203Z ##[endgroup]
+pytest	Set up job	2026-12-31T19:27:17.2163245Z ##[group]GITHUB_TOKEN Permissions
+pytest	Set up job	2026-12-31T19:27:17.2165231Z Contents: read
+pytest	Set up job	2026-12-31T19:27:17.2165818Z Metadata: read
+pytest	Set up job	2026-12-31T19:27:17.2166343Z ##[endgroup]
+pytest	Set up job	2026-12-31T19:27:17.2168187Z Secret source: Actions
+pytest	Set up job	2026-12-31T19:27:17.2169132Z Cache mode: write
+pytest	Set up job	2026-12-31T19:27:17.2169746Z Prepare workflow directory
+pytest	Set up job	2026-12-31T19:27:17.2498712Z Prepare all required actions
+pytest	Set up job	2026-12-31T19:27:17.2569889Z Getting action download info
+pytest	Set up job	2026-12-31T19:27:17.6627533Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+pytest	Set up job	2026-12-31T19:27:17.7522950Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+pytest	Set up job	2026-12-31T19:27:17.9290473Z Complete job name: pytest
+pytest	Run actions/checkout@v4	﻿2026-12-31T19:27:18.0127880Z ##[group]Run actions/checkout@v4
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.0128957Z with:
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.0129579Z   persist-credentials: false
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.0130267Z   repository: szzxli/soc-home-lab
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.0134907Z   token: ***
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.0135515Z   ssh-strict: true
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.0136112Z   ssh-user: git
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.0136697Z   clean: true
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.0137290Z   sparse-checkout-cone-mode: true
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.0138001Z   fetch-depth: 1
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.0138572Z   fetch-tags: false
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.0139143Z   show-progress: true
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.0139794Z   lfs: false
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.0140345Z   submodules: false
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.0141015Z   set-safe-directory: true
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.0141815Z   allow-unsafe-pr-checkout: false
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.0142713Z ##[endgroup]
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.1199006Z Syncing repository: szzxli/soc-home-lab
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.1201663Z ##[group]Getting Git version info
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.1202791Z Working directory is '/home/runner/work/soc-home-lab/soc-home-lab'
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.1204395Z [command]/usr/bin/git version
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.1242188Z git version 2.56.1
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.1264701Z ##[endgroup]
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.1280954Z Temporarily overriding HOME='/home/runner/work/_temp/bdfd8a61-af3a-47fc-b55a-445db0c09146' before making global git config changes
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.1286459Z Adding repository directory to the temporary git global config as a safe directory
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.1288303Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/soc-home-lab/soc-home-lab
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.1353715Z Deleting the contents of '/home/runner/work/soc-home-lab/soc-home-lab'
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.1356793Z ##[group]Initializing the repository
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.1362949Z [command]/usr/bin/git init /home/runner/work/soc-home-lab/soc-home-lab
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.1456524Z hint: Using 'master' as the name for the initial branch. This default branch name
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.1458357Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.1460408Z hint: to use in all of your new repositories, which will suppress this warning,
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.1462112Z hint: call:
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.1463395Z hint:
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.1464896Z hint: 	git config --global init.defaultBranch <name>
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.1466104Z hint:
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.1467008Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.1468881Z hint: 'development'. The just-created branch can be renamed via this command:
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.1469972Z hint:
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.1470873Z hint: 	git branch -m <name>
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.1472231Z hint:
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.1473340Z hint: Disable this message with "git config set advice.defaultBranchName false"
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.1474754Z Initialized empty Git repository in /home/runner/work/soc-home-lab/soc-home-lab/.git/
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.1477416Z [command]/usr/bin/git remote add origin https://github.com/szzxli/soc-home-lab
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.1537896Z ##[endgroup]
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.1538952Z ##[group]Disabling automatic garbage collection
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.1543358Z [command]/usr/bin/git config --local gc.auto 0
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.1599783Z ##[endgroup]
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.1602663Z ##[group]Setting up auth
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.1604469Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.1634796Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.2134062Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.2165859Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.2395220Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.2425055Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.2643832Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.2686477Z ##[endgroup]
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.2688222Z ##[group]Fetching the repository
+pytest	Run actions/checkout@v4	2026-12-31T19:27:18.2698347Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +9106c4559ca38cd084a68b43c0b4ddc893134e21:refs/remotes/pull/156/merge
+pytest	Run actions/checkout@v4	2026-12-31T19:27:19.1220462Z From https://github.com/szzxli/soc-home-lab
+pytest	Run actions/checkout@v4	2026-12-31T19:27:19.1223462Z  * [new ref]         9106c4559ca38cd084a68b43c0b4ddc893134e21 -> pull/156/merge
+pytest	Run actions/checkout@v4	2026-12-31T19:27:19.1236824Z ##[endgroup]
+pytest	Run actions/checkout@v4	2026-12-31T19:27:19.1239023Z ##[group]Determining the checkout info
+pytest	Run actions/checkout@v4	2026-12-31T19:27:19.1241914Z ##[endgroup]
+pytest	Run actions/checkout@v4	2026-12-31T19:27:19.1243065Z [command]/usr/bin/git sparse-checkout disable
+pytest	Run actions/checkout@v4	2026-12-31T19:27:19.1290253Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+pytest	Run actions/checkout@v4	2026-12-31T19:27:19.1320119Z ##[group]Checking out the ref
+pytest	Run actions/checkout@v4	2026-12-31T19:27:19.1322931Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/156/merge
+pytest	Run actions/checkout@v4	2026-12-31T19:27:19.2290131Z Note: switching to 'refs/remotes/pull/156/merge'.
+pytest	Run actions/checkout@v4	2026-12-31T19:27:19.2291800Z 
+pytest	Run actions/checkout@v4	2026-12-31T19:27:19.2298607Z You are in 'detached HEAD' state. You can look around, make experimental
+pytest	Run actions/checkout@v4	2026-12-31T19:27:19.2300825Z changes and commit them, and you can discard any commits you make in this
+pytest	Run actions/checkout@v4	2026-12-31T19:27:19.2303408Z state without impacting any branches by switching back to a branch.
+pytest	Run actions/checkout@v4	2026-12-31T19:27:19.2306755Z 
+pytest	Run actions/checkout@v4	2026-12-31T19:27:19.2307889Z If you want to create a new branch to retain commits you create, you may
+pytest	Run actions/checkout@v4	2026-12-31T19:27:19.2310305Z do so (now or later) by using -c with the switch command. Example:
+pytest	Run actions/checkout@v4	2026-12-31T19:27:19.2311736Z 
+pytest	Run actions/checkout@v4	2026-12-31T19:27:19.2312495Z   git switch -c <new-branch-name>
+pytest	Run actions/checkout@v4	2026-12-31T19:27:19.2313679Z 
+pytest	Run actions/checkout@v4	2026-12-31T19:27:19.2314320Z Or undo this operation with:
+pytest	Run actions/checkout@v4	2026-12-31T19:27:19.2315156Z 
+pytest	Run actions/checkout@v4	2026-12-31T19:27:19.2315713Z   git switch -
+pytest	Run actions/checkout@v4	2026-12-31T19:27:19.2316442Z 
+pytest	Run actions/checkout@v4	2026-12-31T19:27:19.2317523Z Turn off this advice by setting config variable advice.detachedHead to false
+pytest	Run actions/checkout@v4	2026-12-31T19:27:19.2319765Z 
+pytest	Run actions/checkout@v4	2026-12-31T19:27:19.2321942Z HEAD is now at 9106c45 Merge 012f24a02e779a656c2ee79f0aefbef5493b6879 into 6287df6d5bcfee9616f3096ac8416ebb6f1e1787
+pytest	Run actions/checkout@v4	2026-12-31T19:27:19.2328898Z ##[endgroup]
+pytest	Run actions/checkout@v4	2026-12-31T19:27:19.2359174Z [command]/usr/bin/git log -1 --format=%H
+pytest	Run actions/checkout@v4	2026-12-31T19:27:19.2384637Z 9106c4559ca38cd084a68b43c0b4ddc893134e21
+pytest	Run actions/checkout@v4	2026-12-31T19:27:19.2394090Z ##[group]Removing auth
+pytest	Run actions/checkout@v4	2026-12-31T19:27:19.2397580Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+pytest	Run actions/checkout@v4	2026-12-31T19:27:19.2429469Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+pytest	Run actions/checkout@v4	2026-12-31T19:27:19.2679572Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+pytest	Run actions/checkout@v4	2026-12-31T19:27:19.2700467Z http.https://github.com/.extraheader
+pytest	Run actions/checkout@v4	2026-12-31T19:27:19.2708065Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+pytest	Run actions/checkout@v4	2026-12-31T19:27:19.2743308Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+pytest	Run actions/checkout@v4	2026-12-31T19:27:19.2965728Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+pytest	Run actions/checkout@v4	2026-12-31T19:27:19.2995044Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+pytest	Run actions/checkout@v4	2026-12-31T19:27:19.3207306Z ##[endgroup]
+pytest	Run actions/setup-python@v5	﻿2026-12-31T19:27:19.3569285Z ##[group]Run actions/setup-python@v5
+pytest	Run actions/setup-python@v5	2026-12-31T19:27:19.3570729Z with:
+pytest	Run actions/setup-python@v5	2026-12-31T19:27:19.3572335Z   python-version: 3.12
+pytest	Run actions/setup-python@v5	2026-12-31T19:27:19.3573601Z   check-latest: false
+pytest	Run actions/setup-python@v5	2026-12-31T19:27:19.3583276Z   token: ***
+pytest	Run actions/setup-python@v5	2026-12-31T19:27:19.3584520Z   update-environment: true
+pytest	Run actions/setup-python@v5	2026-12-31T19:27:19.3585841Z   allow-prereleases: false
+pytest	Run actions/setup-python@v5	2026-12-31T19:27:19.3587103Z   freethreaded: false
+pytest	Run actions/setup-python@v5	2026-12-31T19:27:19.3588188Z ##[endgroup]
+pytest	Run actions/setup-python@v5	2026-12-31T19:27:19.4930896Z ##[group]Installed versions
+pytest	Run actions/setup-python@v5	2026-12-31T19:27:19.5047549Z (node:2903) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+pytest	Run actions/setup-python@v5	2026-12-31T19:27:19.5051331Z (Use `node --trace-deprecation ...` to show where the warning was created)
+pytest	Run actions/setup-python@v5	2026-12-31T19:27:19.5053595Z Successfully set up CPython (3.12.16)
+pytest	Run actions/setup-python@v5	2026-12-31T19:27:19.5056277Z ##[endgroup]
+pytest	Install test dependencies	﻿2026-12-31T19:27:19.5264370Z ##[group]Run python -m pip install --quiet pytest requests pysigma "pyelftools>=0.30" scikit-learn pyyaml
+pytest	Install test dependencies	2026-12-31T19:27:19.5268524Z ^[[36;1mpython -m pip install --quiet pytest requests pysigma "pyelftools>=0.30" scikit-learn pyyaml^[[0m
+pytest	Install test dependencies	2026-12-31T19:27:19.5372616Z shell: /usr/bin/bash -e {0}
+pytest	Install test dependencies	2026-12-31T19:27:19.5374279Z env:
+pytest	Install test dependencies	2026-12-31T19:27:19.5376053Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+pytest	Install test dependencies	2026-12-31T19:27:19.5378783Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+pytest	Install test dependencies	2026-12-31T19:27:19.5381168Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+pytest	Install test dependencies	2026-12-31T19:27:19.5383223Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+pytest	Install test dependencies	2026-12-31T19:27:19.5384979Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+pytest	Install test dependencies	2026-12-31T19:27:19.5386748Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+pytest	Install test dependencies	2026-12-31T19:27:19.5388226Z ##[endgroup]
+pytest	Run all test suites	﻿2026-12-31T19:27:33.2855301Z ##[group]Run set -e
+pytest	Run all test suites	2026-12-31T19:27:33.2855766Z ^[[36;1mset -e^[[0m
+pytest	Run all test suites	2026-12-31T19:27:33.2856084Z ^[[36;1mfor suite in \^[[0m
+pytest	Run all test suites	2026-12-31T19:27:33.2856518Z ^[[36;1m  web/tests \^[[0m
+pytest	Run all test suites	2026-12-31T19:27:33.2856852Z ^[[36;1m  tools/tests \^[[0m
+pytest	Run all test suites	2026-12-31T19:27:33.2857236Z ^[[36;1m  02-python-ioc-analyzer/tests \^[[0m
+pytest	Run all test suites	2026-12-31T19:27:33.2857636Z ^[[36;1m  04-rea-triage/tests \^[[0m
+pytest	Run all test suites	2026-12-31T19:27:33.2858209Z ^[[36;1m  05-soc-skills/skills/intent-drift-ledger/tests \^[[0m
+pytest	Run all test suites	2026-12-31T19:27:33.2858699Z ^[[36;1m  07-kev-hunting/tests \^[[0m
+pytest	Run all test suites	2026-12-31T19:27:33.2859068Z ^[[36;1m  08-nodered-flow-audit/tests \^[[0m
+pytest	Run all test suites	2026-12-31T19:27:33.2859452Z ^[[36;1m  09-pcap-forensics/tests \^[[0m
+pytest	Run all test suites	2026-12-31T19:27:33.2859871Z ^[[36;1m  10-multi-agent-lab/tests \^[[0m
+pytest	Run all test suites	2026-12-31T19:27:33.2860246Z ^[[36;1m  11-mcp-config-scan/tests \^[[0m
+pytest	Run all test suites	2026-12-31T19:27:33.2860649Z ^[[36;1m  labs/fuzzing-re/tests \^[[0m
+pytest	Run all test suites	2026-12-31T19:27:33.2861025Z ^[[36;1m  labs/traffic-lab/tests \^[[0m
+pytest	Run all test suites	2026-12-31T19:27:33.2861597Z ^[[36;1m  labs/log-anomaly-transfer/tests \^[[0m
+pytest	Run all test suites	2026-12-31T19:27:33.2862115Z ^[[36;1m  labs/agent-self-check/tests \^[[0m
+pytest	Run all test suites	2026-12-31T19:27:33.2862519Z ^[[36;1m  labs/attacker-type/tests \^[[0m
+pytest	Run all test suites	2026-12-31T19:27:33.2862896Z ^[[36;1m  tools/bounty-mcp/tests \^[[0m
+pytest	Run all test suites	2026-12-31T19:27:33.2863290Z ^[[36;1m  research/normalization-transfer/tests^[[0m
+pytest	Run all test suites	2026-12-31T19:27:33.2863727Z ^[[36;1mdo^[[0m
+pytest	Run all test suites	2026-12-31T19:27:33.2864035Z ^[[36;1m  echo "== $suite"^[[0m
+pytest	Run all test suites	2026-12-31T19:27:33.2864450Z ^[[36;1m  python -m pytest -q "$suite"^[[0m
+pytest	Run all test suites	2026-12-31T19:27:33.2864835Z ^[[36;1mdone^[[0m
+pytest	Run all test suites	2026-12-31T19:27:33.2893127Z shell: /usr/bin/bash -e {0}
+pytest	Run all test suites	2026-12-31T19:27:33.2893557Z env:
+pytest	Run all test suites	2026-12-31T19:27:33.2893982Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+pytest	Run all test suites	2026-12-31T19:27:33.2894531Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+pytest	Run all test suites	2026-12-31T19:27:33.2895054Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+pytest	Run all test suites	2026-12-31T19:27:33.2895698Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+pytest	Run all test suites	2026-12-31T19:27:33.2896254Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+pytest	Run all test suites	2026-12-31T19:27:33.2896743Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+pytest	Run all test suites	2026-12-31T19:27:33.2897174Z ##[endgroup]
+pytest	Run all test suites	2026-12-31T19:27:33.2949483Z == web/tests
+pytest	Run all test suites	2026-12-31T19:27:34.6138158Z .....................................................................    [100%]
+pytest	Run all test suites	2026-12-31T19:27:34.6139016Z 69 passed in 0.94s
+pytest	Run all test suites	2026-12-31T19:27:34.6409920Z == tools/tests
+pytest	Run all test suites	2026-12-31T19:27:36.4540545Z ........................................................................ [ 59%]
+pytest	Run all test suites	2026-12-31T19:27:40.9659862Z ..................................................                       [100%]
+pytest	Run all test suites	2026-12-31T19:27:40.9661011Z 122 passed in 6.15s
+pytest	Run all test suites	2026-12-31T19:27:41.0167432Z == 02-python-ioc-analyzer/tests
+pytest	Run all test suites	2026-12-31T19:27:41.6461680Z ............................                                             [100%]
+pytest	Run all test suites	2026-12-31T19:27:41.6462964Z 28 passed in 0.45s
+pytest	Run all test suites	2026-12-31T19:27:41.6916352Z == 04-rea-triage/tests
+pytest	Run all test suites	2026-12-31T19:27:41.9184812Z ..........                                                               [100%]
+pytest	Run all test suites	2026-12-31T19:27:41.9185389Z 10 passed in 0.06s
+pytest	Run all test suites	2026-12-31T19:27:41.9478132Z == 05-soc-skills/skills/intent-drift-ledger/tests
+pytest	Run all test suites	2026-12-31T19:27:42.1651690Z ...................                                                      [100%]
+pytest	Run all test suites	2026-12-31T19:27:42.1652832Z 19 passed in 0.05s
+pytest	Run all test suites	2026-12-31T19:27:42.1917308Z == 07-kev-hunting/tests
+pytest	Run all test suites	2026-12-31T19:27:43.6547186Z ........................................................................ [100%]
+pytest	Run all test suites	2026-12-31T19:27:43.6547803Z 72 passed in 1.29s
+pytest	Run all test suites	2026-12-31T19:27:43.6829265Z == 08-nodered-flow-audit/tests
+pytest	Run all test suites	2026-12-31T19:27:43.9216057Z ...................                                                      [100%]
+pytest	Run all test suites	2026-12-31T19:27:43.9216807Z 19 passed in 0.07s
+pytest	Run all test suites	2026-12-31T19:27:43.9473908Z == 09-pcap-forensics/tests
+pytest	Run all test suites	2026-12-31T19:27:44.1498843Z ......                                                                   [100%]
+pytest	Run all test suites	2026-12-31T19:27:44.1499520Z 6 passed in 0.03s
+pytest	Run all test suites	2026-12-31T19:27:44.1763063Z == 10-multi-agent-lab/tests
+pytest	Run all test suites	2026-12-31T19:27:44.3756674Z ........                                                                 [100%]
+pytest	Run all test suites	2026-12-31T19:27:44.3758372Z 8 passed in 0.03s
+pytest	Run all test suites	2026-12-31T19:27:44.4011466Z == 11-mcp-config-scan/tests
+pytest	Run all test suites	2026-12-31T19:27:44.6053528Z ........                                                                 [100%]
+pytest	Run all test suites	2026-12-31T19:27:44.6054340Z 8 passed in 0.03s
+pytest	Run all test suites	2026-12-31T19:27:44.6326289Z == labs/fuzzing-re/tests
+pytest	Run all test suites	2026-12-31T19:27:50.2516528Z ......                                                                   [100%]
+pytest	Run all test suites	2026-12-31T19:27:50.2517771Z 6 passed in 5.44s
+pytest	Run all test suites	2026-12-31T19:27:50.2814732Z == labs/traffic-lab/tests
+pytest	Run all test suites	2026-12-31T19:27:52.3797336Z ..                                                                       [100%]
+pytest	Run all test suites	2026-12-31T19:27:52.3797949Z 2 passed in 1.93s
+pytest	Run all test suites	2026-12-31T19:27:52.4052398Z == labs/log-anomaly-transfer/tests
+pytest	Run all test suites	2026-12-31T19:27:57.7000647Z ....                                                                     [100%]
+pytest	Run all test suites	2026-12-31T19:27:57.7002156Z 4 passed in 5.09s
+pytest	Run all test suites	2026-12-31T19:27:57.8261998Z == labs/agent-self-check/tests
+pytest	Run all test suites	2026-12-31T19:27:58.2348228Z .                                                                        [100%]
+pytest	Run all test suites	2026-12-31T19:27:58.2349256Z 1 passed in 0.24s
+pytest	Run all test suites	2026-12-31T19:27:58.2614189Z == labs/attacker-type/tests
+pytest	Run all test suites	2026-12-31T19:27:58.7242603Z .                                                                        [100%]
+pytest	Run all test suites	2026-12-31T19:27:58.7243213Z 1 passed in 0.29s
+pytest	Run all test suites	2026-12-31T19:27:58.7498700Z == tools/bounty-mcp/tests
+pytest	Run all test suites	2026-12-31T19:27:59.3767011Z .                                                                        [100%]
+pytest	Run all test suites	2026-12-31T19:27:59.3767956Z 1 passed in 0.46s
+pytest	Run all test suites	2026-12-31T19:27:59.4024496Z == research/normalization-transfer/tests
+pytest	Run all test suites	2026-12-31T19:28:01.0838255Z ......................                                                   [100%]
+pytest	Run all test suites	2026-12-31T19:28:01.0839479Z =============================== warnings summary ===============================
+pytest	Run all test suites	2026-12-31T19:28:01.0841447Z research/normalization-transfer/tests/test_pipeline.py::test_unsupervised_detectors_fit_and_predict
+pytest	Run all test suites	2026-12-31T19:28:01.0844083Z   /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sklearn/decomposition/_truncated_svd.py:271: RuntimeWarning: invalid value encountered in divide
+pytest	Run all test suites	2026-12-31T19:28:01.0846089Z     self.explained_variance_ratio_ = exp_var / full_var
+pytest	Run all test suites	2026-12-31T19:28:01.0846665Z 
+pytest	Run all test suites	2026-12-31T19:28:01.0847313Z -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+pytest	Run all test suites	2026-12-31T19:28:01.0848436Z 22 passed, 1 warning in 1.45s
+pytest	Post Run actions/setup-python@v5	﻿2026-12-31T19:28:01.2468726Z Post job cleanup.
+pytest	Post Run actions/setup-python@v5	2026-12-31T19:28:01.3709805Z (node:3540) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+pytest	Post Run actions/setup-python@v5	2026-12-31T19:28:01.3710709Z (Use `node --trace-deprecation ...` to show where the warning was created)
+pytest	Post Run actions/checkout@v4	﻿2026-12-31T19:28:01.3895905Z Post job cleanup.
+pytest	Post Run actions/checkout@v4	2026-12-31T19:28:01.4815124Z [command]/usr/bin/git version
+pytest	Post Run actions/checkout@v4	2026-12-31T19:28:01.4855426Z git version 2.56.1
+pytest	Post Run actions/checkout@v4	2026-12-31T19:28:01.4890108Z Temporarily overriding HOME='/home/runner/work/_temp/2386a659-18d0-4217-98e4-ea552f86890f' before making global git config changes
+pytest	Post Run actions/checkout@v4	2026-12-31T19:28:01.4891653Z Adding repository directory to the temporary git global config as a safe directory
+pytest	Post Run actions/checkout@v4	2026-12-31T19:28:01.4895194Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/soc-home-lab/soc-home-lab
+pytest	Post Run actions/checkout@v4	2026-12-31T19:28:01.4936848Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+pytest	Post Run actions/checkout@v4	2026-12-31T19:28:01.4971357Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+pytest	Post Run actions/checkout@v4	2026-12-31T19:28:01.5259478Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+pytest	Post Run actions/checkout@v4	2026-12-31T19:28:01.5307783Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+pytest	Post Run actions/checkout@v4	2026-12-31T19:28:01.5580334Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+pytest	Post Run actions/checkout@v4	2026-12-31T19:28:01.5614794Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+pytest	Complete job	﻿2026-12-31T19:28:01.6027425Z Cleaning up orphan processes
+pytest	Complete job	2026-12-31T19:28:01.6378929Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

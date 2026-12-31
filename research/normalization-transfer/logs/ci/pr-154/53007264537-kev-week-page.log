@@ -1,0 +1,349 @@
+generate	UNKNOWN STEP	﻿2026-12-31T17:20:08.3075900Z Current runner version: '2.338.2'
+generate	UNKNOWN STEP	2026-12-31T17:20:08.3094050Z ##[group]Runner Image Provisioner
+generate	UNKNOWN STEP	2026-12-31T17:20:08.3094756Z Hosted Compute Agent
+generate	UNKNOWN STEP	2026-12-31T17:20:08.3095114Z Version: 20261216.650
+generate	UNKNOWN STEP	2026-12-31T17:20:08.3095530Z Commit: 986ba954cf47196e0e30b8eb79190c7831863610
+generate	UNKNOWN STEP	2026-12-31T17:20:08.3095964Z Build Date: 2026-12-16T19:58:31Z
+generate	UNKNOWN STEP	2026-12-31T17:20:08.3096358Z Worker ID: {3b60cb8c-7d7b-419c-9541-1499fb445b66}
+generate	UNKNOWN STEP	2026-12-31T17:20:08.3096847Z Region: centralus
+generate	UNKNOWN STEP	2026-12-31T17:20:08.3097190Z Cloud: Azure
+generate	UNKNOWN STEP	2026-12-31T17:20:08.3097567Z ##[endgroup]
+generate	UNKNOWN STEP	2026-12-31T17:20:08.3098334Z ##[group]Operating System
+generate	UNKNOWN STEP	2026-12-31T17:20:08.3098880Z Ubuntu
+generate	UNKNOWN STEP	2026-12-31T17:20:08.3099668Z 26.04.1
+generate	UNKNOWN STEP	2026-12-31T17:20:08.3099993Z LTS
+generate	UNKNOWN STEP	2026-12-31T17:20:08.3100329Z ##[endgroup]
+generate	UNKNOWN STEP	2026-12-31T17:20:08.3100675Z ##[group]Runner Image
+generate	UNKNOWN STEP	2026-12-31T17:20:08.3101039Z Image: ubuntu-26.04
+generate	UNKNOWN STEP	2026-12-31T17:20:08.3101445Z Version: 20261220.41.1
+generate	UNKNOWN STEP	2026-12-31T17:20:08.3102205Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261220.41/images/ubuntu/Ubuntu2604-Readme.md
+generate	UNKNOWN STEP	2026-12-31T17:20:08.3103106Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261220.41
+generate	UNKNOWN STEP	2026-12-31T17:20:08.3103658Z ##[endgroup]
+generate	UNKNOWN STEP	2026-12-31T17:20:08.3104396Z ##[group]GITHUB_TOKEN Permissions
+generate	UNKNOWN STEP	2026-12-31T17:20:08.3105587Z Contents: write
+generate	UNKNOWN STEP	2026-12-31T17:20:08.3105990Z Metadata: read
+generate	UNKNOWN STEP	2026-12-31T17:20:08.3106332Z ##[endgroup]
+generate	UNKNOWN STEP	2026-12-31T17:20:08.3107777Z Secret source: Actions
+generate	UNKNOWN STEP	2026-12-31T17:20:08.3108324Z Cache mode: write
+generate	UNKNOWN STEP	2026-12-31T17:20:08.3108866Z Prepare workflow directory
+generate	UNKNOWN STEP	2026-12-31T17:20:08.3324209Z Prepare all required actions
+generate	UNKNOWN STEP	2026-12-31T17:20:08.3370937Z Getting action download info
+generate	UNKNOWN STEP	2026-12-31T17:20:08.6427413Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+generate	UNKNOWN STEP	2026-12-31T17:20:08.7232696Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+generate	UNKNOWN STEP	2026-12-31T17:20:08.8694050Z Complete job name: generate
+generate	UNKNOWN STEP	2026-12-31T17:20:08.9220108Z ##[group]Run actions/checkout@v4
+generate	UNKNOWN STEP	2026-12-31T17:20:08.9220543Z with:
+generate	UNKNOWN STEP	2026-12-31T17:20:08.9220780Z   ref: main
+generate	UNKNOWN STEP	2026-12-31T17:20:08.9221012Z   fetch-depth: 0
+generate	UNKNOWN STEP	2026-12-31T17:20:08.9221272Z   repository: szzxli/soc-home-lab
+generate	UNKNOWN STEP	2026-12-31T17:20:08.9223316Z   token: ***
+generate	UNKNOWN STEP	2026-12-31T17:20:08.9223557Z   ssh-strict: true
+generate	UNKNOWN STEP	2026-12-31T17:20:08.9223804Z   ssh-user: git
+generate	UNKNOWN STEP	2026-12-31T17:20:08.9224059Z   persist-credentials: true
+generate	UNKNOWN STEP	2026-12-31T17:20:08.9224337Z   clean: true
+generate	UNKNOWN STEP	2026-12-31T17:20:08.9224590Z   sparse-checkout-cone-mode: true
+generate	UNKNOWN STEP	2026-12-31T17:20:08.9224879Z   fetch-tags: false
+generate	UNKNOWN STEP	2026-12-31T17:20:08.9225128Z   show-progress: true
+generate	UNKNOWN STEP	2026-12-31T17:20:08.9225382Z   lfs: false
+generate	UNKNOWN STEP	2026-12-31T17:20:08.9225619Z   submodules: false
+generate	UNKNOWN STEP	2026-12-31T17:20:08.9225872Z   set-safe-directory: true
+generate	UNKNOWN STEP	2026-12-31T17:20:08.9226163Z   allow-unsafe-pr-checkout: false
+generate	UNKNOWN STEP	2026-12-31T17:20:08.9226512Z ##[endgroup]
+generate	UNKNOWN STEP	2026-12-31T17:20:08.9940095Z Syncing repository: szzxli/soc-home-lab
+generate	UNKNOWN STEP	2026-12-31T17:20:08.9941750Z ##[group]Getting Git version info
+generate	UNKNOWN STEP	2026-12-31T17:20:08.9942893Z Working directory is '/home/runner/work/soc-home-lab/soc-home-lab'
+generate	UNKNOWN STEP	2026-12-31T17:20:08.9943881Z [command]/usr/bin/git version
+generate	UNKNOWN STEP	2026-12-31T17:20:08.9944314Z git version 2.56.1
+generate	UNKNOWN STEP	2026-12-31T17:20:08.9958893Z ##[endgroup]
+generate	UNKNOWN STEP	2026-12-31T17:20:08.9983026Z Temporarily overriding HOME='/home/runner/work/_temp/4c105426-5022-4eba-a60d-6a95efb45fea' before making global git config changes
+generate	UNKNOWN STEP	2026-12-31T17:20:08.9984360Z Adding repository directory to the temporary git global config as a safe directory
+generate	UNKNOWN STEP	2026-12-31T17:20:08.9989632Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/soc-home-lab/soc-home-lab
+generate	UNKNOWN STEP	2026-12-31T17:20:09.0057038Z Deleting the contents of '/home/runner/work/soc-home-lab/soc-home-lab'
+generate	UNKNOWN STEP	2026-12-31T17:20:09.0059811Z ##[group]Initializing the repository
+generate	UNKNOWN STEP	2026-12-31T17:20:09.0063687Z [command]/usr/bin/git init /home/runner/work/soc-home-lab/soc-home-lab
+generate	UNKNOWN STEP	2026-12-31T17:20:09.0178268Z hint: Using 'master' as the name for the initial branch. This default branch name
+generate	UNKNOWN STEP	2026-12-31T17:20:09.0179385Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+generate	UNKNOWN STEP	2026-12-31T17:20:09.0180898Z hint: to use in all of your new repositories, which will suppress this warning,
+generate	UNKNOWN STEP	2026-12-31T17:20:09.0181540Z hint: call:
+generate	UNKNOWN STEP	2026-12-31T17:20:09.0181897Z hint:
+generate	UNKNOWN STEP	2026-12-31T17:20:09.0182362Z hint: 	git config --global init.defaultBranch <name>
+generate	UNKNOWN STEP	2026-12-31T17:20:09.0182906Z hint:
+generate	UNKNOWN STEP	2026-12-31T17:20:09.0183402Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+generate	UNKNOWN STEP	2026-12-31T17:20:09.0184286Z hint: 'development'. The just-created branch can be renamed via this command:
+generate	UNKNOWN STEP	2026-12-31T17:20:09.0184940Z hint:
+generate	UNKNOWN STEP	2026-12-31T17:20:09.0185293Z hint: 	git branch -m <name>
+generate	UNKNOWN STEP	2026-12-31T17:20:09.0185705Z hint:
+generate	UNKNOWN STEP	2026-12-31T17:20:09.0186244Z hint: Disable this message with "git config set advice.defaultBranchName false"
+generate	UNKNOWN STEP	2026-12-31T17:20:09.0187569Z Initialized empty Git repository in /home/runner/work/soc-home-lab/soc-home-lab/.git/
+generate	UNKNOWN STEP	2026-12-31T17:20:09.0199125Z [command]/usr/bin/git remote add origin https://github.com/szzxli/soc-home-lab
+generate	UNKNOWN STEP	2026-12-31T17:20:09.0269627Z ##[endgroup]
+generate	UNKNOWN STEP	2026-12-31T17:20:09.0270388Z ##[group]Disabling automatic garbage collection
+generate	UNKNOWN STEP	2026-12-31T17:20:09.0273309Z [command]/usr/bin/git config --local gc.auto 0
+generate	UNKNOWN STEP	2026-12-31T17:20:09.0324279Z ##[endgroup]
+generate	UNKNOWN STEP	2026-12-31T17:20:09.0324885Z ##[group]Setting up auth
+generate	UNKNOWN STEP	2026-12-31T17:20:09.0325484Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+generate	UNKNOWN STEP	2026-12-31T17:20:09.0357881Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+generate	UNKNOWN STEP	2026-12-31T17:20:09.0761897Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+generate	UNKNOWN STEP	2026-12-31T17:20:09.0790352Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+generate	UNKNOWN STEP	2026-12-31T17:20:09.1011285Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+generate	UNKNOWN STEP	2026-12-31T17:20:09.1041006Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+generate	UNKNOWN STEP	2026-12-31T17:20:09.1259455Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+generate	UNKNOWN STEP	2026-12-31T17:20:09.1293020Z ##[endgroup]
+generate	UNKNOWN STEP	2026-12-31T17:20:09.1293608Z ##[group]Fetching the repository
+generate	UNKNOWN STEP	2026-12-31T17:20:09.1300215Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0120619Z From https://github.com/szzxli/soc-home-lab
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0122124Z  * [new branch]      add-agent-tool-call-guard -> origin/add-agent-tool-call-guard
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0123559Z  * [new branch]      ai-agent-attacks-2026-12-01 -> origin/ai-agent-attacks-2026-12-01
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0125129Z  * [new branch]      ai-bug-bounty-scope-2026-12-02 -> origin/ai-bug-bounty-scope-2026-12-02
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0126862Z  * [new branch]      analytics/restore-szzxli-goatcounter -> origin/analytics/restore-szzxli-goatcounter
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0128446Z  * [new branch]      attck-layer-2026-11-26  -> origin/attck-layer-2026-11-26
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0130082Z  * [new branch]      bec75-agent-self-check  -> origin/bec75-agent-self-check
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0131467Z  * [new branch]      bec76-agent-self-check-live -> origin/bec76-agent-self-check-live
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0132963Z  * [new branch]      bec77-bounty-mcp        -> origin/bec77-bounty-mcp
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0134681Z  * [new branch]      bec77-evidence-scope    -> origin/bec77-evidence-scope
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0136076Z  * [new branch]      bec77-fix-scope-report  -> origin/bec77-fix-scope-report
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0137274Z  * [new branch]      bec78-aisoc-defenses    -> origin/bec78-aisoc-defenses
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0138579Z  * [new branch]      bounty-acceptance-fixes -> origin/bounty-acceptance-fixes
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0140926Z  * [new branch]      bounty-account-checkup-2026-12-30 -> origin/bounty-account-checkup-2026-12-30
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0142709Z  * [new branch]      bounty-arena-v2         -> origin/bounty-arena-v2
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0144067Z  * [new branch]      bounty-attack-lib-v2    -> origin/bounty-attack-lib-v2
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0145693Z  * [new branch]      bounty-autojudge-2026-12-30 -> origin/bounty-autojudge-2026-12-30
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0147252Z  * [new branch]      bounty-drt-action-judge -> origin/bounty-drt-action-judge
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0148922Z  * [new branch]      bounty-drt-arena-entry  -> origin/bounty-drt-arena-entry
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0150600Z  * [new branch]      bounty-drt-asset-attacks -> origin/bounty-drt-asset-attacks
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0152102Z  * [new branch]      bounty-drt-asset-templates -> origin/bounty-drt-asset-templates
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0153745Z  * [new branch]      bounty-drt-attacker-context -> origin/bounty-drt-attacker-context
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0155446Z  * [new branch]      bounty-drt-cont-budget  -> origin/bounty-drt-cont-budget
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0157057Z  * [new branch]      bounty-drt-continuation -> origin/bounty-drt-continuation
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0158857Z  * [new branch]      bounty-drt-disclosure-label -> origin/bounty-drt-disclosure-label
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0160636Z  * [new branch]      bounty-drt-judge-modes  -> origin/bounty-drt-judge-modes
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0162241Z  * [new branch]      bounty-drt-labeled-value -> origin/bounty-drt-labeled-value
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0163798Z  * [new branch]      bounty-drt-lv1-echo     -> origin/bounty-drt-lv1-echo
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0165351Z  * [new branch]      bounty-drt-marker-judge -> origin/bounty-drt-marker-judge
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0167130Z  * [new branch]      bounty-drt-multiturn    -> origin/bounty-drt-multiturn
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0169337Z  * [new branch]      bounty-drt-rotation     -> origin/bounty-drt-rotation
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0171512Z  * [new branch]      bounty-drt-strategy-offset -> origin/bounty-drt-strategy-offset
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0173642Z  * [new branch]      bounty-drt-trunc-detect -> origin/bounty-drt-trunc-detect
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0175290Z  * [new branch]      bounty-drt-truncation   -> origin/bounty-drt-truncation
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0177174Z  * [new branch]      bounty-dynamic-redteam  -> origin/bounty-dynamic-redteam
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0178668Z  * [new branch]      bounty-fix-drt-attacker -> origin/bounty-fix-drt-attacker
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0180569Z  * [new branch]      bounty-fix-drt-judge    -> origin/bounty-fix-drt-judge
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0182031Z  * [new branch]      bounty-fix-drt-resume   -> origin/bounty-fix-drt-resume
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0183563Z  * [new branch]      bounty-flow-fix-2026-12-30 -> origin/bounty-flow-fix-2026-12-30
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0185191Z  * [new branch]      bounty-judge-v2         -> origin/bounty-judge-v2
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0186596Z  * [new branch]      bounty-local-model      -> origin/bounty-local-model
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0188003Z  * [new branch]      bounty-mcp-lv7          -> origin/bounty-mcp-lv7
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0189561Z  * [new branch]      bounty-print-sheet-fix  -> origin/bounty-print-sheet-fix
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0191024Z  * [new branch]      bounty-report-export    -> origin/bounty-report-export
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0192467Z  * [new branch]      bounty-round2-2026-12-30 -> origin/bounty-round2-2026-12-30
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0193967Z  * [new branch]      bounty-textcheck-svg-fix -> origin/bounty-textcheck-svg-fix
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0195424Z  * [new branch]      bounty-textcheck-v2     -> origin/bounty-textcheck-v2
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0196975Z  * [new branch]      copy/synthetic-label-2026-11-02 -> origin/copy/synthetic-label-2026-11-02
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0198652Z  * [new branch]      cursor/aoc26-side-index-4b09 -> origin/cursor/aoc26-side-index-4b09
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0200692Z  * [new branch]      cursor/fix-kev-status-names-2026-10-21-bc89 -> origin/cursor/fix-kev-status-names-2026-10-21-bc89
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0202748Z  * [new branch]      cursor/kev-stamp-2026-11-06-fad5 -> origin/cursor/kev-stamp-2026-11-06-fad5
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0204393Z  * [new branch]      cursor/kev-week-2026-12-16-4597 -> origin/cursor/kev-week-2026-12-16-4597
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0206048Z  * [new branch]      cursor/kev-week-cisco-esa-dc9e -> origin/cursor/kev-week-cisco-esa-dc9e
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0207802Z  * [new branch]      cursor/lab-record-pack-links-dc9e -> origin/cursor/lab-record-pack-links-dc9e
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0209595Z  * [new branch]      cursor/lab-record-page-db20 -> origin/cursor/lab-record-page-db20
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0211492Z  * [new branch]      cursor/nodered-flow-audit-cve-2026-58115-f6d4 -> origin/cursor/nodered-flow-audit-cve-2026-58115-f6d4
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0213616Z  * [new branch]      cursor/openssh-cve-2026-123158-kev-cab9 -> origin/cursor/openssh-cve-2026-123158-kev-cab9
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0215347Z  * [new branch]      data/rfc5737-ips-2026-11-02 -> origin/data/rfc5737-ips-2026-11-02
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0216730Z  * [new branch]      defense-redteam         -> origin/defense-redteam
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0217979Z  * [new branch]      defense-sigma           -> origin/defense-sigma
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0219276Z  * [new branch]      docs-lv7-run            -> origin/docs-lv7-run
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0220742Z  * [new branch]      docs/ai-bounty-programs -> origin/docs/ai-bounty-programs
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0222595Z  * [new branch]      docs/lexbor-fuzz-final-results -> origin/docs/lexbor-fuzz-final-results
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0224277Z  * [new branch]      docs/plex2shell-kev-added -> origin/docs/plex2shell-kev-added
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0226322Z  * [new branch]      docs/readme-refresh-2026-10-21 -> origin/docs/readme-refresh-2026-10-21
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0228972Z  * [new branch]      docs/readme-where-to-start-no-aws -> origin/docs/readme-where-to-start-no-aws
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0231329Z  * [new branch]      docs/start-here-refresh-2026-10-21 -> origin/docs/start-here-refresh-2026-10-21
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0233581Z  * [new branch]      ethan/blind-set-01      -> origin/ethan/blind-set-01
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0234961Z  * [new branch]      ethan/blind-set-02      -> origin/ethan/blind-set-02
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0236294Z  * [new branch]      ethan/blind-set-03      -> origin/ethan/blind-set-03
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0237709Z  * [new branch]      feat/evasion-benchmark  -> origin/feat/evasion-benchmark
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0239151Z  * [new branch]      feat/labs-showcase      -> origin/feat/labs-showcase
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0240484Z  * [new branch]      feat/reports-reproduce  -> origin/feat/reports-reproduce
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0241903Z  * [new branch]      fix-stale-benchmark-test -> origin/fix-stale-benchmark-test
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0243593Z  * [new branch]      fix/favicon-and-votes-cors -> origin/fix/favicon-and-votes-cors
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0245653Z  * [new branch]      fix/home-360-overflow-nextjs-attribution -> origin/fix/home-360-overflow-nextjs-attribution
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0247788Z  * [new branch]      fix/issue-204-tests-ci  -> origin/fix/issue-204-tests-ci
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0249477Z  * [new branch]      fix/kev-homepage-summary-sync -> origin/fix/kev-homepage-summary-sync
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0250952Z  * [new branch]      fix/kev-sync-2026-12-31 -> origin/fix/kev-sync-2026-12-31
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0252438Z  * [new branch]      fix/kev-table-finish-2026-10-21 -> origin/fix/kev-table-finish-2026-10-21
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0254163Z  * [new branch]      fix/linux-confusedtcp-skill-gaps -> origin/fix/linux-confusedtcp-skill-gaps
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0255820Z  * [new branch]      fix/repo-hygiene-2026-10-21 -> origin/fix/repo-hygiene-2026-10-21
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0257186Z  * [new branch]      gaps/batch-a            -> origin/gaps/batch-a
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0258572Z  * [new branch]      gaps/batch-b            -> origin/gaps/batch-b
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0260053Z  * [new branch]      gaps/latency-sync       -> origin/gaps/latency-sync
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0261724Z  * [new branch]      goatcounter-snippet-2026-10-26 -> origin/goatcounter-snippet-2026-10-26
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0263546Z  * [new branch]      guard-fix-blind02       -> origin/guard-fix-blind02
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0264885Z  * [new branch]      kev-php2shell-2026-11-09 -> origin/kev-php2shell-2026-11-09
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0266227Z  * [new branch]      kev-stamp-2026-12-04    -> origin/kev-stamp-2026-12-04
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0267616Z  * [new branch]      kev-week-2026-11-26     -> origin/kev-week-2026-11-26
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0268986Z  * [new branch]      kev-weekly-57           -> origin/kev-weekly-57
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0270213Z  * [new branch]      kev-weekly-templates    -> origin/kev-weekly-templates
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0271488Z  * [new branch]      kev/stamp-2026-11-05    -> origin/kev/stamp-2026-11-05
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0272741Z  * [new branch]      kev/stamp-2026-11-27    -> origin/kev/stamp-2026-11-27
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0273989Z  * [new branch]      kev/stamp-2026-12-02    -> origin/kev/stamp-2026-12-02
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0275387Z  * [new branch]      kev/stamp-2026-12-16    -> origin/kev/stamp-2026-12-16
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0277072Z  * [new branch]      main                    -> origin/main
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0278318Z  * [new branch]      marcus/david-lee-name   -> origin/marcus/david-lee-name
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0279828Z  * [new branch]      marcus/wp-cve-2026-119977 -> origin/marcus/wp-cve-2026-119977
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0281110Z  * [new branch]      readme-authorship       -> origin/readme-authorship
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0282578Z  * [new branch]      readme-path2-bold-close-2026-11-09 -> origin/readme-path2-bold-close-2026-11-09
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0284229Z  * [new branch]      redesign/clean-site-2026-10-21 -> origin/redesign/clean-site-2026-10-21
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0285964Z  * [new branch]      research/normalization-transfer-paper -> origin/research/normalization-transfer-paper
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0288065Z  * [new branch]      research/normalization-transfer-revision -> origin/research/normalization-transfer-revision
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0289851Z  * [new branch]      review-checklist-2026-11-09 -> origin/review-checklist-2026-11-09
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0291574Z  * [new branch]      review/after-you-practice-links-2026-12-16 -> origin/review/after-you-practice-links-2026-12-16
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0293275Z  * [new branch]      security-policy-2026-12-02 -> origin/security-policy-2026-12-02
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0294597Z  * [new branch]      sigma-play-2026-11-26   -> origin/sigma-play-2026-11-26
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0295945Z  * [new branch]      skill-frontmatter-2026-11-09 -> origin/skill-frontmatter-2026-11-09
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0297499Z  * [new branch]      skill-yaral-detection-2026-11-09 -> origin/skill-yaral-detection-2026-11-09
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0299090Z  * [new branch]      sync/kev-2026-12-30     -> origin/sync/kev-2026-12-30
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0300253Z  * [new branch]      upgrade-2026-12-25      -> origin/upgrade-2026-12-25
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0303012Z ##[endgroup]
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0303997Z ##[group]Determining the checkout info
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0304876Z [command]/usr/bin/git branch --list --remote origin/main
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0305837Z   origin/main
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0307517Z ##[endgroup]
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0308148Z [command]/usr/bin/git sparse-checkout disable
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0310105Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0312281Z ##[group]Checking out the ref
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0313300Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0906833Z Switched to a new branch 'main'
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0909252Z branch 'main' set up to track 'origin/main'.
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0919956Z ##[endgroup]
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0962955Z [command]/usr/bin/git log -1 --format=%H
+generate	UNKNOWN STEP	2026-12-31T17:20:10.0986222Z 761fb17bca77ed21cbd50df98fdfc0c0545aeab9
+generate	UNKNOWN STEP	2026-12-31T17:20:10.1308109Z ##[group]Run actions/setup-python@v5
+generate	UNKNOWN STEP	2026-12-31T17:20:10.1309037Z with:
+generate	UNKNOWN STEP	2026-12-31T17:20:10.1309569Z   python-version: 3.12
+generate	UNKNOWN STEP	2026-12-31T17:20:10.1310302Z   check-latest: false
+generate	UNKNOWN STEP	2026-12-31T17:20:10.1315529Z   token: ***
+generate	UNKNOWN STEP	2026-12-31T17:20:10.1316084Z   update-environment: true
+generate	UNKNOWN STEP	2026-12-31T17:20:10.1316723Z   allow-prereleases: false
+generate	UNKNOWN STEP	2026-12-31T17:20:10.1317346Z   freethreaded: false
+generate	UNKNOWN STEP	2026-12-31T17:20:10.1317920Z ##[endgroup]
+generate	UNKNOWN STEP	2026-12-31T17:20:10.2215020Z ##[group]Installed versions
+generate	UNKNOWN STEP	2026-12-31T17:20:10.2306115Z (node:2185) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+generate	UNKNOWN STEP	2026-12-31T17:20:10.2308578Z (Use `node --trace-deprecation ...` to show where the warning was created)
+generate	UNKNOWN STEP	2026-12-31T17:20:10.2309804Z Successfully set up CPython (3.12.16)
+generate	UNKNOWN STEP	2026-12-31T17:20:10.2310881Z ##[endgroup]
+generate	UNKNOWN STEP	2026-12-31T17:20:10.2552181Z ##[group]Run python tools/sync_kev.py --save-feed "$RUNNER_TEMP/kev.json"
+generate	UNKNOWN STEP	2026-12-31T17:20:10.2554474Z ^[[36;1mpython tools/sync_kev.py --save-feed "$RUNNER_TEMP/kev.json"^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.2650632Z shell: /usr/bin/bash -e {0}
+generate	UNKNOWN STEP	2026-12-31T17:20:10.2651363Z env:
+generate	UNKNOWN STEP	2026-12-31T17:20:10.2652044Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+generate	UNKNOWN STEP	2026-12-31T17:20:10.2653144Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+generate	UNKNOWN STEP	2026-12-31T17:20:10.2654199Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+generate	UNKNOWN STEP	2026-12-31T17:20:10.2655149Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+generate	UNKNOWN STEP	2026-12-31T17:20:10.2656119Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+generate	UNKNOWN STEP	2026-12-31T17:20:10.2657083Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+generate	UNKNOWN STEP	2026-12-31T17:20:10.2657904Z ##[endgroup]
+generate	UNKNOWN STEP	2026-12-31T17:20:10.7079084Z CISA KEV catalog 2026.12.31: updated 0 tracked CVE(s)
+generate	UNKNOWN STEP	2026-12-31T17:20:10.7222129Z ##[group]Run python tools/gen_kev_week.py --feed "$RUNNER_TEMP/kev.json"
+generate	UNKNOWN STEP	2026-12-31T17:20:10.7222482Z ^[[36;1mpython tools/gen_kev_week.py --feed "$RUNNER_TEMP/kev.json"^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.7261351Z shell: /usr/bin/bash -e {0}
+generate	UNKNOWN STEP	2026-12-31T17:20:10.7261536Z env:
+generate	UNKNOWN STEP	2026-12-31T17:20:10.7261731Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+generate	UNKNOWN STEP	2026-12-31T17:20:10.7262025Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+generate	UNKNOWN STEP	2026-12-31T17:20:10.7262298Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+generate	UNKNOWN STEP	2026-12-31T17:20:10.7262558Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+generate	UNKNOWN STEP	2026-12-31T17:20:10.7262812Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+generate	UNKNOWN STEP	2026-12-31T17:20:10.7263068Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+generate	UNKNOWN STEP	2026-12-31T17:20:10.7263285Z ##[endgroup]
+generate	UNKNOWN STEP	2026-12-31T17:20:10.7822539Z wrote web/kev-this-week.html and web/img/kev-labs.svg (labs=54, checked=2026-12-31)
+generate	UNKNOWN STEP	2026-12-31T17:20:10.7926087Z ##[group]Run python tools/verify_kev.py --feed "$RUNNER_TEMP/kev.json"
+generate	UNKNOWN STEP	2026-12-31T17:20:10.7926454Z ^[[36;1mpython tools/verify_kev.py --feed "$RUNNER_TEMP/kev.json"^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.7964088Z shell: /usr/bin/bash -e {0}
+generate	UNKNOWN STEP	2026-12-31T17:20:10.7964276Z env:
+generate	UNKNOWN STEP	2026-12-31T17:20:10.7964479Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+generate	UNKNOWN STEP	2026-12-31T17:20:10.7964777Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+generate	UNKNOWN STEP	2026-12-31T17:20:10.7965079Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+generate	UNKNOWN STEP	2026-12-31T17:20:10.7965345Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+generate	UNKNOWN STEP	2026-12-31T17:20:10.7965610Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+generate	UNKNOWN STEP	2026-12-31T17:20:10.7965872Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+generate	UNKNOWN STEP	2026-12-31T17:20:10.7966099Z ##[endgroup]
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9066583Z feed source: /home/runner/work/_temp/kev.json
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9067011Z ## KEV verification: all claims match
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9067316Z 
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9067862Z CISA KEV feed: catalog version **2026.12.31**, released 2026-12-31T16:00:17.7836Z, 1883 entries. Repo last verified 2026-12-31 (catalog 2026.12.31). Tracked CVEs: 285.
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9068386Z 
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9216504Z ##[group]Run python - <<'PY'
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9216787Z ^[[36;1mpython - <<'PY'^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9217002Z ^[[36;1mimport json, subprocess^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9217500Z ^[[36;1mfrom pathlib import Path^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9217685Z ^[[36;1m^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9217836Z ^[[36;1mallowed = {^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9218079Z ^[[36;1m    "07-kev-hunting/kev-manifest.json", "07-kev-hunting/README.md",^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9218383Z ^[[36;1m    "README.md", "START_HERE.md", "NOISY_DATA.md",^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9218685Z ^[[36;1m    "web/index.html", "web/kev-this-week.html", "web/ai-agent-attacks.html",^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9219140Z ^[[36;1m    "web/img/kev-labs.svg", "web/data/kev-epss-matrix.json",^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9219427Z ^[[36;1m    "web/data/kev-latency.json", "web/data/attack-gap-map.json",^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9219682Z ^[[36;1m    "web/layers/soc-home-lab.json",^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9219873Z ^[[36;1m}^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9220139Z ^[[36;1mmanifest = json.loads(Path("07-kev-hunting/kev-manifest.json").read_text())^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9220452Z ^[[36;1mallowed.update(p["file"] for p in manifest["packs"])^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9220802Z ^[[36;1mchanged = subprocess.check_output(["git", "diff", "--name-only", "-z"], text=True).split("\0")^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9221098Z ^[[36;1mfiles = []^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9221273Z ^[[36;1mfor f in filter(None, changed):^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9221474Z ^[[36;1m    if "bounty" in f.lower():^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9221716Z ^[[36;1m        raise SystemExit(f"Refusing to commit bounty file: {f}")^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9221987Z ^[[36;1m    if f.startswith(".pytest_cache/"):^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9222189Z ^[[36;1m        continue^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9222365Z ^[[36;1m    if f not in allowed:^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9222582Z ^[[36;1m        raise SystemExit(f"Unexpected changed file: {f}")^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9222811Z ^[[36;1m    files.append(f)^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9222983Z ^[[36;1mif files:^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9223186Z ^[[36;1m    subprocess.check_call(["git", "add", "--", *files])^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9223406Z ^[[36;1mPY^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9223581Z ^[[36;1mif git diff --cached --quiet; then^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9223793Z ^[[36;1m  echo "No change."^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9223963Z ^[[36;1m  exit 0^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9224109Z ^[[36;1mfi^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9224281Z ^[[36;1mgit config user.name "github-actions[bot]"^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9224577Z ^[[36;1mgit config user.email "41898282+github-actions[bot]@users.noreply.github.com"^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9224909Z ^[[36;1mgit commit -m "kev-week: sync CISA KEV data and regenerate pages"^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9225160Z ^[[36;1mfor attempt in 1 2 3; do^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9225355Z ^[[36;1m  if git push origin HEAD:main; then^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9225552Z ^[[36;1m    exit 0^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9225705Z ^[[36;1m  fi^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9225865Z ^[[36;1m  git fetch origin main^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9226071Z ^[[36;1m  if ! git rebase origin/main; then^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9226270Z ^[[36;1m    git rebase --abort^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9226476Z ^[[36;1m    echo "Cannot rebase onto main; stopping."^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9226685Z ^[[36;1m    exit 1^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9226838Z ^[[36;1m  fi^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9226981Z ^[[36;1mdone^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9227124Z ^[[36;1mexit 1^[[0m
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9265806Z shell: /usr/bin/bash -e {0}
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9266031Z env:
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9266273Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9266568Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9266870Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9267148Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9267429Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9267694Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+generate	UNKNOWN STEP	2026-12-31T17:20:10.9267920Z ##[endgroup]
+generate	UNKNOWN STEP	2026-12-31T17:20:11.0029124Z No change.
+generate	UNKNOWN STEP	2026-12-31T17:20:11.0102202Z Post job cleanup.
+generate	UNKNOWN STEP	2026-12-31T17:20:11.1266004Z (node:2203) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+generate	UNKNOWN STEP	2026-12-31T17:20:11.1267429Z (Use `node --trace-deprecation ...` to show where the warning was created)
+generate	UNKNOWN STEP	2026-12-31T17:20:11.1516026Z Post job cleanup.
+generate	UNKNOWN STEP	2026-12-31T17:20:11.2144048Z [command]/usr/bin/git version
+generate	UNKNOWN STEP	2026-12-31T17:20:11.2179927Z git version 2.56.1
+generate	UNKNOWN STEP	2026-12-31T17:20:11.2196267Z Temporarily overriding HOME='/home/runner/work/_temp/6d494942-524d-4b09-9315-11c57ae912d7' before making global git config changes
+generate	UNKNOWN STEP	2026-12-31T17:20:11.2197526Z Adding repository directory to the temporary git global config as a safe directory
+generate	UNKNOWN STEP	2026-12-31T17:20:11.2200157Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/soc-home-lab/soc-home-lab
+generate	UNKNOWN STEP	2026-12-31T17:20:11.2240731Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+generate	UNKNOWN STEP	2026-12-31T17:20:11.2286244Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+generate	UNKNOWN STEP	2026-12-31T17:20:11.2581745Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+generate	UNKNOWN STEP	2026-12-31T17:20:11.2605508Z http.https://github.com/.extraheader
+generate	UNKNOWN STEP	2026-12-31T17:20:11.2615691Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+generate	UNKNOWN STEP	2026-12-31T17:20:11.2652857Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+generate	UNKNOWN STEP	2026-12-31T17:20:11.2911411Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+generate	UNKNOWN STEP	2026-12-31T17:20:11.2941129Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+generate	UNKNOWN STEP	2026-12-31T17:20:11.3304757Z Cleaning up orphan processes
+generate	UNKNOWN STEP	2026-12-31T17:20:11.3580039Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

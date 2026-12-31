@@ -1,0 +1,1006 @@
+[
+  {
+    "attempt": 1,
+    "conclusion": "failure",
+    "createdAt": "2026-12-31T16:53:55Z",
+    "databaseId": 53003426143,
+    "displayTitle": "Add reproducible normalization-transfer benchmark and workshop paper draft",
+    "event": "pull_request",
+    "headBranch": "research/normalization-transfer-paper",
+    "headSha": "dbeed6a127a9b4af1e308e9a83c4c5734a71b48a",
+    "name": "KEV verify",
+    "status": "completed",
+    "updatedAt": "2026-12-31T16:54:22Z",
+    "url": "https://github.com/szzxli/soc-home-lab/actions/runs/53003426143",
+    "workflowName": "KEV verify",
+    "prs": [
+      {
+        "pr": 152,
+        "kind": "PR head/commit"
+      }
+    ],
+    "log": "pr-152/53003426143-kev-verify.log",
+    "log_note": "",
+    "summaries": []
+  },
+  {
+    "attempt": 1,
+    "conclusion": "success",
+    "createdAt": "2026-12-31T16:53:55Z",
+    "databaseId": 53003426150,
+    "displayTitle": "Add reproducible normalization-transfer benchmark and workshop paper draft",
+    "event": "pull_request",
+    "headBranch": "research/normalization-transfer-paper",
+    "headSha": "dbeed6a127a9b4af1e308e9a83c4c5734a71b48a",
+    "name": "Tests",
+    "status": "completed",
+    "updatedAt": "2026-12-31T16:55:17Z",
+    "url": "https://github.com/szzxli/soc-home-lab/actions/runs/53003426150",
+    "workflowName": "Tests",
+    "prs": [
+      {
+        "pr": 152,
+        "kind": "PR head/commit"
+      }
+    ],
+    "log": "pr-152/53003426150-tests.log",
+    "log_note": "",
+    "summaries": [
+      "69 passed",
+      "122 passed",
+      "28 passed",
+      "10 passed",
+      "19 passed",
+      "72 passed",
+      "6 passed",
+      "8 passed",
+      "2 passed",
+      "4 passed",
+      "1 passed",
+      "6 passed, 1 warning"
+    ],
+    "study_tests": "6 passed, 1 warning",
+    "test_totals_recorded": {
+      "passed": 382,
+      "failed": 0,
+      "skipped": 0
+    },
+    "failed_tests": []
+  },
+  {
+    "attempt": 1,
+    "conclusion": "success",
+    "createdAt": "2026-12-31T16:58:24Z",
+    "databaseId": 53004060339,
+    "displayTitle": "Sync CVE-2026-160777 with CISA KEV catalog 2026.12.31",
+    "event": "pull_request",
+    "headBranch": "fix/kev-sync-2026-12-31",
+    "headSha": "bd07f6bc73d04b0a25b93dc5f404a81435a5c645",
+    "name": "Tests",
+    "status": "completed",
+    "updatedAt": "2026-12-31T16:59:45Z",
+    "url": "https://github.com/szzxli/soc-home-lab/actions/runs/53004060339",
+    "workflowName": "Tests",
+    "prs": [
+      {
+        "pr": 153,
+        "kind": "PR head"
+      }
+    ],
+    "log": "pr-153/53004060339-tests.log",
+    "log_note": "",
+    "summaries": [
+      "69 passed",
+      "122 passed",
+      "28 passed",
+      "10 passed",
+      "19 passed",
+      "72 passed",
+      "6 passed",
+      "8 passed",
+      "2 passed",
+      "4 passed",
+      "1 passed"
+    ],
+    "study_tests": null,
+    "test_totals_recorded": {
+      "passed": 376,
+      "failed": 0,
+      "skipped": 0
+    },
+    "failed_tests": []
+  },
+  {
+    "attempt": 1,
+    "conclusion": "success",
+    "createdAt": "2026-12-31T16:58:24Z",
+    "databaseId": 53004060308,
+    "displayTitle": "Sync CVE-2026-160777 with CISA KEV catalog 2026.12.31",
+    "event": "pull_request",
+    "headBranch": "fix/kev-sync-2026-12-31",
+    "headSha": "bd07f6bc73d04b0a25b93dc5f404a81435a5c645",
+    "name": "KEV verify",
+    "status": "completed",
+    "updatedAt": "2026-12-31T16:58:49Z",
+    "url": "https://github.com/szzxli/soc-home-lab/actions/runs/53004060308",
+    "workflowName": "KEV verify",
+    "prs": [
+      {
+        "pr": 153,
+        "kind": "PR head"
+      }
+    ],
+    "log": "pr-153/53004060308-kev-verify.log",
+    "log_note": "",
+    "summaries": []
+  },
+  {
+    "attempt": 1,
+    "conclusion": "cancelled",
+    "createdAt": "2026-12-31T17:00:09Z",
+    "databaseId": 53004303259,
+    "displayTitle": "pages build and deployment",
+    "event": "dynamic",
+    "headBranch": "main",
+    "headSha": "287c58ab436ea3da91493c1db4955cda80965b1e",
+    "name": "pages build and deployment",
+    "status": "completed",
+    "updatedAt": "2026-12-31T17:00:24Z",
+    "url": "https://github.com/szzxli/soc-home-lab/actions/runs/53004303259",
+    "workflowName": "pages-build-deployment",
+    "prs": [
+      {
+        "pr": 153,
+        "kind": "merge"
+      }
+    ],
+    "log": null,
+    "log_note": "log not found: 164118155694",
+    "summaries": []
+  },
+  {
+    "attempt": 1,
+    "conclusion": "success",
+    "createdAt": "2026-12-31T17:00:10Z",
+    "databaseId": 53004305675,
+    "displayTitle": "Merge pull request #153 from szzxli/fix/kev-sync-2026-12-31",
+    "event": "push",
+    "headBranch": "main",
+    "headSha": "287c58ab436ea3da91493c1db4955cda80965b1e",
+    "name": "KEV week page",
+    "status": "completed",
+    "updatedAt": "2026-12-31T17:00:24Z",
+    "url": "https://github.com/szzxli/soc-home-lab/actions/runs/53004305675",
+    "workflowName": "KEV week page",
+    "prs": [
+      {
+        "pr": 153,
+        "kind": "merge"
+      }
+    ],
+    "log": "pr-153/53004305675-kev-week-page.log",
+    "log_note": "",
+    "summaries": []
+  },
+  {
+    "attempt": 1,
+    "conclusion": "failure",
+    "createdAt": "2026-12-31T17:00:10Z",
+    "databaseId": 53004305290,
+    "displayTitle": "Merge pull request #153 from szzxli/fix/kev-sync-2026-12-31",
+    "event": "push",
+    "headBranch": "main",
+    "headSha": "287c58ab436ea3da91493c1db4955cda80965b1e",
+    "name": "KEV x EPSS matrix",
+    "status": "completed",
+    "updatedAt": "2026-12-31T17:00:39Z",
+    "url": "https://github.com/szzxli/soc-home-lab/actions/runs/53004305290",
+    "workflowName": "KEV x EPSS matrix",
+    "prs": [
+      {
+        "pr": 153,
+        "kind": "merge"
+      }
+    ],
+    "log": "pr-153/53004305290-kev-x-epss-matrix.log",
+    "log_note": "",
+    "summaries": []
+  },
+  {
+    "attempt": 1,
+    "conclusion": "success",
+    "createdAt": "2026-12-31T17:00:10Z",
+    "databaseId": 53004305370,
+    "displayTitle": "Merge pull request #153 from szzxli/fix/kev-sync-2026-12-31",
+    "event": "push",
+    "headBranch": "main",
+    "headSha": "287c58ab436ea3da91493c1db4955cda80965b1e",
+    "name": "Tests",
+    "status": "completed",
+    "updatedAt": "2026-12-31T17:01:57Z",
+    "url": "https://github.com/szzxli/soc-home-lab/actions/runs/53004305370",
+    "workflowName": "Tests",
+    "prs": [
+      {
+        "pr": 153,
+        "kind": "merge"
+      }
+    ],
+    "log": "pr-153/53004305370-tests.log",
+    "log_note": "",
+    "summaries": [
+      "69 passed",
+      "122 passed",
+      "28 passed",
+      "10 passed",
+      "19 passed",
+      "72 passed",
+      "6 passed",
+      "8 passed",
+      "2 passed",
+      "4 passed",
+      "1 passed"
+    ],
+    "study_tests": null,
+    "test_totals_recorded": {
+      "passed": 376,
+      "failed": 0,
+      "skipped": 0
+    },
+    "failed_tests": []
+  },
+  {
+    "attempt": 1,
+    "conclusion": "success",
+    "createdAt": "2026-12-31T17:00:22Z",
+    "databaseId": 53004338667,
+    "displayTitle": "Add reproducible normalization-transfer benchmark and workshop paper draft",
+    "event": "pull_request",
+    "headBranch": "research/normalization-transfer-paper",
+    "headSha": "9c13bc76fa10a36b4d7d21d70ed308ac9eef06e8",
+    "name": "KEV verify",
+    "status": "completed",
+    "updatedAt": "2026-12-31T17:00:42Z",
+    "url": "https://github.com/szzxli/soc-home-lab/actions/runs/53004338667",
+    "workflowName": "KEV verify",
+    "prs": [
+      {
+        "pr": 152,
+        "kind": "PR head"
+      }
+    ],
+    "log": "pr-152/53004338667-kev-verify.log",
+    "log_note": "",
+    "summaries": []
+  },
+  {
+    "attempt": 1,
+    "conclusion": "success",
+    "createdAt": "2026-12-31T17:00:22Z",
+    "databaseId": 53004338588,
+    "displayTitle": "Add reproducible normalization-transfer benchmark and workshop paper draft",
+    "event": "pull_request",
+    "headBranch": "research/normalization-transfer-paper",
+    "headSha": "9c13bc76fa10a36b4d7d21d70ed308ac9eef06e8",
+    "name": "Tests",
+    "status": "completed",
+    "updatedAt": "2026-12-31T17:01:42Z",
+    "url": "https://github.com/szzxli/soc-home-lab/actions/runs/53004338588",
+    "workflowName": "Tests",
+    "prs": [
+      {
+        "pr": 152,
+        "kind": "PR head"
+      }
+    ],
+    "log": "pr-152/53004338588-tests.log",
+    "log_note": "",
+    "summaries": [
+      "69 passed",
+      "122 passed",
+      "28 passed",
+      "10 passed",
+      "19 passed",
+      "72 passed",
+      "6 passed",
+      "8 passed",
+      "2 passed",
+      "4 passed",
+      "1 passed",
+      "6 passed, 1 warning"
+    ],
+    "study_tests": "6 passed, 1 warning",
+    "test_totals_recorded": {
+      "passed": 382,
+      "failed": 0,
+      "skipped": 0
+    },
+    "failed_tests": []
+  },
+  {
+    "attempt": 1,
+    "conclusion": "success",
+    "createdAt": "2026-12-31T17:01:57Z",
+    "databaseId": 53004588744,
+    "displayTitle": "pages build and deployment",
+    "event": "dynamic",
+    "headBranch": "main",
+    "headSha": "61bbd621de94600e3cbccd69b44d012bed762af1",
+    "name": "pages build and deployment",
+    "status": "completed",
+    "updatedAt": "2026-12-31T17:02:59Z",
+    "url": "https://github.com/szzxli/soc-home-lab/actions/runs/53004588744",
+    "workflowName": "pages-build-deployment",
+    "prs": [
+      {
+        "pr": 152,
+        "kind": "merge"
+      }
+    ],
+    "log": "pr-152/53004588744-pages-build-deployment.log",
+    "log_note": "",
+    "summaries": []
+  },
+  {
+    "attempt": 1,
+    "conclusion": "failure",
+    "createdAt": "2026-12-31T17:01:58Z",
+    "databaseId": 53004590874,
+    "displayTitle": "Merge pull request #152 from szzxli/research/normalization-transfer-p\u2026",
+    "event": "push",
+    "headBranch": "main",
+    "headSha": "61bbd621de94600e3cbccd69b44d012bed762af1",
+    "name": "Tests",
+    "status": "completed",
+    "updatedAt": "2026-12-31T17:03:22Z",
+    "url": "https://github.com/szzxli/soc-home-lab/actions/runs/53004590874",
+    "workflowName": "Tests",
+    "prs": [
+      {
+        "pr": 152,
+        "kind": "merge"
+      }
+    ],
+    "log": "pr-152/53004590874-tests.log",
+    "log_note": "",
+    "summaries": [
+      "1 failed, 68 passed"
+    ],
+    "study_tests": null,
+    "test_totals_recorded": {
+      "passed": 68,
+      "failed": 1,
+      "skipped": 0
+    },
+    "failed_tests": [
+      "FAILED web/tests/test_agent_self_check_page.py::test_agent_self_check_page_node_suite - AssertionError: stdout=\u2714 core loads as a plain browser script and exposes the scorecard (9.63051ms)"
+    ]
+  },
+  {
+    "attempt": 1,
+    "conclusion": "success",
+    "createdAt": "2026-12-31T17:15:58Z",
+    "databaseId": 53006674329,
+    "displayTitle": "Revise normalization-transfer experiment with HDFS and extended baselines",
+    "event": "pull_request",
+    "headBranch": "research/normalization-transfer-revision",
+    "headSha": "4e973469d0d264fa4bf7e05cfc615b536204eab5",
+    "name": "KEV verify",
+    "status": "completed",
+    "updatedAt": "2026-12-31T17:16:19Z",
+    "url": "https://github.com/szzxli/soc-home-lab/actions/runs/53006674329",
+    "workflowName": "KEV verify",
+    "prs": [
+      {
+        "pr": 154,
+        "kind": "PR head/commit"
+      }
+    ],
+    "log": "pr-154/53006674329-kev-verify.log",
+    "log_note": "",
+    "summaries": []
+  },
+  {
+    "attempt": 1,
+    "conclusion": "failure",
+    "createdAt": "2026-12-31T17:15:58Z",
+    "databaseId": 53006674372,
+    "displayTitle": "Revise normalization-transfer experiment with HDFS and extended baselines",
+    "event": "pull_request",
+    "headBranch": "research/normalization-transfer-revision",
+    "headSha": "4e973469d0d264fa4bf7e05cfc615b536204eab5",
+    "name": "Tests",
+    "status": "completed",
+    "updatedAt": "2026-12-31T17:17:26Z",
+    "url": "https://github.com/szzxli/soc-home-lab/actions/runs/53006674372",
+    "workflowName": "Tests",
+    "prs": [
+      {
+        "pr": 154,
+        "kind": "PR head/commit"
+      }
+    ],
+    "log": "pr-154/53006674372-tests.log",
+    "log_note": "",
+    "summaries": [
+      "1 failed, 68 passed"
+    ],
+    "study_tests": null,
+    "test_totals_recorded": {
+      "passed": 68,
+      "failed": 1,
+      "skipped": 0
+    },
+    "failed_tests": [
+      "FAILED web/tests/test_agent_self_check_page.py::test_agent_self_check_page_node_suite - AssertionError: stdout=\u2714 core loads as a plain browser script and exposes the scorecard (2.486153ms)"
+    ]
+  },
+  {
+    "attempt": 1,
+    "conclusion": "success",
+    "createdAt": "2026-12-31T17:18:13Z",
+    "databaseId": 53007001057,
+    "displayTitle": "Revise normalization-transfer experiment with HDFS and extended baselines",
+    "event": "pull_request",
+    "headBranch": "research/normalization-transfer-revision",
+    "headSha": "d09a48e67bf9ebe5f2eb23d3eb9496d743fbdc22",
+    "name": "KEV verify",
+    "status": "completed",
+    "updatedAt": "2026-12-31T17:18:34Z",
+    "url": "https://github.com/szzxli/soc-home-lab/actions/runs/53007001057",
+    "workflowName": "KEV verify",
+    "prs": [
+      {
+        "pr": 154,
+        "kind": "PR head"
+      }
+    ],
+    "log": "pr-154/53007001057-kev-verify.log",
+    "log_note": "",
+    "summaries": []
+  },
+  {
+    "attempt": 1,
+    "conclusion": "success",
+    "createdAt": "2026-12-31T17:18:13Z",
+    "databaseId": 53007001028,
+    "displayTitle": "Revise normalization-transfer experiment with HDFS and extended baselines",
+    "event": "pull_request",
+    "headBranch": "research/normalization-transfer-revision",
+    "headSha": "d09a48e67bf9ebe5f2eb23d3eb9496d743fbdc22",
+    "name": "Tests",
+    "status": "completed",
+    "updatedAt": "2026-12-31T17:19:45Z",
+    "url": "https://github.com/szzxli/soc-home-lab/actions/runs/53007001028",
+    "workflowName": "Tests",
+    "prs": [
+      {
+        "pr": 154,
+        "kind": "PR head"
+      }
+    ],
+    "log": "pr-154/53007001028-tests.log",
+    "log_note": "",
+    "summaries": [
+      "69 passed",
+      "122 passed",
+      "28 passed",
+      "10 passed",
+      "19 passed",
+      "72 passed",
+      "6 passed",
+      "8 passed",
+      "2 passed",
+      "4 passed",
+      "1 passed",
+      "16 passed, 1 warning"
+    ],
+    "study_tests": "16 passed, 1 warning",
+    "test_totals_recorded": {
+      "passed": 392,
+      "failed": 0,
+      "skipped": 0
+    },
+    "failed_tests": []
+  },
+  {
+    "attempt": 1,
+    "conclusion": "success",
+    "createdAt": "2026-12-31T17:20:03Z",
+    "databaseId": 53007262656,
+    "displayTitle": "pages build and deployment",
+    "event": "dynamic",
+    "headBranch": "main",
+    "headSha": "761fb17bca77ed21cbd50df98fdfc0c0545aeab9",
+    "name": "pages build and deployment",
+    "status": "completed",
+    "updatedAt": "2026-12-31T17:20:47Z",
+    "url": "https://github.com/szzxli/soc-home-lab/actions/runs/53007262656",
+    "workflowName": "pages-build-deployment",
+    "prs": [
+      {
+        "pr": 154,
+        "kind": "merge"
+      }
+    ],
+    "log": "pr-154/53007262656-pages-build-deployment.log",
+    "log_note": "",
+    "summaries": []
+  },
+  {
+    "attempt": 1,
+    "conclusion": "success",
+    "createdAt": "2026-12-31T17:20:04Z",
+    "databaseId": 53007264541,
+    "displayTitle": "Merge pull request #154 from szzxli/research/normalization-transfer-r\u2026",
+    "event": "push",
+    "headBranch": "main",
+    "headSha": "761fb17bca77ed21cbd50df98fdfc0c0545aeab9",
+    "name": "Tests",
+    "status": "completed",
+    "updatedAt": "2026-12-31T17:21:32Z",
+    "url": "https://github.com/szzxli/soc-home-lab/actions/runs/53007264541",
+    "workflowName": "Tests",
+    "prs": [
+      {
+        "pr": 154,
+        "kind": "merge"
+      }
+    ],
+    "log": "pr-154/53007264541-tests.log",
+    "log_note": "",
+    "summaries": [
+      "69 passed",
+      "122 passed",
+      "28 passed",
+      "10 passed",
+      "19 passed",
+      "72 passed",
+      "6 passed",
+      "8 passed",
+      "2 passed",
+      "4 passed",
+      "1 passed",
+      "16 passed, 1 warning"
+    ],
+    "study_tests": "16 passed, 1 warning",
+    "test_totals_recorded": {
+      "passed": 392,
+      "failed": 0,
+      "skipped": 0
+    },
+    "failed_tests": []
+  },
+  {
+    "attempt": 1,
+    "conclusion": "success",
+    "createdAt": "2026-12-31T17:20:04Z",
+    "databaseId": 53007264537,
+    "displayTitle": "Merge pull request #154 from szzxli/research/normalization-transfer-r\u2026",
+    "event": "push",
+    "headBranch": "main",
+    "headSha": "761fb17bca77ed21cbd50df98fdfc0c0545aeab9",
+    "name": "KEV week page",
+    "status": "completed",
+    "updatedAt": "2026-12-31T17:20:14Z",
+    "url": "https://github.com/szzxli/soc-home-lab/actions/runs/53007264537",
+    "workflowName": "KEV week page",
+    "prs": [
+      {
+        "pr": 154,
+        "kind": "merge"
+      }
+    ],
+    "log": "pr-154/53007264537-kev-week-page.log",
+    "log_note": "",
+    "summaries": []
+  },
+  {
+    "attempt": 1,
+    "conclusion": "success",
+    "createdAt": "2026-12-31T18:47:23Z",
+    "databaseId": 53019749392,
+    "displayTitle": "research: rigor audit fixes + full DIMVA 2027 LNCS paper, summary tables & logs",
+    "event": "pull_request",
+    "headBranch": "research/normalization-transfer-dimva2027",
+    "headSha": "a55595862ec02b2bff04290e5c5253ef8c5bf8aa",
+    "name": "KEV verify",
+    "status": "completed",
+    "updatedAt": "2026-12-31T18:47:52Z",
+    "url": "https://github.com/szzxli/soc-home-lab/actions/runs/53019749392",
+    "workflowName": "KEV verify",
+    "prs": [
+      {
+        "pr": 155,
+        "kind": "PR head"
+      }
+    ],
+    "log": "pr-155/53019749392-kev-verify.log",
+    "log_note": "",
+    "summaries": []
+  },
+  {
+    "attempt": 1,
+    "conclusion": "success",
+    "createdAt": "2026-12-31T18:47:23Z",
+    "databaseId": 53019749524,
+    "displayTitle": "research: rigor audit fixes + full DIMVA 2027 LNCS paper, summary tables & logs",
+    "event": "pull_request",
+    "headBranch": "research/normalization-transfer-dimva2027",
+    "headSha": "a55595862ec02b2bff04290e5c5253ef8c5bf8aa",
+    "name": "Tests",
+    "status": "completed",
+    "updatedAt": "2026-12-31T18:48:53Z",
+    "url": "https://github.com/szzxli/soc-home-lab/actions/runs/53019749524",
+    "workflowName": "Tests",
+    "prs": [
+      {
+        "pr": 155,
+        "kind": "PR head"
+      }
+    ],
+    "log": "pr-155/53019749524-tests.log",
+    "log_note": "",
+    "summaries": [
+      "69 passed",
+      "122 passed",
+      "28 passed",
+      "10 passed",
+      "19 passed",
+      "72 passed",
+      "6 passed",
+      "8 passed",
+      "2 passed",
+      "4 passed",
+      "1 passed",
+      "19 passed, 1 warning"
+    ],
+    "study_tests": "19 passed, 1 warning",
+    "test_totals_recorded": {
+      "passed": 395,
+      "failed": 0,
+      "skipped": 0
+    },
+    "failed_tests": []
+  },
+  {
+    "attempt": 1,
+    "conclusion": "success",
+    "createdAt": "2026-12-31T18:49:28Z",
+    "databaseId": 53020029412,
+    "displayTitle": "pages build and deployment",
+    "event": "dynamic",
+    "headBranch": "main",
+    "headSha": "6287df6d5bcfee9616f3096ac8416ebb6f1e1787",
+    "name": "pages build and deployment",
+    "status": "completed",
+    "updatedAt": "2026-12-31T18:50:13Z",
+    "url": "https://github.com/szzxli/soc-home-lab/actions/runs/53020029412",
+    "workflowName": "pages-build-deployment",
+    "prs": [
+      {
+        "pr": 155,
+        "kind": "merge"
+      }
+    ],
+    "log": "pr-155/53020029412-pages-build-deployment.log",
+    "log_note": "",
+    "summaries": []
+  },
+  {
+    "attempt": 1,
+    "conclusion": "success",
+    "createdAt": "2026-12-31T18:49:29Z",
+    "databaseId": 53020031178,
+    "displayTitle": "Merge pull request #155 from szzxli/research/normalization-transfer-d\u2026",
+    "event": "push",
+    "headBranch": "main",
+    "headSha": "6287df6d5bcfee9616f3096ac8416ebb6f1e1787",
+    "name": "Tests",
+    "status": "completed",
+    "updatedAt": "2026-12-31T18:50:46Z",
+    "url": "https://github.com/szzxli/soc-home-lab/actions/runs/53020031178",
+    "workflowName": "Tests",
+    "prs": [
+      {
+        "pr": 155,
+        "kind": "merge"
+      }
+    ],
+    "log": "pr-155/53020031178-tests.log",
+    "log_note": "",
+    "summaries": [
+      "69 passed",
+      "122 passed",
+      "28 passed",
+      "10 passed",
+      "19 passed",
+      "72 passed",
+      "6 passed",
+      "8 passed",
+      "2 passed",
+      "4 passed",
+      "1 passed",
+      "19 passed, 1 warning"
+    ],
+    "study_tests": "19 passed, 1 warning",
+    "test_totals_recorded": {
+      "passed": 395,
+      "failed": 0,
+      "skipped": 0
+    },
+    "failed_tests": []
+  },
+  {
+    "attempt": 1,
+    "conclusion": "success",
+    "createdAt": "2026-12-31T19:27:12Z",
+    "databaseId": 53025267364,
+    "displayTitle": "Upgrade normalization-transfer study to ESORICS 2027 / EuroS&P v4 (Tasks A\u2013F)",
+    "event": "pull_request",
+    "headBranch": "paper/v4-esorics-upgrade",
+    "headSha": "012f24a02e779a656c2ee79f0aefbef5493b6879",
+    "name": "Tests",
+    "status": "completed",
+    "updatedAt": "2026-12-31T19:28:38Z",
+    "url": "https://github.com/szzxli/soc-home-lab/actions/runs/53025267364",
+    "workflowName": "Tests",
+    "prs": [
+      {
+        "pr": 156,
+        "kind": "PR head"
+      }
+    ],
+    "log": "pr-156/53025267364-tests.log",
+    "log_note": "",
+    "summaries": [
+      "69 passed",
+      "122 passed",
+      "28 passed",
+      "10 passed",
+      "19 passed",
+      "72 passed",
+      "6 passed",
+      "8 passed",
+      "2 passed",
+      "4 passed",
+      "1 passed",
+      "22 passed, 1 warning"
+    ],
+    "study_tests": "22 passed, 1 warning",
+    "test_totals_recorded": {
+      "passed": 398,
+      "failed": 0,
+      "skipped": 0
+    },
+    "failed_tests": []
+  },
+  {
+    "attempt": 1,
+    "conclusion": "success",
+    "createdAt": "2026-12-31T19:27:12Z",
+    "databaseId": 53025267375,
+    "displayTitle": "Upgrade normalization-transfer study to ESORICS 2027 / EuroS&P v4 (Tasks A\u2013F)",
+    "event": "pull_request",
+    "headBranch": "paper/v4-esorics-upgrade",
+    "headSha": "012f24a02e779a656c2ee79f0aefbef5493b6879",
+    "name": "KEV verify",
+    "status": "completed",
+    "updatedAt": "2026-12-31T19:27:39Z",
+    "url": "https://github.com/szzxli/soc-home-lab/actions/runs/53025267375",
+    "workflowName": "KEV verify",
+    "prs": [
+      {
+        "pr": 156,
+        "kind": "PR head"
+      }
+    ],
+    "log": "pr-156/53025267375-kev-verify.log",
+    "log_note": "",
+    "summaries": []
+  },
+  {
+    "attempt": 1,
+    "conclusion": "success",
+    "createdAt": "2026-12-31T19:28:45Z",
+    "databaseId": 53025463785,
+    "displayTitle": "pages build and deployment",
+    "event": "dynamic",
+    "headBranch": "main",
+    "headSha": "ba8785174596d55f6b29fb855cff017b4a0117b1",
+    "name": "pages build and deployment",
+    "status": "completed",
+    "updatedAt": "2026-12-31T19:29:44Z",
+    "url": "https://github.com/szzxli/soc-home-lab/actions/runs/53025463785",
+    "workflowName": "pages-build-deployment",
+    "prs": [
+      {
+        "pr": 156,
+        "kind": "merge"
+      }
+    ],
+    "log": "pr-156/53025463785-pages-build-deployment.log",
+    "log_note": "",
+    "summaries": []
+  },
+  {
+    "attempt": 1,
+    "conclusion": "success",
+    "createdAt": "2026-12-31T19:28:45Z",
+    "databaseId": 53025465149,
+    "displayTitle": "Upgrade normalization-transfer study to ESORICS 2027 / EuroS&P v4 (Ta\u2026",
+    "event": "push",
+    "headBranch": "main",
+    "headSha": "ba8785174596d55f6b29fb855cff017b4a0117b1",
+    "name": "Tests",
+    "status": "completed",
+    "updatedAt": "2026-12-31T19:30:31Z",
+    "url": "https://github.com/szzxli/soc-home-lab/actions/runs/53025465149",
+    "workflowName": "Tests",
+    "prs": [
+      {
+        "pr": 156,
+        "kind": "merge"
+      }
+    ],
+    "log": "pr-156/53025465149-tests.log",
+    "log_note": "",
+    "summaries": [
+      "69 passed",
+      "122 passed",
+      "28 passed",
+      "10 passed",
+      "19 passed",
+      "72 passed",
+      "6 passed",
+      "8 passed",
+      "2 passed",
+      "4 passed",
+      "1 passed",
+      "22 passed, 1 warning"
+    ],
+    "study_tests": "22 passed, 1 warning",
+    "test_totals_recorded": {
+      "passed": 398,
+      "failed": 0,
+      "skipped": 0
+    },
+    "failed_tests": []
+  },
+  {
+    "attempt": 1,
+    "conclusion": "success",
+    "createdAt": "2026-12-31T19:44:51Z",
+    "databaseId": 53027625485,
+    "displayTitle": "Add v4 attribution controls and correct applicable-event denominators",
+    "event": "pull_request",
+    "headBranch": "paper/v4-rigor-corrections",
+    "headSha": "cb3a69a5963e4f92e69bcaa05a5f246b1c8bc690",
+    "name": "Tests",
+    "status": "completed",
+    "updatedAt": "2026-12-31T19:46:36Z",
+    "url": "https://github.com/szzxli/soc-home-lab/actions/runs/53027625485",
+    "workflowName": "Tests",
+    "prs": [
+      {
+        "pr": 157,
+        "kind": "PR head"
+      }
+    ],
+    "log": "pr-157/53027625485-tests.log",
+    "log_note": "",
+    "summaries": [
+      "69 passed",
+      "122 passed",
+      "28 passed",
+      "10 passed",
+      "19 passed",
+      "72 passed",
+      "6 passed",
+      "8 passed",
+      "2 passed",
+      "4 passed",
+      "1 passed",
+      "25 passed, 1 warning"
+    ],
+    "study_tests": "25 passed, 1 warning",
+    "test_totals_recorded": {
+      "passed": 401,
+      "failed": 0,
+      "skipped": 0
+    },
+    "failed_tests": []
+  },
+  {
+    "attempt": 1,
+    "conclusion": "success",
+    "createdAt": "2026-12-31T19:44:51Z",
+    "databaseId": 53027625553,
+    "displayTitle": "Add v4 attribution controls and correct applicable-event denominators",
+    "event": "pull_request",
+    "headBranch": "paper/v4-rigor-corrections",
+    "headSha": "cb3a69a5963e4f92e69bcaa05a5f246b1c8bc690",
+    "name": "KEV verify",
+    "status": "completed",
+    "updatedAt": "2026-12-31T19:45:14Z",
+    "url": "https://github.com/szzxli/soc-home-lab/actions/runs/53027625553",
+    "workflowName": "KEV verify",
+    "prs": [
+      {
+        "pr": 157,
+        "kind": "PR head"
+      }
+    ],
+    "log": "pr-157/53027625553-kev-verify.log",
+    "log_note": "",
+    "summaries": []
+  },
+  {
+    "attempt": 1,
+    "conclusion": "success",
+    "createdAt": "2026-12-31T19:46:52Z",
+    "databaseId": 53027896643,
+    "displayTitle": "pages build and deployment",
+    "event": "dynamic",
+    "headBranch": "main",
+    "headSha": "ad0b27bd887ecd07f2c4b5e67bae55fcef4db347",
+    "name": "pages build and deployment",
+    "status": "completed",
+    "updatedAt": "2026-12-31T19:47:44Z",
+    "url": "https://github.com/szzxli/soc-home-lab/actions/runs/53027896643",
+    "workflowName": "pages-build-deployment",
+    "prs": [
+      {
+        "pr": 157,
+        "kind": "merge"
+      }
+    ],
+    "log": "pr-157/53027896643-pages-build-deployment.log",
+    "log_note": "",
+    "summaries": []
+  },
+  {
+    "attempt": 1,
+    "conclusion": "success",
+    "createdAt": "2026-12-31T19:46:53Z",
+    "databaseId": 53027898679,
+    "displayTitle": "research: add attribution controls and correct applicable-event denom\u2026",
+    "event": "push",
+    "headBranch": "main",
+    "headSha": "ad0b27bd887ecd07f2c4b5e67bae55fcef4db347",
+    "name": "Tests",
+    "status": "completed",
+    "updatedAt": "2026-12-31T19:48:19Z",
+    "url": "https://github.com/szzxli/soc-home-lab/actions/runs/53027898679",
+    "workflowName": "Tests",
+    "prs": [
+      {
+        "pr": 157,
+        "kind": "merge"
+      }
+    ],
+    "log": "pr-157/53027898679-tests.log",
+    "log_note": "",
+    "summaries": [
+      "69 passed",
+      "122 passed",
+      "28 passed",
+      "10 passed",
+      "19 passed",
+      "72 passed",
+      "6 passed",
+      "8 passed",
+      "2 passed",
+      "4 passed",
+      "1 passed",
+      "25 passed, 1 warning"
+    ],
+    "study_tests": "25 passed, 1 warning",
+    "test_totals_recorded": {
+      "passed": 401,
+      "failed": 0,
+      "skipped": 0
+    },
+    "failed_tests": []
+  }
+]
