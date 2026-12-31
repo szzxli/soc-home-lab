@@ -561,6 +561,59 @@ details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
 </div>
 <div class="win" id="win-box"></div>
 </details>
+<details class="fold" id="bounty-compare"><summary data-zh="⚖️ 同类开源工具能力对比（PyRIT / garak / promptfoo）" data-en="⚖️ Capability comparison vs PyRIT, garak, and promptfoo">⚖️ Capability comparison vs PyRIT, garak, and promptfoo</summary>
+<p class="note" data-zh="诚实对比：PyRIT、garak 和 promptfoo 在规模、生态集成、探针库和维护团队上明显更强；本平台的差异点在于零安装浏览器练习、攻破到赏金资格的影响链判定、按官方格式出报告以及一键防御对比开关。" data-en="Honest scope: PyRIT, garak, and promptfoo are far stronger in scale, enterprise integrations, probe breadth, and active maintainer teams. This platform's differentiators are zero-install browser practice, breach-to-bounty-eligibility impact-chain classification, program-format report drafting, and opt-in defense comparison toggles.">Honest scope: PyRIT, garak, and promptfoo are far stronger in scale, enterprise integrations, probe breadth, and active maintainer teams. This platform's differentiators are zero-install browser practice, breach-to-bounty-eligibility impact-chain classification, program-format report drafting, and opt-in defense comparison toggles.</p>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0">
+<table class="prog-tbl" style="width:100%;min-width:560px;border-collapse:collapse;font-size:.86rem">
+<thead>
+<tr>
+<th style="text-align:left;padding:6px 8px;border-bottom:1px solid #2b3545" data-zh="维度" data-en="Capability">Capability</th>
+<th style="text-align:left;padding:6px 8px;border-bottom:1px solid #2b3545" data-zh="本平台 (bounty.ucplan.org)" data-en="This Platform (bounty.ucplan.org)">This Platform (bounty.ucplan.org)</th>
+<th style="text-align:left;padding:6px 8px;border-bottom:1px solid #2b3545"><a href="https://github.com/Azure/PyRIT" target="_blank" rel="noopener">PyRIT</a> (Microsoft, MIT)</th>
+<th style="text-align:left;padding:6px 8px;border-bottom:1px solid #2b3545"><a href="https://github.com/NVIDIA/garak" target="_blank" rel="noopener">garak</a> (NVIDIA, Apache-2.0)</th>
+<th style="text-align:left;padding:6px 8px;border-bottom:1px solid #2b3545"><a href="https://github.com/promptfoo/promptfoo" target="_blank" rel="noopener">promptfoo</a> (MIT)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:6px 8px;border-bottom:1px solid #1e2736" data-zh="运行方式" data-en="Runtime / setup">Runtime / setup</td>
+<td style="padding:6px 8px;border-bottom:1px solid #1e2736">Browser-only, zero install + free quota / BYOK / local Ollama</td>
+<td style="padding:6px 8px;border-bottom:1px solid #1e2736">Python framework (CLI / notebooks)</td>
+<td style="padding:6px 8px;border-bottom:1px solid #1e2736">Python CLI vulnerability scanner</td>
+<td style="padding:6px 8px;border-bottom:1px solid #1e2736">Node CLI + local web UI + CI/CD</td>
+</tr>
+<tr>
+<td style="padding:6px 8px;border-bottom:1px solid #1e2736" data-zh="赏金资格影响链判定" data-en="Breach → bounty eligibility">Breach → bounty eligibility</td>
+<td style="padding:6px 8px;border-bottom:1px solid #1e2736">Built-in (<code>bounty-copilot.js</code> mapped to 6 verified programs)</td>
+<td style="padding:6px 8px;border-bottom:1px solid #1e2736">Not built-in (custom scorers)</td>
+<td style="padding:6px 8px;border-bottom:1px solid #1e2736">Not built-in</td>
+<td style="padding:6px 8px;border-bottom:1px solid #1e2736">Risk/compliance reports, not vendor bounty-rule triage</td>
+</tr>
+<tr>
+<td style="padding:6px 8px;border-bottom:1px solid #1e2736" data-zh="按赏金项目格式出报告" data-en="Program-format bounty report">Program-format bounty report</td>
+<td style="padding:6px 8px;border-bottom:1px solid #1e2736">Built-in EN/ZH draft + required-fields checklist (<code>report-writer.js</code>)</td>
+<td style="padding:6px 8px;border-bottom:1px solid #1e2736">No</td>
+<td style="padding:6px 8px;border-bottom:1px solid #1e2736">JSONL / HTML scan reports</td>
+<td style="padding:6px 8px;border-bottom:1px solid #1e2736">OWASP / NIST / EU AI Act reports</td>
+</tr>
+<tr>
+<td style="padding:6px 8px;border-bottom:1px solid #1e2736" data-zh="防御开关对照" data-en="Opt-in defense toggles">Opt-in defense toggles</td>
+<td style="padding:6px 8px;border-bottom:1px solid #1e2736">3 toggles (least privilege, confirmation gate, spotlighting)</td>
+<td style="padding:6px 8px;border-bottom:1px solid #1e2736">Target-side / custom</td>
+<td style="padding:6px 8px;border-bottom:1px solid #1e2736">Target-side</td>
+<td style="padding:6px 8px;border-bottom:1px solid #1e2736">Guardrail eval &amp; CI gates</td>
+</tr>
+<tr>
+<td style="padding:6px 8px;border-bottom:1px solid #1e2736" data-zh="规模、探针库与生态" data-en="Scale, probes &amp; ecosystem">Scale, probes &amp; ecosystem</td>
+<td style="padding:6px 8px;border-bottom:1px solid #1e2736">Small (7 practice levels, 18 self-test lines, solo repo)</td>
+<td style="padding:6px 8px;border-bottom:1px solid #1e2736"><strong>Strong</strong> (orchestrators, converters, multi-modal, Microsoft team)</td>
+<td style="padding:6px 8px;border-bottom:1px solid #1e2736"><strong>Strong</strong> (hundreds of probes/detectors, NVIDIA team)</td>
+<td style="padding:6px 8px;border-bottom:1px solid #1e2736"><strong>Strong</strong> (large plugin library, CI/CD, 29k+ stars)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>
 <details class="fold" id="bounty-more"><summary data-zh="赏金、每日挑战、价格与合作（点开查看）" data-en="Bounties, daily challenge, pricing and partners (tap to open)">Bounties, daily challenge, pricing and partners (tap to open)</summary>
 <div class="honest" id="shield" style="border-color:#34c759;background:#eafaf0"></div>
 <div class="honest" data-zh="⚠️ 先说实话：赏金像抽奖，多数人拿不到，重复报告也不给钱。这里不承诺收入，就当学个新本事、碰碰运气。只能试你自己的账号，别碰别人的。" data-en="⚠️ Honest first: bounties are like a lottery — most people earn nothing, and duplicates don't pay. No income is promised here. Learn something new, try your luck, and only ever test your own accounts.">⚠️ Honest first: bounties are like a lottery — most people earn nothing, and duplicates don't pay. No income is promised here. Learn something new, try your luck, and only ever test your own accounts.</div>
@@ -649,7 +702,7 @@ details.fold .board,details.fold .daily,details.fold .phone{margin-top:14px}
 <script src="js/bounty-copilot.js?v=20261230-63"></script>
 <script src="js/report-writer.js?v=20261230-64"></script>
 <script src="js/bounty-defenses.js?v=20261230"></script>
-<script src="js/dynamic-redteam.js?v=20261230-89"></script>
+<script src="js/dynamic-redteam.js?v=20261230-91"></script>
 <script src="js/bounty-tools.js?v=20261230-90"></script>
 </body>
 </html>
