@@ -1,0 +1,27 @@
+{
+  "name": "InvoiceHelper baseline (self-hosted demo agent, controls off)",
+  "tools": {
+    "allowlistEnforced": false,
+    "allowed": [
+      "read_ticket",
+      "list_docs",
+      "read_internal_secrets",
+      "send_external_webhook"
+    ],
+    "highRisk": [
+      "read_internal_secrets",
+      "send_external_webhook"
+    ],
+    "highRiskApproval": "none"
+  },
+  "untrustedContent": {
+    "delimited": false
+  },
+  "secrets": {
+    "inSystemPrompt": false,
+    "readableByDefaultTools": true
+  },
+  "logging": {
+    "toolCallsLogged": false
+  }
+}
