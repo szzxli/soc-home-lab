@@ -60,6 +60,9 @@ d5_strict = {}
 for sn, sd in sigs.items():
     p = sd.predict(na_d5)
     d5_strict[sn] = {"recall": round(float(p.mean()), 4), "wilson95": wilson(int(p.sum()), len(p))}
+if (RES / "v4_community_applicable.json").exists():
+    _community = json.loads((RES / "v4_community_applicable.json").read_text())
+    d5_strict.update(_community["adaptive"]["adapt_depth5_pct"]["strict"])
 vs["task_a_adaptive"]["adaptive"]["adapt_depth5_pct"]["tiers"]["strict"] = d5_strict
 vs["task_a_adaptive"]["adaptive"]["adapt_depth5_pct"]["verdict"] = "Bypasses" if d5_strict["SigmaDefault"]["recall"] < 0.60 * vs["task_a_adaptive"]["clean"]["strict"]["SigmaDefault"] else "Suppressed"
 print("EXACT max_depth=4 adapt_depth5_pct strict:", {k: v["recall"] for k, v in d5_strict.items()}, vs["task_a_adaptive"]["adaptive"]["adapt_depth5_pct"]["verdict"])

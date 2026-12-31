@@ -1,0 +1,9 @@
+tier raw
+tier light
+tier medium
+tier strict
+outside scope hits 0
+raw {'SigmaCommunity36': 0.9618, 'SigmaCommunity77': 0.8615}
+light {'SigmaCommunity36': 0.9624, 'SigmaCommunity77': 0.8649}
+medium {'SigmaCommunity36': 0.8953, 'SigmaCommunity77': 0.8301}
+strict {'SigmaCommunity36': 0.8782, 'SigmaCommunity77': 0.8205}

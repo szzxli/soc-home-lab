@@ -174,8 +174,14 @@ Tier & SigD & C36 & C77 & PCA Cln & PCA 6f & DL 6f & XuPCA & LogCl. & LogAn. \\
 
 d_rows = []
 for tier, tlbl in [("raw", "Raw"), ("light", "Light"), ("medium", "Medium"), ("strict", "Strict")]:
-    s100 = vs["task_d_100k_benign"]["tiers"][tier]["sigma_all_100k"]
-    a8k = vs["task_d_100k_benign"]["tiers"][tier]["ad_sysmon_eid1_10_13"]
+    d_tier = vs["task_d_100k_benign"]["tiers"][tier]
+    if "sigma_applicable" in d_tier:
+        # Intermediate table; apply_v4_corrections_paper.py replaces the entire Task D section.
+        s100 = {k: v["union"] for k, v in d_tier["sigma_applicable"].items()}
+        a8k = {k: v["all_applicable"] for k, v in d_tier["ad_applicable"].items()}
+    else:
+        s100 = d_tier["sigma_all_100k"]
+        a8k = d_tier["ad_sysmon_eid1_10_13"]
     sd = s100["SigmaDefault"]; c36 = s100["SigmaCommunity36"]; c77 = s100["SigmaCommunity77"]
     pca = a8k["XuPCA"]; dl = a8k["DeepLog"]
     d_rows.append(
@@ -445,3 +451,8 @@ In preparing this study and manuscript, the authors used [Tool name/version] for
 
 (PDIR / "paper.tex").write_text(paper_tex, encoding="utf8")
 print("Wrote paper_v4/paper.tex and 7 standalone LaTeX tables in tables_v4/")
+
+# Apply reviewer corrections to the regenerated manuscript.
+import runpy
+if (RES / 'v4_task_d_applicable.json').exists() and (RES / 'v4_attribution_controls_hdfs.json').exists():
+    runpy.run_path(str(WORK / 'code/apply_v4_corrections_paper.py'), run_name='__main__')

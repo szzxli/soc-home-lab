@@ -1,19 +1,21 @@
 \begin{table}[t]
 \centering
-\caption{Task D: Clean FPR at $10^{-4}$ precision on 100\% REAL verbatim benign Windows telemetry from 14 OTRF Security-Datasets captures (commit \texttt{d9d40ef}, MIT, zero synthetic mixing). Sigma evaluated on $N=110{,}000$ Windows events; AD evaluated on the $N=8{,}651$ Sysmon EID 1/10/13 subset. Values in parentheses give Alerts per 10k events.}
+\caption{Task D: Sigma FPR on real OTRF background events only, restricted to each rule set's logsource (commit \texttt{d9d40ef}, MIT). The collected stream contains 110,000 events in total, reported as context. Counts were identical across Raw, Light, Medium, and Strict; rates and Wilson intervals are shown for Raw. Hardened per-logsource results are in the released data.}
 \label{tab:taskd}
 \scriptsize
-\setlength{\tabcolsep}{3.0pt}
-\resizebox{\linewidth}{!}{\begin{tabular}{@{}lcccccc@{}}
+\setlength{\tabcolsep}{2.8pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{} llrrrrccc@{}}
 \toprule
- & \multicolumn{4}{c}{Sigma on $N=110{,}000$ Real Events: FP (Alerts/10k)} & \multicolumn{2}{c}{AD ($N=8{,}651$): FPR (/10k)} \\
-\cmidrule(lr){2-5}\cmidrule(lr){6-7}
-Tier & SigD FP (/10k) & SigD Wilson 95\% CI & C36 FP & C77 FP & XuPCA & DeepLog \\
+Rule set & Logsource & Rules & $N_{\rm applicable}$ & FP Raw & FP Strict & FPR & Wilson 95\% CI & Alerts/10k \\
 \midrule
-Raw & 5 (0.45) & [0.0000, 0.0001] & 0 (0.00) & 0 (0.00) & 0.0651 (651) & 0.0394 (394) \\
-Light & 5 (0.45) & [0.0000, 0.0001] & 0 (0.00) & 0 (0.00) & 0.0319 (319) & 0.0276 (276) \\
-Medium & 5 (0.45) & [0.0000, 0.0001] & 0 (0.00) & 0 (0.00) & 0.0326 (326) & 0.0273 (273) \\
-Strict & 5 (0.45) & [0.0000, 0.0001] & 0 (0.00) & 0 (0.00) & 0.0328 (328) & 0.0273 (273) \\
+C36 & process\_creation & 36 & 447 & 0 & 0 & 0.000000 & [0.000000, 0.008521] & 0.00 \\
+C77 & process\_creation & 77 & 447 & 0 & 0 & 0.000000 & [0.000000, 0.008521] & 0.00 \\
+Default & process\_creation & 17 & 447 & 4 & 4 & 0.008949 & [0.003485, 0.022780] & 89.49 \\
+Default & process\_access & 1 & 20{,}423 & 0 & 0 & 0.000000 & [0.000000, 0.000188] & 0.00 \\
+Default & registry\_set & 2 & 8{,}204 & 1 & 1 & 0.000122 & [0.000022, 0.000690] & 1.22 \\
+Default & service: Sysmon & 2 & 65{,}486 & 0 & 0 & 0.000000 & [0.000000, 0.000059] & 0.00 \\
+Default & Union & 22 & 65{,}715 & 5 & 5 & 0.000076 & [0.000032, 0.000178] & 0.76 \\
+Hardened & Union & 22 & 65{,}715 & 5 & 5 & 0.000076 & [0.000032, 0.000178] & 0.76 \\
 \bottomrule
 \end{tabular}}
 \end{table}
