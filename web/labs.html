@@ -178,7 +178,7 @@ python3 -m pytest -q tools/tests/test_real_telemetry.py</code></pre>
 
 <section id="vuln-evidence" aria-labelledby="vuln-evidence-h">
 <h2 id="vuln-evidence-h">Vulnerability capability evidence</h2>
-<p class="lab-problem">Current evidence across controlled fuzzing, upstream continuous-fuzzing preparation, and ongoing local fuzzing. No real-world CVE or zero-day is claimed.</p>
+<p class="lab-problem">Current evidence across controlled fuzzing, upstream continuous-fuzzing preparation, and completed local fuzzing. No real-world CVE or zero-day is claimed.</p>
 <div class="table-wrap">
 <table class="sum">
 <caption>Status board (verified evidence only)</caption>
@@ -195,10 +195,25 @@ python3 -m pytest -q tools/tests/test_real_telemetry.py</code></pre>
 <td>4 libFuzzer harnesses (HTML, CSS, URL, selectors) and OSS-Fuzz build config verified locally under ASan, UBSan, and MSan via Google's Docker workflow; 45 s smoke run per harness (850k+ executions, 0 crashes, 0 leaks). Submission to <code>google/oss-fuzz</code> is intentionally left to <code>@DoHowie</code> for authentic authorship.</td>
 </tr>
 <tr>
-<th scope="row">Local 3-hour ASan fuzz campaign (<code>lexbor</code>)</th>
-<td>Pending / in progress</td>
-<td>Running separately on local box (started 2026-12-30 14:33 PT). Results will be recorded here once complete; any confirmed crash follows coordinated disclosure via <code>lexbor</code>'s <code>SECURITY.md</code> prior to publication.</td>
+<th scope="row">Local ASan fuzz campaign (<code>lexbor</code>)</th>
+<td>Completed: 0 crashes</td>
+<td><p style="margin:0 0 8px">Finished local libFuzzer + ASan run: ~2 h 37 min (started 2026-12-30 14:33:17 PT). Four targets (HTML, CSS, URL, selectors): <b>62,261,291</b> executions (~62.1 million), <b>0 crashes</b>. Saved 28 artifacts: 14 timeouts and 14 slow units, none of them crashes.</p>
+<p style="margin:0 0 8px">This does not prove <code>lexbor</code> is bug-free; it only means no crash was found with these harnesses, this corpus, and a ~2.5-hour budget.</p>
+<p style="margin:0">Continuous fuzzing in OSS-Fuzz is still awaiting submission of the OSS-Fuzz PR by <code>@DoHowie</code>.</p>
 </tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrap" style="margin-top:16px">
+<table class="sum" id="lexbor-campaign-results">
+<caption>Local lexbor ASan campaign: per-target results</caption>
+<thead><tr><th scope="col">Target</th><th scope="col">Executions</th><th scope="col">Final corpus (files)</th><th scope="col">Crashes</th></tr></thead>
+<tbody>
+<tr><th scope="row">HTML</th><td>12,535,752</td><td>6,209</td><td>0</td></tr>
+<tr><th scope="row">CSS</th><td>10,930,356</td><td>5,223</td><td>0</td></tr>
+<tr><th scope="row">URL</th><td>20,519,653</td><td>3,360</td><td>0</td></tr>
+<tr><th scope="row">Selectors</th><td>18,275,530</td><td>3,549</td><td>0</td></tr>
+<tr><th scope="row">Total</th><td><b>62,261,291</b></td><td><b>18,341</b></td><td>0</td></tr>
 </tbody>
 </table>
 </div>
