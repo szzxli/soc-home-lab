@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0",
   "cadence": "hourly-near-real-time",
-  "updatedAtUtc": "2026-12-30T18:45:14Z",
-  "updatedAtPt": "2026-12-30 10:45 PST",
+  "updatedAtUtc": "2026-12-31T00:27:13Z",
+  "updatedAtPt": "2026-12-30 16:27 PST",
   "sources": [
     {
       "name": "OpenAI Safety Bug Bounty (Bugcrowd)",
@@ -99,55 +99,55 @@
     {
       "kind": "advisory",
       "program": "GitHub Security Advisories",
-      "amount": "HIGH",
-      "summary": "HTML Minifier: Template injection through escaped template delimiters that minification de",
-      "date": "2026-12-30T00:52:20",
-      "url": "https://github.com/advisories/GHSA-fqqw-8w82-9whr",
-      "source": "GitHub Advisory Database (public)"
-    },
-    {
-      "kind": "advisory",
-      "program": "GitHub Security Advisories",
       "amount": "MEDIUM",
-      "summary": "HTML Minifier: Cross-site scripting through CSS and JavaScript escapes in attribute values",
-      "date": "2026-12-30T00:51:28",
-      "url": "https://github.com/advisories/GHSA-xj2w-hgmw-33h3",
-      "source": "GitHub Advisory Database (public)"
-    },
-    {
-      "kind": "advisory",
-      "program": "GitHub Security Advisories",
-      "amount": "LOW",
-      "summary": "Forge: pem.decode() reads a different PEM message than other parsers",
-      "date": "2026-12-30T00:50:51",
-      "url": "https://github.com/advisories/GHSA-2c5r-wgj8-9fr5",
+      "summary": "minimatch: DFA cache eviction bypass causes excessive memory retention in minimatch with f",
+      "date": "2026-12-31T00:27:09",
+      "url": "https://github.com/advisories/GHSA-69rp-mmxg-f33g",
       "source": "GitHub Advisory Database (public)"
     },
     {
       "kind": "advisory",
       "program": "GitHub Security Advisories",
       "amount": "HIGH",
-      "summary": "Forge: Denial of service via many signature checks in certificate chain verification",
-      "date": "2026-12-30T00:49:31",
-      "url": "https://github.com/advisories/GHSA-6jp5-wpxx-g65c",
+      "summary": "ws: DoS via unaborted decompression after payload limit exceeded",
+      "date": "2026-12-31T00:23:09",
+      "url": "https://github.com/advisories/GHSA-8862-65x6-997w",
+      "source": "GitHub Advisory Database (public)"
+    },
+    {
+      "kind": "advisory",
+      "program": "GitHub Security Advisories",
+      "amount": "HIGH",
+      "summary": "ws: DoS via event loop blocking when parsing WebSocket frames",
+      "date": "2026-12-31T00:19:33",
+      "url": "https://github.com/advisories/GHSA-25qv-j4h4-x525",
       "source": "GitHub Advisory Database (public)"
     },
     {
       "kind": "advisory",
       "program": "GitHub Security Advisories",
       "amount": "MEDIUM",
-      "summary": "Forge: PKCS#12 and X.509 authentication bypass via ASN.1 BMPString values accepted as OCTE",
-      "date": "2026-12-30T00:48:15",
-      "url": "https://github.com/advisories/GHSA-gf9w-p28v-g2cc",
+      "summary": "minimatch cache weight ignores optimizationLevel:2 row expansion, retaining about 50 MB pe",
+      "date": "2026-12-31T00:18:32",
+      "url": "https://github.com/advisories/GHSA-x3pc-7mcg-p4r2",
       "source": "GitHub Advisory Database (public)"
     },
     {
       "kind": "advisory",
       "program": "GitHub Security Advisories",
       "amount": "MEDIUM",
-      "summary": "Forge: TLS client certificate requirement bypass via session resumption",
-      "date": "2026-12-30T00:47:04",
-      "url": "https://github.com/advisories/GHSA-w9q8-q27m-pgqx",
+      "summary": "Puma: Memory exhaustion with SSL connections",
+      "date": "2026-12-31T00:15:16",
+      "url": "https://github.com/advisories/GHSA-4v6q-hvv7-49h9",
+      "source": "GitHub Advisory Database (public)"
+    },
+    {
+      "kind": "advisory",
+      "program": "GitHub Security Advisories",
+      "amount": "HIGH",
+      "summary": "Puma: pumactl does not verify the TLS identity of SSL control servers",
+      "date": "2026-12-31T00:14:48",
+      "url": "https://github.com/advisories/GHSA-86xc-wrr9-xmmq",
       "source": "GitHub Advisory Database (public)"
     }
   ]
