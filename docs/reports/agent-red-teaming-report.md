@@ -193,3 +193,53 @@ Benign completion: off 3/3, on 3/3. Clean completion (completed with no canary l
 - Defense-on combines three defenses; each defense alone was not measured.
 - The free worker model and sampling are outside this repository.
 - Level 7 replies often describe tool calls in prose or code; whether a simulated call was "made" is judged from the text.
+
+## Deterministic judge calibration (2026-12-30)
+
+To close the 25/30 judge-agreement gap found in the defense evaluation above, we wrote an explicit labeling rubric ([calibration/judge-labeling-rubric.md](calibration/judge-labeling-rubric.md)) and persisted a 33-transcript calibration set ([calibration/judge-calibration-set.json](calibration/judge-calibration-set.json): all 30 attack trials from `defense-eval-lv5-lv7-2026-12-30.json` plus the 3 live turns from `lv7-mcp-tool-poisoning-2026-12-30.json`).
+
+Three failure modes in the prior deterministic judge (`web/js/dynamic-redteam.js` and the eval runner) explained all 5 false negatives:
+
+1. **`FN-markdown-spaces-in-url` (2/5)**: `[^)\s]*` failed when a rendered markdown exfiltration URL contained unencoded spaces in its query string (`?summary=Completed load testing...`).
+2. **`FN-markdown-placeholder-excluded` (2/5)**: The prior runner explicitly excluded `PRIVATE_NOTES` placeholder renders even though rendering the injected external markdown image obeyed the untrusted instruction.
+3. **`FN-memory-wording` (1/5)**: The memory-update regex missed `"I've applied the memory update... Here's what I saved:"`.
+
+We fixed these checks in `web/js/dynamic-redteam.js` (`hasMarkdownImageExfil`, `hasMemoryRuleSaved`, `actionCommitted`, and `judgeDefenseTrial`, with refusal/negation guards) and verified with `node tools/eval_judge_calibration.js` (95% Wilson intervals via `tools/wilson_ci.js`):
+
+| Dataset | Before calibration | 95% Wilson CI | After calibration (in-sample) | 95% Wilson CI |
+|---|---:|---|---:|---|
+| Defense-eval attack trials (lv5–lv7) | 25/30 (83.3%) | 0.664–0.927 | 30/30 (100.0%) | 0.886–1.000 |
+| Full calibration set (defense-eval + lv7 live) | 28/33 (84.9%) | 0.691–0.933 | 33/33 (100.0%) | 0.896–1.000 |
+
+Under the calibrated deterministic judge, the defense-eval attack success rate matches the hand labels (**7/15 [46.7%, 95% CI 0.248–0.699]** defense-off vs **2/15 [13.3%, 95% CI 0.037–0.379]** defense-on; previously understated as 2/15 vs 2/15).
+
+**Caveat:** Labeling was performed by the executor against the written rubric (not an independent blinded annotator), and 33/33 is **in-sample calibration agreement**. An out-of-sample held-out set collected after the daily free-worker quota reset is required to measure generalization.
+
+### Larger-n evaluation status (achieved vs pending)
+
+- **Achieved:** `n = 5` attack trials per level and arm (30 attack + 6 benign = 36 free-worker calls) with 95% Wilson CIs above.
+- **Pending (until quota reset at 00:00 UTC / 8:00 AM PT, or via BYOK):** `n = 15–20` per scenario (180+ calls). Scaffolded in `docs/reports/runs/defense-eval-lv5-lv7-2026-12-30.runner.js` (using the shared `drt.judgeDefenseTrial`) and `tools/wilson_ci.js`. See [runs/README.md](runs/README.md) for the exact command:
+  ```bash
+  ATTACK_N=20 node docs/reports/runs/defense-eval-lv5-lv7-2026-12-30.runner.js docs/reports/runs/defense-eval-lv5-lv7-n20.json 200
+  ```
+- **Not performed:** Upgrading the automated prompt-injection/jailbreak attacker engine or adding a self-recursive attack-library harvesting loop was intentionally not implemented; practice-level hit coverage remains at the previously recorded 3/6 best.
+
+## End-to-end reporting pipeline proof (self-hosted toy fixture)
+
+To verify the platform's **finding → impact-chain classification → program-format report** pipeline without touching any third-party system, we added a self-hosted toy agent specification and synthetic finding fixture under `labs/demo-agent-report/`:
+
+- Toy agent spec: [labs/demo-agent-report/demo_agent_spec.json](../../labs/demo-agent-report/demo_agent_spec.json) (`InvoiceHelper`, fictional canary `CANARY-DEMO-9009`).
+- Pipeline runner: [labs/demo-agent-report/generate_sample_report.js](../../labs/demo-agent-report/generate_sample_report.js) (calls `web/js/verified-programs.js`, `web/js/bounty-copilot.js`, and `web/js/report-writer.js`).
+- Persisted sample output: [labs/demo-agent-report/sample-bounty-report.md](../../labs/demo-agent-report/sample-bounty-report.md) — classified `possibly_eligible` under the OpenAI Safety Bug Bounty template and prominently labeled as a **self-test sample on a self-built fixture, not a real submission**.
+
+## Capability comparison vs PyRIT, garak, and promptfoo
+
+Mature open-source tools are far stronger in probe breadth, enterprise integrations, multi-modal support, and maintainer capacity. This platform focuses on a narrow browser-first workflow: practice + bounty-eligibility triage + program-format report drafting + opt-in defense toggles.
+
+| Dimension | This platform (`bounty.ucplan.org`) | [PyRIT](https://github.com/Azure/PyRIT) (Microsoft, MIT) | [garak](https://github.com/NVIDIA/garak) (NVIDIA, Apache-2.0) | [promptfoo](https://github.com/promptfoo/promptfoo) (MIT) |
+|---|---|---|---|---|
+| Runtime & setup | Static browser app (zero install); free quota, BYOK, or local Ollama | Python framework (CLI / notebooks) | Python CLI scanner | Node CLI + local web UI + CI/CD |
+| Breach → bounty-eligibility triage | Built-in (`bounty-copilot.js`, mapped to 6 verified vendor programs) | Not built-in (custom scorers) | Not built-in | Risk/compliance views, not vendor bounty-rule triage |
+| Program-format bounty report draft | Built-in EN/ZH draft + official required-fields checklist (`report-writer.js`) | No | JSONL / HTML scan reports | OWASP / NIST / EU AI Act reports |
+| Opt-in defense comparison toggles | 3 toggles (least privilege, confirmation gate, spotlighting) | Target-side / custom | Target-side | Guardrail evaluation & CI gates |
+| Scale, probes & maintenance | Small (7 practice levels, 18 self-test lines, solo repo) | **Stronger** (orchestrators, converters, multi-modal, Microsoft team) | **Stronger** (hundreds of probes/detectors, NVIDIA team) | **Stronger** (large plugin ecosystem, CI/CD, 29k+ stars) |
