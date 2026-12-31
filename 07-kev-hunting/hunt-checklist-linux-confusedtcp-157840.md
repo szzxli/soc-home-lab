@@ -91,3 +91,7 @@ Detection and exposure review only — no exploit steps in this lab.
 - [ ] Watch for the researcher PoC release and for KEV
       listing; either one moves unpatched hosts from
       "schedule" to "now".
+
+## After you practice
+
+Check your skill gaps in the sister project [soc-skills](https://szzxli.github.io/soc-skills/web/?ref=home-lab).
