@@ -1,0 +1,1 @@
+Unmodified rules from https://github.com/SigmaHQ/sigma at commit a75d8c60219e454740c88a104b2526ad94bb03ba. SigmaHQ rules are licensed under the Detection Rule License 1.1: https://github.com/SigmaHQ/Detection-Rule-License . Original authors are retained in each YAML file.
