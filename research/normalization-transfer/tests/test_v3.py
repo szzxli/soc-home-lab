@@ -13,12 +13,13 @@ def test_drain_template_recovery():
         "BLOCK* NameSystem.allocateBlock: /user/root/part-0001. blk_12345",
         "BLOCK* NameSystem.allocateBlock: /user/root/part-0002. blk_67890",
     ]
-    dp = DrainParser().fit(train)
-    k_clean = dp.transform_line("BLOCK* NameSystem.allocateBlock: /user/root/part-0003. blk_99999")
-    assert k_clean > 0
+    dp_raw = DrainParser().fit(train)
+    dp_norm = DrainParser().fit([normalize(x, FULL, "/") for x in train])
+    k_norm = dp_norm.transform_line(normalize("BLOCK* NameSystem.allocateBlock: /user/root/part-0003. blk_99999", FULL, "/"))
+    assert k_norm > 0
     pert = perturb_text(train[0], "encoding", 101, "hdfs", 1.0)
-    assert dp.transform_line(pert) == 0
-    assert dp.transform_line(normalize(pert, FULL, "/")) == k_clean
+    assert dp_raw.transform_line(pert) == 0
+    assert dp_norm.transform_line(normalize(pert, FULL, "/")) == k_norm
 
 def test_caret_quote_and_heldout():
     s = "powershell -noexit -command Get-Service sysmon"
