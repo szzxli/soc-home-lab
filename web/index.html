@@ -49,6 +49,17 @@
   ]
 }
 </script>
+<style>
+.asc-home { padding: 28px 0; }
+.asc-home-card { display: flex; gap: 24px; align-items: center; justify-content: space-between; background: var(--panel); border: 1px solid var(--border); border-left: 4px solid var(--green); border-radius: 10px; padding: 20px 24px; }
+.asc-home-card h2 { margin: 0 0 6px; }
+.asc-home-card .eyebrow { margin-bottom: 6px; }
+.asc-home-sub { margin: 0; color: var(--dim); max-width: 60em; }
+.asc-home-card .btn { flex-shrink: 0; }
+.asc-home-btn { background: transparent; color: var(--green); border-color: var(--green); }
+.asc-home-btn:hover { background: var(--green); color: #04140a; }
+@media (max-width: 700px) { .asc-home-card { flex-direction: column; align-items: stretch; } .asc-home-card .btn { justify-content: center; } }
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -57,6 +68,7 @@
 <a class="brand" href="./">soc<span>-home-lab</span></a>
 <ul>
 <li><a href="labs.html">Hands-on Labs</a></li>
+<li><a href="agent-self-check.html">Agent Self-Check</a></li>
 <li class="opt"><a href="#start" data-count="open-start-here">Start here</a></li>
 <li class="opt"><a href="#labs">Labs</a></li>
 <li><a href="#kev">KEV hunts</a></li>
@@ -105,6 +117,17 @@
 <figcaption>Real output of the in-browser demo: lab 02, the CloudTrail IOC analyzer, on its synthetic sample log. (The demo is lab 02, not a KEV hunt pack.)</figcaption>
 </figure>
 </div>
+
+<section id="agent-self-check" class="asc-home" aria-labelledby="asc-home-h">
+<div class="asc-home-card">
+<div>
+<p class="eyebrow">$ ./self-check --agent yours</p>
+<h2 id="asc-home-h">Check your own <span class="accent">AI agent's security</span></h2>
+<p class="asc-home-sub">Describe your agent's setup and get five checks (tool allowlist, approval before high-risk tools, untrusted content, secrets, logging), each pass / fail / unknown with a fix. Runs in your browser; nothing you enter is sent.</p>
+</div>
+<a class="btn asc-home-btn" href="agent-self-check.html" data-count="open-agent-self-check">Run the self-check</a>
+</div>
+</section>
 
 <section id="start" aria-labelledby="start-h">
 <h2 id="start-h">Where to start</h2>

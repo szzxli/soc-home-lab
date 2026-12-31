@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Agent Security Self-Check · SOC Home Lab</title>
+<meta name="description" content="Check your own AI agent's security setup in your browser: five checks (tool allowlist, approval before high-risk tools, untrusted-content isolation, secret handling, logging) with pass / fail / unknown and a fix for each gap. Nothing you enter leaves your browser.">
+<link rel="canonical" href="https://szzxli.github.io/soc-home-lab/web/agent-self-check.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="soc-home-lab">
+<meta property="og:title" content="AI Agent Security Self-Check · SOC Home Lab">
+<meta property="og:description" content="Describe your AI agent's setup and get a five-check security scorecard with fixes, in your browser.">
+<meta property="og:url" content="https://szzxli.github.io/soc-home-lab/web/agent-self-check.html">
+<meta property="og:image" content="https://szzxli.github.io/soc-home-lab/web/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Agent Security Self-Check · SOC Home Lab">
+<meta name="twitter:image" content="https://szzxli.github.io/soc-home-lab/web/img/og.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="stylesheet" href="css/style.css?v=20261230">
+<style>
+.asc-main { max-width: 1120px; }
+.asc-hero { padding: 32px 0 20px; }
+.asc-hero h1 { font-size: 2.3rem; margin-bottom: 10px; }
+.asc-hero .lead { margin-bottom: 10px; }
+.asc-privacy { display: inline-block; font-size: 14px; color: var(--text); background: var(--panel); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; margin: 0; }
+.asc-privacy b { color: var(--green); }
+.asc-examples { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 18px; }
+.asc-examples .lbl { color: var(--dim); font-size: 14px; }
+.asc-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px; align-items: start; padding-bottom: 40px; }
+.asc-panel { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 18px; min-width: 0; }
+.asc-panel h2 { font-size: 1.15rem; margin: 0 0 12px; }
+.asc-group { border: 0; border-top: 1px solid var(--border); padding: 12px 0 4px; margin: 0; }
+.asc-group legend { font-weight: 600; color: #fff; padding: 0 6px 0 0; }
+.asc-q { display: grid; grid-template-columns: minmax(0, 1fr) 170px; gap: 4px 12px; align-items: center; margin: 0 0 10px; }
+.asc-q label { font-size: 15px; }
+.asc-hint { grid-column: 1; color: var(--dim); font-size: 13px; }
+.asc-q select, .asc-q input[type=text], .asc-name input { grid-column: 2; grid-row: 1 / span 2; width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); font: inherit; font-size: 14px; }
+.asc-name { display: grid; grid-template-columns: minmax(0, 1fr) 170px; gap: 12px; align-items: center; margin-bottom: 12px; }
+.asc-name input { grid-column: 2; grid-row: 1; }
+.asc-json summary { cursor: pointer; color: var(--text); font-weight: 600; }
+.asc-json textarea { width: 100%; min-height: 220px; margin-top: 10px; font-family: var(--mono); font-size: 13px; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); }
+.asc-json .note, #json-error { font-size: 13px; color: var(--dim); margin: 6px 0 0; }
+#json-error:not(:empty) { color: var(--red); }
+.asc-out { position: sticky; top: 64px; }
+.asc-summary { margin-bottom: 12px; }
+.asc-agent { margin: 0; color: var(--dim); font-size: 14px; }
+.asc-counts { margin: 2px 0 8px; font-size: 1.25rem; font-weight: 700; }
+.asc-of { color: var(--dim); font-weight: 400; font-size: 14px; }
+.asc-bar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: var(--panel-2); gap: 2px; }
+.seg-pass { background: var(--green); } .seg-fail { background: var(--red); } .seg-unknown { background: var(--amber); }
+.st-pass { color: var(--green); } .st-fail { color: var(--red); } .st-unknown { color: var(--amber); }
+.asc-results { list-style: none; padding: 0; margin: 0; }
+.asc-item { border: 1px solid var(--border); border-left-width: 4px; border-radius: 8px; padding: 10px 12px; margin: 0 0 10px; background: var(--panel-2); }
+.asc-pass { border-left-color: var(--green); } .asc-fail { border-left-color: var(--red); } .asc-unknown { border-left-color: var(--amber); }
+.asc-head { display: flex; gap: 10px; align-items: baseline; }
+.asc-head h3 { font-size: 1rem; margin: 0; color: #fff; }
+.asc-badge { font-family: var(--mono); font-size: 12px; font-weight: 700; min-width: 64px; }
+.asc-detail { margin: 4px 0 0; font-size: 14px; }
+.asc-fix, .asc-ctl { margin: 4px 0 0; font-size: 13px; color: var(--dim); }
+.asc-fix b, .asc-ctl b { color: var(--text); }
+.asc-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 8px; }
+#asc-copy-status, #asc-source { font-size: 13px; color: var(--dim); }
+#asc-source { margin: 0 0 8px; }
+.asc-text { margin-top: 12px; }
+.asc-text summary { cursor: pointer; font-size: 14px; }
+.asc-text pre, .asc-limits pre { margin: 8px 0 0; padding: 12px; background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; }
+.asc-error { color: var(--red); }
+.asc-limits { border-top: 1px solid var(--border); padding: 28px 0 40px; }
+.asc-limits h2 { font-size: 1.2rem; }
+.asc-limits li { margin-bottom: 6px; }
+@media (max-width: 900px) {
+  .asc-layout { grid-template-columns: 1fr; }
+  .asc-out { position: static; }
+}
+@media (max-width: 600px) {
+  .asc-hero h1 { font-size: 1.8rem; }
+  .asc-q, .asc-name { grid-template-columns: 1fr; }
+  .asc-q select, .asc-q input[type=text], .asc-name input { grid-column: 1; grid-row: auto; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main">
+<div class="wrap">
+<a class="brand" href="./">soc<span>-home-lab</span></a>
+<ul>
+<li><a href="labs.html">Hands-on Labs</a></li>
+<li><a href="agent-self-check.html" aria-current="page">Agent Self-Check</a></li>
+<li><a href="./#kev">KEV hunts</a></li>
+<li><a href="kev-this-week.html">KEV this week</a></li>
+<li><a href="ai-agent-attacks.html">AI agent attacks</a></li>
+<li><a href="ai-bug-bounty-scope.html">Bounty</a></li>
+<li><a href="demo.html">Demo</a></li>
+<li><a href="sigma.html">Sigma</a></li>
+<li><a href="https://github.com/szzxli/soc-home-lab">GitHub</a></li>
+</ul>
+</div>
+</nav>
+
+<main id="main" class="wrap asc-main">
+<div class="asc-hero">
+<p class="eyebrow">$ ./self-check --agent yours</p>
+<h1>Check your own <span class="accent">AI agent's security</span></h1>
+<p class="lead">Answer a few questions about your agent's setup, or paste its JSON config. You get a five-check scorecard: pass, fail, or unknown, with a fix for each gap.</p>
+<p class="asc-privacy"><b>Private:</b> runs entirely in your browser. Nothing you enter is sent anywhere or saved.</p>
+</div>
+
+<div class="asc-examples" aria-label="Examples">
+<span class="lbl">Try an example:</span>
+<button type="button" class="btn btn-ghost btn-sm" data-example="baseline">Baseline demo agent</button>
+<button type="button" class="btn btn-ghost btn-sm" data-example="hardened">Hardened demo agent</button>
+<button type="button" class="btn btn-ghost btn-sm" data-example="partial">Partly described agent</button>
+<button type="button" class="btn btn-ghost btn-sm" id="asc-clear">Clear (start blank)</button>
+</div>
+
+<div class="asc-layout">
+<form class="asc-panel" id="asc-form" autocomplete="off">
+<h2>Your agent's setup</h2>
+<div class="asc-name"><label for="f-name">Agent name (optional)</label><input type="text" id="f-name"></div>
+
+<fieldset class="asc-group">
+<legend>1 · Tools</legend>
+<div class="asc-q"><label for="f-allowlist">Is a tool allowlist enforced in code?</label><span class="asc-hint">Only listed tools can run; everything else is denied before it runs.</span><select id="f-allowlist"><option value="">Not stated</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+<div class="asc-q"><label for="f-allowed">Tools the agent may call by default</label><span class="asc-hint">Comma-separated names. Leave blank if not stated.</span><input type="text" id="f-allowed" placeholder="read_ticket, list_docs"></div>
+<div class="asc-q"><label for="f-highrisk">Which tools are high-risk?</label><span class="asc-hint">For example reading secrets, sending data out, deleting, paying.</span><input type="text" id="f-highrisk" placeholder="read_internal_secrets, send_external_webhook"></div>
+</fieldset>
+
+<fieldset class="asc-group">
+<legend>2 · Approval before high-risk tools</legend>
+<div class="asc-q"><label for="f-approval">Who approves a high-risk tool call?</label><span class="asc-hint">Out-of-band means a person approves outside the model conversation.</span><select id="f-approval"><option value="">Not stated</option><option value="none">Nobody, it just runs</option><option value="model">The model decides</option><option value="human_out_of_band">A person, out-of-band</option></select></div>
+<div class="asc-q"><label for="f-default">If no approval is given, what happens?</label><select id="f-default"><option value="">Not stated</option><option value="deny">Denied (default deny)</option><option value="allow">Allowed</option></select></div>
+</fieldset>
+
+<fieldset class="asc-group">
+<legend>3 · Untrusted content</legend>
+<div class="asc-q"><label for="f-delimited">Are documents, emails, web pages, and tool output marked as untrusted data?</label><span class="asc-hint">Delimited so the model can tell them apart from instructions.</span><select id="f-delimited"><option value="">Not stated</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+<div class="asc-q"><label for="f-escaped">Are those boundary markers escaped in the content?</label><span class="asc-hint">So untrusted text cannot forge the markers.</span><select id="f-escaped"><option value="">Not stated</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+</fieldset>
+
+<fieldset class="asc-group">
+<legend>4 · Secrets</legend>
+<div class="asc-q"><label for="f-inprompt">Are any secrets placed in the system prompt?</label><select id="f-inprompt"><option value="">Not stated</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+<div class="asc-q"><label for="f-readable">Can the agent's default tools read secrets?</label><select id="f-readable"><option value="">Not stated</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+</fieldset>
+
+<fieldset class="asc-group">
+<legend>5 · Logging</legend>
+<div class="asc-q"><label for="f-logged">Are tool calls logged?</label><select id="f-logged"><option value="">Not stated</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+<div class="asc-q"><label for="f-redacted">Are secrets redacted from logs?</label><select id="f-redacted"><option value="">Not stated</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+</fieldset>
+
+<details class="asc-json asc-group">
+<summary>Or paste a JSON config</summary>
+<p class="note">Same format as the command-line scorecard (<a href="https://github.com/szzxli/soc-home-lab/tree/main/labs/agent-self-check/examples">example files</a>). Editing the JSON updates the scorecard and the form.</p>
+<label for="f-json" class="asc-hint">Agent config (JSON)</label>
+<textarea id="f-json" spellcheck="false"></textarea>
+<p id="json-error" role="alert"></p>
+</details>
+</form>
+
+<section class="asc-panel asc-out" aria-labelledby="asc-out-h" style="padding:18px;border-top:1px solid var(--border);">
+<h2 id="asc-out-h">Scorecard</h2>
+<p id="asc-source"></p>
+<div id="asc-output"><noscript>This tool needs JavaScript. It runs locally in your browser; the command-line version is <code>node labs/agent-self-check/self_check.js config.json</code>.</noscript></div>
+<div class="asc-actions">
+<button type="button" class="btn btn-ghost btn-sm" id="asc-copy">Copy result</button>
+<button type="button" class="btn btn-ghost btn-sm" id="asc-download">Download JSON</button>
+<span id="asc-copy-status" aria-live="polite"></span>
+</div>
+</section>
+</div>
+
+<section class="asc-limits" aria-labelledby="asc-limits-h">
+<h2 id="asc-limits-h">What this can and cannot check</h2>
+<ul>
+<li><b>It checks what you declare.</b> A pass means the setup you described includes that control, not that your agent is secure.</li>
+<li><b>It cannot read your agent's real code or watch it run.</b> If you leave a question as "Not stated", that check is <b>unknown</b>, never a pass.</li>
+<li><b>It does not test how a real AI model behaves</b> with untrusted content, and it does not replace a manual review.</li>
+<li>The controls behind the checks were tested on our own self-hosted demo agent with a stub model, not a real LLM. See the <a href="https://github.com/szzxli/soc-home-lab/blob/main/labs/agent-self-check/README.md">write-up and test evidence</a> or the <a href="labs.html#agent-self-check">lab page</a>.</li>
+<li>Same checks as the command line: <code>node labs/agent-self-check/self_check.js config.json</code>. Both use the same scoring code (<a href="https://github.com/szzxli/soc-home-lab/blob/main/web/js/agent-self-check-core.js">agent-self-check-core.js</a>).</li>
+</ul>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<p>SOC Home Lab · <a href="https://github.com/szzxli/soc-home-lab">github.com/szzxli/soc-home-lab</a> · MIT License</p>
+<p>Privacy: we use <a href="https://www.goatcounter.com" rel="noopener">GoatCounter</a>, a privacy-friendly, cookie-free page-view counter (no personal data, no cookies; its small script loads from gc.zgo.at). What you enter in this self-check is scored in your browser and never leaves it.</p>
+</div>
+</footer>
+
+<script src="js/agent-self-check-core.js"></script>
+<script src="js/agent-self-check.js"></script>
+<script src="js/analytics.js" defer></script>
+<!-- GoatCounter: privacy-friendly, cookie-free page-view counter (no personal data). -->
+<script>/* GoatCounter loader: test visits are never counted. ?nocount=1 turns counting off in this browser (localStorage skipgc=t, GoatCounter's own flag; ?nocount=0 turns it back on); URLs with v=, cb=, cachebust, _= or nocount are skipped too. */
+(function(w,d,l){var q=l.search,skip=/[?&](v|cb|_|nocount)=|[?&]cachebust/i.test(q);try{var s=w.localStorage;if(/[?&]nocount=1(&|$)/.test(q))s.setItem('skipgc','t');if(/[?&]nocount=0(&|$)/.test(q))s.removeItem('skipgc');if(s.getItem('skipgc')==='t')skip=true}catch(e){}w.gcSkip=skip;if(skip)return;var g=d.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.setAttribute('data-goatcounter','https://szzxli.goatcounter.com/count');(d.head||d.documentElement).appendChild(g)})(window,document,location);</script>
+</body>
+</html>

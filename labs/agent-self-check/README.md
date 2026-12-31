@@ -95,6 +95,8 @@ The suite also runs in CI through [`tests/test_agent_self_check.py`](tests/test_
 
 ## Self-check scorecard
 
+The same scorecard runs in the browser at [web/agent-self-check.html](https://szzxli.github.io/soc-home-lab/web/agent-self-check.html): answer the questions or paste a JSON config. The browser page and this command-line script share one scoring file, [`web/js/agent-self-check-core.js`](../../web/js/agent-self-check-core.js), so they give the same result for the same config. The page scores locally and sends nothing.
+
 [`self_check.js`](self_check.js) reads a JSON description of an agent's setup and prints pass / fail / unknown for five checks, each with remediation mapped to the controls above:
 
 1. Tool allowlist enforced, and no high-risk tool on the default allowlist
