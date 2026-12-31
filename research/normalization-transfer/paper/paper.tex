@@ -19,7 +19,7 @@
 \maketitle
 
 \begin{abstract}
-Security Operations Centers pair deterministic signature rules, such as Sigma, with unsupervised log anomaly detectors (AD) under the assumption that the two paradigms fail independently. We test that assumption across three public corpora---162 Windows Sysmon attack events (29 MITRE ATT\&CK techniques) paired with 1,410 benign Sysmon events plus a 110,000-event real benign Windows background stream from 14 OTRF captures, 12,500 chronological windows of Loghub BGL, and 50,000 complete blocks of Loghub HDFS v1---evaluating four Sigma rule sets (22 default, 22 hardened, and both 36-rule and 77-rule metadata-blind SigmaHQ sets) alongside five validation-calibrated AD baselines built on Drain parsing (Xu-PCA, IsolationForest, LogCluster, DeepLog, LogAnomaly). Our measurements expose a coupled failure mode: the same syntactic perturbations that cut default-Sigma recall from 0.457 to 0.229 (6-family mean) simultaneously fragment Drain templates, driving frozen out-of-vocabulary rates to 0.931--1.000 and flooding DeepLog and LogAnomaly to 0.952--1.000 benign FPR on BGL and HDFS. Controlled oracle-template experiments prove that 100\% of the session-AD false-positive surge originates in parser template fragmentation rather than downstream model representation shift, while an inference-only vs.\ retrain contrast reveals that deploying normalization at inference without retraining Drain and AD causes catastrophic clean FPR (1.000 on HDFS). Evaluating three normalization tiers (Light, Medium, Strict) against eight white-box adaptive operators and five obfuscation-only attack classes maps the exact operational trade-off: Strict cuts six-family Sigma FNR from 0.771 to 0.586 and AD FPR to clean levels (0/110,000 community-Sigma FPs on real background) at 12.6--56.8~$\mu$s/event, yet erases 79--89\% of obfuscation-only AD signal and remains bypassed by depth-exceeding encodings ($d>4$), opaque Base64 payloads, shell environment-variable differentials, unmapped Unicode confusables, and AST-level concatenation.
+Security Operations Centers pair deterministic signature rules, such as Sigma, with unsupervised log anomaly detectors (AD) under the assumption that the two paradigms fail independently. We test that assumption across three public corpora---162 Windows Sysmon attack events (29 MITRE ATT\&CK techniques) paired with 1,410 benign Sysmon events plus a 110,000-event real benign Windows background stream from 14 OTRF captures, 12,500 chronological windows of Loghub BGL, and 50,000 complete blocks of Loghub HDFS v1---evaluating four Sigma rule sets (22 default, 22 hardened, and both 36-rule and 77-rule metadata-blind SigmaHQ sets) alongside five validation-calibrated AD baselines built on Drain parsing (Xu-PCA, IsolationForest, LogCluster, DeepLog, LogAnomaly). Our measurements expose a coupled failure mode: the same syntactic perturbations that cut default-Sigma recall from 0.457 to 0.229 (6-family mean) simultaneously fragment Drain templates, driving frozen out-of-vocabulary rates to 0.931--1.000 and flooding DeepLog and LogAnomaly to 0.952--1.000 benign FPR on BGL and HDFS. Retraining on unnormalized perturbed Drain templates substantially reduces false positives, consistent with parser fragmentation as the dominant mechanism within the Drain-based pipeline; nearest-template mapping reduces fewer false positives, particularly on HDFS. Detectors that operate directly on raw words or character n-grams also show false positives under perturbation, so this attribution remains conditional on the representation. The inference-only vs.\ retrain contrast shows that deploying normalization at inference without retraining Drain and AD raises clean HDFS DeepLog FPR to 1.000. Evaluating three normalization tiers (Light, Medium, Strict) against eight white-box adaptive operators and five obfuscation-only attack classes measures the operational trade-off: Strict cuts six-family Sigma FNR from 0.771 to 0.586 and \texttt{XuPCA} perturbed FPR from 0.110 to 0.045 (0/447 community-Sigma FPs among applicable real process-creation events) at 12.6--56.8~$\mu$s/event, yet erases 79--89\% of obfuscation-only AD signal and remains bypassed by depth-exceeding encodings ($d>4$), opaque Base64 payloads, shell environment-variable differentials, unmapped Unicode confusables, and AST-level concatenation.
 \end{abstract}
 
 \keywords{SOC detection pipelines \and Sigma rules \and log anomaly detection \and Drain parser attribution \and adaptive evasion \and normalization trade-offs}
@@ -29,14 +29,14 @@ Security Operations Centers pair deterministic signature rules, such as Sigma, w
 
 Production Security Operations Centers (SOCs) run deterministic signature engines such as Sigma~\cite{sigmahq2024sigma} in parallel with unsupervised log anomaly detectors (AD) such as PCA~\cite{xu2009detecting}, LogCluster~\cite{lin2016logcluster}, DeepLog~\cite{du2017deeplog}, and LogAnomaly~\cite{meng2019loganomaly}. The implicit architectural premise is defense in depth: if an attacker obfuscates a command line to evade a string-matching rule, an unsupervised detector trained on normal logs should flag the unusual syntax.
 
-We show that this premise breaks down in a coupled, asymmetric way. Syntactic perturbations grounded in Invoke-Obfuscation and Invoke-DOSfuscation~\cite{bohannon2017invoke,bohannon2018dosfuscation}---Windows carets and PowerShell backticks, empty quotes, mixed case, redundant path traversal, percent-encoding, and Unicode confusables---induce \emph{false negatives} (FN) in signature rules while inducing \emph{false positives} (FP) in parser-backed unsupervised AD when similar syntactic variation appears in benign telemetry or analyst-facing pipelines. Rather than proposing a new regex cleaner, this work provides a measurement, causal-attribution, and boundary-characterization study of how syntactic surface forms couple the two detection paradigms.
+In our experiments, this premise breaks down in a coupled, asymmetric way. Syntactic perturbations grounded in Invoke-Obfuscation and Invoke-DOSfuscation~\cite{bohannon2017invoke,bohannon2018dosfuscation}---Windows carets and PowerShell backticks, empty quotes, mixed case, redundant path traversal, percent-encoding, and Unicode confusables---induce \emph{false negatives} (FN) in signature rules while inducing \emph{false positives} (FP) in parser-backed unsupervised AD when similar syntactic variation appears in benign telemetry or analyst-facing pipelines. Rather than proposing a new regex cleaner, this work provides a measurement, attribution, and boundary-characterization study of how syntactic surface forms couple the two detection paradigms.
 
 \subsection{Contributions}
 This paper makes four concrete contributions:
 \begin{enumerate}
-\item \textbf{Systematic Measurement of Cross-Paradigm FN$\leftrightarrow$FP Coupling.} Across three public corpora (50,000 HDFS v1 blocks, 12,500 BGL windows, and 162 Windows Sysmon attacks across 29 ATT\&CK techniques plus 110,000 real benign Windows events from 14 OTRF captures), we quantify how six shared syntactic families degrade Sigma recall while inflating unsupervised AD false-positive rates, reporting both our initial 36-rule and expanded 77-rule metadata-blind SigmaHQ selections to eliminate cherry-picking.
-\item \textbf{Causal Attribution: Parser Fragmentation vs.\ Model Representation.} Through online Drain template-explosion counts, frozen out-of-vocabulary (OOV) measurements, an oracle-template control, and an inference-only vs.\ retrain-with-normalization contrast on HDFS and BGL, we isolate the cause of the AD FP flood. We prove that 100\% of the session-AD surge stems from Drain template fragmentation, and we uncover an operational pitfall: applying normalization only at inference time without retraining Drain and downstream models drives clean HDFS DeepLog FPR from 0.028 to 1.000.
-\item \textbf{White-Box Adaptive Boundary and Three-Tier Trade-Off Curves.} We evaluate eight white-box adaptive operators across multi-layer encoding, shell parser differentials, and semantic rewrites, mapping exactly which attacks are suppressed and which bypass Strict normalization. We formalize three normalization tiers (Light, Medium, Strict), run cumulative and leave-one-out ablations showing that the same operators reduce Sigma FN and AD FP, and measure the competing cost: Strict erases 79--89\% of obfuscation-only AD recall.
+\item \textbf{Systematic Measurement of Cross-Paradigm FN$\leftrightarrow$FP Coupling.} Across three public corpora (50,000 HDFS v1 blocks, 12,500 BGL windows, and 162 Windows Sysmon attacks across 29 ATT\&CK techniques plus 110,000 real benign Windows events from 14 OTRF captures), we quantify how six shared syntactic families degrade Sigma recall while inflating unsupervised AD false-positive rates, reporting both our initial 36-rule and expanded 77-rule metadata-blind SigmaHQ selections for transparency about rule selection.
+\item \textbf{Attribution: Parser Fragmentation vs.\ Model Representation.} Through online Drain template counts, frozen out-of-vocabulary (OOV) measurements, template-similarity and perturbed-template retraining controls, parser-free detectors, and an inference-only vs.\ retrain-with-normalization contrast on HDFS and BGL, we examine the AD FP increase. The results are consistent with parser fragmentation as the dominant mechanism in the Drain-based pipeline, with residual confounding discussed in Sect.~\ref{sec:eval}. We also observe an operational pitfall: applying normalization only at inference time without retraining Drain and downstream models drives clean HDFS DeepLog FPR from 0.028 to 1.000.
+\item \textbf{White-Box Adaptive Boundary and Three-Tier Trade-Off Curves.} We evaluate eight white-box adaptive operators across multi-layer encoding, shell parser differentials, and semantic rewrites, recording which tested attacks are suppressed and which bypass Strict normalization. We formalize three normalization tiers (Light, Medium, Strict), run cumulative ablations in which several operators reduce both Sigma FN and AD FP, and measure the competing cost: Strict erases 79--89\% of obfuscation-only AD recall.
 \item \textbf{Leak-Free Protocol, Rule-Failure Taxonomy, and DoS Bounds.} We enforce validation-only threshold calibration with locked test splits, five fixed seeds, and Bootstrap/Wilson 95\% confidence intervals. We bucket blind SigmaHQ rules by match structure to derive transferable rule-engineering guidance, and benchmark single-core latency (p50/p95/p99) alongside bounded-depth and length-truncation DoS guards against adversarial payloads.
 \end{enumerate}
 
@@ -58,16 +58,16 @@ All shell parser differentials are grounded in documented \texttt{cmd.exe} and P
 \label{sec:protocol}
 
 \subsection{Corpora and Strict Data-Source Labeling}
-Following ML-for-security methodology guidelines~\cite{arp2022dos,sommer2010outside}, every dataset split is strictly chronological or disjoint, thresholds are calibrated exclusively on validation splits at the 95th percentile of benign validation scores, and test splits remain untouched during tuning. We report Bootstrap ($B=1{,}000$) and Wilson 95\% confidence intervals~\cite{wilson1927probable,efron1979bootstrap} across five fixed random seeds (101, 202, 303, 404, 505). Every table distinguishes real verbatim telemetry from synthetic perturbation operators:
+Following ML-for-security methodology guidelines~\cite{arp2022dos,sommer2010outside}, train, validation, and test splits are disjoint (BGL testing uses the later chronological portion), thresholds are calibrated exclusively on validation splits at the 95th percentile of benign validation scores, and test splits remain untouched during tuning. We use Wilson 95\% confidence intervals and paired bootstrap intervals ($B=1{,}000$)~\cite{wilson1927probable,efron1979bootstrap}. The baseline tier evaluation uses five fixed random seeds (101, 202, 303, 404, 505); the Task~B attribution and Task~D experiments use seed 101. Every table distinguishes real verbatim telemetry from synthetic perturbation operators:
 \begin{itemize}
 \item \textbf{Windows Sysmon Attack + Paired Benign (Real):} 162 distinct attack events spanning 29 MITRE ATT\&CK techniques and 1,410 benign events harvested from pinned OTRF Security-Datasets (MIT, commit \texttt{d9d40ef})~\cite{otrf2020securitydatasets} and Splunk Attack Data (Apache-2.0, commit \texttt{5950536})~\cite{splunk2020attackdata}.
-\item \textbf{Large-Scale Real Benign Windows Background (Real, Task D):} 110,000 verbatim benign Windows events (including 8,651 Sysmon Event IDs 1, 10, and 13) harvested across 14 distinct OTRF captures (capped at 8,000 events per capture to prevent single-host dominance), strictly excluding known attack binaries and containing zero synthetic events.
+\item \textbf{Large-Scale Real Benign Windows Background (Real, Task D):} 110,000 verbatim benign Windows events harvested across 14 distinct OTRF captures (capped at 8,000 events per capture), filtered to remove records matching known attack indicators and containing no synthetic events. Of these, 447 are process-creation events and 29,074 belong to the event types used to train the Windows AD models (Table~\ref{tab:taskd}).
 \item \textbf{Loghub BGL (Real):} 250,000 contiguous chronological lines segmented into 12,500 non-overlapping 20-line windows (5,587 train, 1,397 validation, 3,611 normal test, 1,389 anomalous test)~\cite{oliner2007supercomputers,zhu2023loghub}.
-\item \textbf{Loghub HDFS v1 (Real):} 50,000 complete block sessions preserving exact natural anomaly prevalence (20,000 train, 5,000 validation, 24,268 normal test, 732 anomalous test = 2.93\%)~\cite{xu2009detecting,zhu2023loghub}.
+\item \textbf{Loghub HDFS v1 (Real):} 50,000 complete block sessions (20,000 train, 5,000 validation, 24,268 normal test, 732 anomalous test = 2.93\%)~\cite{xu2009detecting,zhu2023loghub}.
 \end{itemize}
 
 \subsection{Detectors and Dual Blind SigmaHQ Rule Sets}
-We evaluate four Sigma rule sets via \texttt{pySigma}: \texttt{SigmaDefault} (22 baseline rules), \texttt{SigmaHardened} (22 paired rules), and two metadata-only blind selections from pinned \texttt{SigmaHQ/sigma} commit \texttt{a75d8c6} selected solely by ATT\&CK technique tags without inspecting rule bodies or test performance: \texttt{SigmaCommunity-36} (initial 36-rule blind manifest) and \texttt{SigmaCommunity-77} (expanded 77-rule blind set). Reporting both sets prevents any appearance of post-hoc selection. For unsupervised AD, we run five baselines over Drain~\cite{he2017drain} templates: Xu-PCA, IsolationForest, LogCluster, DeepLog (2-layer, 64-unit LSTM), and LogAnomaly (sequential + quantitative).
+We evaluate four Sigma rule sets via \texttt{pySigma}: \texttt{SigmaDefault} (22 baseline rules), \texttt{SigmaHardened} (22 paired rules), and two metadata-only blind selections from pinned \texttt{SigmaHQ/sigma} commit \texttt{a75d8c6} selected solely by ATT\&CK technique tags without inspecting rule bodies or test performance: \texttt{SigmaCommunity-36} (initial 36-rule blind manifest) and \texttt{SigmaCommunity-77} (expanded 77-rule blind set). Reporting both sets prevents any appearance of post-hoc selection. Sigma rates use the events applicable to each rule set's logsource for the Windows background and for community-rule attack recall; community rules (all process\_creation) apply to 156 of the 162 attacks. Default and hardened rule sets cover the event types of all 162 attacks. For unsupervised AD, we run five baselines over Drain~\cite{he2017drain} templates: Xu-PCA, IsolationForest, LogCluster, DeepLog (2-layer, 64-unit LSTM), and LogAnomaly (sequential + quantitative).
 
 \subsection{Three Normalization Tiers and DoS Guards}
 To quantify the security-vs.-signal trade-off, we partition normalization into three nested tiers with explicit DoS bounds (\texttt{max\_len=8192} characters; \texttt{max\_depth=4} decode passes; linear-time non-backtracking regexes):
@@ -81,23 +81,23 @@ To quantify the security-vs.-signal trade-off, we partition normalization into t
 \label{sec:eval}
 
 \subsection{Locked-Baseline Cross-Paradigm Coupling}
-Table~\ref{tab:main} summarizes the core coupling across all three corpora. On Windows Sysmon, the six in-design syntactic families cut \texttt{SigmaDefault} recall from 0.457 on clean telemetry to 0.229 (mean across 6 families), \texttt{SigmaHardened} from 0.469 to 0.231, \texttt{SigmaCommunity-36} from 0.123 to 0.037, and \texttt{SigmaCommunity-77} from 0.179 to 0.088. On the exact same corpus, those perturbations more than double \texttt{XuPCA} benign FPR (0.043 to 0.110) and raise \texttt{DeepLog} FPR from 0.044 to 0.071. On BGL and HDFS, character-level perturbations fragment Drain templates completely: frozen OOV climbs from 0.000--0.003 to 0.983--1.000, pushing \texttt{DeepLog} and \texttt{LogAnomaly} benign FPR to 0.988--1.000. Upstream normalization restores \texttt{SigmaHardened} recall to 0.463, \texttt{SigmaCommunity-36} to 0.117, \texttt{SigmaCommunity-77} to 0.173, and returns BGL/HDFS AD FPR to exact clean baselines (0.061 and 0.028 for \texttt{DeepLog}).
+Table~\ref{tab:main} summarizes the core coupling across all three corpora. On Windows Sysmon, the six in-design syntactic families cut \texttt{SigmaDefault} recall from 0.457 on clean telemetry to 0.229 (mean across 6 families), \texttt{SigmaHardened} from 0.469 to 0.239, \texttt{SigmaCommunity-36} from 0.128 to 0.038, and \texttt{SigmaCommunity-77} from 0.186 to 0.138. On the paired benign Sysmon test split (494 events per seed, across process and registry event types), those perturbations raise \texttt{XuPCA} benign FPR (0.043 to 0.110) and \texttt{DeepLog} FPR from 0.053 to 0.070. On BGL and HDFS, character-level perturbations fragment many Drain templates: frozen OOV climbs from 0.000--0.003 to 0.983--1.000, pushing \texttt{DeepLog} and \texttt{LogAnomaly} benign FPR to 0.988--1.000. Upstream normalization restores \texttt{SigmaHardened} recall to 0.457, \texttt{SigmaCommunity-36} to 0.122, \texttt{SigmaCommunity-77} to 0.179, and returns the measured BGL/HDFS AD FPR to the corresponding clean baselines (0.061 and 0.028 for \texttt{DeepLog}).
 
 \begin{table}[t]
 \centering
-\caption{Locked-baseline cross-paradigm coupling across three public corpora (5 seeds, validation-only thresholds, locked test splits). Perturbations are synthetic syntax operators applied to real verbatim telemetry; both blind community SigmaHQ sets (first 36-rule selection and expanded 77-rule selection, commit \texttt{a75d8c6}) are reported.}
+\caption{Locked-baseline cross-paradigm coupling across three public corpora (5 seeds, validation-only thresholds, locked test splits). Perturbations are synthetic syntax operators applied to real verbatim telemetry; both blind community SigmaHQ sets (first 36-rule selection and expanded 77-rule selection, commit \texttt{a75d8c6}) are reported. Default and hardened recall use 162 attacks; community recall uses 156 applicable process-creation attacks. Sysmon AD FPR uses 494 paired benign test events per seed. HDFS/BGL rows use seed 101.}
 \label{tab:main}
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
-\resizebox{\linewidth}{!}{\begin{tabular}{@{}llllccc@{}}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}lllccc@{}}
 \toprule
 Corpus (Source) & Detector & Metric & Clean & Perturbed (Raw) & Perturbed (Norm) \\
 \midrule
 \multirow{6}{*}{\shortstack[l]{Sysmon (Real OTRF/Splunk\\162 atk / 1,410 ben,\\29 ATT\&CK tech.)}}
  & SigmaDefault (22 rules) & Recall ($\uparrow$) & 0.457 & 0.229 & 0.414 \\
  & SigmaHardened (22 rules) & Recall ($\uparrow$) & 0.469 & 0.239 & 0.457 \\
- & SigmaCommunity-36 (1st blind) & Recall ($\uparrow$) & 0.123 & 0.037 & 0.117 \\
- & SigmaCommunity-77 (exp.\ blind) & Recall ($\uparrow$) & 0.179 & 0.133 & 0.173 \\
+ & SigmaCommunity-36 (1st blind) & Recall ($\uparrow$) & 0.128 & 0.038 & 0.122 \\
+ & SigmaCommunity-77 (exp.\ blind) & Recall ($\uparrow$) & 0.186 & 0.138 & 0.179 \\
  & XuPCA (Event AD) & Benign FPR ($\downarrow$) & 0.043 & 0.110 & 0.045 \\
  & DeepLog (Event AD) & Benign FPR ($\downarrow$) & 0.053 & 0.070 & 0.048 \\
 \midrule
@@ -118,11 +118,11 @@ Corpus (Source) & Detector & Metric & Clean & Perturbed (Raw) & Perturbed (Norm)
 \subsection{Task A: White-Box Adaptive Attacker Boundary}
 Table~\ref{tab:adaptive} and Figure~\ref{fig:adaptive} report recall across all eight white-box adaptive operators. Only two operators are suppressed by Strict: 3-pass percent encoding (\texttt{\%2525XX}), which sits inside the \texttt{max\_depth=4} bound (restoring \texttt{SigmaDefault} recall from 0.185 to 0.414, matching clean Strict), and 8.3 short paths, where rules match leaf command tokens rather than directory prefixes. Asymmetric substring quoting is only partially recovered (0.272 vs.\ 0.414) because quotes at token boundaries remain untouched.
 
-Five adaptive operators bypass Strict cleanly: (1)~5-pass percent encoding (\texttt{\%25252525XX}) exceeds the \texttt{max\_depth=4} DoS cap, leaving \texttt{SigmaDefault} recall at 0.179; (2)~PowerShell \texttt{-EncodedCommand} Base64 wrapped in URL encoding hides the payload in an opaque UTF-16LE blob (recall 0.241); (3)~undefined \texttt{cmd.exe} environment-variable insertion (\texttt{pow\%\_\_\%ershell}) drops recall to 0.179 because resolving empty variables requires live host state; (4)~unmapped Unicode confusables outside our 22-character table hold recall at 0.241; and (5)~PowerShell string concatenation (\texttt{'po'+'wershell'}) holds recall at 0.210 because folding it requires AST evaluation~\cite{chai2022deobfuscation}. These results establish a clear boundary: stateless text normalization closes syntactic surface evasion but cannot replace shell AST deobfuscation or payload decoding.
+Five adaptive operators continue to bypass Strict: (1)~5-pass percent encoding (\texttt{\%25252525XX}) exceeds the \texttt{max\_depth=4} DoS cap, leaving \texttt{SigmaDefault} recall at 0.179; (2)~PowerShell \texttt{-EncodedCommand} Base64 wrapped in URL encoding hides the payload in an opaque UTF-16LE blob (recall 0.241); (3)~undefined \texttt{cmd.exe} environment-variable insertion (\texttt{pow\%\_\_\%ershell}) drops recall to 0.179 because resolving empty variables requires live host state; (4)~unmapped Unicode confusables outside our 22-character table hold recall at 0.241; and (5)~PowerShell string concatenation (\texttt{'po'+'wershell'}) holds recall at 0.210 because folding it requires AST evaluation~\cite{chai2022deobfuscation}. These tests indicate a boundary for the operators evaluated here: stateless text normalization reduces several syntactic evasions but does not replace shell AST deobfuscation or payload decoding.
 
 \begin{table}[t]
 \centering
-\caption{Task A: White-box adaptive attacker defense boundary on 162 real Sysmon attacks perturbed by 8 synthetic adaptive operators (grounded in documented shell semantics~\cite{bohannon2018dosfuscation,boucher2022bad}; not executed on live Windows). Clean Strict recall: SigmaDefault 0.414, SigmaCommunity-36 0.117, SigmaCommunity-77 0.173.}
+\caption{Task A: White-box adaptive attacker defense boundary on 162 real Sysmon attacks perturbed by 8 synthetic adaptive operators (grounded in documented shell semantics~\cite{bohannon2018dosfuscation,boucher2022bad}; not executed on live Windows). Clean Strict recall: SigmaDefault 0.414, SigmaCommunity-36 0.122, SigmaCommunity-77 0.179. Community columns use 156 applicable attacks.}
 \label{tab:adaptive}
 \scriptsize
 \setlength{\tabcolsep}{2.5pt}
@@ -130,14 +130,14 @@ Five adaptive operators bypass Strict cleanly: (1)~5-pass percent encoding (\tex
 \toprule
 Adaptive Operator & Class & SigD Raw & SigD Med & SigD Str & C36 Str & C77 Str & Verdict & Root Cause \\
 \midrule
-3x Percent (\%2525XX) & Multi-layer enc. & 0.185 & 0.179 & 0.414 & 0.117 & 0.173 & Suppressed & Depth $3 \le 4$ cap \\
-5x Percent (\%25252525XX) & Multi-layer enc. & 0.185 & 0.179 & 0.179 & 0.111 & 0.154 & Bypasses & Exceeds $d=4$ DoS cap \\
-URL + PS Base64 (-enc) & Multi-layer enc. & 0.241 & 0.241 & 0.241 & 0.012 & 0.049 & Bypasses & Opaque UTF-16LE payload \\
-cmd \%\_\_\% env insert & Parser diff. & 0.185 & 0.179 & 0.179 & 0.111 & 0.154 & Bypasses & Requires live env table \\
-Asym.\ quotes (\texttt{\"po\"wer}) & Parser diff. & 0.284 & 0.210 & 0.272 & 0.117 & 0.167 & Partial & Boundary quotes remain \\
-Unmapped confusables & Parser diff. & 0.161 & 0.161 & 0.241 & 0.018 & 0.123 & Bypasses & Outside 22-char map \\
-PS concat ('po'+'wer') & Semantic rewrite & 0.284 & 0.210 & 0.210 & 0.111 & 0.161 & Bypasses & Requires AST eval \\
-8.3 paths / \texttt{\textbackslash\textbackslash?\textbackslash} & Semantic rewrite & 0.457 & 0.414 & 0.414 & 0.117 & 0.173 & Suppressed & Rule matches leaf cmd \\
+3x Percent (\%2525XX) & Multi-layer enc. & 0.185 & 0.179 & 0.414 & 0.122 & 0.179 & Suppressed & Depth $3 \le 4$ cap \\
+5x Percent (\%25252525XX) & Multi-layer enc. & 0.185 & 0.179 & 0.179 & 0.115 & 0.160 & Bypasses & Exceeds $d=4$ DoS cap \\
+URL + PS Base64 (-enc) & Multi-layer enc. & 0.241 & 0.241 & 0.241 & 0.013 & 0.051 & Bypasses & Opaque UTF-16LE payload \\
+cmd \%\_\_\% env insert & Parser diff. & 0.185 & 0.179 & 0.179 & 0.115 & 0.160 & Bypasses & Requires live env table \\
+Asym.\ quotes (\texttt{\"po\"wer}) & Parser diff. & 0.284 & 0.210 & 0.272 & 0.122 & 0.173 & Partial & Boundary quotes remain \\
+Unmapped confusables & Parser diff. & 0.161 & 0.161 & 0.241 & 0.019 & 0.128 & Bypasses & Outside 22-char map \\
+PS concat ('po'+'wer') & Semantic rewrite & 0.284 & 0.210 & 0.210 & 0.115 & 0.167 & Bypasses & Requires AST eval \\
+8.3 paths / \texttt{\textbackslash\textbackslash?\textbackslash} & Semantic rewrite & 0.457 & 0.414 & 0.414 & 0.122 & 0.179 & Suppressed & Rule matches leaf cmd \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -150,16 +150,24 @@ PS concat ('po'+'wer') & Semantic rewrite & 0.284 & 0.210 & 0.210 & 0.111 & 0.16
 \label{fig:adaptive}
 \end{figure}
 
-\subsection{Task B: Causal Attribution --- Parser vs.\ Model Representation}
-To determine whether the AD false-positive flood stems from Drain template explosion or downstream neural/statistical representation shift, we run three controlled tests on HDFS (50,000 blocks) and BGL (12,500 windows): online Drain new-template counts, an oracle template-ID control, and an inference-only vs.\ retrain-with-normalization contrast (Table~\ref{tab:attribution} and Figure~\ref{fig:retrain}).
+\subsection{Task B: Attribution --- Parser vs.\ Model Representation}
+We examine whether the AD false-positive increase is associated with Drain template fragmentation or with the downstream model's response on HDFS (50,000 blocks) and BGL (12,500 windows). Table~\ref{tab:attribution} and Figure~\ref{fig:retrain} report online Drain new-template counts, frozen OOV rates, and the inference-only versus retraining contrast. Tables~\ref{tab:attrcontrols} and~\ref{tab:parserfree} add controls that do not restore clean test templates.
 
-First, under online Drain parsing on 2,000 test sessions, perturbations explode new templates from 0 to 14--42 on HDFS (16 base templates) and from 1 to 35--69 on BGL (54 base templates). Normalization collapses new templates back to 0 (HDFS) and 1 (BGL) on all in-design operators, while leaving the held-out concatenation operator unchanged (10 HDFS, 33 BGL). Second, because all five session AD models consume only Drain template-ID sequences, supplying clean oracle template IDs holds FPR identically at the clean baseline ($\Delta=0.0000$ across every perturbation), attributing 100\% of the session-AD FP flood to Drain template fragmentation rather than model feature shift.
+Under online Drain parsing on 2,000 test sessions, perturbations increase new templates from 0 to 14--42 on HDFS (16 base templates) and from 1 to 35--69 on BGL (54 base templates). Normalization reduces new templates to 0 (HDFS) and 1 (BGL) for these in-design operators; the held-out concatenation counts remain 10 (HDFS) and 33 (BGL). As a sanity check, supplying clean oracle template IDs returns the clean FPR. Because this removes the perturbation by construction, we do not use that check to estimate attribution.
 
-Third, the inference-only vs.\ retrain contrast exposes a severe deployment hazard. Deploying normalization only at inference time against a Drain parser and AD models trained on raw logs breaks case-sensitive and path-sensitive Drain clusters: on HDFS, even \emph{clean} logs hit 0.976 OOV and 1.000 FPR across \texttt{XuPCA}, \texttt{DeepLog}, and \texttt{LogAnomaly}; on BGL, clean \texttt{DeepLog} FPR more than doubles from 0.061 to 0.151. Retraining Drain and the AD models on normalized training logs eliminates this mismatch completely (0.000 OOV and 0.028 \texttt{DeepLog} FPR on HDFS; 0.003 OOV and 0.061 FPR on BGL).
+We add three controls using seed 101. (i)~\emph{Nearest-template mapping} retains the original Drain output for recognized lines and maps each unknown perturbed line to the training template with the highest character 1--3-gram cosine similarity; the downstream models keep their original weights and thresholds. The mapping neither decodes the input nor uses the clean counterpart. Comparing the resulting IDs with clean IDs only after prediction gives agreement of 0.631--0.994 on HDFS and 0.963--0.997 on BGL for the four in-design operators. (ii)~\emph{Adapted-model retraining} keeps the original Drain templates fixed and adds templates learned from unnormalized perturbed training logs, then retrains the detectors on those logs and calibrates them on perturbed validation logs. (iii)~\emph{Parser-free detection} applies a 20-component truncated-SVD reconstruction detector directly to hashed raw whitespace tokens or raw character 1--3-grams, without Drain.
+
+For each control we compute the following share:
+\[\text{share}=\frac{(FPR_{raw,pert}-FPR_{raw,clean})-(FPR_{c,pert}-FPR_{c,clean})}{FPR_{raw,pert}-FPR_{raw,clean}}.\]
+The share is undefined when the raw increase is at most 0.01. For adapted retraining, we use the original model's clean FPR as $FPR_{c,clean}$, because the adapted models were trained and evaluated under perturbation. On HDFS, nearest mapping leaves DeepLog FPR at 0.975 under quote/case changes (Wilson 95\% CI [0.973, 0.977]) and 1.000 under encoding (CI [0.99984, 1.00000]), where fewer lines are mapped to their clean template IDs. Across the four in-design operators, nearest mapping gives DeepLog shares of 50.2\% [50.1, 50.3] on HDFS and 98.8\% [98.6, 99.0] on BGL; adapted retraining gives 99.7\% [99.6, 99.8] and 99.7\% [99.5, 99.9], respectively. The adapted-retraining results are consistent with parser fragmentation as the dominant mechanism within the Drain-based pipeline, although nearest mapping leaves substantially more false positives on HDFS. The parser-free results in Table~\ref{tab:parserfree} show that false positives remain nearly as frequent without Drain.
+
+A confound remains: the perturbation changes the input text before either parser or model sees it, and the interventions above can change both the template assignments and the feature distribution seen by the model. Adapted retraining and nearest mapping therefore do not separate every parser effect from every representation effect. The parser-free detectors also differ from the Drain-based models in architecture and clean operating point. Bootstrap intervals resample test sessions and do not capture variation across training seeds. We interpret the shares as control-specific estimates rather than an additive decomposition of causal effects.
+
+Finally, the inference-only vs.\ retrain contrast shows a deployment problem. Deploying normalization only at inference time against a Drain parser and AD models trained on raw logs mismatches case-sensitive and path-sensitive Drain clusters: on HDFS, even \emph{clean} logs hit 0.976 OOV and 1.000 FPR across \texttt{XuPCA}, \texttt{DeepLog}, and \texttt{LogAnomaly}; on BGL, clean \texttt{DeepLog} FPR rises from 0.061 to 0.151. Retraining Drain and the AD models on normalized training logs returns the in-design measurements to their clean values (0.000 OOV and 0.028 \texttt{DeepLog} FPR on HDFS; 0.003 OOV and 0.061 FPR on BGL).
 
 \begin{table}[t]
 \centering
-\caption{Task B: Causal attribution of AD false positives on real Loghub HDFS (50,000 blocks) and BGL (12,500 windows) under synthetic perturbations. Online Drain new templates are counted over 2,000 test sessions; OOV and FPR are over full test\_norm splits (24,268 HDFS; 3,611 BGL). Oracle template IDs hold FPR identically at the Clean Raw row (0.028 HDFS / 0.061 BGL DeepLog). Inference-only normalization without retraining causes catastrophic OOV/FPR on HDFS (1.000).}
+\caption{Task B: Drain changes and normalization timing for AD false positives on real Loghub HDFS (50,000 blocks) and BGL (12,500 windows) under synthetic perturbations. Online Drain new templates are counted over 2,000 test sessions; OOV and FPR are over full test\_norm splits (24,268 HDFS; 3,611 BGL). The oracle sanity check returns Clean Raw FPR by construction. Additional non-oracle controls appear in Tables~\ref{tab:attrcontrols} and~\ref{tab:parserfree}.}
 \label{tab:attribution}
 \scriptsize
 \setlength{\tabcolsep}{2.4pt}
@@ -190,20 +198,60 @@ BGL (12.5k) & Held-out Concat & 33 $\to$ 33 & 0.913 & 0.976 & 0.913 & 0.956 & 0.
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.95\linewidth]{figures/fig_v4_parser_retrain.pdf}
-\caption{Task B: DeepLog benign FPR on HDFS (50,000 blocks) and BGL (12,500 windows) comparing Raw, Inference-only normalization, and Retrain-with-normalization. Inference-only normalization causes 100\% clean FPR on HDFS due to parser-vocabulary mismatch.}
+\caption{Task B: DeepLog benign FPR on HDFS (50,000 blocks) and BGL (12,500 windows) comparing Raw, Inference-only normalization, and Retrain-with-normalization. With inference-only normalization, DeepLog flags all 24,268 clean HDFS test blocks, consistent with a mismatch between test normalization and the training vocabulary.}
 \label{fig:retrain}
 \end{figure}
 
-\subsection{Task C: Three-Tier Trade-Off, Ablations, and Signal Loss}
-Table~\ref{tab:tiers} and Figure~\ref{fig:tradeoff} map the three-way trade-off across Raw, Light, Medium, and Strict tiers. Moving from Raw to Strict reduces six-family \texttt{SigmaDefault} FNR from 0.771 to 0.586, \texttt{SigmaCommunity-36} FNR from 0.963 to 0.883, \texttt{SigmaCommunity-77} FNR from 0.912 to 0.827, and \texttt{XuPCA} six-family FPR from 0.110 to 0.045 without inflating clean FPR (0.043 to 0.044). Light alone moves \texttt{XuPCA} perturbed FPR down to 0.087 but does not reduce Sigma FNR (0.785) because carets, quotes, encoding, and homoglyphs remain intact.
-
-Figure~\ref{fig:cumul} confirms via cumulative step-by-step ablation that the same operators reduce both Sigma FN and AD FP: enabling encoding, Unicode folding, caret/tick stripping, and quote/case normalization drives both \texttt{SigmaDefault} FNR (0.770$\to$0.576) and \texttt{XuPCA} FPR (0.169$\to$0.077) down in lockstep, with switch/whitespace cleanup providing the final drop in \texttt{DeepLog} FPR (0.066$\to$0.054).
-
-The competing cost is \emph{indicator signal loss}. When we evaluate five obfuscation-only attack classes where encoding, malformed paths, homoglyphs, or carets are the \emph{only} deviation from benign commands, Light preserves virtually all AD signal (\texttt{XuPCA} recall 0.467 vs.\ 0.457 Raw), whereas Medium cuts \texttt{XuPCA} recall to 0.148 (-68\%) and Strict cuts it to 0.073 (-84\%, with \texttt{LogCluster} dropping 89\% from 0.438 to 0.049). On BGL, pairing Strict with a lightweight structural-delta side channel $\delta_{\text{struct}}$ (measuring edit/character-class changes between raw and normalized text) recovers obfuscation-only \texttt{DeepLog} and \texttt{LogAnomaly} recall to 1.000; on Sysmon, $\delta_{\text{struct}}$ recovers partial signal (0.073$\to$0.115 on \texttt{XuPCA}), leaving a genuine operational trade-off that SOC teams must govern by tier selection.
+\begin{table}[t]
+\centering
+\caption{Task B: Additional attribution controls on real Loghub HDFS (24,268 benign test blocks) and BGL (3,611 benign test windows) under synthetic perturbations. Perturbed values average caret/tick, quote/case, encoding, and Unicode. Share is the fraction of excess FPR absent under each control; brackets are paired bootstrap 95\% CIs (percentage points).}
+\label{tab:attrcontrols}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{} llcccccc@{}}
+\toprule
+Data & Detector & Clean & Raw & Nearest & Nearest share (CI) & Adapted & Adapted share (CI) \\
+\midrule
+HDFS & DeepLog & 0.028 & 1.000 & 0.512 & 50.2\% [50.1, 50.3] & 0.030 & 99.7\% [99.6, 99.8] \\
+HDFS & LogAnomaly & 0.048 & 1.000 & 0.581 & 44.0\% [43.8, 44.3] & 0.049 & 99.9\% [99.8, 100.1] \\
+\midrule
+BGL & DeepLog & 0.061 & 0.991 & 0.071 & 98.8\% [98.6, 99.0] & 0.063 & 99.7\% [99.5, 99.9] \\
+BGL & LogAnomaly & 0.084 & 0.988 & 0.099 & 98.4\% [98.0, 98.7] & 0.087 & 99.7\% [99.4, 99.9] \\
+\bottomrule
+\end{tabular}}
+\end{table}
 
 \begin{table}[t]
 \centering
-\caption{Task C: Three-tier trade-off across Evasion ASR/FNR (6-family mean on 162 real Sysmon attacks, 5 seeds), AD Benign FPR, and Signal Loss (mean recall on 5 obfuscation-only attack classes where encoding/malformed syntax is the sole tell). Tighter tiers cut Sigma FNR and AD FPR monotonically while erasing 79--89\% of obfuscation-only AD signal.}
+\caption{Task B: Parser-free controls and held-out concatenation on real Loghub data with synthetic perturbations. For parser-free rows, perturbed FPR averages four in-design operators; the share compares excess FPR with Drain-based DeepLog and may be negative. The last column gives held-out FPR. Brackets are 95\% CIs (Wilson for clean FPR; bootstrap otherwise).}
+\label{tab:parserfree}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{} llcccc@{}}
+\toprule
+Data & Detector & Clean FPR (CI) & Perturbed FPR (CI) & Excess-FPR reduction (CI) & Held-out FPR \\
+\midrule
+HDFS & Word tokens & 0.046 [0.044, 0.049] & 1.000 [1.000, 1.000] & 1.9\% [1.6, 2.2] & 1.000 \\
+HDFS & Character 1--3-grams & 0.052 [0.050, 0.055] & 1.000 [1.000, 1.000] & 2.5\% [2.2, 2.9] & 1.000 \\
+HDFS & Held-out: Drain DeepLog & 0.028 & 1.000 (raw) & nearest 100.0\% [100.0, 100.0] & 0.029 (adapted) \\
+\midrule
+BGL & Word tokens & 0.105 [0.095, 0.115] & 1.000 [1.000, 1.000] & 3.8\% [2.7, 4.9] & 0.996 \\
+BGL & Character 1--3-grams & 0.113 [0.103, 0.124] & 1.000 [1.000, 1.000] & 4.7\% [3.5, 5.9] & 0.997 \\
+BGL & Held-out: Drain DeepLog & 0.061 & 0.956 (raw) & nearest 100.0\% [100.0, 100.0] & 0.073 (adapted) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Task C: Three-Tier Trade-Off, Ablations, and Signal Loss}
+Table~\ref{tab:tiers} and Figure~\ref{fig:tradeoff} map the three-way trade-off across Raw, Light, Medium, and Strict tiers. Moving from Raw to Strict reduces six-family \texttt{SigmaDefault} FNR from 0.771 to 0.586, \texttt{SigmaCommunity-36} FNR (156 applicable attacks) from 0.962 to 0.878, \texttt{SigmaCommunity-77} FNR from 0.862 to 0.821, and \texttt{XuPCA} six-family FPR from 0.110 to 0.045 while clean FPR changes from 0.043 to 0.044. Light alone moves \texttt{XuPCA} perturbed FPR down to 0.087 but does not reduce Sigma FNR (0.785), likely because carets, quotes, encoding, and homoglyphs remain intact.
+
+Figure~\ref{fig:cumul} shows in a cumulative step-by-step ablation that several of the same operators reduce both Sigma FN and AD FP: enabling encoding, Unicode folding, caret/tick stripping, and quote/case normalization is accompanied by decreases in both \texttt{SigmaDefault} FNR (0.770$\to$0.576) and \texttt{XuPCA} FPR (0.169$\to$0.077) together, with switch/whitespace cleanup followed by a further drop in \texttt{DeepLog} FPR (0.066$\to$0.054).
+
+The competing cost is \emph{indicator signal loss}. When we evaluate five obfuscation-only attack classes where encoding, malformed paths, homoglyphs, or carets are the \emph{only} deviation from benign commands, \texttt{XuPCA} recall does not decrease under Light (0.467 vs.\ 0.457 Raw), whereas Medium cuts \texttt{XuPCA} recall to 0.148 (-68\%) and Strict cuts it to 0.073 (-84\%, with \texttt{LogCluster} dropping 89\% from 0.438 to 0.049). On the 600 BGL windows used for this signal-loss test, pairing Strict with a lightweight structural-delta side channel $\delta_{\text{struct}}$ (measuring edit/character-class changes between raw and normalized text) recovers obfuscation-only \texttt{DeepLog} and \texttt{LogAnomaly} recall to 1.000; on Sysmon, $\delta_{\text{struct}}$ recovers partial signal (0.073$\to$0.115 on \texttt{XuPCA}), leaving a genuine operational trade-off that SOC teams must govern by tier selection.
+
+\begin{table}[t]
+\centering
+\caption{Task C: Three-tier trade-off across Evasion ASR/FNR (6-family mean on applicable real Sysmon attacks, 5 seeds), AD Benign FPR, and Signal Loss (mean recall on 5 obfuscation-only attack classes where encoding/malformed syntax is the sole tell). From Light to Strict, Sigma FNR decreases; Strict reduces recall on the synthetic obfuscation-only cases by 79--89\% for the three detectors shown. Sigma default uses 162 attacks; C36 and C77 use 156 applicable attacks.}
 \label{tab:tiers}
 \scriptsize
 \setlength{\tabcolsep}{2.7pt}
@@ -213,10 +261,10 @@ The competing cost is \emph{indicator signal loss}. When we evaluate five obfusc
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
 Tier & SigD & C36 & C77 & PCA Cln & PCA 6f & DL 6f & XuPCA & LogCl. & LogAn. \\
 \midrule
-Raw (none) & 0.771 & 0.963 & 0.867 & 0.043 & 0.110 & 0.070 & 0.457 & 0.438 & 0.319 \\
-Light (ws+case+path) & 0.785 & 0.964 & 0.870 & 0.043 & 0.087 & 0.069 & 0.467 & 0.431 & 0.337 \\
-Medium (+1x dec+fold) & 0.620 & 0.899 & 0.836 & 0.044 & 0.046 & 0.049 & 0.148 & 0.125 & 0.124 \\
-Strict (+4x dec+aggr) & 0.586 & 0.883 & 0.827 & 0.044 & 0.045 & 0.048 & 0.073 & 0.049 & 0.067 \\
+Raw (none) & 0.771 & 0.962 & 0.862 & 0.043 & 0.110 & 0.070 & 0.457 & 0.438 & 0.319 \\
+Light (ws+case+path) & 0.785 & 0.962 & 0.865 & 0.043 & 0.087 & 0.069 & 0.467 & 0.431 & 0.337 \\
+Medium (+1x dec+fold) & 0.620 & 0.895 & 0.830 & 0.044 & 0.046 & 0.049 & 0.148 & 0.125 & 0.124 \\
+Strict (+4x dec+aggr) & 0.586 & 0.878 & 0.821 & 0.044 & 0.045 & 0.048 & 0.073 & 0.049 & 0.067 \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -225,52 +273,77 @@ Strict (+4x dec+aggr) & 0.586 & 0.883 & 0.827 & 0.044 & 0.045 & 0.048 & 0.073 & 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.90\linewidth]{figures/fig_v4_tier_tradeoff.pdf}
-\caption{Task C: Three-way trade-off across Raw, Light, Medium, and Strict tiers on Sysmon. Tighter normalization cuts Sigma FNR and perturbed AD FPR monotonically while erasing obfuscation-only AD recall.}
+\caption{Task C: Three-way trade-off across Raw, Light, Medium, and Strict tiers on Sysmon. Real Sysmon data with synthetic perturbations. From Light to Strict, Sigma FNR and obfuscation-only AD recall decrease.}
 \label{fig:tradeoff}
 \end{figure}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.90\linewidth]{figures/fig_v4_cumulative_ablation.pdf}
-\caption{Task C: Cumulative pipeline ablation on Sysmon (seed 101). The same normalization operators drive down Sigma FNR and unsupervised AD FPR in lockstep.}
+\caption{Task C: Cumulative pipeline ablation on real Sysmon data with synthetic perturbations (seed 101). Community-36 FNR uses 156 applicable attacks.}
 \label{fig:cumul}
 \end{figure}
 
-\subsection{Task D: Large-Scale Real Benign Background ($N=110{,}000$)}
-A common concern with upstream normalization is whether canonicalizing benign enterprise commands introduces false positives at production scale. Table~\ref{tab:taskd} evaluates all four Sigma sets across 110,000 verbatim real benign Windows events from 14 OTRF captures (zero synthetic mixing) and all five AD detectors on the 8,651-event Sysmon EID 1/10/13 subset. Across all four tiers (Raw, Light, Medium, Strict), both blind community SigmaHQ sets produce \textbf{0 false positives out of 110,000 events} (0.00 alerts/10k, Wilson 95\% CI $[0.0000, 0.0000]$), while \texttt{SigmaDefault} and \texttt{SigmaHardened} hold steady at 5/110,000 ($\text{FPR}=0.000045$, 0.45 alerts/10k, Wilson 95\% CI $[0.0000, 0.0001]$). On the 8,651 real Sysmon process/registry events, normalization cuts cross-capture benign AD FPR in half for \texttt{XuPCA} (0.0651 to 0.0328, or 651 to 328 alerts/10k) and lowers \texttt{DeepLog} FPR from 0.0394 to 0.0273 (394 to 273 alerts/10k).
+\subsection{Task D: Large-Scale Real Benign Background by Applicable Event Type}
+The real background stream contains 110,000 events from 14 OTRF captures and no synthetic events. We use this total only as context. Sigma process-creation rules apply to Sysmon EID 1 and Security EID 4688; this stream contains 447 such events (218 Sysmon and 229 Security). Process-access rules apply to 20,423 Sysmon EID 10 events, registry-set rules to 8,204 Sysmon EID 13 events, and the two default and hardened rules with \texttt{service: sysmon} to the 65,486 events in the Sysmon channel. Those last two rules additionally constrain matching to EIDs 1 and 13. The default and hardened union contains 65,715 applicable events.
+
+Table~\ref{tab:taskd} reports each denominator separately. Both blind community sets give 0/447 false positives in every tier (0.00 alerts/10k, Wilson 95\% CI [0.000000, 0.008521]). Default and hardened process-creation rules each give 4/447 (FPR 0.008949, 89.49 alerts/10k, CI [0.003485, 0.022780]), plus one registry-set alert, for 5/65{,}715 over their union. With only 447 process-creation events, these data do not resolve community-rule FPR at $10^{-4}$.
+
+The Windows AD models were trained on process-creation, process-access, and registry-set events. We therefore evaluate them on all 29{,}074 events of those types and report event types separately (Table~\ref{tab:taskdad}). From Raw to Strict, \texttt{XuPCA} on process creation changes from 20/447 (FPR 0.0447, 95\% CI [0.0291, 0.0681], 447.4 alerts/10k) to 16/447 (FPR 0.0358, 95\% CI [0.0222, 0.0573], 357.9 alerts/10k); \texttt{DeepLog} changes from 23/447 (FPR 0.0515, 95\% CI [0.0345, 0.0760], 514.5 alerts/10k) to 15/447 (FPR 0.0336, 95\% CI [0.0204, 0.0546], 335.6 alerts/10k). Neither detector alerted on the 20{,}423 process-access events in any tier; the retained records for these events lack Image, CommandLine, and TargetObject fields, which lowers the pooled AD rates. 
 
 \begin{table}[t]
 \centering
-\caption{Task D: Clean FPR at $10^{-4}$ precision on 100\% REAL verbatim benign Windows telemetry from 14 OTRF Security-Datasets captures (commit \texttt{d9d40ef}, MIT, zero synthetic mixing). Sigma evaluated on $N=110{,}000$ Windows events; AD evaluated on the $N=8{,}651$ Sysmon EID 1/10/13 subset. Values in parentheses give Alerts per 10k events.}
+\caption{Task D: Sigma FPR on real OTRF background events only, restricted to each rule set's logsource (commit \texttt{d9d40ef}, MIT). The collected stream contains 110,000 events in total, reported as context. Counts were identical across Raw, Light, Medium, and Strict; rates and Wilson intervals are shown for Raw. Hardened per-logsource results are in the released data.}
 \label{tab:taskd}
 \scriptsize
-\setlength{\tabcolsep}{3.0pt}
-\resizebox{\linewidth}{!}{\begin{tabular}{@{}lcccccc@{}}
+\setlength{\tabcolsep}{2.8pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{} llrrrrccc@{}}
 \toprule
- & \multicolumn{4}{c}{Sigma on $N=110{,}000$ Real Events: FP (Alerts/10k)} & \multicolumn{2}{c}{AD ($N=8{,}651$): FPR (/10k)} \\
-\cmidrule(lr){2-5}\cmidrule(lr){6-7}
-Tier & SigD FP (/10k) & SigD Wilson 95\% CI & C36 FP & C77 FP & XuPCA & DeepLog \\
+Rule set & Logsource & Rules & $N_{\rm applicable}$ & FP Raw & FP Strict & FPR & Wilson 95\% CI & Alerts/10k \\
 \midrule
-Raw & 5 (0.45) & [0.0000, 0.0001] & 0 (0.00) & 0 (0.00) & 0.0651 (651) & 0.0394 (394) \\
-Light & 5 (0.45) & [0.0000, 0.0001] & 0 (0.00) & 0 (0.00) & 0.0319 (319) & 0.0276 (276) \\
-Medium & 5 (0.45) & [0.0000, 0.0001] & 0 (0.00) & 0 (0.00) & 0.0326 (326) & 0.0273 (273) \\
-Strict & 5 (0.45) & [0.0000, 0.0001] & 0 (0.00) & 0 (0.00) & 0.0328 (328) & 0.0273 (273) \\
+C36 & process\_creation & 36 & 447 & 0 & 0 & 0.000000 & [0.000000, 0.008521] & 0.00 \\
+C77 & process\_creation & 77 & 447 & 0 & 0 & 0.000000 & [0.000000, 0.008521] & 0.00 \\
+Default & process\_creation & 17 & 447 & 4 & 4 & 0.008949 & [0.003485, 0.022780] & 89.49 \\
+Default & process\_access & 1 & 20{,}423 & 0 & 0 & 0.000000 & [0.000000, 0.000188] & 0.00 \\
+Default & registry\_set & 2 & 8{,}204 & 1 & 1 & 0.000122 & [0.000022, 0.000690] & 1.22 \\
+Default & service: Sysmon & 2 & 65{,}486 & 0 & 0 & 0.000000 & [0.000000, 0.000059] & 0.00 \\
+Default & Union & 22 & 65{,}715 & 5 & 5 & 0.000076 & [0.000032, 0.000178] & 0.76 \\
+Hardened & Union & 22 & 65{,}715 & 5 & 5 & 0.000076 & [0.000032, 0.000178] & 0.76 \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
+\begin{table}[t]
+\centering
+\caption{Task D: AD rates on real OTRF events of the types used in training: Create = 447 process-creation events; Registry = 8{,}204 registry-set events; All = 29{,}074, including 20{,}423 process-access events. }
+\label{tab:taskdad}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{} lcccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{XuPCA: FPR/Alerts per 10k} & \multicolumn{3}{c}{DeepLog: FPR/Alerts per 10k} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Tier & Create & Registry & All & Create & Registry & All \\
+\midrule
+Raw & 0.0447/447.4 & 0.0662/661.9 & 0.0194/193.6 & 0.0515/514.5 & 0.0388/387.6 & 0.0117/117.3 \\
+Light & 0.0358/357.9 & 0.0317/316.9 & 0.0095/94.9 & 0.0403/402.7 & 0.0269/269.4 & 0.0082/82.2 \\
+Medium & 0.0358/357.9 & 0.0324/324.2 & 0.0097/97.0 & 0.0336/335.6 & 0.0269/269.4 & 0.0081/81.2 \\
+Strict & 0.0358/357.9 & 0.0327/326.7 & 0.0098/97.7 & 0.0336/335.6 & 0.0269/269.4 & 0.0081/81.2 \\
+\bottomrule
+\end{tabular}}
+\end{table}
 
 \subsection{Task E: Blind Sigma Rule-Failure Taxonomy}
 Table~\ref{tab:taxonomy} buckets both blind community SigmaHQ rule sets by match structure. Two actionable rule-engineering patterns emerge:
 \begin{enumerate}
-\item \textbf{Pure-String-Literal rules fail completely under syntax perturbations but recover 100\%.} In both Blind-36 and Blind-77, pure literal rules account for 15 clean detections, suffer 93.3--100\% bypass across carets, quotes, switches, encoding, and Unicode (mean 6-family bypass 0.822), and achieve 1.000 recovery under Strict normalization.
-\item \textbf{Wildcard/Regex rules resist single-character perturbations better (0.191--0.286 bypass in Blind-77) but lose recovery when paths or switch flags are hardcoded.} Multi-field/parameter-combo rules that anchor on \texttt{Image} or \texttt{OriginalFileName} alongside \texttt{CommandLine} suffered 0\% bypass under command-line-only perturbations, while \texttt{Modifier-Hardened} rules using \texttt{|windash} or \texttt{|base64offset} resisted switch/encoding perturbations yet still bypassed under Unicode homoglyphs until normalized.
+\item \textbf{Pure-String-Literal rules have high bypass rates under most tested perturbations and recover under Strict.} In both Blind-36 and Blind-77, pure literal rules account for 15 clean detections, suffer 93.3--100\% bypass across carets, quotes, switches, encoding, and Unicode (mean 6-family bypass 0.822), and, conditional on being bypassed, have 1.000 recovery under Strict normalization.
+\item \textbf{Wildcard/Regex rules resist single-character perturbations better (0.191--0.286 bypass in Blind-77) but lose recovery when paths or switch flags are hardcoded.} Multi-field/parameter-combo rules, with three clean detections in each blind set, had 0\% observed bypass under command-line-only perturbations, while \texttt{Modifier-Hardened} rules using \texttt{|windash} or \texttt{|base64offset} resisted switch/encoding perturbations yet still bypassed under Unicode homoglyphs until normalized.
 \end{enumerate}
-\emph{Transferable Sigma rule-engineering recommendations:} (i)~anchor detection logic on immutable process metadata (\texttt{Image}, \texttt{OriginalFileName}, \texttt{ParentImage}) paired with normalized \texttt{CommandLine} substrings; (ii)~adopt \texttt{|windash} and \texttt{|base64offset} modifiers where supported; and (iii)~pair community literal rules with an upstream Light/Medium normalizer rather than duplicating brittle regexes across hundreds of rules.
+\emph{Transferable Sigma rule-engineering recommendations:} (i)~combine command-line matching with process metadata (\texttt{Image}, \texttt{OriginalFileName}, \texttt{ParentImage}) paired with normalized \texttt{CommandLine} substrings; (ii)~adopt \texttt{|windash} and \texttt{|base64offset} modifiers where supported; and (iii)~pair community literal rules with an upstream Light/Medium normalizer rather than duplicating brittle regexes across hundreds of rules.
 
 \begin{table}[t]
 \centering
-\caption{Task E: Rule-failure taxonomy across both metadata-blind SigmaHQ rule sets (commit \texttt{a75d8c6}) on 162 real Sysmon attacks under the 6 in-design synthetic perturbation families. Dashes mark buckets with zero clean matches or zero bypasses.}
+\caption{Task E: Rule-failure taxonomy across both metadata-blind SigmaHQ rule sets (commit \texttt{a75d8c6}) drawn from 162 real Sysmon attacks under the 6 in-design synthetic perturbation families. Dashes mark buckets with zero clean matches or zero bypasses. Bypass is conditional on clean detections; recovery is conditional on bypassed detections. All community rules apply to the 156 process-creation attacks.}
 \label{tab:taxonomy}
 \scriptsize
 \setlength{\tabcolsep}{4.0pt}
@@ -295,7 +368,7 @@ Blind-77 & Wildcard/Regex & 52 & 21 & 0.190 & 0.642 \\
 
 
 \subsection{Task F: Performance Overhead and DoS Protection Bounds}
-Table~\ref{tab:perf} reports single-core Python latency and throughput alongside four adversarial DoS stress tests. On normal telemetry, Light runs at 2.2--13.9~$\mu$s/event (68.8k--346.9k events/s), Medium at 9.4--44.7~$\mu$s/event (22.7k--89.7k events/s), and Strict at 12.6--56.8~$\mu$s/event (18.1k--68.5k events/s), with p99 latency under 145~$\mu$s even on verbose Windows Sysmon records. Under adversarial DoS inputs, the explicit guards (\texttt{max\_len=8192}, \texttt{max\_depth=4}) cut p50 latency on a 100~KB oversized command string by \textbf{12.1$\times$} (20.2~ms down to 1.68~ms), cut 20-layer nested \texttt{\%25} payloads by 1.55$\times$, and keep 500-level path traversal strictly linear (0.53~ms).
+Table~\ref{tab:perf} reports single-core Python latency and throughput alongside four adversarial DoS stress tests. On normal telemetry, Light runs at 2.2--13.9~$\mu$s/event (68.8k--346.9k events/s), Medium at 9.4--44.7~$\mu$s/event (22.7k--89.7k events/s), and Strict at 12.6--56.8~$\mu$s/event (18.1k--68.5k events/s), with p99 latency under 145~$\mu$s even on verbose Windows Sysmon records. Under adversarial DoS inputs, the explicit guards (\texttt{max\_len=8192}, \texttt{max\_depth=4}) cut p50 latency on a 100~KB oversized command string by \textbf{12.1$\times$} (20.2~ms down to 1.68~ms), cut 20-layer nested \texttt{\%25} payloads by 1.55$\times$, and process the tested 500-level path traversal payload in 0.53~ms.
 
 \begin{table}[t]
 \centering
@@ -325,14 +398,16 @@ DoS: 10k quotes & Guard vs.\ Ung. & 15,007 B & 1088 vs.\ 1978 & 1113 vs.\ 2049 &
 
 \paragraph{Synthetic Perturbations and No Live Windows Execution.} While all base corpora (162 Sysmon attacks, 110,000 benign OTRF events, 12,500 BGL windows, 50,000 HDFS blocks) are verbatim real telemetry, the syntactic and adaptive perturbation operators are applied programmatically in Python rather than executed on live Windows endpoints. Although each operator follows documented \texttt{cmd.exe} and PowerShell parsing rules~\cite{bohannon2017invoke,bohannon2018dosfuscation,boucher2022bad}, edge cases in Windows API command-line splitting could differ on specific OS builds.
 
-\paragraph{HDFS and BGL Domain Scope.} HDFS and BGL are distributed-system and HPC logs rather than enterprise endpoint telemetry. We use them strictly to isolate parser-vs.-model mechanics on large-scale benchmark corpora~\cite{zhu2023loghub} where Drain-based neural AD models are standard~\cite{du2017deeplog,meng2019loganomaly,le2022log}; we do not claim that Windows command-line obfuscation occurs natively in HPC jobs.
+\paragraph{HDFS and BGL Domain Scope.} HDFS and BGL are distributed-system and HPC logs rather than enterprise endpoint telemetry. We use them to examine parser and model behavior on large-scale benchmark corpora~\cite{zhu2023loghub} where Drain-based neural AD models are standard~\cite{du2017deeplog,meng2019loganomaly,le2022log}; we do not claim that Windows command-line obfuscation occurs natively in HPC jobs.
 
-\paragraph{Residual Adaptive Bypasses and Signal Loss.} As Task~A and Task~C demonstrate honestly, stateless upstream normalization is not a complete defense. Five of eight white-box adaptive operators bypass Strict normalization (depth-$>4$ encoding, Base64 payloads, \texttt{cmd.exe} \texttt{\%\_\_\%} expansion, unmapped Unicode, and AST concatenation), and Strict erases 79--89\% of obfuscation-only AD recall on Sysmon. Production deployments should therefore treat Medium or Strict normalization as one layer alongside PowerShell script-block/AST deobfuscation~\cite{chai2022deobfuscation}, a structural-delta side channel $\delta_{\text{struct}}$, and mandatory retraining of parser-backed AD models whenever the normalization tier changes.
+\paragraph{Applicable-Event Coverage.} Filtering the public attack captures for known indicators does not guarantee that every retained background event is benign. Events from the same capture may also be correlated, whereas Wilson intervals assume independent events. The 447 process-creation events in the large background stream are too few to estimate $10^{-4}$ false-positive rates for community rules.
+
+\paragraph{Residual Adaptive Bypasses and Signal Loss.} As Task~A and Task~C show, stateless upstream normalization is not a complete defense. Five of eight white-box adaptive operators bypass Strict normalization (depth-$>4$ encoding, Base64 payloads, \texttt{cmd.exe} \texttt{\%\_\_\%} expansion, unmapped Unicode, and AST concatenation), and Strict erases 79--89\% of obfuscation-only AD recall on Sysmon. Production deployments should therefore treat Medium or Strict normalization as one layer alongside PowerShell script-block/AST deobfuscation~\cite{chai2022deobfuscation}, a structural-delta side channel $\delta_{\text{struct}}$, and mandatory retraining of parser-backed AD models whenever the normalization tier changes.
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-We measured cross-paradigm FN$\leftrightarrow$FP coupling across Sigma signature engines and five Drain-backed unsupervised log anomaly detectors on HDFS (50,000 blocks), BGL (12,500 windows), and Windows Sysmon (162 attacks plus 110,000 real benign events). Shared syntactic perturbations simultaneously blind signature rules and flood unsupervised AD pipelines, with 100\% of the session-AD surge attributable to Drain template fragmentation. Controlled upstream normalization suppresses both failure modes at microsecond cost and zero added community-Sigma false positives over 110,000 real benign events, provided that parser-backed AD models are retrained on normalized logs and operators account for the explicit white-box adaptive boundary and obfuscation-signal loss trade-off.
+We measured cross-paradigm FN$\leftrightarrow$FP coupling across Sigma signature engines and five Drain-backed unsupervised log anomaly detectors on HDFS (50,000 blocks), BGL (12,500 windows), and Windows Sysmon (162 attacks plus 110,000 real benign events). The tested syntactic perturbations increase signature-rule false negatives and, for several unsupervised detectors, false positives. Within the Drain-based pipeline, the attribution controls are consistent with parser fragmentation as the dominant mechanism; residual confounding between parsing and representation remains. Controlled upstream normalization reduces both failure modes at microsecond cost, with no observed community-Sigma false positives among the 447 applicable process-creation events in the 110,000-event real background stream, provided that parser-backed AD models are retrained on normalized logs and operators account for the explicit white-box adaptive boundary and obfuscation-signal loss trade-off.
 
 \section*{Disclosure of AI Assistance}
 In preparing this study and manuscript, the authors used [Tool name/version] for assistance with experiment scripting, statistical table formatting, and prose editing. All experimental designs, threat models, dataset selections, code reviews, empirical measurements, and scientific claims were verified and approved by the authors, who take full responsibility for the content of this paper.

@@ -3,32 +3,32 @@
     "clean": {
       "raw": {
         "SigmaDefault": 0.4568,
-        "SigmaCommunity36": 0.1235,
-        "SigmaCommunity77": 0.179,
+        "SigmaCommunity36": 0.1282051282051282,
+        "SigmaCommunity77": 0.1858974358974359,
         "SigmaHardened": 0.4691,
         "XuPCA_fpr": 0.0749,
         "DeepLog_fpr": 0.0668
       },
       "light": {
         "SigmaDefault": 0.4136,
-        "SigmaCommunity36": 0.1173,
-        "SigmaCommunity77": 0.1667,
+        "SigmaCommunity36": 0.12179487179487179,
+        "SigmaCommunity77": 0.17307692307692307,
         "SigmaHardened": 0.4259,
         "XuPCA_fpr": 0.0769,
         "DeepLog_fpr": 0.0668
       },
       "medium": {
         "SigmaDefault": 0.4136,
-        "SigmaCommunity36": 0.1173,
-        "SigmaCommunity77": 0.1728,
+        "SigmaCommunity36": 0.12179487179487179,
+        "SigmaCommunity77": 0.1794871794871795,
         "SigmaHardened": 0.463,
         "XuPCA_fpr": 0.0709,
         "DeepLog_fpr": 0.0526
       },
       "strict": {
         "SigmaDefault": 0.4136,
-        "SigmaCommunity36": 0.1173,
-        "SigmaCommunity77": 0.1728,
+        "SigmaCommunity36": 0.12179487179487179,
+        "SigmaCommunity77": 0.1794871794871795,
         "SigmaHardened": 0.463,
         "XuPCA_fpr": 0.0709,
         "DeepLog_fpr": 0.0526
@@ -48,17 +48,21 @@
               ]
             },
             "SigmaCommunity36": {
-              "recall": 0.1111,
+              "hits": 18,
+              "n": 156,
+              "recall": 0.1154,
               "wilson95": [
-                0.0714,
-                0.1688
+                0.074244,
+                0.175012
               ]
             },
             "SigmaCommunity77": {
-              "recall": 0.1543,
+              "hits": 25,
+              "n": 156,
+              "recall": 0.1603,
               "wilson95": [
-                0.1068,
-                0.2179
+                0.110968,
+                0.225875
               ]
             },
             "SigmaHardened": {
@@ -84,17 +88,21 @@
               ]
             },
             "SigmaCommunity36": {
-              "recall": 0.1111,
+              "hits": 18,
+              "n": 156,
+              "recall": 0.1154,
               "wilson95": [
-                0.0714,
-                0.1688
+                0.074244,
+                0.175012
               ]
             },
             "SigmaCommunity77": {
-              "recall": 0.1481,
+              "hits": 24,
+              "n": 156,
+              "recall": 0.1538,
               "wilson95": [
-                0.1016,
-                0.211
+                0.105617,
+                0.218714
               ]
             },
             "SigmaHardened": {
@@ -120,17 +128,21 @@
               ]
             },
             "SigmaCommunity36": {
-              "recall": 0.1111,
+              "hits": 18,
+              "n": 156,
+              "recall": 0.1154,
               "wilson95": [
-                0.0714,
-                0.1688
+                0.074244,
+                0.175012
               ]
             },
             "SigmaCommunity77": {
-              "recall": 0.1543,
+              "hits": 25,
+              "n": 156,
+              "recall": 0.1603,
               "wilson95": [
-                0.1068,
-                0.2179
+                0.110968,
+                0.225875
               ]
             },
             "SigmaHardened": {
@@ -156,17 +168,21 @@
               ]
             },
             "SigmaCommunity36": {
-              "recall": 0.1173,
+              "hits": 19,
+              "n": 156,
+              "recall": 0.1218,
               "wilson95": [
-                0.0764,
-                0.1759
+                0.079375,
+                0.182393
               ]
             },
             "SigmaCommunity77": {
-              "recall": 0.1728,
+              "hits": 28,
+              "n": 156,
+              "recall": 0.1795,
               "wilson95": [
-                0.1224,
-                0.2385
+                0.127201,
+                0.247179
               ]
             },
             "SigmaHardened": {
@@ -199,17 +215,21 @@
               ]
             },
             "SigmaCommunity36": {
-              "recall": 0.0123,
+              "hits": 2,
+              "n": 156,
+              "recall": 0.0128,
               "wilson95": [
-                0.0034,
-                0.0439
+                0.003523,
+                0.045535
               ]
             },
             "SigmaCommunity77": {
-              "recall": 0.0494,
+              "hits": 8,
+              "n": 156,
+              "recall": 0.0513,
               "wilson95": [
-                0.0252,
-                0.0944
+                0.026211,
+                0.097921
               ]
             },
             "SigmaHardened": {
@@ -235,17 +255,21 @@
               ]
             },
             "SigmaCommunity36": {
-              "recall": 0.0123,
+              "hits": 2,
+              "n": 156,
+              "recall": 0.0128,
               "wilson95": [
-                0.0034,
-                0.0439
+                0.003523,
+                0.045535
               ]
             },
             "SigmaCommunity77": {
-              "recall": 0.0494,
+              "hits": 8,
+              "n": 156,
+              "recall": 0.0513,
               "wilson95": [
-                0.0252,
-                0.0944
+                0.026211,
+                0.097921
               ]
             },
             "SigmaHardened": {
@@ -271,17 +295,21 @@
               ]
             },
             "SigmaCommunity36": {
-              "recall": 0.0123,
+              "hits": 2,
+              "n": 156,
+              "recall": 0.0128,
               "wilson95": [
-                0.0034,
-                0.0439
+                0.003523,
+                0.045535
               ]
             },
             "SigmaCommunity77": {
-              "recall": 0.0494,
+              "hits": 8,
+              "n": 156,
+              "recall": 0.0513,
               "wilson95": [
-                0.0252,
-                0.0944
+                0.026211,
+                0.097921
               ]
             },
             "SigmaHardened": {
@@ -307,17 +335,21 @@
               ]
             },
             "SigmaCommunity36": {
-              "recall": 0.0123,
+              "hits": 2,
+              "n": 156,
+              "recall": 0.0128,
               "wilson95": [
-                0.0034,
-                0.0439
+                0.003523,
+                0.045535
               ]
             },
             "SigmaCommunity77": {
-              "recall": 0.0494,
+              "hits": 8,
+              "n": 156,
+              "recall": 0.0513,
               "wilson95": [
-                0.0252,
-                0.0944
+                0.026211,
+                0.097921
               ]
             },
             "SigmaHardened": {
@@ -350,17 +382,21 @@
               ]
             },
             "SigmaCommunity36": {
-              "recall": 0.1111,
+              "hits": 18,
+              "n": 156,
+              "recall": 0.1154,
               "wilson95": [
-                0.0714,
-                0.1688
+                0.074244,
+                0.175012
               ]
             },
             "SigmaCommunity77": {
-              "recall": 0.1543,
+              "hits": 25,
+              "n": 156,
+              "recall": 0.1603,
               "wilson95": [
-                0.1068,
-                0.2179
+                0.110968,
+                0.225875
               ]
             },
             "SigmaHardened": {
@@ -386,17 +422,21 @@
               ]
             },
             "SigmaCommunity36": {
-              "recall": 0.1111,
+              "hits": 18,
+              "n": 156,
+              "recall": 0.1154,
               "wilson95": [
-                0.0714,
-                0.1688
+                0.074244,
+                0.175012
               ]
             },
             "SigmaCommunity77": {
-              "recall": 0.1481,
+              "hits": 24,
+              "n": 156,
+              "recall": 0.1538,
               "wilson95": [
-                0.1016,
-                0.211
+                0.105617,
+                0.218714
               ]
             },
             "SigmaHardened": {
@@ -422,17 +462,21 @@
               ]
             },
             "SigmaCommunity36": {
-              "recall": 0.1111,
+              "hits": 18,
+              "n": 156,
+              "recall": 0.1154,
               "wilson95": [
-                0.0714,
-                0.1688
+                0.074244,
+                0.175012
               ]
             },
             "SigmaCommunity77": {
-              "recall": 0.1543,
+              "hits": 25,
+              "n": 156,
+              "recall": 0.1603,
               "wilson95": [
-                0.1068,
-                0.2179
+                0.110968,
+                0.225875
               ]
             },
             "SigmaHardened": {
@@ -458,17 +502,21 @@
               ]
             },
             "SigmaCommunity36": {
-              "recall": 0.1111,
+              "hits": 18,
+              "n": 156,
+              "recall": 0.1154,
               "wilson95": [
-                0.0714,
-                0.1688
+                0.074244,
+                0.175012
               ]
             },
             "SigmaCommunity77": {
-              "recall": 0.1543,
+              "hits": 25,
+              "n": 156,
+              "recall": 0.1603,
               "wilson95": [
-                0.1068,
-                0.2179
+                0.110968,
+                0.225875
               ]
             },
             "SigmaHardened": {
@@ -501,17 +549,21 @@
               ]
             },
             "SigmaCommunity36": {
-              "recall": 0.1173,
+              "hits": 19,
+              "n": 156,
+              "recall": 0.1218,
               "wilson95": [
-                0.0764,
-                0.1759
+                0.079375,
+                0.182393
               ]
             },
             "SigmaCommunity77": {
-              "recall": 0.1667,
+              "hits": 27,
+              "n": 156,
+              "recall": 0.1731,
               "wilson95": [
-                0.1171,
-                0.2316
+                0.121762,
+                0.240106
               ]
             },
             "SigmaHardened": {
@@ -537,17 +589,21 @@
               ]
             },
             "SigmaCommunity36": {
-              "recall": 0.1111,
+              "hits": 18,
+              "n": 156,
+              "recall": 0.1154,
               "wilson95": [
-                0.0714,
-                0.1688
+                0.074244,
+                0.175012
               ]
             },
             "SigmaCommunity77": {
-              "recall": 0.1543,
+              "hits": 25,
+              "n": 156,
+              "recall": 0.1603,
               "wilson95": [
-                0.1068,
-                0.2179
+                0.110968,
+                0.225875
               ]
             },
             "SigmaHardened": {
@@ -573,17 +629,21 @@
               ]
             },
             "SigmaCommunity36": {
-              "recall": 0.1111,
+              "hits": 18,
+              "n": 156,
+              "recall": 0.1154,
               "wilson95": [
-                0.0714,
-                0.1688
+                0.074244,
+                0.175012
               ]
             },
             "SigmaCommunity77": {
-              "recall": 0.1605,
+              "hits": 26,
+              "n": 156,
+              "recall": 0.1667,
               "wilson95": [
-                0.1119,
-                0.2248
+                0.11635,
+                0.233005
               ]
             },
             "SigmaHardened": {
@@ -609,17 +669,21 @@
               ]
             },
             "SigmaCommunity36": {
-              "recall": 0.1173,
+              "hits": 19,
+              "n": 156,
+              "recall": 0.1218,
               "wilson95": [
-                0.0764,
-                0.1759
+                0.079375,
+                0.182393
               ]
             },
             "SigmaCommunity77": {
-              "recall": 0.1667,
+              "hits": 27,
+              "n": 156,
+              "recall": 0.1731,
               "wilson95": [
-                0.1171,
-                0.2316
+                0.121762,
+                0.240106
               ]
             },
             "SigmaHardened": {
@@ -652,17 +716,21 @@
               ]
             },
             "SigmaCommunity36": {
-              "recall": 0.0185,
+              "hits": 3,
+              "n": 156,
+              "recall": 0.0192,
               "wilson95": [
-                0.0063,
-                0.053
+                0.006561,
+                0.055009
               ]
             },
             "SigmaCommunity77": {
-              "recall": 0.1173,
+              "hits": 19,
+              "n": 156,
+              "recall": 0.1218,
               "wilson95": [
-                0.0764,
-                0.1759
+                0.079375,
+                0.182393
               ]
             },
             "SigmaHardened": {
@@ -688,17 +756,21 @@
               ]
             },
             "SigmaCommunity36": {
-              "recall": 0.0185,
+              "hits": 3,
+              "n": 156,
+              "recall": 0.0192,
               "wilson95": [
-                0.0063,
-                0.053
+                0.006561,
+                0.055009
               ]
             },
             "SigmaCommunity77": {
-              "recall": 0.1173,
+              "hits": 19,
+              "n": 156,
+              "recall": 0.1218,
               "wilson95": [
-                0.0764,
-                0.1759
+                0.079375,
+                0.182393
               ]
             },
             "SigmaHardened": {
@@ -724,17 +796,21 @@
               ]
             },
             "SigmaCommunity36": {
-              "recall": 0.0185,
+              "hits": 3,
+              "n": 156,
+              "recall": 0.0192,
               "wilson95": [
-                0.0063,
-                0.053
+                0.006561,
+                0.055009
               ]
             },
             "SigmaCommunity77": {
-              "recall": 0.1173,
+              "hits": 19,
+              "n": 156,
+              "recall": 0.1218,
               "wilson95": [
-                0.0764,
-                0.1759
+                0.079375,
+                0.182393
               ]
             },
             "SigmaHardened": {
@@ -760,17 +836,21 @@
               ]
             },
             "SigmaCommunity36": {
-              "recall": 0.0185,
+              "hits": 3,
+              "n": 156,
+              "recall": 0.0192,
               "wilson95": [
-                0.0063,
-                0.053
+                0.006561,
+                0.055009
               ]
             },
             "SigmaCommunity77": {
-              "recall": 0.1235,
+              "hits": 20,
+              "n": 156,
+              "recall": 0.1282,
               "wilson95": [
-                0.0814,
-                0.183
+                0.084548,
+                0.189733
               ]
             },
             "SigmaHardened": {
@@ -803,17 +883,21 @@
               ]
             },
             "SigmaCommunity36": {
-              "recall": 0.1173,
+              "hits": 19,
+              "n": 156,
+              "recall": 0.1218,
               "wilson95": [
-                0.0764,
-                0.1759
+                0.079375,
+                0.182393
               ]
             },
             "SigmaCommunity77": {
-              "recall": 0.1667,
+              "hits": 27,
+              "n": 156,
+              "recall": 0.1731,
               "wilson95": [
-                0.1171,
-                0.2316
+                0.121762,
+                0.240106
               ]
             },
             "SigmaHardened": {
@@ -839,17 +923,21 @@
               ]
             },
             "SigmaCommunity36": {
-              "recall": 0.1111,
+              "hits": 18,
+              "n": 156,
+              "recall": 0.1154,
               "wilson95": [
-                0.0714,
-                0.1688
+                0.074244,
+                0.175012
               ]
             },
             "SigmaCommunity77": {
-              "recall": 0.1543,
+              "hits": 25,
+              "n": 156,
+              "recall": 0.1603,
               "wilson95": [
-                0.1068,
-                0.2179
+                0.110968,
+                0.225875
               ]
             },
             "SigmaHardened": {
@@ -875,17 +963,21 @@
               ]
             },
             "SigmaCommunity36": {
-              "recall": 0.1111,
+              "hits": 18,
+              "n": 156,
+              "recall": 0.1154,
               "wilson95": [
-                0.0714,
-                0.1688
+                0.074244,
+                0.175012
               ]
             },
             "SigmaCommunity77": {
-              "recall": 0.1605,
+              "hits": 26,
+              "n": 156,
+              "recall": 0.1667,
               "wilson95": [
-                0.1119,
-                0.2248
+                0.11635,
+                0.233005
               ]
             },
             "SigmaHardened": {
@@ -911,17 +1003,21 @@
               ]
             },
             "SigmaCommunity36": {
-              "recall": 0.1111,
+              "hits": 18,
+              "n": 156,
+              "recall": 0.1154,
               "wilson95": [
-                0.0714,
-                0.1688
+                0.074244,
+                0.175012
               ]
             },
             "SigmaCommunity77": {
-              "recall": 0.1605,
+              "hits": 26,
+              "n": 156,
+              "recall": 0.1667,
               "wilson95": [
-                0.1119,
-                0.2248
+                0.11635,
+                0.233005
               ]
             },
             "SigmaHardened": {
@@ -954,17 +1050,21 @@
               ]
             },
             "SigmaCommunity36": {
-              "recall": 0.1235,
+              "hits": 20,
+              "n": 156,
+              "recall": 0.1282,
               "wilson95": [
-                0.0814,
-                0.183
+                0.084548,
+                0.189733
               ]
             },
             "SigmaCommunity77": {
-              "recall": 0.179,
+              "hits": 29,
+              "n": 156,
+              "recall": 0.1859,
               "wilson95": [
-                0.1276,
-                0.2453
+                0.132667,
+                0.254225
               ]
             },
             "SigmaHardened": {
@@ -990,17 +1090,21 @@
               ]
             },
             "SigmaCommunity36": {
-              "recall": 0.1173,
+              "hits": 19,
+              "n": 156,
+              "recall": 0.1218,
               "wilson95": [
-                0.0764,
-                0.1759
+                0.079375,
+                0.182393
               ]
             },
             "SigmaCommunity77": {
-              "recall": 0.1667,
+              "hits": 27,
+              "n": 156,
+              "recall": 0.1731,
               "wilson95": [
-                0.1171,
-                0.2316
+                0.121762,
+                0.240106
               ]
             },
             "SigmaHardened": {
@@ -1026,17 +1130,21 @@
               ]
             },
             "SigmaCommunity36": {
-              "recall": 0.1173,
+              "hits": 19,
+              "n": 156,
+              "recall": 0.1218,
               "wilson95": [
-                0.0764,
-                0.1759
+                0.079375,
+                0.182393
               ]
             },
             "SigmaCommunity77": {
-              "recall": 0.1728,
+              "hits": 28,
+              "n": 156,
+              "recall": 0.1795,
               "wilson95": [
-                0.1224,
-                0.2385
+                0.127201,
+                0.247179
               ]
             },
             "SigmaHardened": {
@@ -1062,17 +1170,21 @@
               ]
             },
             "SigmaCommunity36": {
-              "recall": 0.1173,
+              "hits": 19,
+              "n": 156,
+              "recall": 0.1218,
               "wilson95": [
-                0.0764,
-                0.1759
+                0.079375,
+                0.182393
               ]
             },
             "SigmaCommunity77": {
-              "recall": 0.1728,
+              "hits": 28,
+              "n": 156,
+              "recall": 0.1795,
               "wilson95": [
-                0.1224,
-                0.2385
+                0.127201,
+                0.247179
               ]
             },
             "SigmaHardened": {
@@ -1105,17 +1217,21 @@
               ]
             },
             "SigmaCommunity36": {
-              "recall": 0.1111,
+              "hits": 18,
+              "n": 156,
+              "recall": 0.1154,
               "wilson95": [
-                0.0714,
-                0.1688
+                0.074244,
+                0.175012
               ]
             },
             "SigmaCommunity77": {
-              "recall": 0.1543,
+              "hits": 25,
+              "n": 156,
+              "recall": 0.1603,
               "wilson95": [
-                0.1068,
-                0.2179
+                0.110968,
+                0.225875
               ]
             },
             "SigmaHardened": {
@@ -1135,17 +1251,21 @@
               ]
             },
             "SigmaCommunity36": {
-              "recall": 0.1111,
+              "hits": 18,
+              "n": 156,
+              "recall": 0.1154,
               "wilson95": [
-                0.0714,
-                0.1688
+                0.074244,
+                0.175012
               ]
             },
             "SigmaCommunity77": {
-              "recall": 0.1481,
+              "hits": 24,
+              "n": 156,
+              "recall": 0.1538,
               "wilson95": [
-                0.1016,
-                0.211
+                0.105617,
+                0.218714
               ]
             },
             "SigmaHardened": {
@@ -1165,17 +1285,21 @@
               ]
             },
             "SigmaCommunity36": {
-              "recall": 0.1111,
+              "hits": 18,
+              "n": 156,
+              "recall": 0.1154,
               "wilson95": [
-                0.0714,
-                0.1688
+                0.074244,
+                0.175012
               ]
             },
             "SigmaCommunity77": {
-              "recall": 0.1543,
+              "hits": 25,
+              "n": 156,
+              "recall": 0.1603,
               "wilson95": [
-                0.1068,
-                0.2179
+                0.110968,
+                0.225875
               ]
             },
             "SigmaHardened": {
@@ -1195,17 +1319,21 @@
               ]
             },
             "SigmaCommunity36": {
-              "recall": 0.1111,
+              "hits": 18,
+              "n": 156,
+              "recall": 0.1154,
               "wilson95": [
-                0.0714,
-                0.1688
+                0.074244,
+                0.175012
               ]
             },
             "SigmaCommunity77": {
-              "recall": 0.1543,
+              "hits": 25,
+              "n": 156,
+              "recall": 0.1603,
               "wilson95": [
-                0.1068,
-                0.2179
+                0.110968,
+                0.225875
               ]
             },
             "SigmaHardened": {
@@ -1229,11 +1357,11 @@
           "std": 0.0
         },
         "SigmaCommunity36|clean": {
-          "mean": 0.1235,
+          "mean": 0.1282,
           "std": 0.0
         },
         "SigmaCommunity77|clean": {
-          "mean": 0.179,
+          "mean": 0.1859,
           "std": 0.0
         },
         "SigmaHardened|clean": {
@@ -1265,11 +1393,11 @@
           "std": 0.0
         },
         "SigmaCommunity36|caret_tick": {
-          "mean": 0.0185,
+          "mean": 0.0192,
           "std": 0.0
         },
         "SigmaCommunity77|caret_tick": {
-          "mean": 0.1296,
+          "mean": 0.1346,
           "std": 0.0
         },
         "SigmaHardened|caret_tick": {
@@ -1301,12 +1429,12 @@
           "std": 0.0076
         },
         "SigmaCommunity36|quote_case": {
-          "mean": 0.0235,
-          "std": 0.0052
+          "mean": 0.0244,
+          "std": 0.0054
         },
         "SigmaCommunity77|quote_case": {
-          "mean": 0.1333,
-          "std": 0.0034
+          "mean": 0.1385,
+          "std": 0.0035
         },
         "SigmaHardened|quote_case": {
           "mean": 0.2321,
@@ -1337,11 +1465,11 @@
           "std": 0.0
         },
         "SigmaCommunity36|path": {
-          "mean": 0.1173,
+          "mean": 0.1218,
           "std": 0.0
         },
         "SigmaCommunity77|path": {
-          "mean": 0.1728,
+          "mean": 0.1795,
           "std": 0.0
         },
         "SigmaHardened|path": {
@@ -1373,11 +1501,11 @@
           "std": 0.0
         },
         "SigmaCommunity36|switch_ws": {
-          "mean": 0.0247,
+          "mean": 0.0256,
           "std": 0.0
         },
         "SigmaCommunity77|switch_ws": {
-          "mean": 0.1296,
+          "mean": 0.1346,
           "std": 0.0
         },
         "SigmaHardened|switch_ws": {
@@ -1409,11 +1537,11 @@
           "std": 0.0
         },
         "SigmaCommunity36|encoding": {
-          "mean": 0.0185,
+          "mean": 0.0192,
           "std": 0.0
         },
         "SigmaCommunity77|encoding": {
-          "mean": 0.1235,
+          "mean": 0.1282,
           "std": 0.0
         },
         "SigmaHardened|encoding": {
@@ -1445,11 +1573,11 @@
           "std": 0.0
         },
         "SigmaCommunity36|unicode": {
-          "mean": 0.0185,
+          "mean": 0.0192,
           "std": 0.0
         },
         "SigmaCommunity77|unicode": {
-          "mean": 0.1111,
+          "mean": 0.1154,
           "std": 0.0
         },
         "SigmaHardened|unicode": {
@@ -1483,11 +1611,11 @@
           "std": 0.0
         },
         "SigmaCommunity36|clean": {
-          "mean": 0.1173,
+          "mean": 0.1218,
           "std": 0.0
         },
         "SigmaCommunity77|clean": {
-          "mean": 0.1667,
+          "mean": 0.1731,
           "std": 0.0
         },
         "SigmaHardened|clean": {
@@ -1519,11 +1647,11 @@
           "std": 0.0
         },
         "SigmaCommunity36|caret_tick": {
-          "mean": 0.0185,
+          "mean": 0.0192,
           "std": 0.0
         },
         "SigmaCommunity77|caret_tick": {
-          "mean": 0.1235,
+          "mean": 0.1282,
           "std": 0.0
         },
         "SigmaHardened|caret_tick": {
@@ -1555,12 +1683,12 @@
           "std": 0.0034
         },
         "SigmaCommunity36|quote_case": {
-          "mean": 0.0198,
-          "std": 0.0028
+          "mean": 0.0205,
+          "std": 0.0029
         },
         "SigmaCommunity77|quote_case": {
-          "mean": 0.1259,
-          "std": 0.0034
+          "mean": 0.1308,
+          "std": 0.0035
         },
         "SigmaHardened|quote_case": {
           "mean": 0.1852,
@@ -1591,11 +1719,11 @@
           "std": 0.0
         },
         "SigmaCommunity36|path": {
-          "mean": 0.1173,
+          "mean": 0.1218,
           "std": 0.0
         },
         "SigmaCommunity77|path": {
-          "mean": 0.1667,
+          "mean": 0.1731,
           "std": 0.0
         },
         "SigmaHardened|path": {
@@ -1627,11 +1755,11 @@
           "std": 0.0
         },
         "SigmaCommunity36|switch_ws": {
-          "mean": 0.0247,
+          "mean": 0.0256,
           "std": 0.0
         },
         "SigmaCommunity77|switch_ws": {
-          "mean": 0.1296,
+          "mean": 0.1346,
           "std": 0.0
         },
         "SigmaHardened|switch_ws": {
@@ -1663,11 +1791,11 @@
           "std": 0.0
         },
         "SigmaCommunity36|encoding": {
-          "mean": 0.0185,
+          "mean": 0.0192,
           "std": 0.0
         },
         "SigmaCommunity77|encoding": {
-          "mean": 0.1173,
+          "mean": 0.1218,
           "std": 0.0
         },
         "SigmaHardened|encoding": {
@@ -1699,11 +1827,11 @@
           "std": 0.0
         },
         "SigmaCommunity36|unicode": {
-          "mean": 0.0185,
+          "mean": 0.0192,
           "std": 0.0
         },
         "SigmaCommunity77|unicode": {
-          "mean": 0.1173,
+          "mean": 0.1218,
           "std": 0.0
         },
         "SigmaHardened|unicode": {
@@ -1737,11 +1865,11 @@
           "std": 0.0
         },
         "SigmaCommunity36|clean": {
-          "mean": 0.1173,
+          "mean": 0.1218,
           "std": 0.0
         },
         "SigmaCommunity77|clean": {
-          "mean": 0.1728,
+          "mean": 0.1795,
           "std": 0.0
         },
         "SigmaHardened|clean": {
@@ -1773,11 +1901,11 @@
           "std": 0.0
         },
         "SigmaCommunity36|caret_tick": {
-          "mean": 0.1173,
+          "mean": 0.1218,
           "std": 0.0
         },
         "SigmaCommunity77|caret_tick": {
-          "mean": 0.1728,
+          "mean": 0.1795,
           "std": 0.0
         },
         "SigmaHardened|caret_tick": {
@@ -1809,11 +1937,11 @@
           "std": 0.0
         },
         "SigmaCommunity36|quote_case": {
-          "mean": 0.1173,
+          "mean": 0.1218,
           "std": 0.0
         },
         "SigmaCommunity77|quote_case": {
-          "mean": 0.1728,
+          "mean": 0.1795,
           "std": 0.0
         },
         "SigmaHardened|quote_case": {
@@ -1845,11 +1973,11 @@
           "std": 0.0
         },
         "SigmaCommunity36|path": {
-          "mean": 0.1173,
+          "mean": 0.1218,
           "std": 0.0
         },
         "SigmaCommunity77|path": {
-          "mean": 0.1728,
+          "mean": 0.1795,
           "std": 0.0
         },
         "SigmaHardened|path": {
@@ -1881,11 +2009,11 @@
           "std": 0.0
         },
         "SigmaCommunity36|switch_ws": {
-          "mean": 0.1173,
+          "mean": 0.1218,
           "std": 0.0
         },
         "SigmaCommunity77|switch_ws": {
-          "mean": 0.1728,
+          "mean": 0.1795,
           "std": 0.0
         },
         "SigmaHardened|switch_ws": {
@@ -1917,11 +2045,11 @@
           "std": 0.0
         },
         "SigmaCommunity36|encoding": {
-          "mean": 0.1173,
+          "mean": 0.1218,
           "std": 0.0
         },
         "SigmaCommunity77|encoding": {
-          "mean": 0.1728,
+          "mean": 0.1795,
           "std": 0.0
         },
         "SigmaHardened|encoding": {
@@ -1953,11 +2081,11 @@
           "std": 0.0
         },
         "SigmaCommunity36|unicode": {
-          "mean": 0.0185,
+          "mean": 0.0192,
           "std": 0.0
         },
         "SigmaCommunity77|unicode": {
-          "mean": 0.1173,
+          "mean": 0.1218,
           "std": 0.0
         },
         "SigmaHardened|unicode": {
@@ -1991,11 +2119,11 @@
           "std": 0.0
         },
         "SigmaCommunity36|clean": {
-          "mean": 0.1173,
+          "mean": 0.1218,
           "std": 0.0
         },
         "SigmaCommunity77|clean": {
-          "mean": 0.1728,
+          "mean": 0.1795,
           "std": 0.0
         },
         "SigmaHardened|clean": {
@@ -2027,11 +2155,11 @@
           "std": 0.0
         },
         "SigmaCommunity36|caret_tick": {
-          "mean": 0.1173,
+          "mean": 0.1218,
           "std": 0.0
         },
         "SigmaCommunity77|caret_tick": {
-          "mean": 0.1728,
+          "mean": 0.1795,
           "std": 0.0
         },
         "SigmaHardened|caret_tick": {
@@ -2063,11 +2191,11 @@
           "std": 0.0
         },
         "SigmaCommunity36|quote_case": {
-          "mean": 0.1173,
+          "mean": 0.1218,
           "std": 0.0
         },
         "SigmaCommunity77|quote_case": {
-          "mean": 0.1728,
+          "mean": 0.1795,
           "std": 0.0
         },
         "SigmaHardened|quote_case": {
@@ -2099,11 +2227,11 @@
           "std": 0.0
         },
         "SigmaCommunity36|path": {
-          "mean": 0.1173,
+          "mean": 0.1218,
           "std": 0.0
         },
         "SigmaCommunity77|path": {
-          "mean": 0.1728,
+          "mean": 0.1795,
           "std": 0.0
         },
         "SigmaHardened|path": {
@@ -2135,11 +2263,11 @@
           "std": 0.0
         },
         "SigmaCommunity36|switch_ws": {
-          "mean": 0.1173,
+          "mean": 0.1218,
           "std": 0.0
         },
         "SigmaCommunity77|switch_ws": {
-          "mean": 0.1728,
+          "mean": 0.1795,
           "std": 0.0
         },
         "SigmaHardened|switch_ws": {
@@ -2171,11 +2299,11 @@
           "std": 0.0
         },
         "SigmaCommunity36|encoding": {
-          "mean": 0.1173,
+          "mean": 0.1218,
           "std": 0.0
         },
         "SigmaCommunity77|encoding": {
-          "mean": 0.1728,
+          "mean": 0.1795,
           "std": 0.0
         },
         "SigmaHardened|encoding": {
@@ -2207,11 +2335,11 @@
           "std": 0.0
         },
         "SigmaCommunity36|unicode": {
-          "mean": 0.1173,
+          "mean": 0.1218,
           "std": 0.0
         },
         "SigmaCommunity77|unicode": {
-          "mean": 0.1728,
+          "mean": 0.1795,
           "std": 0.0
         },
         "SigmaHardened|unicode": {
@@ -2244,7 +2372,7 @@
       "L0_none": {
         "steps_enabled": [],
         "SigmaDefault_6fam_fnr": 0.7695,
-        "SigmaCommunity36_6fam_fnr": 0.963,
+        "SigmaCommunity36_6fam_fnr": 0.9615,
         "XuPCA_6fam_fpr": 0.169,
         "DeepLog_6fam_fpr": 0.0867
       },
@@ -2253,7 +2381,7 @@
           "encoding"
         ],
         "SigmaDefault_6fam_fnr": 0.7202,
-        "SigmaCommunity36_6fam_fnr": 0.9455,
+        "SigmaCommunity36_6fam_fnr": 0.9434,
         "XuPCA_6fam_fpr": 0.1518,
         "DeepLog_6fam_fpr": 0.083
       },
@@ -2263,7 +2391,7 @@
           "unicode"
         ],
         "SigmaDefault_6fam_fnr": 0.6626,
-        "SigmaCommunity36_6fam_fnr": 0.928,
+        "SigmaCommunity36_6fam_fnr": 0.9252,
         "XuPCA_6fam_fpr": 0.1245,
         "DeepLog_6fam_fpr": 0.0789
       },
@@ -2274,7 +2402,7 @@
           "caret_tick"
         ],
         "SigmaDefault_6fam_fnr": 0.6142,
-        "SigmaCommunity36_6fam_fnr": 0.9105,
+        "SigmaCommunity36_6fam_fnr": 0.9071,
         "XuPCA_6fam_fpr": 0.108,
         "DeepLog_6fam_fpr": 0.0752
       },
@@ -2286,7 +2414,7 @@
           "quote_case"
         ],
         "SigmaDefault_6fam_fnr": 0.5761,
-        "SigmaCommunity36_6fam_fnr": 0.894,
+        "SigmaCommunity36_6fam_fnr": 0.89,
         "XuPCA_6fam_fpr": 0.0773,
         "DeepLog_6fam_fpr": 0.0661
       },
@@ -2299,7 +2427,7 @@
           "switch_ws"
         ],
         "SigmaDefault_6fam_fnr": 0.5741,
-        "SigmaCommunity36_6fam_fnr": 0.8827,
+        "SigmaCommunity36_6fam_fnr": 0.8782,
         "XuPCA_6fam_fpr": 0.0752,
         "DeepLog_6fam_fpr": 0.054
       },
@@ -2313,7 +2441,7 @@
           "path"
         ],
         "SigmaDefault_6fam_fnr": 0.5864,
-        "SigmaCommunity36_6fam_fnr": 0.8827,
+        "SigmaCommunity36_6fam_fnr": 0.8782,
         "XuPCA_6fam_fpr": 0.0732,
         "DeepLog_6fam_fpr": 0.053
       }
@@ -2746,392 +2874,2488 @@
     }
   },
   "task_d_100k_benign": {
-    "n_real_all": 110000,
-    "n_real_sysmon_1_10_13": 8651,
-    "num_captures": 14,
-    "source": "OTRF/Security-Datasets (MIT, d9d40ef, 100% REAL)",
-    "tiers": {
-      "raw": {
-        "sigma_all_100k": {
-          "SigmaDefault": {
-            "fp": 5,
-            "n": 110000,
-            "fpr": 4.5e-05,
-            "alerts_per_10k": 0.45,
-            "wilson95": [
-              0.0,
-              0.0001
-            ]
+    "source": "100% REAL OTRF/Security-Datasets background (MIT, d9d40ef); no synthetic events",
+    "n_total_context": 110000,
+    "channel_event_counts": {
+      "Security:5158": 3287,
+      "Security:5156": 1794,
+      "Windows PowerShell:800": 7465,
+      "Microsoft-Windows-PowerShell/Operational:4103": 6936,
+      "Microsoft-Windows-Sysmon/Operational:10": 20423,
+      "Microsoft-Windows-Sysmon/Operational:12": 20326,
+      "security:5158": 127,
+      "security:5156": 93,
+      "Microsoft-Windows-Sysmon/Operational:5": 185,
+      "security:4689": 121,
+      "Microsoft-Windows-Sysmon/Operational:13": 8204,
+      "Microsoft-Windows-Sysmon/Operational:7": 11782,
+      "security:5157": 2,
+      "Microsoft-Windows-Sysmon/Operational:3": 846,
+      "security:4656": 1009,
+      "Security:4634": 127,
+      "security:4658": 2006,
+      "Microsoft-Windows-Sysmon/Operational:1": 218,
+      "System:7036": 7,
+      "Security:4624": 181,
+      "Security:4627": 181,
+      "Security:4672": 122,
+      "Security:4670": 62,
+      "Security:4690": 1928,
+      "Security:4658": 3993,
+      "Security:4656": 2028,
+      "Security:4663": 1697,
+      "Security:4688": 113,
+      "Security:4689": 121,
+      "Microsoft-Windows-Sysmon/Operational:9": 486,
+      "Microsoft-Windows-Sysmon/Operational:19": 1,
+      "Microsoft-Windows-Sysmon/Operational:20": 1,
+      "Microsoft-Windows-WMI-Activity/Operational:5861": 4,
+      "Microsoft-Windows-WMI-Activity/Operational:5857": 45,
+      "Microsoft-Windows-Sysmon/Operational:21": 1,
+      "security:4673": 105,
+      "security:4648": 7,
+      "security:4624": 29,
+      "security:4627": 29,
+      "security:4672": 26,
+      "security:4634": 6,
+      "security:4703": 226,
+      "security:4670": 42,
+      "security:4688": 116,
+      "security:4690": 1007,
+      "security:4663": 557,
+      "Security:4703": 1032,
+      "Security:4661": 71,
+      "Security:4799": 10,
+      "Microsoft-Windows-Sysmon/Operational:18": 252,
+      "Microsoft-Windows-Sysmon/Operational:11": 1667,
+      "Microsoft-Windows-Sysmon/Operational:23": 777,
+      "security:4674": 1,
+      "System:1074": 2,
+      "Security:4768": 12,
+      "Security:4769": 56,
+      "Security:5140": 19,
+      "Security:5145": 83,
+      "System:7002": 2,
+      "Security:4702": 17,
+      "Microsoft-Windows-Bits-Client/Operational:306": 1,
+      "System:10149": 2,
+      "System:6006": 2,
+      "Microsoft-Windows-TerminalServices-LocalSessionManager/Operational:23": 2,
+      "Microsoft-Windows-TerminalServices-LocalSessionManager/Operational:54": 2,
+      "System:50104": 2,
+      "System:50105": 2,
+      "Microsoft-Windows-TerminalServices-LocalSessionManager/Operational:40": 1,
+      "Microsoft-Windows-TaskScheduler/Operational:129": 24,
+      "Microsoft-Windows-TerminalServices-LocalSessionManager/Operational:24": 1,
+      "System:1": 8,
+      "Microsoft-Windows-WMI-Activity/Operational:5860": 2,
+      "System:51047": 2,
+      "Microsoft-Windows-TerminalServices-LocalSessionManager/Operational:32": 2,
+      "System:51057": 2,
+      "Microsoft-Windows-Windows Firewall With Advanced Security/Firewall:2010": 2,
+      "Microsoft-Windows-TerminalServices-RemoteConnectionManager/Operational:20523": 4,
+      "System:50106": 2,
+      "Microsoft-Windows-Windows Firewall With Advanced Security/Firewall:2002": 2,
+      "Microsoft-Windows-TerminalServices-RemoteConnectionManager/Operational:258": 4,
+      "System:50037": 2,
+      "System:6009": 2,
+      "System:6005": 2,
+      "System:6013": 2,
+      "Microsoft-Windows-TerminalServices-RemoteConnectionManager/Operational:263": 18,
+      "Microsoft-Windows-TerminalServices-RemoteConnectionManager/Operational:1136": 2,
+      "System:109": 2,
+      "System:13": 2,
+      "System:12": 2,
+      "System:153": 2,
+      "System:20": 4,
+      "System:25": 2,
+      "System:27": 2,
+      "System:18": 2,
+      "System:32": 2,
+      "Microsoft-Windows-TerminalServices-RemoteConnectionManager/Operational:261": 2,
+      "System:6": 22,
+      "System:98": 6,
+      "System:172": 2,
+      "System:55": 4,
+      "System:3": 2,
+      "System:11": 6,
+      "System:14": 2,
+      "System:16962": 2,
+      "System:50036": 2,
+      "security:4647": 1,
+      "System:50103": 2,
+      "System:51046": 2,
+      "System:10148": 2,
+      "System:7026": 2,
+      "System:37": 2,
+      "System:7040": 5,
+      "System:10": 4,
+      "security:4798": 5,
+      "security:1100": 1,
+      "System:8013": 1,
+      "security:4616": 2,
+      "security:4696": 1,
+      "security:4826": 1,
+      "security:4608": 1,
+      "security:4622": 10,
+      "security:4610": 1,
+      "security:4902": 1,
+      "security:4614": 2,
+      "System:6038": 1,
+      "security:4702": 5,
+      "Microsoft-Windows-Sysmon/Operational:17": 50,
+      "Microsoft-Windows-TaskScheduler/Operational:106": 1,
+      "security:4698": 1,
+      "Microsoft-Windows-Sysmon/Operational:22": 114,
+      "System:16": 1,
+      "Microsoft-Windows-Sysmon/Operational:2": 115,
+      "Windows PowerShell:600": 84,
+      "Windows PowerShell:400": 12,
+      "Security:4673": 428,
+      "Microsoft-Windows-PowerShell/Operational:53504": 9,
+      "Microsoft-Windows-PowerShell/Operational:4104": 188,
+      "Security:5058": 4,
+      "Security:5061": 4,
+      "Security:4647": 1,
+      "Microsoft-Windows-WMI-Activity/Operational:5859": 1,
+      "Security:4798": 5,
+      "Security:1100": 1,
+      "Security:4616": 1,
+      "Microsoft-Windows-WMI-Activity/Operational:5858": 101,
+      "Microsoft-Windows-Sysmon/Operational:8": 2,
+      "Microsoft-Windows-Sysmon/Operational:14": 1,
+      "Microsoft-Windows-PowerShell/Operational:4105": 162,
+      "Microsoft-Windows-PowerShell/Operational:4106": 162,
+      "Security:4625": 8,
+      "Security:4776": 8,
+      "Microsoft-Windows-PowerShell/Operational:8193": 4,
+      "Microsoft-Windows-PowerShell/Operational:8194": 4,
+      "Microsoft-Windows-PowerShell/Operational:8195": 4,
+      "Microsoft-Windows-PowerShell/Operational:8197": 16,
+      "Security:4674": 135,
+      "Microsoft-Windows-PowerShell/Operational:8196": 24,
+      "Microsoft-Windows-PowerShell/Operational:12039": 24,
+      "Microsoft-Windows-PowerShell/Operational:40961": 3,
+      "Microsoft-Windows-PowerShell/Operational:40962": 3,
+      "Windows PowerShell:403": 6,
+      "Application:16384": 2,
+      "Application:15": 1,
+      "Application:16394": 1,
+      "Microsoft-Windows-Sysmon/Operational:26": 17,
+      "Application:1003": 2,
+      "Application:8198": 1,
+      "Security:5379": 370,
+      "Security:4662": 17,
+      "Security:4700": 1,
+      "Security:4611": 3,
+      "Security:4699": 1,
+      "Security:4648": 3,
+      "Security:5154": 2598,
+      "Security:4728": 2,
+      "Security:4720": 2,
+      "Security:4724": 2,
+      "Security:4729": 2,
+      "Security:4726": 2,
+      "System:16977": 2,
+      "System:1502": 2,
+      "Security:4739": 5,
+      "Security:4957": 4,
+      "Microsoft-Windows-Windows Firewall With Advanced Security/Firewall:2008": 2,
+      "Security:5447": 2860,
+      "Security:4954": 2,
+      "security:5379": 13,
+      "System:1500": 1,
+      "Security:5136": 6,
+      "Application:412": 24,
+      "Application:1000": 1,
+      "Application:1001": 5,
+      "Security:5152": 49,
+      "Microsoft-Windows-Sysmon/Operational:28": 18
+    },
+    "rule_sets": {
+      "SigmaDefault": {
+        "logsources": {
+          "process_access": {
+            "rules": 1,
+            "n_applicable": 20423,
+            "events": {
+              "Sysmon:10": 20423
+            }
           },
-          "SigmaCommunity36": {
-            "fp": 0,
-            "n": 110000,
-            "fpr": 0.0,
-            "alerts_per_10k": 0.0,
-            "wilson95": [
-              0.0,
-              0.0
-            ]
+          "process_creation": {
+            "rules": 17,
+            "n_applicable": 447,
+            "events": {
+              "Security:4688": 113,
+              "Sysmon:1": 218,
+              "security:4688": 116
+            }
           },
-          "SigmaCommunity77": {
-            "fp": 0,
-            "n": 110000,
-            "fpr": 0.0,
-            "alerts_per_10k": 0.0,
-            "wilson95": [
-              0.0,
-              0.0
-            ]
+          "registry_set": {
+            "rules": 2,
+            "n_applicable": 8204,
+            "events": {
+              "Sysmon:13": 8204
+            }
           },
-          "SigmaHardened": {
-            "fp": 5,
-            "n": 110000,
-            "fpr": 4.5e-05,
-            "alerts_per_10k": 0.45,
-            "wilson95": [
-              0.0,
-              0.0001
-            ]
+          "service:sysmon": {
+            "rules": 2,
+            "n_applicable": 65486,
+            "events": {
+              "Sysmon:1": 218,
+              "Sysmon:10": 20423,
+              "Sysmon:11": 1667,
+              "Sysmon:12": 20326,
+              "Sysmon:13": 8204,
+              "Sysmon:14": 1,
+              "Sysmon:17": 50,
+              "Sysmon:18": 252,
+              "Sysmon:19": 1,
+              "Sysmon:2": 115,
+              "Sysmon:20": 1,
+              "Sysmon:21": 1,
+              "Sysmon:22": 114,
+              "Sysmon:23": 777,
+              "Sysmon:26": 17,
+              "Sysmon:28": 18,
+              "Sysmon:3": 846,
+              "Sysmon:5": 185,
+              "Sysmon:7": 11782,
+              "Sysmon:8": 2,
+              "Sysmon:9": 486
+            }
           }
         },
-        "ad_sysmon_eid1_10_13": {
+        "n_applicable_union": 65715
+      },
+      "SigmaCommunity36": {
+        "logsources": {
+          "process_creation": {
+            "rules": 36,
+            "n_applicable": 447,
+            "events": {
+              "Security:4688": 113,
+              "Sysmon:1": 218,
+              "security:4688": 116
+            }
+          }
+        },
+        "n_applicable_union": 447
+      },
+      "SigmaCommunity77": {
+        "logsources": {
+          "process_creation": {
+            "rules": 77,
+            "n_applicable": 447,
+            "events": {
+              "Security:4688": 113,
+              "Sysmon:1": 218,
+              "security:4688": 116
+            }
+          }
+        },
+        "n_applicable_union": 447
+      },
+      "SigmaHardened": {
+        "logsources": {
+          "process_access": {
+            "rules": 1,
+            "n_applicable": 20423,
+            "events": {
+              "Sysmon:10": 20423
+            }
+          },
+          "process_creation": {
+            "rules": 17,
+            "n_applicable": 447,
+            "events": {
+              "Security:4688": 113,
+              "Sysmon:1": 218,
+              "security:4688": 116
+            }
+          },
+          "registry_set": {
+            "rules": 2,
+            "n_applicable": 8204,
+            "events": {
+              "Sysmon:13": 8204
+            }
+          },
+          "service:sysmon": {
+            "rules": 2,
+            "n_applicable": 65486,
+            "events": {
+              "Sysmon:1": 218,
+              "Sysmon:10": 20423,
+              "Sysmon:11": 1667,
+              "Sysmon:12": 20326,
+              "Sysmon:13": 8204,
+              "Sysmon:14": 1,
+              "Sysmon:17": 50,
+              "Sysmon:18": 252,
+              "Sysmon:19": 1,
+              "Sysmon:2": 115,
+              "Sysmon:20": 1,
+              "Sysmon:21": 1,
+              "Sysmon:22": 114,
+              "Sysmon:23": 777,
+              "Sysmon:26": 17,
+              "Sysmon:28": 18,
+              "Sysmon:3": 846,
+              "Sysmon:5": 185,
+              "Sysmon:7": 11782,
+              "Sysmon:8": 2,
+              "Sysmon:9": 486
+            }
+          }
+        },
+        "n_applicable_union": 65715
+      }
+    },
+    "ad_event_types": {
+      "union": {
+        "10": 20423,
+        "13": 8204,
+        "1": 218,
+        "4688": 229
+      },
+      "training": {
+        "Microsoft-Windows-Sysmon/Operational:13": 288,
+        "Microsoft-Windows-Sysmon/Operational:1": 492,
+        "Microsoft-Windows-Sysmon/Operational:10": 171,
+        "security_1": 34,
+        "System:13": 1
+      }
+    },
+    "ad_n_applicable": {
+      "all_applicable": 29074,
+      "process_creation": 447,
+      "process_access": 20423,
+      "registry_set": 8204
+    },
+    "paired_sysmon_test_denominators": {
+      "101": {
+        "n_test": 494,
+        "process_creation": 285,
+        "process_access": 90,
+        "registry_set": 119,
+        "service:sysmon": 480
+      },
+      "202": {
+        "n_test": 494,
+        "process_creation": 261,
+        "process_access": 85,
+        "registry_set": 148,
+        "service:sysmon": 480
+      },
+      "303": {
+        "n_test": 494,
+        "process_creation": 265,
+        "process_access": 85,
+        "registry_set": 143,
+        "service:sysmon": 476
+      },
+      "404": {
+        "n_test": 494,
+        "process_creation": 265,
+        "process_access": 91,
+        "registry_set": 138,
+        "service:sysmon": 478
+      },
+      "505": {
+        "n_test": 494,
+        "process_creation": 266,
+        "process_access": 80,
+        "registry_set": 148,
+        "service:sysmon": 479
+      }
+    },
+    "tiers": {
+      "raw": {
+        "sigma_applicable": {
+          "SigmaDefault": {
+            "union": {
+              "fp": 5,
+              "n": 65715,
+              "fpr": 7.609e-05,
+              "alerts_per_10k": 0.76,
+              "wilson95": [
+                3.25e-05,
+                0.00017812
+              ],
+              "alerts_per_10k_ci95": [
+                0.32,
+                1.78
+              ]
+            },
+            "logsources": {
+              "process_access": {
+                "rules": 1,
+                "fp": 0,
+                "n": 20423,
+                "fpr": 0.0,
+                "alerts_per_10k": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.00018806
+                ],
+                "alerts_per_10k_ci95": [
+                  0.0,
+                  1.88
+                ]
+              },
+              "process_creation": {
+                "rules": 17,
+                "fp": 4,
+                "n": 447,
+                "fpr": 0.00894855,
+                "alerts_per_10k": 89.49,
+                "wilson95": [
+                  0.00348526,
+                  0.02277998
+                ],
+                "alerts_per_10k_ci95": [
+                  34.85,
+                  227.8
+                ]
+              },
+              "registry_set": {
+                "rules": 2,
+                "fp": 1,
+                "n": 8204,
+                "fpr": 0.00012189,
+                "alerts_per_10k": 1.22,
+                "wilson95": [
+                  2.152e-05,
+                  0.00069018
+                ],
+                "alerts_per_10k_ci95": [
+                  0.22,
+                  6.9
+                ]
+              },
+              "service:sysmon": {
+                "rules": 2,
+                "fp": 0,
+                "n": 65486,
+                "fpr": 0.0,
+                "alerts_per_10k": 0.0,
+                "wilson95": [
+                  0.0,
+                  5.866e-05
+                ],
+                "alerts_per_10k_ci95": [
+                  0.0,
+                  0.59
+                ]
+              }
+            },
+            "alerts_per_10k_total_stream_context": 0.45
+          },
+          "SigmaCommunity36": {
+            "union": {
+              "fp": 0,
+              "n": 447,
+              "fpr": 0.0,
+              "alerts_per_10k": 0.0,
+              "wilson95": [
+                0.0,
+                0.00852064
+              ],
+              "alerts_per_10k_ci95": [
+                0.0,
+                85.21
+              ]
+            },
+            "logsources": {
+              "process_creation": {
+                "rules": 36,
+                "fp": 0,
+                "n": 447,
+                "fpr": 0.0,
+                "alerts_per_10k": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.00852064
+                ],
+                "alerts_per_10k_ci95": [
+                  0.0,
+                  85.21
+                ]
+              }
+            },
+            "alerts_per_10k_total_stream_context": 0.0
+          },
+          "SigmaCommunity77": {
+            "union": {
+              "fp": 0,
+              "n": 447,
+              "fpr": 0.0,
+              "alerts_per_10k": 0.0,
+              "wilson95": [
+                0.0,
+                0.00852064
+              ],
+              "alerts_per_10k_ci95": [
+                0.0,
+                85.21
+              ]
+            },
+            "logsources": {
+              "process_creation": {
+                "rules": 77,
+                "fp": 0,
+                "n": 447,
+                "fpr": 0.0,
+                "alerts_per_10k": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.00852064
+                ],
+                "alerts_per_10k_ci95": [
+                  0.0,
+                  85.21
+                ]
+              }
+            },
+            "alerts_per_10k_total_stream_context": 0.0
+          },
+          "SigmaHardened": {
+            "union": {
+              "fp": 5,
+              "n": 65715,
+              "fpr": 7.609e-05,
+              "alerts_per_10k": 0.76,
+              "wilson95": [
+                3.25e-05,
+                0.00017812
+              ],
+              "alerts_per_10k_ci95": [
+                0.32,
+                1.78
+              ]
+            },
+            "logsources": {
+              "process_access": {
+                "rules": 1,
+                "fp": 0,
+                "n": 20423,
+                "fpr": 0.0,
+                "alerts_per_10k": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.00018806
+                ],
+                "alerts_per_10k_ci95": [
+                  0.0,
+                  1.88
+                ]
+              },
+              "process_creation": {
+                "rules": 17,
+                "fp": 4,
+                "n": 447,
+                "fpr": 0.00894855,
+                "alerts_per_10k": 89.49,
+                "wilson95": [
+                  0.00348526,
+                  0.02277998
+                ],
+                "alerts_per_10k_ci95": [
+                  34.85,
+                  227.8
+                ]
+              },
+              "registry_set": {
+                "rules": 2,
+                "fp": 1,
+                "n": 8204,
+                "fpr": 0.00012189,
+                "alerts_per_10k": 1.22,
+                "wilson95": [
+                  2.152e-05,
+                  0.00069018
+                ],
+                "alerts_per_10k_ci95": [
+                  0.22,
+                  6.9
+                ]
+              },
+              "service:sysmon": {
+                "rules": 2,
+                "fp": 0,
+                "n": 65486,
+                "fpr": 0.0,
+                "alerts_per_10k": 0.0,
+                "wilson95": [
+                  0.0,
+                  5.866e-05
+                ],
+                "alerts_per_10k_ci95": [
+                  0.0,
+                  0.59
+                ]
+              }
+            },
+            "alerts_per_10k_total_stream_context": 0.45
+          }
+        },
+        "ad_applicable": {
           "XuPCA": {
-            "fp": 563,
-            "n": 8651,
-            "fpr": 0.065079,
-            "alerts_per_10k": 650.8,
-            "wilson95": [
-              0.0601,
-              0.0705
-            ]
+            "all_applicable": {
+              "fp": 563,
+              "n": 29074,
+              "fpr": 0.01936438,
+              "alerts_per_10k": 193.64,
+              "wilson95": [
+                0.01784272,
+                0.02101303
+              ],
+              "alerts_per_10k_ci95": [
+                178.43,
+                210.13
+              ]
+            },
+            "process_creation": {
+              "fp": 20,
+              "n": 447,
+              "fpr": 0.04474273,
+              "alerts_per_10k": 447.43,
+              "wilson95": [
+                0.02914807,
+                0.06809555
+              ],
+              "alerts_per_10k_ci95": [
+                291.48,
+                680.96
+              ]
+            },
+            "process_access": {
+              "fp": 0,
+              "n": 20423,
+              "fpr": 0.0,
+              "alerts_per_10k": 0.0,
+              "wilson95": [
+                0.0,
+                0.00018806
+              ],
+              "alerts_per_10k_ci95": [
+                0.0,
+                1.88
+              ]
+            },
+            "registry_set": {
+              "fp": 543,
+              "n": 8204,
+              "fpr": 0.06618723,
+              "alerts_per_10k": 661.87,
+              "wilson95": [
+                0.06100806,
+                0.07177246
+              ],
+              "alerts_per_10k_ci95": [
+                610.08,
+                717.72
+              ]
+            }
           },
           "IsolationForest": {
-            "fp": 237,
-            "n": 8651,
-            "fpr": 0.027396,
-            "alerts_per_10k": 274.0,
-            "wilson95": [
-              0.0242,
-              0.0311
-            ]
+            "all_applicable": {
+              "fp": 237,
+              "n": 29074,
+              "fpr": 0.00815161,
+              "alerts_per_10k": 81.52,
+              "wilson95": [
+                0.00718105,
+                0.00925213
+              ],
+              "alerts_per_10k_ci95": [
+                71.81,
+                92.52
+              ]
+            },
+            "process_creation": {
+              "fp": 23,
+              "n": 447,
+              "fpr": 0.05145414,
+              "alerts_per_10k": 514.54,
+              "wilson95": [
+                0.03452825,
+                0.07602382
+              ],
+              "alerts_per_10k_ci95": [
+                345.28,
+                760.24
+              ]
+            },
+            "process_access": {
+              "fp": 0,
+              "n": 20423,
+              "fpr": 0.0,
+              "alerts_per_10k": 0.0,
+              "wilson95": [
+                0.0,
+                0.00018806
+              ],
+              "alerts_per_10k_ci95": [
+                0.0,
+                1.88
+              ]
+            },
+            "registry_set": {
+              "fp": 214,
+              "n": 8204,
+              "fpr": 0.02608484,
+              "alerts_per_10k": 260.85,
+              "wilson95": [
+                0.02285135,
+                0.02976193
+              ],
+              "alerts_per_10k_ci95": [
+                228.51,
+                297.62
+              ]
+            }
           },
           "LogCluster": {
-            "fp": 322,
-            "n": 8651,
-            "fpr": 0.037221,
-            "alerts_per_10k": 372.2,
-            "wilson95": [
-              0.0334,
-              0.0414
-            ]
+            "all_applicable": {
+              "fp": 322,
+              "n": 29074,
+              "fpr": 0.01107519,
+              "alerts_per_10k": 110.75,
+              "wilson95": [
+                0.00993516,
+                0.0123444
+              ],
+              "alerts_per_10k_ci95": [
+                99.35,
+                123.44
+              ]
+            },
+            "process_creation": {
+              "fp": 13,
+              "n": 447,
+              "fpr": 0.02908277,
+              "alerts_per_10k": 290.83,
+              "wilson95": [
+                0.01707351,
+                0.04911707
+              ],
+              "alerts_per_10k_ci95": [
+                170.74,
+                491.17
+              ]
+            },
+            "process_access": {
+              "fp": 0,
+              "n": 20423,
+              "fpr": 0.0,
+              "alerts_per_10k": 0.0,
+              "wilson95": [
+                0.0,
+                0.00018806
+              ],
+              "alerts_per_10k_ci95": [
+                0.0,
+                1.88
+              ]
+            },
+            "registry_set": {
+              "fp": 309,
+              "n": 8204,
+              "fpr": 0.03766455,
+              "alerts_per_10k": 376.65,
+              "wilson95": [
+                0.03375653,
+                0.04200535
+              ],
+              "alerts_per_10k_ci95": [
+                337.57,
+                420.05
+              ]
+            }
           },
           "DeepLog": {
-            "fp": 341,
-            "n": 8651,
-            "fpr": 0.039417,
-            "alerts_per_10k": 394.2,
-            "wilson95": [
-              0.0355,
-              0.0437
-            ]
+            "all_applicable": {
+              "fp": 341,
+              "n": 29074,
+              "fpr": 0.01172869,
+              "alerts_per_10k": 117.29,
+              "wilson95": [
+                0.01055406,
+                0.01303233
+              ],
+              "alerts_per_10k_ci95": [
+                105.54,
+                130.32
+              ]
+            },
+            "process_creation": {
+              "fp": 23,
+              "n": 447,
+              "fpr": 0.05145414,
+              "alerts_per_10k": 514.54,
+              "wilson95": [
+                0.03452825,
+                0.07602382
+              ],
+              "alerts_per_10k_ci95": [
+                345.28,
+                760.24
+              ]
+            },
+            "process_access": {
+              "fp": 0,
+              "n": 20423,
+              "fpr": 0.0,
+              "alerts_per_10k": 0.0,
+              "wilson95": [
+                0.0,
+                0.00018806
+              ],
+              "alerts_per_10k_ci95": [
+                0.0,
+                1.88
+              ]
+            },
+            "registry_set": {
+              "fp": 318,
+              "n": 8204,
+              "fpr": 0.03876158,
+              "alerts_per_10k": 387.62,
+              "wilson95": [
+                0.03479598,
+                0.04315892
+              ],
+              "alerts_per_10k_ci95": [
+                347.96,
+                431.59
+              ]
+            }
           },
           "LogAnomaly": {
-            "fp": 544,
-            "n": 8651,
-            "fpr": 0.062883,
-            "alerts_per_10k": 628.8,
-            "wilson95": [
-              0.058,
-              0.0682
-            ]
+            "all_applicable": {
+              "fp": 544,
+              "n": 29074,
+              "fpr": 0.01871088,
+              "alerts_per_10k": 187.11,
+              "wilson95": [
+                0.01721572,
+                0.0203332
+              ],
+              "alerts_per_10k_ci95": [
+                172.16,
+                203.33
+              ]
+            },
+            "process_creation": {
+              "fp": 22,
+              "n": 447,
+              "fpr": 0.049217,
+              "alerts_per_10k": 492.17,
+              "wilson95": [
+                0.03272391,
+                0.07339202
+              ],
+              "alerts_per_10k_ci95": [
+                327.24,
+                733.92
+              ]
+            },
+            "process_access": {
+              "fp": 0,
+              "n": 20423,
+              "fpr": 0.0,
+              "alerts_per_10k": 0.0,
+              "wilson95": [
+                0.0,
+                0.00018806
+              ],
+              "alerts_per_10k_ci95": [
+                0.0,
+                1.88
+              ]
+            },
+            "registry_set": {
+              "fp": 522,
+              "n": 8204,
+              "fpr": 0.0636275,
+              "alerts_per_10k": 636.27,
+              "wilson95": [
+                0.05854722,
+                0.06911624
+              ],
+              "alerts_per_10k_ci95": [
+                585.47,
+                691.16
+              ]
+            }
           }
         }
       },
       "light": {
-        "sigma_all_100k": {
+        "sigma_applicable": {
           "SigmaDefault": {
-            "fp": 5,
-            "n": 110000,
-            "fpr": 4.5e-05,
-            "alerts_per_10k": 0.45,
-            "wilson95": [
-              0.0,
-              0.0001
-            ]
+            "union": {
+              "fp": 5,
+              "n": 65715,
+              "fpr": 7.609e-05,
+              "alerts_per_10k": 0.76,
+              "wilson95": [
+                3.25e-05,
+                0.00017812
+              ],
+              "alerts_per_10k_ci95": [
+                0.32,
+                1.78
+              ]
+            },
+            "logsources": {
+              "process_access": {
+                "rules": 1,
+                "fp": 0,
+                "n": 20423,
+                "fpr": 0.0,
+                "alerts_per_10k": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.00018806
+                ],
+                "alerts_per_10k_ci95": [
+                  0.0,
+                  1.88
+                ]
+              },
+              "process_creation": {
+                "rules": 17,
+                "fp": 4,
+                "n": 447,
+                "fpr": 0.00894855,
+                "alerts_per_10k": 89.49,
+                "wilson95": [
+                  0.00348526,
+                  0.02277998
+                ],
+                "alerts_per_10k_ci95": [
+                  34.85,
+                  227.8
+                ]
+              },
+              "registry_set": {
+                "rules": 2,
+                "fp": 1,
+                "n": 8204,
+                "fpr": 0.00012189,
+                "alerts_per_10k": 1.22,
+                "wilson95": [
+                  2.152e-05,
+                  0.00069018
+                ],
+                "alerts_per_10k_ci95": [
+                  0.22,
+                  6.9
+                ]
+              },
+              "service:sysmon": {
+                "rules": 2,
+                "fp": 0,
+                "n": 65486,
+                "fpr": 0.0,
+                "alerts_per_10k": 0.0,
+                "wilson95": [
+                  0.0,
+                  5.866e-05
+                ],
+                "alerts_per_10k_ci95": [
+                  0.0,
+                  0.59
+                ]
+              }
+            },
+            "alerts_per_10k_total_stream_context": 0.45
           },
           "SigmaCommunity36": {
-            "fp": 0,
-            "n": 110000,
-            "fpr": 0.0,
-            "alerts_per_10k": 0.0,
-            "wilson95": [
-              0.0,
-              0.0
-            ]
+            "union": {
+              "fp": 0,
+              "n": 447,
+              "fpr": 0.0,
+              "alerts_per_10k": 0.0,
+              "wilson95": [
+                0.0,
+                0.00852064
+              ],
+              "alerts_per_10k_ci95": [
+                0.0,
+                85.21
+              ]
+            },
+            "logsources": {
+              "process_creation": {
+                "rules": 36,
+                "fp": 0,
+                "n": 447,
+                "fpr": 0.0,
+                "alerts_per_10k": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.00852064
+                ],
+                "alerts_per_10k_ci95": [
+                  0.0,
+                  85.21
+                ]
+              }
+            },
+            "alerts_per_10k_total_stream_context": 0.0
           },
           "SigmaCommunity77": {
-            "fp": 0,
-            "n": 110000,
-            "fpr": 0.0,
-            "alerts_per_10k": 0.0,
-            "wilson95": [
-              0.0,
-              0.0
-            ]
+            "union": {
+              "fp": 0,
+              "n": 447,
+              "fpr": 0.0,
+              "alerts_per_10k": 0.0,
+              "wilson95": [
+                0.0,
+                0.00852064
+              ],
+              "alerts_per_10k_ci95": [
+                0.0,
+                85.21
+              ]
+            },
+            "logsources": {
+              "process_creation": {
+                "rules": 77,
+                "fp": 0,
+                "n": 447,
+                "fpr": 0.0,
+                "alerts_per_10k": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.00852064
+                ],
+                "alerts_per_10k_ci95": [
+                  0.0,
+                  85.21
+                ]
+              }
+            },
+            "alerts_per_10k_total_stream_context": 0.0
           },
           "SigmaHardened": {
-            "fp": 5,
-            "n": 110000,
-            "fpr": 4.5e-05,
-            "alerts_per_10k": 0.45,
-            "wilson95": [
-              0.0,
-              0.0001
-            ]
+            "union": {
+              "fp": 5,
+              "n": 65715,
+              "fpr": 7.609e-05,
+              "alerts_per_10k": 0.76,
+              "wilson95": [
+                3.25e-05,
+                0.00017812
+              ],
+              "alerts_per_10k_ci95": [
+                0.32,
+                1.78
+              ]
+            },
+            "logsources": {
+              "process_access": {
+                "rules": 1,
+                "fp": 0,
+                "n": 20423,
+                "fpr": 0.0,
+                "alerts_per_10k": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.00018806
+                ],
+                "alerts_per_10k_ci95": [
+                  0.0,
+                  1.88
+                ]
+              },
+              "process_creation": {
+                "rules": 17,
+                "fp": 4,
+                "n": 447,
+                "fpr": 0.00894855,
+                "alerts_per_10k": 89.49,
+                "wilson95": [
+                  0.00348526,
+                  0.02277998
+                ],
+                "alerts_per_10k_ci95": [
+                  34.85,
+                  227.8
+                ]
+              },
+              "registry_set": {
+                "rules": 2,
+                "fp": 1,
+                "n": 8204,
+                "fpr": 0.00012189,
+                "alerts_per_10k": 1.22,
+                "wilson95": [
+                  2.152e-05,
+                  0.00069018
+                ],
+                "alerts_per_10k_ci95": [
+                  0.22,
+                  6.9
+                ]
+              },
+              "service:sysmon": {
+                "rules": 2,
+                "fp": 0,
+                "n": 65486,
+                "fpr": 0.0,
+                "alerts_per_10k": 0.0,
+                "wilson95": [
+                  0.0,
+                  5.866e-05
+                ],
+                "alerts_per_10k_ci95": [
+                  0.0,
+                  0.59
+                ]
+              }
+            },
+            "alerts_per_10k_total_stream_context": 0.45
           }
         },
-        "ad_sysmon_eid1_10_13": {
+        "ad_applicable": {
           "XuPCA": {
-            "fp": 276,
-            "n": 8651,
-            "fpr": 0.031904,
-            "alerts_per_10k": 319.0,
-            "wilson95": [
-              0.0284,
-              0.0358
-            ]
+            "all_applicable": {
+              "fp": 276,
+              "n": 29074,
+              "fpr": 0.00949302,
+              "alerts_per_10k": 94.93,
+              "wilson95": [
+                0.00844139,
+                0.01067425
+              ],
+              "alerts_per_10k_ci95": [
+                84.41,
+                106.74
+              ]
+            },
+            "process_creation": {
+              "fp": 16,
+              "n": 447,
+              "fpr": 0.03579418,
+              "alerts_per_10k": 357.94,
+              "wilson95": [
+                0.02215073,
+                0.0573483
+              ],
+              "alerts_per_10k_ci95": [
+                221.51,
+                573.48
+              ]
+            },
+            "process_access": {
+              "fp": 0,
+              "n": 20423,
+              "fpr": 0.0,
+              "alerts_per_10k": 0.0,
+              "wilson95": [
+                0.0,
+                0.00018806
+              ],
+              "alerts_per_10k_ci95": [
+                0.0,
+                1.88
+              ]
+            },
+            "registry_set": {
+              "fp": 260,
+              "n": 8204,
+              "fpr": 0.03169186,
+              "alerts_per_10k": 316.92,
+              "wilson95": [
+                0.02811492,
+                0.03570715
+              ],
+              "alerts_per_10k_ci95": [
+                281.15,
+                357.07
+              ]
+            }
           },
           "IsolationForest": {
-            "fp": 161,
-            "n": 8651,
-            "fpr": 0.018611,
-            "alerts_per_10k": 186.1,
-            "wilson95": [
-              0.016,
-              0.0217
-            ]
+            "all_applicable": {
+              "fp": 161,
+              "n": 29074,
+              "fpr": 0.00553759,
+              "alerts_per_10k": 55.38,
+              "wilson95": [
+                0.00474747,
+                0.00645836
+              ],
+              "alerts_per_10k_ci95": [
+                47.47,
+                64.58
+              ]
+            },
+            "process_creation": {
+              "fp": 19,
+              "n": 447,
+              "fpr": 0.04250559,
+              "alerts_per_10k": 425.06,
+              "wilson95": [
+                0.02737807,
+                0.06542941
+              ],
+              "alerts_per_10k_ci95": [
+                273.78,
+                654.29
+              ]
+            },
+            "process_access": {
+              "fp": 0,
+              "n": 20423,
+              "fpr": 0.0,
+              "alerts_per_10k": 0.0,
+              "wilson95": [
+                0.0,
+                0.00018806
+              ],
+              "alerts_per_10k_ci95": [
+                0.0,
+                1.88
+              ]
+            },
+            "registry_set": {
+              "fp": 142,
+              "n": 8204,
+              "fpr": 0.01730863,
+              "alerts_per_10k": 173.09,
+              "wilson95": [
+                0.01470405,
+                0.02036503
+              ],
+              "alerts_per_10k_ci95": [
+                147.04,
+                203.65
+              ]
+            }
           },
           "LogCluster": {
-            "fp": 238,
-            "n": 8651,
-            "fpr": 0.027511,
-            "alerts_per_10k": 275.1,
-            "wilson95": [
-              0.0243,
-              0.0312
-            ]
+            "all_applicable": {
+              "fp": 238,
+              "n": 29074,
+              "fpr": 0.00818601,
+              "alerts_per_10k": 81.86,
+              "wilson95": [
+                0.00721328,
+                0.00928868
+              ],
+              "alerts_per_10k_ci95": [
+                72.13,
+                92.89
+              ]
+            },
+            "process_creation": {
+              "fp": 14,
+              "n": 447,
+              "fpr": 0.03131991,
+              "alerts_per_10k": 313.2,
+              "wilson95": [
+                0.01874668,
+                0.05188006
+              ],
+              "alerts_per_10k_ci95": [
+                187.47,
+                518.8
+              ]
+            },
+            "process_access": {
+              "fp": 0,
+              "n": 20423,
+              "fpr": 0.0,
+              "alerts_per_10k": 0.0,
+              "wilson95": [
+                0.0,
+                0.00018806
+              ],
+              "alerts_per_10k_ci95": [
+                0.0,
+                1.88
+              ]
+            },
+            "registry_set": {
+              "fp": 224,
+              "n": 8204,
+              "fpr": 0.02730375,
+              "alerts_per_10k": 273.04,
+              "wilson95": [
+                0.02399245,
+                0.03105752
+              ],
+              "alerts_per_10k_ci95": [
+                239.92,
+                310.58
+              ]
+            }
           },
           "DeepLog": {
-            "fp": 239,
-            "n": 8651,
-            "fpr": 0.027627,
-            "alerts_per_10k": 276.3,
-            "wilson95": [
-              0.0244,
-              0.0313
-            ]
+            "all_applicable": {
+              "fp": 239,
+              "n": 29074,
+              "fpr": 0.0082204,
+              "alerts_per_10k": 82.2,
+              "wilson95": [
+                0.00724552,
+                0.00932522
+              ],
+              "alerts_per_10k_ci95": [
+                72.46,
+                93.25
+              ]
+            },
+            "process_creation": {
+              "fp": 18,
+              "n": 447,
+              "fpr": 0.04026846,
+              "alerts_per_10k": 402.68,
+              "wilson95": [
+                0.02562116,
+                0.06275017
+              ],
+              "alerts_per_10k_ci95": [
+                256.21,
+                627.5
+              ]
+            },
+            "process_access": {
+              "fp": 0,
+              "n": 20423,
+              "fpr": 0.0,
+              "alerts_per_10k": 0.0,
+              "wilson95": [
+                0.0,
+                0.00018806
+              ],
+              "alerts_per_10k_ci95": [
+                0.0,
+                1.88
+              ]
+            },
+            "registry_set": {
+              "fp": 221,
+              "n": 8204,
+              "fpr": 0.02693808,
+              "alerts_per_10k": 269.38,
+              "wilson95": [
+                0.02364992,
+                0.03066905
+              ],
+              "alerts_per_10k_ci95": [
+                236.5,
+                306.69
+              ]
+            }
           },
           "LogAnomaly": {
-            "fp": 571,
-            "n": 8651,
-            "fpr": 0.066004,
-            "alerts_per_10k": 660.0,
-            "wilson95": [
-              0.061,
-              0.0714
-            ]
+            "all_applicable": {
+              "fp": 571,
+              "n": 29074,
+              "fpr": 0.01963954,
+              "alerts_per_10k": 196.4,
+              "wilson95": [
+                0.01810687,
+                0.02129913
+              ],
+              "alerts_per_10k_ci95": [
+                181.07,
+                212.99
+              ]
+            },
+            "process_creation": {
+              "fp": 17,
+              "n": 447,
+              "fpr": 0.03803132,
+              "alerts_per_10k": 380.31,
+              "wilson95": [
+                0.02387833,
+                0.06005685
+              ],
+              "alerts_per_10k_ci95": [
+                238.78,
+                600.57
+              ]
+            },
+            "process_access": {
+              "fp": 0,
+              "n": 20423,
+              "fpr": 0.0,
+              "alerts_per_10k": 0.0,
+              "wilson95": [
+                0.0,
+                0.00018806
+              ],
+              "alerts_per_10k_ci95": [
+                0.0,
+                1.88
+              ]
+            },
+            "registry_set": {
+              "fp": 554,
+              "n": 8204,
+              "fpr": 0.06752804,
+              "alerts_per_10k": 675.28,
+              "wilson95": [
+                0.062298,
+                0.07316289
+              ],
+              "alerts_per_10k_ci95": [
+                622.98,
+                731.63
+              ]
+            }
           }
         }
       },
       "medium": {
-        "sigma_all_100k": {
+        "sigma_applicable": {
           "SigmaDefault": {
-            "fp": 5,
-            "n": 110000,
-            "fpr": 4.5e-05,
-            "alerts_per_10k": 0.45,
-            "wilson95": [
-              0.0,
-              0.0001
-            ]
+            "union": {
+              "fp": 5,
+              "n": 65715,
+              "fpr": 7.609e-05,
+              "alerts_per_10k": 0.76,
+              "wilson95": [
+                3.25e-05,
+                0.00017812
+              ],
+              "alerts_per_10k_ci95": [
+                0.32,
+                1.78
+              ]
+            },
+            "logsources": {
+              "process_access": {
+                "rules": 1,
+                "fp": 0,
+                "n": 20423,
+                "fpr": 0.0,
+                "alerts_per_10k": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.00018806
+                ],
+                "alerts_per_10k_ci95": [
+                  0.0,
+                  1.88
+                ]
+              },
+              "process_creation": {
+                "rules": 17,
+                "fp": 4,
+                "n": 447,
+                "fpr": 0.00894855,
+                "alerts_per_10k": 89.49,
+                "wilson95": [
+                  0.00348526,
+                  0.02277998
+                ],
+                "alerts_per_10k_ci95": [
+                  34.85,
+                  227.8
+                ]
+              },
+              "registry_set": {
+                "rules": 2,
+                "fp": 1,
+                "n": 8204,
+                "fpr": 0.00012189,
+                "alerts_per_10k": 1.22,
+                "wilson95": [
+                  2.152e-05,
+                  0.00069018
+                ],
+                "alerts_per_10k_ci95": [
+                  0.22,
+                  6.9
+                ]
+              },
+              "service:sysmon": {
+                "rules": 2,
+                "fp": 0,
+                "n": 65486,
+                "fpr": 0.0,
+                "alerts_per_10k": 0.0,
+                "wilson95": [
+                  0.0,
+                  5.866e-05
+                ],
+                "alerts_per_10k_ci95": [
+                  0.0,
+                  0.59
+                ]
+              }
+            },
+            "alerts_per_10k_total_stream_context": 0.45
           },
           "SigmaCommunity36": {
-            "fp": 0,
-            "n": 110000,
-            "fpr": 0.0,
-            "alerts_per_10k": 0.0,
-            "wilson95": [
-              0.0,
-              0.0
-            ]
+            "union": {
+              "fp": 0,
+              "n": 447,
+              "fpr": 0.0,
+              "alerts_per_10k": 0.0,
+              "wilson95": [
+                0.0,
+                0.00852064
+              ],
+              "alerts_per_10k_ci95": [
+                0.0,
+                85.21
+              ]
+            },
+            "logsources": {
+              "process_creation": {
+                "rules": 36,
+                "fp": 0,
+                "n": 447,
+                "fpr": 0.0,
+                "alerts_per_10k": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.00852064
+                ],
+                "alerts_per_10k_ci95": [
+                  0.0,
+                  85.21
+                ]
+              }
+            },
+            "alerts_per_10k_total_stream_context": 0.0
           },
           "SigmaCommunity77": {
-            "fp": 0,
-            "n": 110000,
-            "fpr": 0.0,
-            "alerts_per_10k": 0.0,
-            "wilson95": [
-              0.0,
-              0.0
-            ]
+            "union": {
+              "fp": 0,
+              "n": 447,
+              "fpr": 0.0,
+              "alerts_per_10k": 0.0,
+              "wilson95": [
+                0.0,
+                0.00852064
+              ],
+              "alerts_per_10k_ci95": [
+                0.0,
+                85.21
+              ]
+            },
+            "logsources": {
+              "process_creation": {
+                "rules": 77,
+                "fp": 0,
+                "n": 447,
+                "fpr": 0.0,
+                "alerts_per_10k": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.00852064
+                ],
+                "alerts_per_10k_ci95": [
+                  0.0,
+                  85.21
+                ]
+              }
+            },
+            "alerts_per_10k_total_stream_context": 0.0
           },
           "SigmaHardened": {
-            "fp": 5,
-            "n": 110000,
-            "fpr": 4.5e-05,
-            "alerts_per_10k": 0.45,
-            "wilson95": [
-              0.0,
-              0.0001
-            ]
+            "union": {
+              "fp": 5,
+              "n": 65715,
+              "fpr": 7.609e-05,
+              "alerts_per_10k": 0.76,
+              "wilson95": [
+                3.25e-05,
+                0.00017812
+              ],
+              "alerts_per_10k_ci95": [
+                0.32,
+                1.78
+              ]
+            },
+            "logsources": {
+              "process_access": {
+                "rules": 1,
+                "fp": 0,
+                "n": 20423,
+                "fpr": 0.0,
+                "alerts_per_10k": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.00018806
+                ],
+                "alerts_per_10k_ci95": [
+                  0.0,
+                  1.88
+                ]
+              },
+              "process_creation": {
+                "rules": 17,
+                "fp": 4,
+                "n": 447,
+                "fpr": 0.00894855,
+                "alerts_per_10k": 89.49,
+                "wilson95": [
+                  0.00348526,
+                  0.02277998
+                ],
+                "alerts_per_10k_ci95": [
+                  34.85,
+                  227.8
+                ]
+              },
+              "registry_set": {
+                "rules": 2,
+                "fp": 1,
+                "n": 8204,
+                "fpr": 0.00012189,
+                "alerts_per_10k": 1.22,
+                "wilson95": [
+                  2.152e-05,
+                  0.00069018
+                ],
+                "alerts_per_10k_ci95": [
+                  0.22,
+                  6.9
+                ]
+              },
+              "service:sysmon": {
+                "rules": 2,
+                "fp": 0,
+                "n": 65486,
+                "fpr": 0.0,
+                "alerts_per_10k": 0.0,
+                "wilson95": [
+                  0.0,
+                  5.866e-05
+                ],
+                "alerts_per_10k_ci95": [
+                  0.0,
+                  0.59
+                ]
+              }
+            },
+            "alerts_per_10k_total_stream_context": 0.45
           }
         },
-        "ad_sysmon_eid1_10_13": {
+        "ad_applicable": {
           "XuPCA": {
-            "fp": 282,
-            "n": 8651,
-            "fpr": 0.032597,
-            "alerts_per_10k": 326.0,
-            "wilson95": [
-              0.0291,
-              0.0366
-            ]
+            "all_applicable": {
+              "fp": 282,
+              "n": 29074,
+              "fpr": 0.00969939,
+              "alerts_per_10k": 96.99,
+              "wilson95": [
+                0.00863582,
+                0.0108925
+              ],
+              "alerts_per_10k_ci95": [
+                86.36,
+                108.92
+              ]
+            },
+            "process_creation": {
+              "fp": 16,
+              "n": 447,
+              "fpr": 0.03579418,
+              "alerts_per_10k": 357.94,
+              "wilson95": [
+                0.02215073,
+                0.0573483
+              ],
+              "alerts_per_10k_ci95": [
+                221.51,
+                573.48
+              ]
+            },
+            "process_access": {
+              "fp": 0,
+              "n": 20423,
+              "fpr": 0.0,
+              "alerts_per_10k": 0.0,
+              "wilson95": [
+                0.0,
+                0.00018806
+              ],
+              "alerts_per_10k_ci95": [
+                0.0,
+                1.88
+              ]
+            },
+            "registry_set": {
+              "fp": 266,
+              "n": 8204,
+              "fpr": 0.03242321,
+              "alerts_per_10k": 324.23,
+              "wilson95": [
+                0.02880399,
+                0.0364801
+              ],
+              "alerts_per_10k_ci95": [
+                288.04,
+                364.8
+              ]
+            }
           },
           "IsolationForest": {
-            "fp": 355,
-            "n": 8651,
-            "fpr": 0.041036,
-            "alerts_per_10k": 410.4,
-            "wilson95": [
-              0.0371,
-              0.0454
-            ]
+            "all_applicable": {
+              "fp": 355,
+              "n": 29074,
+              "fpr": 0.01221022,
+              "alerts_per_10k": 122.1,
+              "wilson95": [
+                0.01101072,
+                0.0135386
+              ],
+              "alerts_per_10k_ci95": [
+                110.11,
+                135.39
+              ]
+            },
+            "process_creation": {
+              "fp": 19,
+              "n": 447,
+              "fpr": 0.04250559,
+              "alerts_per_10k": 425.06,
+              "wilson95": [
+                0.02737807,
+                0.06542941
+              ],
+              "alerts_per_10k_ci95": [
+                273.78,
+                654.29
+              ]
+            },
+            "process_access": {
+              "fp": 0,
+              "n": 20423,
+              "fpr": 0.0,
+              "alerts_per_10k": 0.0,
+              "wilson95": [
+                0.0,
+                0.00018806
+              ],
+              "alerts_per_10k_ci95": [
+                0.0,
+                1.88
+              ]
+            },
+            "registry_set": {
+              "fp": 336,
+              "n": 8204,
+              "fpr": 0.04095563,
+              "alerts_per_10k": 409.56,
+              "wilson95": [
+                0.03687754,
+                0.04546341
+              ],
+              "alerts_per_10k_ci95": [
+                368.78,
+                454.63
+              ]
+            }
           },
           "LogCluster": {
-            "fp": 246,
-            "n": 8651,
-            "fpr": 0.028436,
-            "alerts_per_10k": 284.4,
-            "wilson95": [
-              0.0251,
-              0.0322
-            ]
+            "all_applicable": {
+              "fp": 246,
+              "n": 29074,
+              "fpr": 0.00846117,
+              "alerts_per_10k": 84.61,
+              "wilson95": [
+                0.00747133,
+                0.00958088
+              ],
+              "alerts_per_10k_ci95": [
+                74.71,
+                95.81
+              ]
+            },
+            "process_creation": {
+              "fp": 15,
+              "n": 447,
+              "fpr": 0.03355705,
+              "alerts_per_10k": 335.57,
+              "wilson95": [
+                0.02043967,
+                0.05462321
+              ],
+              "alerts_per_10k_ci95": [
+                204.4,
+                546.23
+              ]
+            },
+            "process_access": {
+              "fp": 0,
+              "n": 20423,
+              "fpr": 0.0,
+              "alerts_per_10k": 0.0,
+              "wilson95": [
+                0.0,
+                0.00018806
+              ],
+              "alerts_per_10k_ci95": [
+                0.0,
+                1.88
+              ]
+            },
+            "registry_set": {
+              "fp": 231,
+              "n": 8204,
+              "fpr": 0.028157,
+              "alerts_per_10k": 281.57,
+              "wilson95": [
+                0.02479233,
+                0.03196333
+              ],
+              "alerts_per_10k_ci95": [
+                247.92,
+                319.63
+              ]
+            }
           },
           "DeepLog": {
-            "fp": 236,
-            "n": 8651,
-            "fpr": 0.02728,
-            "alerts_per_10k": 272.8,
-            "wilson95": [
-              0.0241,
-              0.0309
-            ]
+            "all_applicable": {
+              "fp": 236,
+              "n": 29074,
+              "fpr": 0.00811722,
+              "alerts_per_10k": 81.17,
+              "wilson95": [
+                0.00714882,
+                0.00921558
+              ],
+              "alerts_per_10k_ci95": [
+                71.49,
+                92.16
+              ]
+            },
+            "process_creation": {
+              "fp": 15,
+              "n": 447,
+              "fpr": 0.03355705,
+              "alerts_per_10k": 335.57,
+              "wilson95": [
+                0.02043967,
+                0.05462321
+              ],
+              "alerts_per_10k_ci95": [
+                204.4,
+                546.23
+              ]
+            },
+            "process_access": {
+              "fp": 0,
+              "n": 20423,
+              "fpr": 0.0,
+              "alerts_per_10k": 0.0,
+              "wilson95": [
+                0.0,
+                0.00018806
+              ],
+              "alerts_per_10k_ci95": [
+                0.0,
+                1.88
+              ]
+            },
+            "registry_set": {
+              "fp": 221,
+              "n": 8204,
+              "fpr": 0.02693808,
+              "alerts_per_10k": 269.38,
+              "wilson95": [
+                0.02364992,
+                0.03066905
+              ],
+              "alerts_per_10k_ci95": [
+                236.5,
+                306.69
+              ]
+            }
           },
           "LogAnomaly": {
-            "fp": 564,
-            "n": 8651,
-            "fpr": 0.065195,
-            "alerts_per_10k": 651.9,
-            "wilson95": [
-              0.0602,
-              0.0706
-            ]
+            "all_applicable": {
+              "fp": 564,
+              "n": 29074,
+              "fpr": 0.01939878,
+              "alerts_per_10k": 193.99,
+              "wilson95": [
+                0.01787574,
+                0.0210488
+              ],
+              "alerts_per_10k_ci95": [
+                178.76,
+                210.49
+              ]
+            },
+            "process_creation": {
+              "fp": 20,
+              "n": 447,
+              "fpr": 0.04474273,
+              "alerts_per_10k": 447.43,
+              "wilson95": [
+                0.02914807,
+                0.06809555
+              ],
+              "alerts_per_10k_ci95": [
+                291.48,
+                680.96
+              ]
+            },
+            "process_access": {
+              "fp": 0,
+              "n": 20423,
+              "fpr": 0.0,
+              "alerts_per_10k": 0.0,
+              "wilson95": [
+                0.0,
+                0.00018806
+              ],
+              "alerts_per_10k_ci95": [
+                0.0,
+                1.88
+              ]
+            },
+            "registry_set": {
+              "fp": 544,
+              "n": 8204,
+              "fpr": 0.06630912,
+              "alerts_per_10k": 663.09,
+              "wilson95": [
+                0.0611253,
+                0.07189889
+              ],
+              "alerts_per_10k_ci95": [
+                611.25,
+                718.99
+              ]
+            }
           }
         }
       },
       "strict": {
-        "sigma_all_100k": {
+        "sigma_applicable": {
           "SigmaDefault": {
-            "fp": 5,
-            "n": 110000,
-            "fpr": 4.5e-05,
-            "alerts_per_10k": 0.45,
-            "wilson95": [
-              0.0,
-              0.0001
-            ]
+            "union": {
+              "fp": 5,
+              "n": 65715,
+              "fpr": 7.609e-05,
+              "alerts_per_10k": 0.76,
+              "wilson95": [
+                3.25e-05,
+                0.00017812
+              ],
+              "alerts_per_10k_ci95": [
+                0.32,
+                1.78
+              ]
+            },
+            "logsources": {
+              "process_access": {
+                "rules": 1,
+                "fp": 0,
+                "n": 20423,
+                "fpr": 0.0,
+                "alerts_per_10k": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.00018806
+                ],
+                "alerts_per_10k_ci95": [
+                  0.0,
+                  1.88
+                ]
+              },
+              "process_creation": {
+                "rules": 17,
+                "fp": 4,
+                "n": 447,
+                "fpr": 0.00894855,
+                "alerts_per_10k": 89.49,
+                "wilson95": [
+                  0.00348526,
+                  0.02277998
+                ],
+                "alerts_per_10k_ci95": [
+                  34.85,
+                  227.8
+                ]
+              },
+              "registry_set": {
+                "rules": 2,
+                "fp": 1,
+                "n": 8204,
+                "fpr": 0.00012189,
+                "alerts_per_10k": 1.22,
+                "wilson95": [
+                  2.152e-05,
+                  0.00069018
+                ],
+                "alerts_per_10k_ci95": [
+                  0.22,
+                  6.9
+                ]
+              },
+              "service:sysmon": {
+                "rules": 2,
+                "fp": 0,
+                "n": 65486,
+                "fpr": 0.0,
+                "alerts_per_10k": 0.0,
+                "wilson95": [
+                  0.0,
+                  5.866e-05
+                ],
+                "alerts_per_10k_ci95": [
+                  0.0,
+                  0.59
+                ]
+              }
+            },
+            "alerts_per_10k_total_stream_context": 0.45
           },
           "SigmaCommunity36": {
-            "fp": 0,
-            "n": 110000,
-            "fpr": 0.0,
-            "alerts_per_10k": 0.0,
-            "wilson95": [
-              0.0,
-              0.0
-            ]
+            "union": {
+              "fp": 0,
+              "n": 447,
+              "fpr": 0.0,
+              "alerts_per_10k": 0.0,
+              "wilson95": [
+                0.0,
+                0.00852064
+              ],
+              "alerts_per_10k_ci95": [
+                0.0,
+                85.21
+              ]
+            },
+            "logsources": {
+              "process_creation": {
+                "rules": 36,
+                "fp": 0,
+                "n": 447,
+                "fpr": 0.0,
+                "alerts_per_10k": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.00852064
+                ],
+                "alerts_per_10k_ci95": [
+                  0.0,
+                  85.21
+                ]
+              }
+            },
+            "alerts_per_10k_total_stream_context": 0.0
           },
           "SigmaCommunity77": {
-            "fp": 0,
-            "n": 110000,
-            "fpr": 0.0,
-            "alerts_per_10k": 0.0,
-            "wilson95": [
-              0.0,
-              0.0
-            ]
+            "union": {
+              "fp": 0,
+              "n": 447,
+              "fpr": 0.0,
+              "alerts_per_10k": 0.0,
+              "wilson95": [
+                0.0,
+                0.00852064
+              ],
+              "alerts_per_10k_ci95": [
+                0.0,
+                85.21
+              ]
+            },
+            "logsources": {
+              "process_creation": {
+                "rules": 77,
+                "fp": 0,
+                "n": 447,
+                "fpr": 0.0,
+                "alerts_per_10k": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.00852064
+                ],
+                "alerts_per_10k_ci95": [
+                  0.0,
+                  85.21
+                ]
+              }
+            },
+            "alerts_per_10k_total_stream_context": 0.0
           },
           "SigmaHardened": {
-            "fp": 5,
-            "n": 110000,
-            "fpr": 4.5e-05,
-            "alerts_per_10k": 0.45,
-            "wilson95": [
-              0.0,
-              0.0001
-            ]
+            "union": {
+              "fp": 5,
+              "n": 65715,
+              "fpr": 7.609e-05,
+              "alerts_per_10k": 0.76,
+              "wilson95": [
+                3.25e-05,
+                0.00017812
+              ],
+              "alerts_per_10k_ci95": [
+                0.32,
+                1.78
+              ]
+            },
+            "logsources": {
+              "process_access": {
+                "rules": 1,
+                "fp": 0,
+                "n": 20423,
+                "fpr": 0.0,
+                "alerts_per_10k": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.00018806
+                ],
+                "alerts_per_10k_ci95": [
+                  0.0,
+                  1.88
+                ]
+              },
+              "process_creation": {
+                "rules": 17,
+                "fp": 4,
+                "n": 447,
+                "fpr": 0.00894855,
+                "alerts_per_10k": 89.49,
+                "wilson95": [
+                  0.00348526,
+                  0.02277998
+                ],
+                "alerts_per_10k_ci95": [
+                  34.85,
+                  227.8
+                ]
+              },
+              "registry_set": {
+                "rules": 2,
+                "fp": 1,
+                "n": 8204,
+                "fpr": 0.00012189,
+                "alerts_per_10k": 1.22,
+                "wilson95": [
+                  2.152e-05,
+                  0.00069018
+                ],
+                "alerts_per_10k_ci95": [
+                  0.22,
+                  6.9
+                ]
+              },
+              "service:sysmon": {
+                "rules": 2,
+                "fp": 0,
+                "n": 65486,
+                "fpr": 0.0,
+                "alerts_per_10k": 0.0,
+                "wilson95": [
+                  0.0,
+                  5.866e-05
+                ],
+                "alerts_per_10k_ci95": [
+                  0.0,
+                  0.59
+                ]
+              }
+            },
+            "alerts_per_10k_total_stream_context": 0.45
           }
         },
-        "ad_sysmon_eid1_10_13": {
+        "ad_applicable": {
           "XuPCA": {
-            "fp": 284,
-            "n": 8651,
-            "fpr": 0.032829,
-            "alerts_per_10k": 328.3,
-            "wilson95": [
-              0.0293,
-              0.0368
-            ]
+            "all_applicable": {
+              "fp": 284,
+              "n": 29074,
+              "fpr": 0.00976818,
+              "alerts_per_10k": 97.68,
+              "wilson95": [
+                0.00870066,
+                0.01096522
+              ],
+              "alerts_per_10k_ci95": [
+                87.01,
+                109.65
+              ]
+            },
+            "process_creation": {
+              "fp": 16,
+              "n": 447,
+              "fpr": 0.03579418,
+              "alerts_per_10k": 357.94,
+              "wilson95": [
+                0.02215073,
+                0.0573483
+              ],
+              "alerts_per_10k_ci95": [
+                221.51,
+                573.48
+              ]
+            },
+            "process_access": {
+              "fp": 0,
+              "n": 20423,
+              "fpr": 0.0,
+              "alerts_per_10k": 0.0,
+              "wilson95": [
+                0.0,
+                0.00018806
+              ],
+              "alerts_per_10k_ci95": [
+                0.0,
+                1.88
+              ]
+            },
+            "registry_set": {
+              "fp": 268,
+              "n": 8204,
+              "fpr": 0.03266699,
+              "alerts_per_10k": 326.67,
+              "wilson95": [
+                0.02903379,
+                0.03673764
+              ],
+              "alerts_per_10k_ci95": [
+                290.34,
+                367.38
+              ]
+            }
           },
           "IsolationForest": {
-            "fp": 355,
-            "n": 8651,
-            "fpr": 0.041036,
-            "alerts_per_10k": 410.4,
-            "wilson95": [
-              0.0371,
-              0.0454
-            ]
+            "all_applicable": {
+              "fp": 355,
+              "n": 29074,
+              "fpr": 0.01221022,
+              "alerts_per_10k": 122.1,
+              "wilson95": [
+                0.01101072,
+                0.0135386
+              ],
+              "alerts_per_10k_ci95": [
+                110.11,
+                135.39
+              ]
+            },
+            "process_creation": {
+              "fp": 19,
+              "n": 447,
+              "fpr": 0.04250559,
+              "alerts_per_10k": 425.06,
+              "wilson95": [
+                0.02737807,
+                0.06542941
+              ],
+              "alerts_per_10k_ci95": [
+                273.78,
+                654.29
+              ]
+            },
+            "process_access": {
+              "fp": 0,
+              "n": 20423,
+              "fpr": 0.0,
+              "alerts_per_10k": 0.0,
+              "wilson95": [
+                0.0,
+                0.00018806
+              ],
+              "alerts_per_10k_ci95": [
+                0.0,
+                1.88
+              ]
+            },
+            "registry_set": {
+              "fp": 336,
+              "n": 8204,
+              "fpr": 0.04095563,
+              "alerts_per_10k": 409.56,
+              "wilson95": [
+                0.03687754,
+                0.04546341
+              ],
+              "alerts_per_10k_ci95": [
+                368.78,
+                454.63
+              ]
+            }
           },
           "LogCluster": {
-            "fp": 246,
-            "n": 8651,
-            "fpr": 0.028436,
-            "alerts_per_10k": 284.4,
-            "wilson95": [
-              0.0251,
-              0.0322
-            ]
+            "all_applicable": {
+              "fp": 246,
+              "n": 29074,
+              "fpr": 0.00846117,
+              "alerts_per_10k": 84.61,
+              "wilson95": [
+                0.00747133,
+                0.00958088
+              ],
+              "alerts_per_10k_ci95": [
+                74.71,
+                95.81
+              ]
+            },
+            "process_creation": {
+              "fp": 15,
+              "n": 447,
+              "fpr": 0.03355705,
+              "alerts_per_10k": 335.57,
+              "wilson95": [
+                0.02043967,
+                0.05462321
+              ],
+              "alerts_per_10k_ci95": [
+                204.4,
+                546.23
+              ]
+            },
+            "process_access": {
+              "fp": 0,
+              "n": 20423,
+              "fpr": 0.0,
+              "alerts_per_10k": 0.0,
+              "wilson95": [
+                0.0,
+                0.00018806
+              ],
+              "alerts_per_10k_ci95": [
+                0.0,
+                1.88
+              ]
+            },
+            "registry_set": {
+              "fp": 231,
+              "n": 8204,
+              "fpr": 0.028157,
+              "alerts_per_10k": 281.57,
+              "wilson95": [
+                0.02479233,
+                0.03196333
+              ],
+              "alerts_per_10k_ci95": [
+                247.92,
+                319.63
+              ]
+            }
           },
           "DeepLog": {
-            "fp": 236,
-            "n": 8651,
-            "fpr": 0.02728,
-            "alerts_per_10k": 272.8,
-            "wilson95": [
-              0.0241,
-              0.0309
-            ]
+            "all_applicable": {
+              "fp": 236,
+              "n": 29074,
+              "fpr": 0.00811722,
+              "alerts_per_10k": 81.17,
+              "wilson95": [
+                0.00714882,
+                0.00921558
+              ],
+              "alerts_per_10k_ci95": [
+                71.49,
+                92.16
+              ]
+            },
+            "process_creation": {
+              "fp": 15,
+              "n": 447,
+              "fpr": 0.03355705,
+              "alerts_per_10k": 335.57,
+              "wilson95": [
+                0.02043967,
+                0.05462321
+              ],
+              "alerts_per_10k_ci95": [
+                204.4,
+                546.23
+              ]
+            },
+            "process_access": {
+              "fp": 0,
+              "n": 20423,
+              "fpr": 0.0,
+              "alerts_per_10k": 0.0,
+              "wilson95": [
+                0.0,
+                0.00018806
+              ],
+              "alerts_per_10k_ci95": [
+                0.0,
+                1.88
+              ]
+            },
+            "registry_set": {
+              "fp": 221,
+              "n": 8204,
+              "fpr": 0.02693808,
+              "alerts_per_10k": 269.38,
+              "wilson95": [
+                0.02364992,
+                0.03066905
+              ],
+              "alerts_per_10k_ci95": [
+                236.5,
+                306.69
+              ]
+            }
           },
           "LogAnomaly": {
-            "fp": 564,
-            "n": 8651,
-            "fpr": 0.065195,
-            "alerts_per_10k": 651.9,
-            "wilson95": [
-              0.0602,
-              0.0706
-            ]
+            "all_applicable": {
+              "fp": 564,
+              "n": 29074,
+              "fpr": 0.01939878,
+              "alerts_per_10k": 193.99,
+              "wilson95": [
+                0.01787574,
+                0.0210488
+              ],
+              "alerts_per_10k_ci95": [
+                178.76,
+                210.49
+              ]
+            },
+            "process_creation": {
+              "fp": 20,
+              "n": 447,
+              "fpr": 0.04474273,
+              "alerts_per_10k": 447.43,
+              "wilson95": [
+                0.02914807,
+                0.06809555
+              ],
+              "alerts_per_10k_ci95": [
+                291.48,
+                680.96
+              ]
+            },
+            "process_access": {
+              "fp": 0,
+              "n": 20423,
+              "fpr": 0.0,
+              "alerts_per_10k": 0.0,
+              "wilson95": [
+                0.0,
+                0.00018806
+              ],
+              "alerts_per_10k_ci95": [
+                0.0,
+                1.88
+              ]
+            },
+            "registry_set": {
+              "fp": 544,
+              "n": 8204,
+              "fpr": 0.06630912,
+              "alerts_per_10k": 663.09,
+              "wilson95": [
+                0.0611253,
+                0.07189889
+              ],
+              "alerts_per_10k_ci95": [
+                611.25,
+                718.99
+              ]
+            }
           }
         }
       }
@@ -3794,5 +6018,10 @@
       }
     }
   },
-  "elapsed_seconds": 467.8
+  "elapsed_seconds": 467.8,
+  "community_denominators": {
+    "n_total_attacks": 162,
+    "n_applicable": 156,
+    "logsource": "process_creation (Sysmon 1 / Security 4688)"
+  }
 }

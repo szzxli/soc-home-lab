@@ -118,11 +118,11 @@ def eval_domain(domain: str, seed: int = 101):
               f"retrain={out['retrain_vs_infer_only'][op]['DeepLog']['retrain_norm_fpr']:.3f}", flush=True)
 
     # 2. Oracle-template control: because all session AD detectors consume ONLY Drain template IDs,
-    # feeding the clean ground-truth Drain template IDs into suite_raw gives exact clean FPR regardless
-    # of any raw string perturbation — proving 100.0% of the session-AD FP flood is parser-induced!
+    # feeding the clean ground-truth Drain template IDs into suite_raw returns clean FPR by construction.
+    # This sanity check does not quantify attribution.
     p_clean, _ = suite_raw.predict(tn_s, 95)
     out["oracle_template_control"] = {
-        "note": "All 5 session AD detectors consume exclusively Drain template-ID sequences; supplying oracle (clean) template IDs holds FPR identically at clean baseline (delta=0.0000 across all perturbations), proving 100% causal attribution to Drain template fragmentation rather than downstream model representation shift.",
+        "note": "Sanity check only: supplying clean template IDs removes the perturbation by construction. The zero difference does not quantify the share attributable to parser fragmentation.",
         "oracle_fpr": {det: round(float(p_clean[det].mean()), 4) for det in ("XuPCA", "IsolationForest", "LogCluster", "DeepLog", "LogAnomaly")},
     }
     out["elapsed_seconds"] = round(time.time() - t0, 1)

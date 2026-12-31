@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\caption{Task D: AD rates on real OTRF events of the types used in training: Create = 447 process-creation events; Registry = 8{,}204 registry-set events; All = 29{,}074, including 20{,}423 process-access events. }
+\label{tab:taskdad}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{} lcccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{XuPCA: FPR/Alerts per 10k} & \multicolumn{3}{c}{DeepLog: FPR/Alerts per 10k} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Tier & Create & Registry & All & Create & Registry & All \\
+\midrule
+Raw & 0.0447/447.4 & 0.0662/661.9 & 0.0194/193.6 & 0.0515/514.5 & 0.0388/387.6 & 0.0117/117.3 \\
+Light & 0.0358/357.9 & 0.0317/316.9 & 0.0095/94.9 & 0.0403/402.7 & 0.0269/269.4 & 0.0082/82.2 \\
+Medium & 0.0358/357.9 & 0.0324/324.2 & 0.0097/97.0 & 0.0336/335.6 & 0.0269/269.4 & 0.0081/81.2 \\
+Strict & 0.0358/357.9 & 0.0327/326.7 & 0.0098/97.7 & 0.0336/335.6 & 0.0269/269.4 & 0.0081/81.2 \\
+\bottomrule
+\end{tabular}}
+\end{table}

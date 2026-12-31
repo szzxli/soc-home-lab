@@ -1,18 +1,18 @@
 \begin{table}[t]
 \centering
-\caption{Locked-baseline cross-paradigm coupling across three public corpora (5 seeds, validation-only thresholds, locked test splits). Perturbations are synthetic syntax operators applied to real verbatim telemetry; both blind community SigmaHQ sets (first 36-rule selection and expanded 77-rule selection, commit \texttt{a75d8c6}) are reported.}
+\caption{Locked-baseline cross-paradigm coupling across three public corpora (5 seeds, validation-only thresholds, locked test splits). Perturbations are synthetic syntax operators applied to real verbatim telemetry; both blind community SigmaHQ sets (first 36-rule selection and expanded 77-rule selection, commit \texttt{a75d8c6}) are reported. Default and hardened recall use 162 attacks; community recall uses 156 applicable process-creation attacks. Sysmon AD FPR uses 494 paired benign test events per seed. HDFS/BGL rows use seed 101.}
 \label{tab:main}
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
-\resizebox{\linewidth}{!}{\begin{tabular}{@{}llllccc@{}}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}lllccc@{}}
 \toprule
 Corpus (Source) & Detector & Metric & Clean & Perturbed (Raw) & Perturbed (Norm) \\
 \midrule
 \multirow{6}{*}{\shortstack[l]{Sysmon (Real OTRF/Splunk\\162 atk / 1,410 ben,\\29 ATT\&CK tech.)}}
  & SigmaDefault (22 rules) & Recall ($\uparrow$) & 0.457 & 0.229 & 0.414 \\
  & SigmaHardened (22 rules) & Recall ($\uparrow$) & 0.469 & 0.239 & 0.457 \\
- & SigmaCommunity-36 (1st blind) & Recall ($\uparrow$) & 0.123 & 0.037 & 0.117 \\
- & SigmaCommunity-77 (exp.\ blind) & Recall ($\uparrow$) & 0.179 & 0.133 & 0.173 \\
+ & SigmaCommunity-36 (1st blind) & Recall ($\uparrow$) & 0.128 & 0.038 & 0.122 \\
+ & SigmaCommunity-77 (exp.\ blind) & Recall ($\uparrow$) & 0.186 & 0.138 & 0.179 \\
  & XuPCA (Event AD) & Benign FPR ($\downarrow$) & 0.043 & 0.110 & 0.045 \\
  & DeepLog (Event AD) & Benign FPR ($\downarrow$) & 0.053 & 0.070 & 0.048 \\
 \midrule

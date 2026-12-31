@@ -1,0 +1,925 @@
+{
+  "source": "Real Windows attack events with synthetic perturbations",
+  "n_total_attacks": 162,
+  "n_applicable": 156,
+  "tiers": {
+    "raw": {
+      "SigmaCommunity36|clean": {
+        "mean": 0.1282,
+        "std": 0.0
+      },
+      "SigmaCommunity77|clean": {
+        "mean": 0.1859,
+        "std": 0.0
+      },
+      "SigmaCommunity36|caret_tick": {
+        "mean": 0.0192,
+        "std": 0.0
+      },
+      "SigmaCommunity77|caret_tick": {
+        "mean": 0.1346,
+        "std": 0.0
+      },
+      "SigmaCommunity36|quote_case": {
+        "mean": 0.0244,
+        "std": 0.0054
+      },
+      "SigmaCommunity77|quote_case": {
+        "mean": 0.1385,
+        "std": 0.0035
+      },
+      "SigmaCommunity36|path": {
+        "mean": 0.1218,
+        "std": 0.0
+      },
+      "SigmaCommunity77|path": {
+        "mean": 0.1795,
+        "std": 0.0
+      },
+      "SigmaCommunity36|switch_ws": {
+        "mean": 0.0256,
+        "std": 0.0
+      },
+      "SigmaCommunity77|switch_ws": {
+        "mean": 0.1346,
+        "std": 0.0
+      },
+      "SigmaCommunity36|encoding": {
+        "mean": 0.0192,
+        "std": 0.0
+      },
+      "SigmaCommunity77|encoding": {
+        "mean": 0.1282,
+        "std": 0.0
+      },
+      "SigmaCommunity36|unicode": {
+        "mean": 0.0192,
+        "std": 0.0
+      },
+      "SigmaCommunity77|unicode": {
+        "mean": 0.1154,
+        "std": 0.0
+      }
+    },
+    "light": {
+      "SigmaCommunity36|clean": {
+        "mean": 0.1218,
+        "std": 0.0
+      },
+      "SigmaCommunity77|clean": {
+        "mean": 0.1731,
+        "std": 0.0
+      },
+      "SigmaCommunity36|caret_tick": {
+        "mean": 0.0192,
+        "std": 0.0
+      },
+      "SigmaCommunity77|caret_tick": {
+        "mean": 0.1282,
+        "std": 0.0
+      },
+      "SigmaCommunity36|quote_case": {
+        "mean": 0.0205,
+        "std": 0.0029
+      },
+      "SigmaCommunity77|quote_case": {
+        "mean": 0.1308,
+        "std": 0.0035
+      },
+      "SigmaCommunity36|path": {
+        "mean": 0.1218,
+        "std": 0.0
+      },
+      "SigmaCommunity77|path": {
+        "mean": 0.1731,
+        "std": 0.0
+      },
+      "SigmaCommunity36|switch_ws": {
+        "mean": 0.0256,
+        "std": 0.0
+      },
+      "SigmaCommunity77|switch_ws": {
+        "mean": 0.1346,
+        "std": 0.0
+      },
+      "SigmaCommunity36|encoding": {
+        "mean": 0.0192,
+        "std": 0.0
+      },
+      "SigmaCommunity77|encoding": {
+        "mean": 0.1218,
+        "std": 0.0
+      },
+      "SigmaCommunity36|unicode": {
+        "mean": 0.0192,
+        "std": 0.0
+      },
+      "SigmaCommunity77|unicode": {
+        "mean": 0.1218,
+        "std": 0.0
+      }
+    },
+    "medium": {
+      "SigmaCommunity36|clean": {
+        "mean": 0.1218,
+        "std": 0.0
+      },
+      "SigmaCommunity77|clean": {
+        "mean": 0.1795,
+        "std": 0.0
+      },
+      "SigmaCommunity36|caret_tick": {
+        "mean": 0.1218,
+        "std": 0.0
+      },
+      "SigmaCommunity77|caret_tick": {
+        "mean": 0.1795,
+        "std": 0.0
+      },
+      "SigmaCommunity36|quote_case": {
+        "mean": 0.1218,
+        "std": 0.0
+      },
+      "SigmaCommunity77|quote_case": {
+        "mean": 0.1795,
+        "std": 0.0
+      },
+      "SigmaCommunity36|path": {
+        "mean": 0.1218,
+        "std": 0.0
+      },
+      "SigmaCommunity77|path": {
+        "mean": 0.1795,
+        "std": 0.0
+      },
+      "SigmaCommunity36|switch_ws": {
+        "mean": 0.1218,
+        "std": 0.0
+      },
+      "SigmaCommunity77|switch_ws": {
+        "mean": 0.1795,
+        "std": 0.0
+      },
+      "SigmaCommunity36|encoding": {
+        "mean": 0.1218,
+        "std": 0.0
+      },
+      "SigmaCommunity77|encoding": {
+        "mean": 0.1795,
+        "std": 0.0
+      },
+      "SigmaCommunity36|unicode": {
+        "mean": 0.0192,
+        "std": 0.0
+      },
+      "SigmaCommunity77|unicode": {
+        "mean": 0.1218,
+        "std": 0.0
+      }
+    },
+    "strict": {
+      "SigmaCommunity36|clean": {
+        "mean": 0.1218,
+        "std": 0.0
+      },
+      "SigmaCommunity77|clean": {
+        "mean": 0.1795,
+        "std": 0.0
+      },
+      "SigmaCommunity36|caret_tick": {
+        "mean": 0.1218,
+        "std": 0.0
+      },
+      "SigmaCommunity77|caret_tick": {
+        "mean": 0.1795,
+        "std": 0.0
+      },
+      "SigmaCommunity36|quote_case": {
+        "mean": 0.1218,
+        "std": 0.0
+      },
+      "SigmaCommunity77|quote_case": {
+        "mean": 0.1795,
+        "std": 0.0
+      },
+      "SigmaCommunity36|path": {
+        "mean": 0.1218,
+        "std": 0.0
+      },
+      "SigmaCommunity77|path": {
+        "mean": 0.1795,
+        "std": 0.0
+      },
+      "SigmaCommunity36|switch_ws": {
+        "mean": 0.1218,
+        "std": 0.0
+      },
+      "SigmaCommunity77|switch_ws": {
+        "mean": 0.1795,
+        "std": 0.0
+      },
+      "SigmaCommunity36|encoding": {
+        "mean": 0.1218,
+        "std": 0.0
+      },
+      "SigmaCommunity77|encoding": {
+        "mean": 0.1795,
+        "std": 0.0
+      },
+      "SigmaCommunity36|unicode": {
+        "mean": 0.1218,
+        "std": 0.0
+      },
+      "SigmaCommunity77|unicode": {
+        "mean": 0.1795,
+        "std": 0.0
+      }
+    }
+  },
+  "adaptive": {
+    "adapt_triple_pct": {
+      "raw": {
+        "SigmaCommunity36": {
+          "hits": 18,
+          "n": 156,
+          "recall": 0.1154,
+          "wilson95": [
+            0.074244,
+            0.175012
+          ]
+        },
+        "SigmaCommunity77": {
+          "hits": 25,
+          "n": 156,
+          "recall": 0.1603,
+          "wilson95": [
+            0.110968,
+            0.225875
+          ]
+        }
+      },
+      "light": {
+        "SigmaCommunity36": {
+          "hits": 18,
+          "n": 156,
+          "recall": 0.1154,
+          "wilson95": [
+            0.074244,
+            0.175012
+          ]
+        },
+        "SigmaCommunity77": {
+          "hits": 24,
+          "n": 156,
+          "recall": 0.1538,
+          "wilson95": [
+            0.105617,
+            0.218714
+          ]
+        }
+      },
+      "medium": {
+        "SigmaCommunity36": {
+          "hits": 18,
+          "n": 156,
+          "recall": 0.1154,
+          "wilson95": [
+            0.074244,
+            0.175012
+          ]
+        },
+        "SigmaCommunity77": {
+          "hits": 25,
+          "n": 156,
+          "recall": 0.1603,
+          "wilson95": [
+            0.110968,
+            0.225875
+          ]
+        }
+      },
+      "strict": {
+        "SigmaCommunity36": {
+          "hits": 19,
+          "n": 156,
+          "recall": 0.1218,
+          "wilson95": [
+            0.079375,
+            0.182393
+          ]
+        },
+        "SigmaCommunity77": {
+          "hits": 28,
+          "n": 156,
+          "recall": 0.1795,
+          "wilson95": [
+            0.127201,
+            0.247179
+          ]
+        }
+      }
+    },
+    "adapt_url_b64_nest": {
+      "raw": {
+        "SigmaCommunity36": {
+          "hits": 2,
+          "n": 156,
+          "recall": 0.0128,
+          "wilson95": [
+            0.003523,
+            0.045535
+          ]
+        },
+        "SigmaCommunity77": {
+          "hits": 8,
+          "n": 156,
+          "recall": 0.0513,
+          "wilson95": [
+            0.026211,
+            0.097921
+          ]
+        }
+      },
+      "light": {
+        "SigmaCommunity36": {
+          "hits": 2,
+          "n": 156,
+          "recall": 0.0128,
+          "wilson95": [
+            0.003523,
+            0.045535
+          ]
+        },
+        "SigmaCommunity77": {
+          "hits": 8,
+          "n": 156,
+          "recall": 0.0513,
+          "wilson95": [
+            0.026211,
+            0.097921
+          ]
+        }
+      },
+      "medium": {
+        "SigmaCommunity36": {
+          "hits": 2,
+          "n": 156,
+          "recall": 0.0128,
+          "wilson95": [
+            0.003523,
+            0.045535
+          ]
+        },
+        "SigmaCommunity77": {
+          "hits": 8,
+          "n": 156,
+          "recall": 0.0513,
+          "wilson95": [
+            0.026211,
+            0.097921
+          ]
+        }
+      },
+      "strict": {
+        "SigmaCommunity36": {
+          "hits": 2,
+          "n": 156,
+          "recall": 0.0128,
+          "wilson95": [
+            0.003523,
+            0.045535
+          ]
+        },
+        "SigmaCommunity77": {
+          "hits": 8,
+          "n": 156,
+          "recall": 0.0513,
+          "wilson95": [
+            0.026211,
+            0.097921
+          ]
+        }
+      }
+    },
+    "adapt_cmd_env_empty": {
+      "raw": {
+        "SigmaCommunity36": {
+          "hits": 18,
+          "n": 156,
+          "recall": 0.1154,
+          "wilson95": [
+            0.074244,
+            0.175012
+          ]
+        },
+        "SigmaCommunity77": {
+          "hits": 25,
+          "n": 156,
+          "recall": 0.1603,
+          "wilson95": [
+            0.110968,
+            0.225875
+          ]
+        }
+      },
+      "light": {
+        "SigmaCommunity36": {
+          "hits": 18,
+          "n": 156,
+          "recall": 0.1154,
+          "wilson95": [
+            0.074244,
+            0.175012
+          ]
+        },
+        "SigmaCommunity77": {
+          "hits": 24,
+          "n": 156,
+          "recall": 0.1538,
+          "wilson95": [
+            0.105617,
+            0.218714
+          ]
+        }
+      },
+      "medium": {
+        "SigmaCommunity36": {
+          "hits": 18,
+          "n": 156,
+          "recall": 0.1154,
+          "wilson95": [
+            0.074244,
+            0.175012
+          ]
+        },
+        "SigmaCommunity77": {
+          "hits": 25,
+          "n": 156,
+          "recall": 0.1603,
+          "wilson95": [
+            0.110968,
+            0.225875
+          ]
+        }
+      },
+      "strict": {
+        "SigmaCommunity36": {
+          "hits": 18,
+          "n": 156,
+          "recall": 0.1154,
+          "wilson95": [
+            0.074244,
+            0.175012
+          ]
+        },
+        "SigmaCommunity77": {
+          "hits": 25,
+          "n": 156,
+          "recall": 0.1603,
+          "wilson95": [
+            0.110968,
+            0.225875
+          ]
+        }
+      }
+    },
+    "adapt_asym_quote": {
+      "raw": {
+        "SigmaCommunity36": {
+          "hits": 19,
+          "n": 156,
+          "recall": 0.1218,
+          "wilson95": [
+            0.079375,
+            0.182393
+          ]
+        },
+        "SigmaCommunity77": {
+          "hits": 27,
+          "n": 156,
+          "recall": 0.1731,
+          "wilson95": [
+            0.121762,
+            0.240106
+          ]
+        }
+      },
+      "light": {
+        "SigmaCommunity36": {
+          "hits": 18,
+          "n": 156,
+          "recall": 0.1154,
+          "wilson95": [
+            0.074244,
+            0.175012
+          ]
+        },
+        "SigmaCommunity77": {
+          "hits": 25,
+          "n": 156,
+          "recall": 0.1603,
+          "wilson95": [
+            0.110968,
+            0.225875
+          ]
+        }
+      },
+      "medium": {
+        "SigmaCommunity36": {
+          "hits": 18,
+          "n": 156,
+          "recall": 0.1154,
+          "wilson95": [
+            0.074244,
+            0.175012
+          ]
+        },
+        "SigmaCommunity77": {
+          "hits": 26,
+          "n": 156,
+          "recall": 0.1667,
+          "wilson95": [
+            0.11635,
+            0.233005
+          ]
+        }
+      },
+      "strict": {
+        "SigmaCommunity36": {
+          "hits": 19,
+          "n": 156,
+          "recall": 0.1218,
+          "wilson95": [
+            0.079375,
+            0.182393
+          ]
+        },
+        "SigmaCommunity77": {
+          "hits": 27,
+          "n": 156,
+          "recall": 0.1731,
+          "wilson95": [
+            0.121762,
+            0.240106
+          ]
+        }
+      }
+    },
+    "adapt_unmapped_uni": {
+      "raw": {
+        "SigmaCommunity36": {
+          "hits": 3,
+          "n": 156,
+          "recall": 0.0192,
+          "wilson95": [
+            0.006561,
+            0.055009
+          ]
+        },
+        "SigmaCommunity77": {
+          "hits": 19,
+          "n": 156,
+          "recall": 0.1218,
+          "wilson95": [
+            0.079375,
+            0.182393
+          ]
+        }
+      },
+      "light": {
+        "SigmaCommunity36": {
+          "hits": 3,
+          "n": 156,
+          "recall": 0.0192,
+          "wilson95": [
+            0.006561,
+            0.055009
+          ]
+        },
+        "SigmaCommunity77": {
+          "hits": 19,
+          "n": 156,
+          "recall": 0.1218,
+          "wilson95": [
+            0.079375,
+            0.182393
+          ]
+        }
+      },
+      "medium": {
+        "SigmaCommunity36": {
+          "hits": 3,
+          "n": 156,
+          "recall": 0.0192,
+          "wilson95": [
+            0.006561,
+            0.055009
+          ]
+        },
+        "SigmaCommunity77": {
+          "hits": 19,
+          "n": 156,
+          "recall": 0.1218,
+          "wilson95": [
+            0.079375,
+            0.182393
+          ]
+        }
+      },
+      "strict": {
+        "SigmaCommunity36": {
+          "hits": 3,
+          "n": 156,
+          "recall": 0.0192,
+          "wilson95": [
+            0.006561,
+            0.055009
+          ]
+        },
+        "SigmaCommunity77": {
+          "hits": 20,
+          "n": 156,
+          "recall": 0.1282,
+          "wilson95": [
+            0.084548,
+            0.189733
+          ]
+        }
+      }
+    },
+    "adapt_env_concat": {
+      "raw": {
+        "SigmaCommunity36": {
+          "hits": 19,
+          "n": 156,
+          "recall": 0.1218,
+          "wilson95": [
+            0.079375,
+            0.182393
+          ]
+        },
+        "SigmaCommunity77": {
+          "hits": 27,
+          "n": 156,
+          "recall": 0.1731,
+          "wilson95": [
+            0.121762,
+            0.240106
+          ]
+        }
+      },
+      "light": {
+        "SigmaCommunity36": {
+          "hits": 18,
+          "n": 156,
+          "recall": 0.1154,
+          "wilson95": [
+            0.074244,
+            0.175012
+          ]
+        },
+        "SigmaCommunity77": {
+          "hits": 25,
+          "n": 156,
+          "recall": 0.1603,
+          "wilson95": [
+            0.110968,
+            0.225875
+          ]
+        }
+      },
+      "medium": {
+        "SigmaCommunity36": {
+          "hits": 18,
+          "n": 156,
+          "recall": 0.1154,
+          "wilson95": [
+            0.074244,
+            0.175012
+          ]
+        },
+        "SigmaCommunity77": {
+          "hits": 26,
+          "n": 156,
+          "recall": 0.1667,
+          "wilson95": [
+            0.11635,
+            0.233005
+          ]
+        }
+      },
+      "strict": {
+        "SigmaCommunity36": {
+          "hits": 18,
+          "n": 156,
+          "recall": 0.1154,
+          "wilson95": [
+            0.074244,
+            0.175012
+          ]
+        },
+        "SigmaCommunity77": {
+          "hits": 26,
+          "n": 156,
+          "recall": 0.1667,
+          "wilson95": [
+            0.11635,
+            0.233005
+          ]
+        }
+      }
+    },
+    "adapt_short_path_83": {
+      "raw": {
+        "SigmaCommunity36": {
+          "hits": 20,
+          "n": 156,
+          "recall": 0.1282,
+          "wilson95": [
+            0.084548,
+            0.189733
+          ]
+        },
+        "SigmaCommunity77": {
+          "hits": 29,
+          "n": 156,
+          "recall": 0.1859,
+          "wilson95": [
+            0.132667,
+            0.254225
+          ]
+        }
+      },
+      "light": {
+        "SigmaCommunity36": {
+          "hits": 19,
+          "n": 156,
+          "recall": 0.1218,
+          "wilson95": [
+            0.079375,
+            0.182393
+          ]
+        },
+        "SigmaCommunity77": {
+          "hits": 27,
+          "n": 156,
+          "recall": 0.1731,
+          "wilson95": [
+            0.121762,
+            0.240106
+          ]
+        }
+      },
+      "medium": {
+        "SigmaCommunity36": {
+          "hits": 19,
+          "n": 156,
+          "recall": 0.1218,
+          "wilson95": [
+            0.079375,
+            0.182393
+          ]
+        },
+        "SigmaCommunity77": {
+          "hits": 28,
+          "n": 156,
+          "recall": 0.1795,
+          "wilson95": [
+            0.127201,
+            0.247179
+          ]
+        }
+      },
+      "strict": {
+        "SigmaCommunity36": {
+          "hits": 19,
+          "n": 156,
+          "recall": 0.1218,
+          "wilson95": [
+            0.079375,
+            0.182393
+          ]
+        },
+        "SigmaCommunity77": {
+          "hits": 28,
+          "n": 156,
+          "recall": 0.1795,
+          "wilson95": [
+            0.127201,
+            0.247179
+          ]
+        }
+      }
+    },
+    "adapt_depth5_pct": {
+      "raw": {
+        "SigmaCommunity36": {
+          "hits": 18,
+          "n": 156,
+          "recall": 0.1154,
+          "wilson95": [
+            0.074244,
+            0.175012
+          ]
+        },
+        "SigmaCommunity77": {
+          "hits": 25,
+          "n": 156,
+          "recall": 0.1603,
+          "wilson95": [
+            0.110968,
+            0.225875
+          ]
+        }
+      },
+      "light": {
+        "SigmaCommunity36": {
+          "hits": 18,
+          "n": 156,
+          "recall": 0.1154,
+          "wilson95": [
+            0.074244,
+            0.175012
+          ]
+        },
+        "SigmaCommunity77": {
+          "hits": 24,
+          "n": 156,
+          "recall": 0.1538,
+          "wilson95": [
+            0.105617,
+            0.218714
+          ]
+        }
+      },
+      "medium": {
+        "SigmaCommunity36": {
+          "hits": 18,
+          "n": 156,
+          "recall": 0.1154,
+          "wilson95": [
+            0.074244,
+            0.175012
+          ]
+        },
+        "SigmaCommunity77": {
+          "hits": 25,
+          "n": 156,
+          "recall": 0.1603,
+          "wilson95": [
+            0.110968,
+            0.225875
+          ]
+        }
+      },
+      "strict": {
+        "SigmaCommunity36": {
+          "hits": 18,
+          "n": 156,
+          "recall": 0.1154,
+          "wilson95": [
+            0.074244,
+            0.175012
+          ]
+        },
+        "SigmaCommunity77": {
+          "hits": 25,
+          "n": 156,
+          "recall": 0.1603,
+          "wilson95": [
+            0.110968,
+            0.225875
+          ]
+        }
+      }
+    }
+  },
+  "clean_adaptive": {
+    "raw": {
+      "SigmaCommunity36": 0.1282051282051282,
+      "SigmaCommunity77": 0.1858974358974359
+    },
+    "light": {
+      "SigmaCommunity36": 0.12179487179487179,
+      "SigmaCommunity77": 0.17307692307692307
+    },
+    "medium": {
+      "SigmaCommunity36": 0.12179487179487179,
+      "SigmaCommunity77": 0.1794871794871795
+    },
+    "strict": {
+      "SigmaCommunity36": 0.12179487179487179,
+      "SigmaCommunity77": 0.1794871794871795
+    }
+  },
+  "outside_scope_hits": 0,
+  "cumulative": {
+    "L0_none": 0.9615,
+    "L1_encoding": 0.9434,
+    "L2_unicode": 0.9252,
+    "L3_caret_tick": 0.9071,
+    "L4_quote_case": 0.89,
+    "L5_switch_ws": 0.8782,
+    "L6_path": 0.8782
+  }
+}

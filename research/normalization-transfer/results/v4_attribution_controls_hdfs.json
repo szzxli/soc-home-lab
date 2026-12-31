@@ -1,0 +1,1847 @@
+{
+  "domain": "hdfs",
+  "seed": 101,
+  "n_train": 20000,
+  "n_val": 5000,
+  "n_test_norm": 24268,
+  "n_test_anom": 732,
+  "source": "Real Loghub HDFS with synthetic perturbations, reported separately",
+  "definition": "share = 1 - (FPR_control_perturbed - FPR_control_clean) / (FPR_raw_perturbed - FPR_raw_clean); undefined if raw excess <= 0.01. CIs: 1000 paired bootstrap resamples of test sessions, conditional on fitted models and fixed seed 101.",
+  "operators": {
+    "clean": {
+      "mapping_agreement_with_clean_ids": 0.999968,
+      "mapping_lines": 473467,
+      "detectors": {
+        "XuPCA": {
+          "raw": {
+            "fp": 1141,
+            "n": 24268,
+            "fpr": 0.047017,
+            "wilson95": [
+              0.044424,
+              0.049752
+            ]
+          },
+          "nearest": {
+            "fp": 1141,
+            "n": 24268,
+            "fpr": 0.047017,
+            "wilson95": [
+              0.044424,
+              0.049752
+            ]
+          },
+          "adapted": {
+            "fp": 1141,
+            "n": 24268,
+            "fpr": 0.047017,
+            "wilson95": [
+              0.044424,
+              0.049752
+            ]
+          },
+          "nearest_anom_recall": 0.904372,
+          "adapted_anom_recall": 0.904372
+        },
+        "IsolationForest": {
+          "raw": {
+            "fp": 996,
+            "n": 24268,
+            "fpr": 0.041042,
+            "wilson95": [
+              0.038617,
+              0.043611
+            ]
+          },
+          "nearest": {
+            "fp": 996,
+            "n": 24268,
+            "fpr": 0.041042,
+            "wilson95": [
+              0.038617,
+              0.043611
+            ]
+          },
+          "adapted": {
+            "fp": 996,
+            "n": 24268,
+            "fpr": 0.041042,
+            "wilson95": [
+              0.038617,
+              0.043611
+            ]
+          },
+          "nearest_anom_recall": 0.987705,
+          "adapted_anom_recall": 0.963115
+        },
+        "LogCluster": {
+          "raw": {
+            "fp": 1156,
+            "n": 24268,
+            "fpr": 0.047635,
+            "wilson95": [
+              0.045026,
+              0.050387
+            ]
+          },
+          "nearest": {
+            "fp": 1155,
+            "n": 24268,
+            "fpr": 0.047594,
+            "wilson95": [
+              0.044986,
+              0.050345
+            ]
+          },
+          "adapted": {
+            "fp": 1156,
+            "n": 24268,
+            "fpr": 0.047635,
+            "wilson95": [
+              0.045026,
+              0.050387
+            ]
+          },
+          "nearest_anom_recall": 0.998634,
+          "adapted_anom_recall": 0.998634
+        },
+        "DeepLog": {
+          "raw": {
+            "fp": 675,
+            "n": 24268,
+            "fpr": 0.027814,
+            "wilson95": [
+              0.025819,
+              0.029959
+            ]
+          },
+          "nearest": {
+            "fp": 675,
+            "n": 24268,
+            "fpr": 0.027814,
+            "wilson95": [
+              0.025819,
+              0.029959
+            ]
+          },
+          "adapted": {
+            "fp": 675,
+            "n": 24268,
+            "fpr": 0.027814,
+            "wilson95": [
+              0.025819,
+              0.029959
+            ]
+          },
+          "nearest_anom_recall": 0.801913,
+          "adapted_anom_recall": 0.830601
+        },
+        "LogAnomaly": {
+          "raw": {
+            "fp": 1157,
+            "n": 24268,
+            "fpr": 0.047676,
+            "wilson95": [
+              0.045066,
+              0.050429
+            ]
+          },
+          "nearest": {
+            "fp": 1157,
+            "n": 24268,
+            "fpr": 0.047676,
+            "wilson95": [
+              0.045066,
+              0.050429
+            ]
+          },
+          "adapted": {
+            "fp": 1157,
+            "n": 24268,
+            "fpr": 0.047676,
+            "wilson95": [
+              0.045066,
+              0.050429
+            ]
+          },
+          "nearest_anom_recall": 0.916667,
+          "adapted_anom_recall": 0.916667
+        }
+      },
+      "parser_free": {
+        "word": {
+          "fpr": {
+            "fp": 1124,
+            "n": 24268,
+            "fpr": 0.046316,
+            "wilson95": [
+              0.043743,
+              0.049033
+            ]
+          },
+          "anom_recall": 0.418033
+        },
+        "char": {
+          "fpr": {
+            "fp": 1269,
+            "n": 24268,
+            "fpr": 0.052291,
+            "wilson95": [
+              0.04956,
+              0.055163
+            ]
+          },
+          "anom_recall": 0.411202
+        }
+      }
+    },
+    "caret_tick": {
+      "mapping_agreement_with_clean_ids": 0.994042,
+      "mapping_lines": 473467,
+      "detectors": {
+        "XuPCA": {
+          "raw": {
+            "fp": 24268,
+            "n": 24268,
+            "fpr": 1.0,
+            "wilson95": [
+              0.999842,
+              1.0
+            ]
+          },
+          "nearest": {
+            "fp": 3946,
+            "n": 24268,
+            "fpr": 0.162601,
+            "wilson95": [
+              0.158012,
+              0.167297
+            ]
+          },
+          "adapted": {
+            "fp": 1141,
+            "n": 24268,
+            "fpr": 0.047017,
+            "wilson95": [
+              0.044424,
+              0.049752
+            ]
+          },
+          "nearest_anom_recall": 0.904372,
+          "adapted_anom_recall": 0.904372
+        },
+        "IsolationForest": {
+          "raw": {
+            "fp": 24268,
+            "n": 24268,
+            "fpr": 1.0,
+            "wilson95": [
+              0.999842,
+              1.0
+            ]
+          },
+          "nearest": {
+            "fp": 3754,
+            "n": 24268,
+            "fpr": 0.154689,
+            "wilson95": [
+              0.150194,
+              0.159293
+            ]
+          },
+          "adapted": {
+            "fp": 996,
+            "n": 24268,
+            "fpr": 0.041042,
+            "wilson95": [
+              0.038617,
+              0.043611
+            ]
+          },
+          "nearest_anom_recall": 0.987705,
+          "adapted_anom_recall": 0.963115
+        },
+        "LogCluster": {
+          "raw": {
+            "fp": 24268,
+            "n": 24268,
+            "fpr": 1.0,
+            "wilson95": [
+              0.999842,
+              1.0
+            ]
+          },
+          "nearest": {
+            "fp": 3913,
+            "n": 24268,
+            "fpr": 0.161241,
+            "wilson95": [
+              0.156668,
+              0.165922
+            ]
+          },
+          "adapted": {
+            "fp": 1156,
+            "n": 24268,
+            "fpr": 0.047635,
+            "wilson95": [
+              0.045026,
+              0.050387
+            ]
+          },
+          "nearest_anom_recall": 0.998634,
+          "adapted_anom_recall": 0.998634
+        },
+        "DeepLog": {
+          "raw": {
+            "fp": 24268,
+            "n": 24268,
+            "fpr": 1.0,
+            "wilson95": [
+              0.999842,
+              1.0
+            ]
+          },
+          "nearest": {
+            "fp": 881,
+            "n": 24268,
+            "fpr": 0.036303,
+            "wilson95": [
+              0.034022,
+              0.038731
+            ]
+          },
+          "adapted": {
+            "fp": 671,
+            "n": 24268,
+            "fpr": 0.02765,
+            "wilson95": [
+              0.02566,
+              0.029788
+            ]
+          },
+          "nearest_anom_recall": 0.806011,
+          "adapted_anom_recall": 0.830601
+        },
+        "LogAnomaly": {
+          "raw": {
+            "fp": 24268,
+            "n": 24268,
+            "fpr": 1.0,
+            "wilson95": [
+              0.999842,
+              1.0
+            ]
+          },
+          "nearest": {
+            "fp": 3955,
+            "n": 24268,
+            "fpr": 0.162972,
+            "wilson95": [
+              0.158378,
+              0.167672
+            ]
+          },
+          "adapted": {
+            "fp": 1158,
+            "n": 24268,
+            "fpr": 0.047717,
+            "wilson95": [
+              0.045106,
+              0.050471
+            ]
+          },
+          "nearest_anom_recall": 0.916667,
+          "adapted_anom_recall": 0.916667
+        }
+      },
+      "parser_free": {
+        "word": {
+          "fpr": {
+            "fp": 24268,
+            "n": 24268,
+            "fpr": 1.0,
+            "wilson95": [
+              0.999842,
+              1.0
+            ]
+          },
+          "anom_recall": 1.0
+        },
+        "char": {
+          "fpr": {
+            "fp": 24268,
+            "n": 24268,
+            "fpr": 1.0,
+            "wilson95": [
+              0.999842,
+              1.0
+            ]
+          },
+          "anom_recall": 1.0
+        }
+      },
+      "adapted_added_templates": 16,
+      "adapted_oov": 3e-06
+    },
+    "quote_case": {
+      "mapping_agreement_with_clean_ids": 0.872646,
+      "mapping_lines": 473467,
+      "detectors": {
+        "XuPCA": {
+          "raw": {
+            "fp": 24268,
+            "n": 24268,
+            "fpr": 1.0,
+            "wilson95": [
+              0.999842,
+              1.0
+            ]
+          },
+          "nearest": {
+            "fp": 24186,
+            "n": 24268,
+            "fpr": 0.996621,
+            "wilson95": [
+              0.995808,
+              0.997277
+            ]
+          },
+          "adapted": {
+            "fp": 1204,
+            "n": 24268,
+            "fpr": 0.049613,
+            "wilson95": [
+              0.046951,
+              0.052417
+            ]
+          },
+          "nearest_anom_recall": 0.998634,
+          "adapted_anom_recall": 0.893443
+        },
+        "IsolationForest": {
+          "raw": {
+            "fp": 24268,
+            "n": 24268,
+            "fpr": 1.0,
+            "wilson95": [
+              0.999842,
+              1.0
+            ]
+          },
+          "nearest": {
+            "fp": 23976,
+            "n": 24268,
+            "fpr": 0.987968,
+            "wilson95": [
+              0.986517,
+              0.989264
+            ]
+          },
+          "adapted": {
+            "fp": 1217,
+            "n": 24268,
+            "fpr": 0.050148,
+            "wilson95": [
+              0.047473,
+              0.052966
+            ]
+          },
+          "nearest_anom_recall": 0.998634,
+          "adapted_anom_recall": 0.693989
+        },
+        "LogCluster": {
+          "raw": {
+            "fp": 24268,
+            "n": 24268,
+            "fpr": 1.0,
+            "wilson95": [
+              0.999842,
+              1.0
+            ]
+          },
+          "nearest": {
+            "fp": 24189,
+            "n": 24268,
+            "fpr": 0.996745,
+            "wilson95": [
+              0.995945,
+              0.997387
+            ]
+          },
+          "adapted": {
+            "fp": 1134,
+            "n": 24268,
+            "fpr": 0.046728,
+            "wilson95": [
+              0.044144,
+              0.049456
+            ]
+          },
+          "nearest_anom_recall": 1.0,
+          "adapted_anom_recall": 0.579235
+        },
+        "DeepLog": {
+          "raw": {
+            "fp": 24268,
+            "n": 24268,
+            "fpr": 1.0,
+            "wilson95": [
+              0.999842,
+              1.0
+            ]
+          },
+          "nearest": {
+            "fp": 23667,
+            "n": 24268,
+            "fpr": 0.975235,
+            "wilson95": [
+              0.973203,
+              0.977116
+            ]
+          },
+          "adapted": {
+            "fp": 851,
+            "n": 24268,
+            "fpr": 0.035067,
+            "wilson95": [
+              0.032825,
+              0.037456
+            ]
+          },
+          "nearest_anom_recall": 0.804645,
+          "adapted_anom_recall": 0.830601
+        },
+        "LogAnomaly": {
+          "raw": {
+            "fp": 24268,
+            "n": 24268,
+            "fpr": 1.0,
+            "wilson95": [
+              0.999842,
+              1.0
+            ]
+          },
+          "nearest": {
+            "fp": 24186,
+            "n": 24268,
+            "fpr": 0.996621,
+            "wilson95": [
+              0.995808,
+              0.997277
+            ]
+          },
+          "adapted": {
+            "fp": 1203,
+            "n": 24268,
+            "fpr": 0.049571,
+            "wilson95": [
+              0.046911,
+              0.052374
+            ]
+          },
+          "nearest_anom_recall": 0.998634,
+          "adapted_anom_recall": 0.898907
+        }
+      },
+      "parser_free": {
+        "word": {
+          "fpr": {
+            "fp": 24268,
+            "n": 24268,
+            "fpr": 1.0,
+            "wilson95": [
+              0.999842,
+              1.0
+            ]
+          },
+          "anom_recall": 1.0
+        },
+        "char": {
+          "fpr": {
+            "fp": 24268,
+            "n": 24268,
+            "fpr": 1.0,
+            "wilson95": [
+              0.999842,
+              1.0
+            ]
+          },
+          "anom_recall": 1.0
+        }
+      },
+      "adapted_added_templates": 45,
+      "adapted_oov": 7e-06
+    },
+    "encoding": {
+      "mapping_agreement_with_clean_ids": 0.630931,
+      "mapping_lines": 473467,
+      "detectors": {
+        "XuPCA": {
+          "raw": {
+            "fp": 24268,
+            "n": 24268,
+            "fpr": 1.0,
+            "wilson95": [
+              0.999842,
+              1.0
+            ]
+          },
+          "nearest": {
+            "fp": 24268,
+            "n": 24268,
+            "fpr": 1.0,
+            "wilson95": [
+              0.999842,
+              1.0
+            ]
+          },
+          "adapted": {
+            "fp": 1141,
+            "n": 24268,
+            "fpr": 0.047017,
+            "wilson95": [
+              0.044424,
+              0.049752
+            ]
+          },
+          "nearest_anom_recall": 1.0,
+          "adapted_anom_recall": 0.904372
+        },
+        "IsolationForest": {
+          "raw": {
+            "fp": 24268,
+            "n": 24268,
+            "fpr": 1.0,
+            "wilson95": [
+              0.999842,
+              1.0
+            ]
+          },
+          "nearest": {
+            "fp": 24268,
+            "n": 24268,
+            "fpr": 1.0,
+            "wilson95": [
+              0.999842,
+              1.0
+            ]
+          },
+          "adapted": {
+            "fp": 996,
+            "n": 24268,
+            "fpr": 0.041042,
+            "wilson95": [
+              0.038617,
+              0.043611
+            ]
+          },
+          "nearest_anom_recall": 1.0,
+          "adapted_anom_recall": 0.963115
+        },
+        "LogCluster": {
+          "raw": {
+            "fp": 24268,
+            "n": 24268,
+            "fpr": 1.0,
+            "wilson95": [
+              0.999842,
+              1.0
+            ]
+          },
+          "nearest": {
+            "fp": 24268,
+            "n": 24268,
+            "fpr": 1.0,
+            "wilson95": [
+              0.999842,
+              1.0
+            ]
+          },
+          "adapted": {
+            "fp": 1156,
+            "n": 24268,
+            "fpr": 0.047635,
+            "wilson95": [
+              0.045026,
+              0.050387
+            ]
+          },
+          "nearest_anom_recall": 1.0,
+          "adapted_anom_recall": 0.998634
+        },
+        "DeepLog": {
+          "raw": {
+            "fp": 24268,
+            "n": 24268,
+            "fpr": 1.0,
+            "wilson95": [
+              0.999842,
+              1.0
+            ]
+          },
+          "nearest": {
+            "fp": 24268,
+            "n": 24268,
+            "fpr": 1.0,
+            "wilson95": [
+              0.999842,
+              1.0
+            ]
+          },
+          "adapted": {
+            "fp": 671,
+            "n": 24268,
+            "fpr": 0.02765,
+            "wilson95": [
+              0.02566,
+              0.029788
+            ]
+          },
+          "nearest_anom_recall": 1.0,
+          "adapted_anom_recall": 0.830601
+        },
+        "LogAnomaly": {
+          "raw": {
+            "fp": 24268,
+            "n": 24268,
+            "fpr": 1.0,
+            "wilson95": [
+              0.999842,
+              1.0
+            ]
+          },
+          "nearest": {
+            "fp": 24268,
+            "n": 24268,
+            "fpr": 1.0,
+            "wilson95": [
+              0.999842,
+              1.0
+            ]
+          },
+          "adapted": {
+            "fp": 1158,
+            "n": 24268,
+            "fpr": 0.047717,
+            "wilson95": [
+              0.045106,
+              0.050471
+            ]
+          },
+          "nearest_anom_recall": 1.0,
+          "adapted_anom_recall": 0.916667
+        }
+      },
+      "parser_free": {
+        "word": {
+          "fpr": {
+            "fp": 24267,
+            "n": 24268,
+            "fpr": 0.999959,
+            "wilson95": [
+              0.999767,
+              0.999993
+            ]
+          },
+          "anom_recall": 1.0
+        },
+        "char": {
+          "fpr": {
+            "fp": 24268,
+            "n": 24268,
+            "fpr": 1.0,
+            "wilson95": [
+              0.999842,
+              1.0
+            ]
+          },
+          "anom_recall": 1.0
+        }
+      },
+      "adapted_added_templates": 16,
+      "adapted_oov": 3e-06
+    },
+    "unicode": {
+      "mapping_agreement_with_clean_ids": 0.994042,
+      "mapping_lines": 473467,
+      "detectors": {
+        "XuPCA": {
+          "raw": {
+            "fp": 24268,
+            "n": 24268,
+            "fpr": 1.0,
+            "wilson95": [
+              0.999842,
+              1.0
+            ]
+          },
+          "nearest": {
+            "fp": 3946,
+            "n": 24268,
+            "fpr": 0.162601,
+            "wilson95": [
+              0.158012,
+              0.167297
+            ]
+          },
+          "adapted": {
+            "fp": 1146,
+            "n": 24268,
+            "fpr": 0.047223,
+            "wilson95": [
+              0.044625,
+              0.049964
+            ]
+          },
+          "nearest_anom_recall": 0.904372,
+          "adapted_anom_recall": 0.718579
+        },
+        "IsolationForest": {
+          "raw": {
+            "fp": 24268,
+            "n": 24268,
+            "fpr": 1.0,
+            "wilson95": [
+              0.999842,
+              1.0
+            ]
+          },
+          "nearest": {
+            "fp": 3754,
+            "n": 24268,
+            "fpr": 0.154689,
+            "wilson95": [
+              0.150194,
+              0.159293
+            ]
+          },
+          "adapted": {
+            "fp": 1060,
+            "n": 24268,
+            "fpr": 0.043679,
+            "wilson95": [
+              0.041179,
+              0.046323
+            ]
+          },
+          "nearest_anom_recall": 0.987705,
+          "adapted_anom_recall": 0.693989
+        },
+        "LogCluster": {
+          "raw": {
+            "fp": 24268,
+            "n": 24268,
+            "fpr": 1.0,
+            "wilson95": [
+              0.999842,
+              1.0
+            ]
+          },
+          "nearest": {
+            "fp": 3913,
+            "n": 24268,
+            "fpr": 0.161241,
+            "wilson95": [
+              0.156668,
+              0.165922
+            ]
+          },
+          "adapted": {
+            "fp": 1035,
+            "n": 24268,
+            "fpr": 0.042649,
+            "wilson95": [
+              0.040178,
+              0.045264
+            ]
+          },
+          "nearest_anom_recall": 0.998634,
+          "adapted_anom_recall": 0.553279
+        },
+        "DeepLog": {
+          "raw": {
+            "fp": 24268,
+            "n": 24268,
+            "fpr": 1.0,
+            "wilson95": [
+              0.999842,
+              1.0
+            ]
+          },
+          "nearest": {
+            "fp": 881,
+            "n": 24268,
+            "fpr": 0.036303,
+            "wilson95": [
+              0.034022,
+              0.038731
+            ]
+          },
+          "adapted": {
+            "fp": 766,
+            "n": 24268,
+            "fpr": 0.031564,
+            "wilson95": [
+              0.029438,
+              0.033839
+            ]
+          },
+          "nearest_anom_recall": 0.806011,
+          "adapted_anom_recall": 0.830601
+        },
+        "LogAnomaly": {
+          "raw": {
+            "fp": 24268,
+            "n": 24268,
+            "fpr": 1.0,
+            "wilson95": [
+              0.999842,
+              1.0
+            ]
+          },
+          "nearest": {
+            "fp": 3955,
+            "n": 24268,
+            "fpr": 0.162972,
+            "wilson95": [
+              0.158378,
+              0.167672
+            ]
+          },
+          "adapted": {
+            "fp": 1192,
+            "n": 24268,
+            "fpr": 0.049118,
+            "wilson95": [
+              0.04647,
+              0.051909
+            ]
+          },
+          "nearest_anom_recall": 0.916667,
+          "adapted_anom_recall": 0.804645
+        }
+      },
+      "parser_free": {
+        "word": {
+          "fpr": {
+            "fp": 24268,
+            "n": 24268,
+            "fpr": 1.0,
+            "wilson95": [
+              0.999842,
+              1.0
+            ]
+          },
+          "anom_recall": 1.0
+        },
+        "char": {
+          "fpr": {
+            "fp": 24268,
+            "n": 24268,
+            "fpr": 1.0,
+            "wilson95": [
+              0.999842,
+              1.0
+            ]
+          },
+          "anom_recall": 1.0
+        }
+      },
+      "adapted_added_templates": 32,
+      "adapted_oov": 3e-06
+    },
+    "heldout_concat": {
+      "mapping_agreement_with_clean_ids": 0.999968,
+      "mapping_lines": 473467,
+      "detectors": {
+        "XuPCA": {
+          "raw": {
+            "fp": 24268,
+            "n": 24268,
+            "fpr": 1.0,
+            "wilson95": [
+              0.999842,
+              1.0
+            ]
+          },
+          "nearest": {
+            "fp": 1141,
+            "n": 24268,
+            "fpr": 0.047017,
+            "wilson95": [
+              0.044424,
+              0.049752
+            ]
+          },
+          "adapted": {
+            "fp": 1141,
+            "n": 24268,
+            "fpr": 0.047017,
+            "wilson95": [
+              0.044424,
+              0.049752
+            ]
+          },
+          "nearest_anom_recall": 0.904372,
+          "adapted_anom_recall": 0.904372
+        },
+        "IsolationForest": {
+          "raw": {
+            "fp": 24268,
+            "n": 24268,
+            "fpr": 1.0,
+            "wilson95": [
+              0.999842,
+              1.0
+            ]
+          },
+          "nearest": {
+            "fp": 996,
+            "n": 24268,
+            "fpr": 0.041042,
+            "wilson95": [
+              0.038617,
+              0.043611
+            ]
+          },
+          "adapted": {
+            "fp": 996,
+            "n": 24268,
+            "fpr": 0.041042,
+            "wilson95": [
+              0.038617,
+              0.043611
+            ]
+          },
+          "nearest_anom_recall": 0.987705,
+          "adapted_anom_recall": 0.963115
+        },
+        "LogCluster": {
+          "raw": {
+            "fp": 24268,
+            "n": 24268,
+            "fpr": 1.0,
+            "wilson95": [
+              0.999842,
+              1.0
+            ]
+          },
+          "nearest": {
+            "fp": 1155,
+            "n": 24268,
+            "fpr": 0.047594,
+            "wilson95": [
+              0.044986,
+              0.050345
+            ]
+          },
+          "adapted": {
+            "fp": 1156,
+            "n": 24268,
+            "fpr": 0.047635,
+            "wilson95": [
+              0.045026,
+              0.050387
+            ]
+          },
+          "nearest_anom_recall": 0.998634,
+          "adapted_anom_recall": 0.998634
+        },
+        "DeepLog": {
+          "raw": {
+            "fp": 24268,
+            "n": 24268,
+            "fpr": 1.0,
+            "wilson95": [
+              0.999842,
+              1.0
+            ]
+          },
+          "nearest": {
+            "fp": 675,
+            "n": 24268,
+            "fpr": 0.027814,
+            "wilson95": [
+              0.025819,
+              0.029959
+            ]
+          },
+          "adapted": {
+            "fp": 711,
+            "n": 24268,
+            "fpr": 0.029298,
+            "wilson95": [
+              0.027249,
+              0.031495
+            ]
+          },
+          "nearest_anom_recall": 0.801913,
+          "adapted_anom_recall": 0.830601
+        },
+        "LogAnomaly": {
+          "raw": {
+            "fp": 24268,
+            "n": 24268,
+            "fpr": 1.0,
+            "wilson95": [
+              0.999842,
+              1.0
+            ]
+          },
+          "nearest": {
+            "fp": 1157,
+            "n": 24268,
+            "fpr": 0.047676,
+            "wilson95": [
+              0.045066,
+              0.050429
+            ]
+          },
+          "adapted": {
+            "fp": 1154,
+            "n": 24268,
+            "fpr": 0.047552,
+            "wilson95": [
+              0.044946,
+              0.050302
+            ]
+          },
+          "nearest_anom_recall": 0.916667,
+          "adapted_anom_recall": 0.916667
+        }
+      },
+      "parser_free": {
+        "word": {
+          "fpr": {
+            "fp": 24267,
+            "n": 24268,
+            "fpr": 0.999959,
+            "wilson95": [
+              0.999767,
+              0.999993
+            ]
+          },
+          "anom_recall": 1.0
+        },
+        "char": {
+          "fpr": {
+            "fp": 24268,
+            "n": 24268,
+            "fpr": 1.0,
+            "wilson95": [
+              0.999842,
+              1.0
+            ]
+          },
+          "anom_recall": 1.0
+        }
+      },
+      "adapted_added_templates": 11,
+      "adapted_oov": 3e-06
+    }
+  },
+  "pooled": {
+    "XuPCA": {
+      "nearest": {
+        "share": 0.4402,
+        "share_ci95": [
+          0.4382,
+          0.4425
+        ],
+        "control_fpr": 0.580456,
+        "control_fpr_boot95": [
+          0.578107,
+          0.582776
+        ],
+        "raw_minus_control": 0.419544,
+        "raw_minus_control_ci95": [
+          0.417224,
+          0.421893
+        ]
+      },
+      "adapted": {
+        "share": 0.9993,
+        "share_ci95": [
+          0.9978,
+          1.0008
+        ],
+        "control_fpr": 0.047717,
+        "control_fpr_boot95": [
+          0.045893,
+          0.049613
+        ],
+        "raw_minus_control": 0.952283,
+        "raw_minus_control_ci95": [
+          0.950387,
+          0.954107
+        ]
+      },
+      "parser_free_word": {
+        "share": -0.0007,
+        "share_ci95": [
+          -0.0046,
+          0.0029
+        ],
+        "control_fpr": 0.99999,
+        "control_fpr_boot95": [
+          0.999969,
+          1.0
+        ],
+        "raw_minus_control": 1e-05,
+        "raw_minus_control_ci95": [
+          0.0,
+          3.1e-05
+        ]
+      },
+      "parser_free_char": {
+        "share": 0.0055,
+        "share_ci95": [
+          0.0013,
+          0.0095
+        ],
+        "control_fpr": 1.0,
+        "control_fpr_boot95": [
+          1.0,
+          1.0
+        ],
+        "raw_minus_control": 0.0,
+        "raw_minus_control_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "heldout_concat": {
+        "nearest": {
+          "share": 1.0,
+          "share_ci95": [
+            1.0,
+            1.0
+          ],
+          "control_fpr": 0.047017,
+          "control_fpr_boot95": [
+            0.044503,
+            0.049531
+          ],
+          "raw_minus_control": 0.952983,
+          "raw_minus_control_ci95": [
+            0.950469,
+            0.955497
+          ]
+        },
+        "adapted": {
+          "share": 1.0,
+          "share_ci95": [
+            1.0,
+            1.0
+          ],
+          "control_fpr": 0.047017,
+          "control_fpr_boot95": [
+            0.044503,
+            0.049531
+          ],
+          "raw_minus_control": 0.952983,
+          "raw_minus_control_ci95": [
+            0.950469,
+            0.955497
+          ]
+        },
+        "parser_free_word": {
+          "share": -0.0007,
+          "share_ci95": [
+            -0.0046,
+            0.0029
+          ],
+          "control_fpr": 0.999959,
+          "control_fpr_boot95": [
+            0.999876,
+            1.0
+          ],
+          "raw_minus_control": 4.1e-05,
+          "raw_minus_control_ci95": [
+            0.0,
+            0.000124
+          ]
+        },
+        "parser_free_char": {
+          "share": 0.0055,
+          "share_ci95": [
+            0.0013,
+            0.0095
+          ],
+          "control_fpr": 1.0,
+          "control_fpr_boot95": [
+            1.0,
+            1.0
+          ],
+          "raw_minus_control": 0.0,
+          "raw_minus_control_ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "IsolationForest": {
+      "nearest": {
+        "share": 0.4439,
+        "share_ci95": [
+          0.4418,
+          0.4461
+        ],
+        "control_fpr": 0.574337,
+        "control_fpr_boot95": [
+          0.571936,
+          0.576665
+        ],
+        "raw_minus_control": 0.425663,
+        "raw_minus_control_ci95": [
+          0.423335,
+          0.428064
+        ]
+      },
+      "adapted": {
+        "share": 0.9969,
+        "share_ci95": [
+          0.9958,
+          0.998
+        ],
+        "control_fpr": 0.043978,
+        "control_fpr_boot95": [
+          0.041978,
+          0.046173
+        ],
+        "raw_minus_control": 0.956022,
+        "raw_minus_control_ci95": [
+          0.953827,
+          0.958022
+        ]
+      },
+      "parser_free_word": {
+        "share": 0.0055,
+        "share_ci95": [
+          0.0018,
+          0.009
+        ],
+        "control_fpr": 0.99999,
+        "control_fpr_boot95": [
+          0.999969,
+          1.0
+        ],
+        "raw_minus_control": 1e-05,
+        "raw_minus_control_ci95": [
+          0.0,
+          3.1e-05
+        ]
+      },
+      "parser_free_char": {
+        "share": 0.0117,
+        "share_ci95": [
+          0.0078,
+          0.0156
+        ],
+        "control_fpr": 1.0,
+        "control_fpr_boot95": [
+          1.0,
+          1.0
+        ],
+        "raw_minus_control": 0.0,
+        "raw_minus_control_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "heldout_concat": {
+        "nearest": {
+          "share": 1.0,
+          "share_ci95": [
+            1.0,
+            1.0
+          ],
+          "control_fpr": 0.041042,
+          "control_fpr_boot95": [
+            0.038652,
+            0.043433
+          ],
+          "raw_minus_control": 0.958958,
+          "raw_minus_control_ci95": [
+            0.956567,
+            0.961348
+          ]
+        },
+        "adapted": {
+          "share": 1.0,
+          "share_ci95": [
+            1.0,
+            1.0
+          ],
+          "control_fpr": 0.041042,
+          "control_fpr_boot95": [
+            0.038652,
+            0.043433
+          ],
+          "raw_minus_control": 0.958958,
+          "raw_minus_control_ci95": [
+            0.956567,
+            0.961348
+          ]
+        },
+        "parser_free_word": {
+          "share": 0.0055,
+          "share_ci95": [
+            0.0018,
+            0.0091
+          ],
+          "control_fpr": 0.999959,
+          "control_fpr_boot95": [
+            0.999876,
+            1.0
+          ],
+          "raw_minus_control": 4.1e-05,
+          "raw_minus_control_ci95": [
+            0.0,
+            0.000124
+          ]
+        },
+        "parser_free_char": {
+          "share": 0.0117,
+          "share_ci95": [
+            0.0078,
+            0.0156
+          ],
+          "control_fpr": 1.0,
+          "control_fpr_boot95": [
+            1.0,
+            1.0
+          ],
+          "raw_minus_control": 0.0,
+          "raw_minus_control_ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "LogCluster": {
+      "nearest": {
+        "share": 0.4412,
+        "share_ci95": [
+          0.4391,
+          0.4433
+        ],
+        "control_fpr": 0.579807,
+        "control_fpr_boot95": [
+          0.577489,
+          0.582145
+        ],
+        "raw_minus_control": 0.420193,
+        "raw_minus_control_ci95": [
+          0.417855,
+          0.422511
+        ]
+      },
+      "adapted": {
+        "share": 1.0015,
+        "share_ci95": [
+          0.9998,
+          1.0031
+        ],
+        "control_fpr": 0.046162,
+        "control_fpr_boot95": [
+          0.044317,
+          0.047903
+        ],
+        "raw_minus_control": 0.953838,
+        "raw_minus_control_ci95": [
+          0.952097,
+          0.955683
+        ]
+      },
+      "parser_free_word": {
+        "share": -0.0014,
+        "share_ci95": [
+          -0.0049,
+          0.0021
+        ],
+        "control_fpr": 0.99999,
+        "control_fpr_boot95": [
+          0.999969,
+          1.0
+        ],
+        "raw_minus_control": 1e-05,
+        "raw_minus_control_ci95": [
+          0.0,
+          3.1e-05
+        ]
+      },
+      "parser_free_char": {
+        "share": 0.0049,
+        "share_ci95": [
+          0.0012,
+          0.0092
+        ],
+        "control_fpr": 1.0,
+        "control_fpr_boot95": [
+          1.0,
+          1.0
+        ],
+        "raw_minus_control": 0.0,
+        "raw_minus_control_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "heldout_concat": {
+        "nearest": {
+          "share": 1.0,
+          "share_ci95": [
+            1.0,
+            1.0
+          ],
+          "control_fpr": 0.047594,
+          "control_fpr_boot95": [
+            0.044791,
+            0.050232
+          ],
+          "raw_minus_control": 0.952406,
+          "raw_minus_control_ci95": [
+            0.949768,
+            0.955209
+          ]
+        },
+        "adapted": {
+          "share": 1.0,
+          "share_ci95": [
+            1.0,
+            1.0
+          ],
+          "control_fpr": 0.047635,
+          "control_fpr_boot95": [
+            0.044833,
+            0.050273
+          ],
+          "raw_minus_control": 0.952365,
+          "raw_minus_control_ci95": [
+            0.949727,
+            0.955167
+          ]
+        },
+        "parser_free_word": {
+          "share": -0.0013,
+          "share_ci95": [
+            -0.0049,
+            0.0022
+          ],
+          "control_fpr": 0.999959,
+          "control_fpr_boot95": [
+            0.999876,
+            1.0
+          ],
+          "raw_minus_control": 4.1e-05,
+          "raw_minus_control_ci95": [
+            0.0,
+            0.000124
+          ]
+        },
+        "parser_free_char": {
+          "share": 0.0049,
+          "share_ci95": [
+            0.0012,
+            0.0092
+          ],
+          "control_fpr": 1.0,
+          "control_fpr_boot95": [
+            1.0,
+            1.0
+          ],
+          "raw_minus_control": 0.0,
+          "raw_minus_control_ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "DeepLog": {
+      "nearest": {
+        "share": 0.502,
+        "share_ci95": [
+          0.5012,
+          0.5028
+        ],
+        "control_fpr": 0.51196,
+        "control_fpr_boot95": [
+          0.510579,
+          0.513269
+        ],
+        "raw_minus_control": 0.48804,
+        "raw_minus_control_ci95": [
+          0.486731,
+          0.489421
+        ]
+      },
+      "adapted": {
+        "share": 0.9973,
+        "share_ci95": [
+          0.9961,
+          0.9983
+        ],
+        "control_fpr": 0.030483,
+        "control_fpr_boot95": [
+          0.028576,
+          0.032316
+        ],
+        "raw_minus_control": 0.969517,
+        "raw_minus_control_ci95": [
+          0.967684,
+          0.971424
+        ]
+      },
+      "parser_free_word": {
+        "share": 0.019,
+        "share_ci95": [
+          0.016,
+          0.0223
+        ],
+        "control_fpr": 0.99999,
+        "control_fpr_boot95": [
+          0.999969,
+          1.0
+        ],
+        "raw_minus_control": 1e-05,
+        "raw_minus_control_ci95": [
+          0.0,
+          3.1e-05
+        ]
+      },
+      "parser_free_char": {
+        "share": 0.0252,
+        "share_ci95": [
+          0.0217,
+          0.0291
+        ],
+        "control_fpr": 1.0,
+        "control_fpr_boot95": [
+          1.0,
+          1.0
+        ],
+        "raw_minus_control": 0.0,
+        "raw_minus_control_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "heldout_concat": {
+        "nearest": {
+          "share": 1.0,
+          "share_ci95": [
+            1.0,
+            1.0
+          ],
+          "control_fpr": 0.027814,
+          "control_fpr_boot95": [
+            0.025672,
+            0.029875
+          ],
+          "raw_minus_control": 0.972186,
+          "raw_minus_control_ci95": [
+            0.970125,
+            0.974328
+          ]
+        },
+        "adapted": {
+          "share": 0.9985,
+          "share_ci95": [
+            0.9967,
+            1.0001
+          ],
+          "control_fpr": 0.029298,
+          "control_fpr_boot95": [
+            0.027073,
+            0.031276
+          ],
+          "raw_minus_control": 0.970702,
+          "raw_minus_control_ci95": [
+            0.968724,
+            0.972927
+          ]
+        },
+        "parser_free_word": {
+          "share": 0.0191,
+          "share_ci95": [
+            0.016,
+            0.0223
+          ],
+          "control_fpr": 0.999959,
+          "control_fpr_boot95": [
+            0.999876,
+            1.0
+          ],
+          "raw_minus_control": 4.1e-05,
+          "raw_minus_control_ci95": [
+            0.0,
+            0.000124
+          ]
+        },
+        "parser_free_char": {
+          "share": 0.0252,
+          "share_ci95": [
+            0.0217,
+            0.0291
+          ],
+          "control_fpr": 1.0,
+          "control_fpr_boot95": [
+            1.0,
+            1.0
+          ],
+          "raw_minus_control": 0.0,
+          "raw_minus_control_ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "LogAnomaly": {
+      "nearest": {
+        "share": 0.4404,
+        "share_ci95": [
+          0.4383,
+          0.4426
+        ],
+        "control_fpr": 0.580641,
+        "control_fpr_boot95": [
+          0.578282,
+          0.582949
+        ],
+        "raw_minus_control": 0.419359,
+        "raw_minus_control_ci95": [
+          0.417051,
+          0.421718
+        ]
+      },
+      "adapted": {
+        "share": 0.9991,
+        "share_ci95": [
+          0.9977,
+          1.0006
+        ],
+        "control_fpr": 0.048531,
+        "control_fpr_boot95": [
+          0.046778,
+          0.050375
+        ],
+        "raw_minus_control": 0.951469,
+        "raw_minus_control_ci95": [
+          0.949625,
+          0.953222
+        ]
+      },
+      "parser_free_word": {
+        "share": -0.0014,
+        "share_ci95": [
+          -0.0053,
+          0.0023
+        ],
+        "control_fpr": 0.99999,
+        "control_fpr_boot95": [
+          0.999969,
+          1.0
+        ],
+        "raw_minus_control": 1e-05,
+        "raw_minus_control_ci95": [
+          0.0,
+          3.1e-05
+        ]
+      },
+      "parser_free_char": {
+        "share": 0.0048,
+        "share_ci95": [
+          0.0006,
+          0.0089
+        ],
+        "control_fpr": 1.0,
+        "control_fpr_boot95": [
+          1.0,
+          1.0
+        ],
+        "raw_minus_control": 0.0,
+        "raw_minus_control_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "heldout_concat": {
+        "nearest": {
+          "share": 1.0,
+          "share_ci95": [
+            1.0,
+            1.0
+          ],
+          "control_fpr": 0.047676,
+          "control_fpr_boot95": [
+            0.045121,
+            0.050191
+          ],
+          "raw_minus_control": 0.952324,
+          "raw_minus_control_ci95": [
+            0.949809,
+            0.954879
+          ]
+        },
+        "adapted": {
+          "share": 1.0001,
+          "share_ci95": [
+            1.0,
+            1.0003
+          ],
+          "control_fpr": 0.047552,
+          "control_fpr_boot95": [
+            0.044998,
+            0.050066
+          ],
+          "raw_minus_control": 0.952448,
+          "raw_minus_control_ci95": [
+            0.949934,
+            0.955002
+          ]
+        },
+        "parser_free_word": {
+          "share": -0.0014,
+          "share_ci95": [
+            -0.0053,
+            0.0023
+          ],
+          "control_fpr": 0.999959,
+          "control_fpr_boot95": [
+            0.999876,
+            1.0
+          ],
+          "raw_minus_control": 4.1e-05,
+          "raw_minus_control_ci95": [
+            0.0,
+            0.000124
+          ]
+        },
+        "parser_free_char": {
+          "share": 0.0048,
+          "share_ci95": [
+            0.0006,
+            0.0089
+          ],
+          "control_fpr": 1.0,
+          "control_fpr_boot95": [
+            1.0,
+            1.0
+          ],
+          "raw_minus_control": 0.0,
+          "raw_minus_control_ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "elapsed_seconds": 223.6
+}

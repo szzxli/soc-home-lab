@@ -22,3 +22,6 @@ Runs unit tests, executes the revised 10-seed evaluation (about 150 seconds on e
 
 ## Paper Source
 See `paper/paper.tex` (generated from `paper/paper_v2_template.tex` by `src/build_v2_paper.py`), `paper/refs.bib`, `paper/citation-check.md` (30/30 verified references), and `paper/paper.pdf`. After editing the template, run `python3 src/build_v2_paper.py`, then run `tectonic paper.tex` in `paper/`.
+
+## v4 corrections
+See [V4_CORRECTIONS.md](V4_CORRECTIONS.md) for the attribution controls and applicable-event denominators.

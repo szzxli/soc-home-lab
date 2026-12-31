@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{Task B: Additional attribution controls on real Loghub HDFS (24,268 benign test blocks) and BGL (3,611 benign test windows) under synthetic perturbations. Perturbed values average caret/tick, quote/case, encoding, and Unicode. Share is the fraction of excess FPR absent under each control; brackets are paired bootstrap 95\% CIs (percentage points).}
+\label{tab:attrcontrols}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{} llcccccc@{}}
+\toprule
+Data & Detector & Clean & Raw & Nearest & Nearest share (CI) & Adapted & Adapted share (CI) \\
+\midrule
+HDFS & DeepLog & 0.028 & 1.000 & 0.512 & 50.2\% [50.1, 50.3] & 0.030 & 99.7\% [99.6, 99.8] \\
+HDFS & LogAnomaly & 0.048 & 1.000 & 0.581 & 44.0\% [43.8, 44.3] & 0.049 & 99.9\% [99.8, 100.1] \\
+\midrule
+BGL & DeepLog & 0.061 & 0.991 & 0.071 & 98.8\% [98.6, 99.0] & 0.063 & 99.7\% [99.5, 99.9] \\
+BGL & LogAnomaly & 0.084 & 0.988 & 0.099 & 98.4\% [98.0, 98.7] & 0.087 & 99.7\% [99.4, 99.9] \\
+\bottomrule
+\end{tabular}}
+\end{table}

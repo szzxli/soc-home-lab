@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\caption{Task B: Parser-free controls and held-out concatenation on real Loghub data with synthetic perturbations. For parser-free rows, perturbed FPR averages four in-design operators; the share compares excess FPR with Drain-based DeepLog and may be negative. The last column gives held-out FPR. Brackets are 95\% CIs (Wilson for clean FPR; bootstrap otherwise).}
+\label{tab:parserfree}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{} llcccc@{}}
+\toprule
+Data & Detector & Clean FPR (CI) & Perturbed FPR (CI) & Excess-FPR reduction (CI) & Held-out FPR \\
+\midrule
+HDFS & Word tokens & 0.046 [0.044, 0.049] & 1.000 [1.000, 1.000] & 1.9\% [1.6, 2.2] & 1.000 \\
+HDFS & Character 1--3-grams & 0.052 [0.050, 0.055] & 1.000 [1.000, 1.000] & 2.5\% [2.2, 2.9] & 1.000 \\
+HDFS & Held-out: Drain DeepLog & 0.028 & 1.000 (raw) & nearest 100.0\% [100.0, 100.0] & 0.029 (adapted) \\
+\midrule
+BGL & Word tokens & 0.105 [0.095, 0.115] & 1.000 [1.000, 1.000] & 3.8\% [2.7, 4.9] & 0.996 \\
+BGL & Character 1--3-grams & 0.113 [0.103, 0.124] & 1.000 [1.000, 1.000] & 4.7\% [3.5, 5.9] & 0.997 \\
+BGL & Held-out: Drain DeepLog & 0.061 & 0.956 (raw) & nearest 100.0\% [100.0, 100.0] & 0.073 (adapted) \\
+\bottomrule
+\end{tabular}}
+\end{table}
