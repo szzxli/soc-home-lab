@@ -215,6 +215,7 @@ def render_page(manifest: dict, feed: dict, checked: str) -> str:
 <a class="brand" href="./">soc<span>-home-lab</span></a>
 <ul>
 <li><a href="labs.html">Hands-on Labs</a></li>
+<li><a href="agent-self-check.html">Agent Self-Check</a></li>
 <li class="opt"><a href="./#labs">Labs</a></li>
 <li><a href="./#kev">KEV hunts</a></li>
 <li><a href="kev-this-week.html" aria-current="page">KEV this week</a></li>
