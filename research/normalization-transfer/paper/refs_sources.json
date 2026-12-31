@@ -1,0 +1,143 @@
+{
+  "_comment": "Registry identifiers only (no bibliographic field values). generate_refs.py fetches metadata from these identifiers and writes refs.bib. Accessed date for web/GitHub sources is recorded below.",
+  "accessed": "2026-12-31",
+  "entries": {
+    "oliner2007supercomputers": {
+      "registry": "crossref",
+      "doi": "10.1109/DSN.2007.103"
+    },
+    "zhu2023loghub": {
+      "registry": "crossref",
+      "doi": "10.1109/ISSRE59848.2023.00071"
+    },
+    "xu2009detecting": {
+      "registry": "crossref",
+      "doi": "10.1145/1629575.1629587"
+    },
+    "du2017deeplog": {
+      "registry": "crossref",
+      "doi": "10.1145/3133956.3134015"
+    },
+    "he2017drain": {
+      "registry": "crossref",
+      "doi": "10.1109/ICWS.2017.13"
+    },
+    "meng2019loganomaly": {
+      "registry": "crossref",
+      "doi": "10.24963/ijcai.2019/658"
+    },
+    "zhang2019logrobust": {
+      "registry": "crossref",
+      "doi": "10.1145/3338906.3338931"
+    },
+    "guo2021logbert": {
+      "registry": "crossref",
+      "doi": "10.1109/IJCNN52387.2021.9534113"
+    },
+    "le2021neurallog": {
+      "registry": "crossref",
+      "doi": "10.1109/ASE51524.2021.9678773"
+    },
+    "le2022log": {
+      "registry": "crossref",
+      "doi": "10.1145/3510003.3510155"
+    },
+    "lu2023blackbox": {
+      "registry": "crossref",
+      "doi": "10.1016/j.ins.2022.11.007"
+    },
+    "aarlog2025": {
+      "registry": "crossref",
+      "doi": "10.1016/j.comnet.2025.111471"
+    },
+    "uetz2024amides": {
+      "registry": "usenix",
+      "url": "https://www.usenix.org/conference/usenixsecurity24/presentation/uetz"
+    },
+    "handley2001normalization": {
+      "registry": "usenix-legacy",
+      "url": "https://www.usenix.org/legacy/publications/library/proceedings/sec01/handley.html"
+    },
+    "christodorescu2005norm": {
+      "registry": "crossref",
+      "doi": "10.1109/SP.2005.20"
+    },
+    "hendler2018powershell": {
+      "registry": "crossref",
+      "doi": "10.1145/3196494.3196511"
+    },
+    "liu2008isolation": {
+      "registry": "crossref",
+      "doi": "10.1109/ICDM.2008.17"
+    },
+    "sommer2010outside": {
+      "registry": "crossref",
+      "doi": "10.1109/SP.2010.25"
+    },
+    "wilson1927probable": {
+      "registry": "crossref",
+      "doi": "10.1080/01621459.1927.10502953"
+    },
+    "efron1979bootstrap": {
+      "registry": "crossref",
+      "doi": "10.1214/aos/1176344552"
+    },
+    "herath2021evasion": {
+      "registry": "crossref",
+      "doi": "10.1145/3422337.3447833"
+    },
+    "bohannon2017invoke": {
+      "registry": "github",
+      "repo": "danielbohannon/Invoke-Obfuscation",
+      "commit": "f20e7f843edd0a3a7716736e9eddfa423395dd26"
+    },
+    "bohannon2018dosfuscation": {
+      "registry": "github",
+      "repo": "danielbohannon/Invoke-DOSfuscation",
+      "commit": "6260f5b5848b967446371ee7800aaa0409ea23cc"
+    },
+    "otrf2020securitydatasets": {
+      "registry": "github",
+      "repo": "OTRF/Security-Datasets",
+      "commit": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87"
+    },
+    "splunk2020attackdata": {
+      "registry": "github",
+      "repo": "splunk/attack_data",
+      "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05"
+    },
+    "sigmahq2024sigma": {
+      "registry": "github",
+      "repo": "SigmaHQ/sigma",
+      "commit": "a75d8c60219e454740c88a104b2526ad94bb03ba"
+    },
+    "lin2016logcluster": {
+      "registry": "crossref",
+      "doi": "10.1145/2889160.2889232"
+    },
+    "he2016loglizer": {
+      "registry": "crossref",
+      "doi": "10.1109/ISSRE.2016.21"
+    },
+    "boucher2022bad": {
+      "registry": "crossref",
+      "doi": "10.1109/SP46214.2022.9833641"
+    },
+    "arp2022dos": {
+      "registry": "usenix",
+      "url": "https://www.usenix.org/conference/usenixsecurity22/presentation/arp"
+    },
+    "vigna2004mutant": {
+      "registry": "crossref",
+      "doi": "10.1145/1030083.1030088"
+    },
+    "chai2022deobfuscation": {
+      "registry": "crossref",
+      "doi": "10.1109/DSN53405.2022.00039"
+    },
+    "holm1979simple": {
+      "registry": "zbmath",
+      "id": "3624650"
+    }
+  }
+}
