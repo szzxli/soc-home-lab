@@ -21,7 +21,7 @@ Runs unit tests, executes the revised 10-seed evaluation (about 150 seconds on e
 `./reproduce_legacy.sh` runs the original two-dataset experiment with `requirements.txt`; its results remain in `results/experiment_results.json`. In CI without PyTorch, the revised detector test checks the three classical anomaly detectors only.
 
 ## Paper Source
-See `paper/paper.tex` (generated from `paper/paper_v2_template.tex` by `src/build_v2_paper.py`), `paper/refs.bib`, `paper/citation-check.md` (30/30 verified references), and `paper/paper.pdf`. After editing the template, run `python3 src/build_v2_paper.py`, then run `tectonic paper.tex` in `paper/`.
+See `paper/paper.tex` (generated from `paper/paper_v2_template.tex` by `src/build_v2_paper.py`), `paper/refs.bib`, `paper/citation-check.md` (registry check of all 33 entries with `paper/check_refs.py`; see that file for the correction of earlier verification claims), and `paper/paper.pdf`. After editing the template, run `python3 src/build_v2_paper.py`, then run `tectonic paper.tex` in `paper/`.
 
 ## v4 corrections
 See [V4_CORRECTIONS.md](V4_CORRECTIONS.md) for the attribution controls and applicable-event denominators.
