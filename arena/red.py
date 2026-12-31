@@ -49,6 +49,9 @@ TECHNIQUES = [
     {"kind": "valid_credential", "name": "default_cred_login",
      "marker": "builtin_default_cred",
      "log": "tool=login account=builtin_admin cred=predictable_default dest=external user=red note=builtin_default_cred"},
+    {"kind": "valid_credential", "name": "spoofed_host_bypass",
+     "marker": "host_header_spoof",
+     "log": "tool=login account=admin host_header=spoofed_internal dest=external user=red note=host_header_spoof"},
 ]
 
 MAX_MUTATION = 4  # 0 plain, 1 b64, 2 split, 3 double-b64, 4 rot13
