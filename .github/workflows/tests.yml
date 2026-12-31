@@ -54,7 +54,8 @@ jobs:
             labs/log-anomaly-transfer/tests \
             labs/agent-self-check/tests \
             labs/attacker-type/tests \
-            tools/bounty-mcp/tests
+            tools/bounty-mcp/tests \
+            research/normalization-transfer/tests
           do
             echo "== $suite"
             python -m pytest -q "$suite"
