@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0",
   "cadence": "hourly-near-real-time",
-  "updatedAtUtc": "2026-12-31T07:55:56Z",
-  "updatedAtPt": "2026-12-30 23:55 PST",
+  "updatedAtUtc": "2026-12-31T16:21:50Z",
+  "updatedAtPt": "2026-12-31 08:21 PST",
   "sources": [
     {
       "name": "OpenAI Safety Bug Bounty (Bugcrowd)",
@@ -19,10 +19,8 @@
     {
       "name": "GitHub Security Advisories",
       "url": "https://github.com/advisories",
-      "status": "unavailable",
-      "error": "unavailable",
-      "count": 0,
-      "lastKnownAtPt": "2026-12-30 16:27 PST"
+      "status": "ok",
+      "count": 6
     }
   ],
   "items": [
@@ -101,6 +99,15 @@
     {
       "kind": "advisory",
       "program": "GitHub Security Advisories",
+      "amount": "LOW",
+      "summary": "Glob: Bypass of childrenIgnored() in GlobWalker.#step() and Processor.processPatterns() fo",
+      "date": "2026-12-31T00:30:44",
+      "url": "https://github.com/advisories/GHSA-w4g8-mp59-hhc3",
+      "source": "GitHub Advisory Database (public)"
+    },
+    {
+      "kind": "advisory",
+      "program": "GitHub Security Advisories",
       "amount": "MEDIUM",
       "summary": "minimatch: DFA cache eviction bypass causes excessive memory retention in minimatch with f",
       "date": "2026-12-31T00:27:09",
@@ -141,15 +148,6 @@
       "summary": "Puma: Memory exhaustion with SSL connections",
       "date": "2026-12-31T00:15:16",
       "url": "https://github.com/advisories/GHSA-4v6q-hvv7-49h9",
-      "source": "GitHub Advisory Database (public)"
-    },
-    {
-      "kind": "advisory",
-      "program": "GitHub Security Advisories",
-      "amount": "HIGH",
-      "summary": "Puma: pumactl does not verify the TLS identity of SSL control servers",
-      "date": "2026-12-31T00:14:48",
-      "url": "https://github.com/advisories/GHSA-86xc-wrr9-xmmq",
       "source": "GitHub Advisory Database (public)"
     }
   ]
