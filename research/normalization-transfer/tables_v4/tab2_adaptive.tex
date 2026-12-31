@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{Task A: White-box adaptive attacker defense boundary on 162 real Sysmon attacks perturbed by 8 synthetic adaptive operators (grounded in documented shell semantics~\cite{bohannon2018dosfuscation,boucher2022bad}; not executed on live Windows). Clean Strict recall: SigmaDefault 0.414, SigmaCommunity-36 0.117, SigmaCommunity-77 0.173.}
+\label{tab:adaptive}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}llcccccll@{}}
+\toprule
+Adaptive Operator & Class & SigD Raw & SigD Med & SigD Str & C36 Str & C77 Str & Verdict & Root Cause \\
+\midrule
+3x Percent (\%2525XX) & Multi-layer enc. & 0.185 & 0.179 & 0.414 & 0.117 & 0.173 & Suppressed & Depth $3 \le 4$ cap \\
+5x Percent (\%25252525XX) & Multi-layer enc. & 0.185 & 0.179 & 0.179 & 0.111 & 0.154 & Bypasses & Exceeds $d=4$ DoS cap \\
+URL + PS Base64 (-enc) & Multi-layer enc. & 0.241 & 0.241 & 0.241 & 0.012 & 0.049 & Bypasses & Opaque UTF-16LE payload \\
+cmd \%\_\_\% env insert & Parser diff. & 0.185 & 0.179 & 0.179 & 0.111 & 0.154 & Bypasses & Requires live env table \\
+Asym.\ quotes (\texttt{\"po\"wer}) & Parser diff. & 0.284 & 0.210 & 0.272 & 0.117 & 0.167 & Partial & Boundary quotes remain \\
+Unmapped confusables & Parser diff. & 0.161 & 0.161 & 0.241 & 0.018 & 0.123 & Bypasses & Outside 22-char map \\
+PS concat ('po'+'wer') & Semantic rewrite & 0.284 & 0.210 & 0.210 & 0.111 & 0.161 & Bypasses & Requires AST eval \\
+8.3 paths / \texttt{\textbackslash\textbackslash?\textbackslash} & Semantic rewrite & 0.457 & 0.414 & 0.414 & 0.117 & 0.173 & Suppressed & Rule matches leaf cmd \\
+\bottomrule
+\end{tabular}}
+\end{table}

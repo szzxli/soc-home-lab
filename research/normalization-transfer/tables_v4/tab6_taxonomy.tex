@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering
+\caption{Task E: Rule-failure taxonomy across both metadata-blind SigmaHQ rule sets (commit \texttt{a75d8c6}) on 162 real Sysmon attacks under the 6 in-design synthetic perturbation families. Dashes mark buckets with zero clean matches or zero bypasses.}
+\label{tab:taxonomy}
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}llcccc@{}}
+\toprule
+Rule Set & Structural Bucket & Rules & Clean Hits & Mean Bypass Rate & Strict Recovery Rate \\
+\midrule
+Blind-36 & Field-Mapping/Path-Only & 4 & 0 & --- & --- \\
+Blind-36 & Modifier-Hardened & 3 & 0 & --- & --- \\
+Blind-36 & Multi-Field/Param-Combo & 6 & 3 & 0.000 & --- \\
+Blind-36 & Pure-String-Literal & 3 & 15 & 0.822 & 1.000 \\
+Blind-36 & Wildcard/Regex & 20 & 3 & 0.778 & 0.444 \\
+\midrule
+Blind-77 & Field-Mapping/Path-Only & 6 & 0 & --- & --- \\
+Blind-77 & Modifier-Hardened & 4 & 1 & 0.167 & 1.000 \\
+Blind-77 & Multi-Field/Param-Combo & 11 & 3 & 0.000 & --- \\
+Blind-77 & Pure-String-Literal & 4 & 15 & 0.822 & 1.000 \\
+Blind-77 & Wildcard/Regex & 52 & 21 & 0.190 & 0.642 \\
+\bottomrule
+\end{tabular}}
+\end{table}

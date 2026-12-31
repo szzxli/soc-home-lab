@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\caption{Task C: Three-tier trade-off across Evasion ASR/FNR (6-family mean on 162 real Sysmon attacks, 5 seeds), AD Benign FPR, and Signal Loss (mean recall on 5 obfuscation-only attack classes where encoding/malformed syntax is the sole tell). Tighter tiers cut Sigma FNR and AD FPR monotonically while erasing 79--89\% of obfuscation-only AD signal.}
+\label{tab:tiers}
+\scriptsize
+\setlength{\tabcolsep}{2.7pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{6-Fam Sigma FNR ($\downarrow$)} & \multicolumn{3}{c}{Sysmon AD FPR ($\downarrow$)} & \multicolumn{3}{c}{Obf.-Only AD Recall} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Tier & SigD & C36 & C77 & PCA Cln & PCA 6f & DL 6f & XuPCA & LogCl. & LogAn. \\
+\midrule
+Raw (none) & 0.771 & 0.963 & 0.867 & 0.043 & 0.110 & 0.070 & 0.457 & 0.438 & 0.319 \\
+Light (ws+case+path) & 0.785 & 0.964 & 0.870 & 0.043 & 0.087 & 0.069 & 0.467 & 0.431 & 0.337 \\
+Medium (+1x dec+fold) & 0.620 & 0.899 & 0.836 & 0.044 & 0.046 & 0.049 & 0.148 & 0.125 & 0.124 \\
+Strict (+4x dec+aggr) & 0.586 & 0.883 & 0.827 & 0.044 & 0.045 & 0.048 & 0.073 & 0.049 & 0.067 \\
+\bottomrule
+\end{tabular}}
+\end{table}

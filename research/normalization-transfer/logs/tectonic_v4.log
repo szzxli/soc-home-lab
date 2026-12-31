@@ -1,0 +1,56 @@
+note: "version 2" Tectonic command-line interface activated
+note: Running TeX ...
+warning: paper.tex:33: Overfull \hbox (22.4606pt too wide) in paragraph at lines 32--33
+warning: paper.tex:39: Underfull \hbox (badness 1178) in paragraph at lines 38--39
+warning: paper.tex:41: Underfull \hbox (badness 1259) in paragraph at lines 40--41
+warning: paper.tex:54: Underfull \hbox (badness 1082) in paragraph at lines 53--54
+warning: paper.tex:74: Overfull \hbox (14.65366pt too wide) in paragraph at lines 73--74
+warning: paper.tex:78: Overfull \hbox (2.44519pt too wide) in paragraph at lines 77--78
+warning: paper.tex:114: Overfull \vbox (2.83328pt too high) detected at line 114
+
+warning: paper.tex:114: Overfull \vbox (2.83328pt too high) detected at line 114
+
+warning: paper.tex:155: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: paper.tex:201: Underfull \hbox (badness 1270) in paragraph at lines 200--201
+warning: paper.tex:203: Overfull \hbox (3.03677pt too wide) in paragraph at lines 202--203
+warning: paper.tex:241: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: paper.tex:266: Underfull \vbox (badness 6396) has occurred while \output is active
+note: Running BibTeX on paper.aux ...
+note: Rerunning TeX because bibtex was run ...
+warning: paper.tex:33: Overfull \hbox (22.4606pt too wide) in paragraph at lines 32--33
+warning: paper.tex:39: Underfull \hbox (badness 1178) in paragraph at lines 38--39
+warning: paper.tex:41: Underfull \hbox (badness 1259) in paragraph at lines 40--41
+warning: paper.tex:54: Underfull \hbox (badness 1082) in paragraph at lines 53--54
+warning: paper.tex:74: Overfull \hbox (14.65366pt too wide) in paragraph at lines 73--74
+warning: paper.tex:78: Overfull \hbox (2.44519pt too wide) in paragraph at lines 77--78
+warning: paper.tex:114: Overfull \vbox (2.83328pt too high) detected at line 114
+
+warning: paper.tex:114: Overfull \vbox (2.83328pt too high) detected at line 114
+
+warning: paper.tex:155: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: paper.tex:201: Underfull \hbox (badness 1270) in paragraph at lines 200--201
+warning: paper.tex:203: Overfull \hbox (3.03677pt too wide) in paragraph at lines 202--203
+warning: paper.tex:241: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: paper.tex:266: Underfull \vbox (badness 6396) has occurred while \output is active
+warning: paper.bbl:20: Underfull \hbox (badness 3138) in paragraph at lines 17--20
+note: Rerunning TeX because "paper.aux" changed ...
+warning: paper.tex:33: Overfull \hbox (21.59961pt too wide) in paragraph at lines 32--33
+warning: paper.tex:39: Underfull \hbox (badness 1178) in paragraph at lines 38--39
+warning: paper.tex:41: Underfull \hbox (badness 1259) in paragraph at lines 40--41
+warning: paper.tex:54: Underfull \hbox (badness 1137) in paragraph at lines 53--54
+warning: paper.tex:74: Overfull \hbox (14.65366pt too wide) in paragraph at lines 73--74
+warning: paper.tex:78: Overfull \hbox (2.44519pt too wide) in paragraph at lines 77--78
+warning: paper.tex:114: Overfull \vbox (2.83328pt too high) detected at line 114
+
+warning: paper.tex:114: Overfull \vbox (2.83328pt too high) detected at line 114
+
+warning: paper.tex:155: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: paper.tex:201: Underfull \hbox (badness 1270) in paragraph at lines 200--201
+warning: paper.tex:203: Overfull \hbox (3.03677pt too wide) in paragraph at lines 202--203
+warning: paper.tex:241: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: paper.tex:266: Underfull \vbox (badness 6396) has occurred while \output is active
+warning: paper.bbl:20: Underfull \hbox (badness 3138) in paragraph at lines 17--20
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+note: Running xdvipdfmx ...
+note: Writing `paper.pdf` (189.0849609375 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)

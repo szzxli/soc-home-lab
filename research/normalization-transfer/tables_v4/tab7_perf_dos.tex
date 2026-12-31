@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{Task F: Single-core Python latency (p50/p95/p99, $\mu$s/event), throughput (events/s), and DoS guard stress tests (\texttt{max\_len=8192}, \texttt{max\_depth=4}) vs.\ unguarded (\texttt{max\_len=0}, \texttt{max\_depth=25}) on real log samples and 4 synthetic adversarial DoS payloads.}
+\label{tab:perf}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Workload / Payload & Mode & $N$ / Bytes & p50 ($\mu$s) & p95 ($\mu$s) & p99 ($\mu$s) & Throughput / Speedup \\
+\midrule
+Sysmon (Real) & Light/Med/Str & 1,410 ev & 13.9/44.7/56.8 & 26.8/78.6/98.4 & 144.4 & 68.8k/22.7k/18.1k eps \\
+BGL (Real) & Light/Med/Str & 5,000 ev & 2.2/9.4/12.6 & 5.2/18.8/24.1 & 25.3 & 347k/89.7k/68.5k eps \\
+HDFS (Real) & Light/Med/Str & 5,000 ev & 7.4/24.9/32.2 & 9.0/31.9/41.9 & 51.6 & 133k/39.4k/30.4k eps \\
+\midrule
+DoS: 100 KB string & Guard vs.\ Ung. & 100,016 B & 1678 vs.\ 20243 & 1788 vs.\ 20492 & --- & 12.1$\times$ faster \\
+DoS: 20x nested \%25 & Guard vs.\ Ung. & 12,607 B & 1512 vs.\ 2342 & 1759 vs.\ 2530 & --- & 1.55$\times$ faster \\
+DoS: 500-lvl path & Guard vs.\ Ung. & 2,512 B & 527 vs.\ 530 & 590 vs.\ 548 & --- & 1.01$\times$ (linear) \\
+DoS: 10k quotes & Guard vs.\ Ung. & 15,007 B & 1088 vs.\ 1978 & 1113 vs.\ 2049 & --- & 1.82$\times$ faster \\
+\bottomrule
+\end{tabular}}
+\end{table}

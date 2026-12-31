@@ -1,0 +1,30 @@
+\begin{table}[t]
+\centering
+\caption{Locked-baseline cross-paradigm coupling across three public corpora (5 seeds, validation-only thresholds, locked test splits). Perturbations are synthetic syntax operators applied to real verbatim telemetry; both blind community SigmaHQ sets (first 36-rule selection and expanded 77-rule selection, commit \texttt{a75d8c6}) are reported.}
+\label{tab:main}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}llllccc@{}}
+\toprule
+Corpus (Source) & Detector & Metric & Clean & Perturbed (Raw) & Perturbed (Norm) \\
+\midrule
+\multirow{6}{*}{\shortstack[l]{Sysmon (Real OTRF/Splunk\\162 atk / 1,410 ben,\\29 ATT\&CK tech.)}}
+ & SigmaDefault (22 rules) & Recall ($\uparrow$) & 0.457 & 0.229 & 0.414 \\
+ & SigmaHardened (22 rules) & Recall ($\uparrow$) & 0.469 & 0.239 & 0.457 \\
+ & SigmaCommunity-36 (1st blind) & Recall ($\uparrow$) & 0.123 & 0.037 & 0.117 \\
+ & SigmaCommunity-77 (exp.\ blind) & Recall ($\uparrow$) & 0.179 & 0.133 & 0.173 \\
+ & XuPCA (Event AD) & Benign FPR ($\downarrow$) & 0.043 & 0.110 & 0.045 \\
+ & DeepLog (Event AD) & Benign FPR ($\downarrow$) & 0.053 & 0.070 & 0.048 \\
+\midrule
+\multirow{3}{*}{\shortstack[l]{BGL (Real Loghub\\12,500 windows,\\5,587 tr / 3,611 te\_n)}}
+ & DeepLog (Session AD) & Benign FPR ($\downarrow$) & 0.061 & 0.991 & 0.061 \\
+ & LogAnomaly (Session AD) & Benign FPR ($\downarrow$) & 0.084 & 0.988 & 0.084 \\
+ & Drain Parser (Frozen) & OOV Rate ($\downarrow$) & 0.003 & 0.983 & 0.003 \\
+\midrule
+\multirow{3}{*}{\shortstack[l]{HDFS v1 (Real Loghub\\50,000 blocks,\\20k tr / 24,268 te\_n)}}
+ & DeepLog (Session AD) & Benign FPR ($\downarrow$) & 0.028 & 1.000 & 0.028 \\
+ & LogAnomaly (Session AD) & Benign FPR ($\downarrow$) & 0.048 & 1.000 & 0.048 \\
+ & Drain Parser (Frozen) & OOV Rate ($\downarrow$) & 0.000 & 1.000 & 0.000 \\
+\bottomrule
+\end{tabular}}
+\end{table}
