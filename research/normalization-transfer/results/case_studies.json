@@ -1,0 +1,49 @@
+{
+  "sysmon": [
+    {
+      "kind": "evasion_recovered_caret",
+      "technique": "T1218.005",
+      "image": "C:\\Windows\\System32\\mshta.exe",
+      "raw_cmd": "mshta  vbscript:Execute(\"CreateObject(\"\"Wscript.Shell\"\").Run \"\"powershell -noexit -command Get-Service sysmon\"\":close\")",
+      "pert_cmd": "ms`hta  vbsc`ript:Execute(\"CreateObject(\"\"Wscript.Shell\"\").Run \"\"power`shell -noe`xit -com`mand G`et-Service sys`mon\"\":close\")",
+      "norm_cmd": "mshta vbscript:execute(\"createobject(\"\"wscript.shell\"\").run \"\"powershell -noexit -command get-service sysmon\"\":close\")",
+      "sigma_default": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "kind": "clean_regression_switch",
+      "technique": "T1197",
+      "image": "C:\\Windows\\System32\\bitsadmin.exe",
+      "raw_cmd": "bitsadmin.exe  /transfer /Download /priority Foreground https://raw.githubusercontent.com/redcanaryco/atomic-red-team/master/atomics/T1197/T1197.md C:\\Users\\wardog\\AppData\\Local\\Temp\\bitsadmin1_flag.ps1",
+      "norm_cmd": "bitsadmin.exe -transfer -download -priority foreground https:/\\raw.githubusercontent.com\\redcanaryco\\atomic-red-team\\master\\atomics\\t1197\\t1197.md c:\\users\\wardog\\appdata\\local\\temp\\bitsadmin1_flag.ps1",
+      "sigma_default_clean_to_norm": [
+        1,
+        0
+      ],
+      "sigma_hardened_clean_to_norm": [
+        1,
+        1
+      ]
+    },
+    {
+      "kind": "heldout_bypass",
+      "technique": "T1562.004",
+      "image": "C:\\Windows\\System32\\netsh.exe",
+      "raw_cmd": "netsh  advfirewall firewall add rule name=\"atomic testing\" action=allow dir=in protocol=TCP localport=450",
+      "pert_cmd": "'ne'+'tsh'  'advfi'+'rewall' 'fire'+'wall' add rule name=\"atomic testing\" action=allow dir=in protocol=TCP localport=450",
+      "norm_cmd": "'ne'+'tsh' 'advfi'+'rewall' 'fire'+'wall' add rule name=\"atomic testing\" action=allow dir=in protocol=tcp localport=450"
+    }
+  ],
+  "hdfs": {
+    "raw_msg": "BLOCK* NameSystem.allocateBlock: /user/root/randtxt/_temporary/_task_200811092030_0003_m_001442_0/part-01442. blk_-1000324420442690269",
+    "pert_msg": "%42LOCK* %4eameSystem.allocateBlock: /%75ser/root/randtxt/_temporary/_task_200811092030_0003_m_001442_0/part-01442. %62lk_-1000324420442690269",
+    "norm_msg": "block* namesystem.allocateblock: /user/root/randtxt/_temporary/_task_200811092030_0003_m_001442_0/part-01442. blk_-1000324420442690269",
+    "drain_key_raw": 2,
+    "drain_key_pert": 0,
+    "drain_key_norm": 0
+  },
+  "bgl": {}
+}

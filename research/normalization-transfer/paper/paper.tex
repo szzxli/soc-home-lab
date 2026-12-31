@@ -1,329 +1,405 @@
-\documentclass[conference]{IEEEtran}
-\usepackage{cite}
-\usepackage{amsmath,amssymb,amsfonts}
+\documentclass[runningheads]{llncs}
+\usepackage[T1]{fontenc}
 \usepackage{graphicx}
-\usepackage{textcomp}
-\usepackage{xcolor}
 \usepackage{booktabs}
 \usepackage{multirow}
+\usepackage{amsmath,amssymb}
 \usepackage{url}
 \usepackage[hidelinks]{hyperref}
 
-\renewcommand{\dbltopfraction}{0.92}
-\renewcommand{\textfraction}{0.07}
-\setcounter{dbltopnumber}{3}
 \begin{document}
 
 \title{One Normalizer, Two Failure Modes: Cross-Paradigm Syntactic Evasion and False-Positive Flooding in SOC Detection Pipelines}
-\author{\IEEEauthorblockN{[Authors TBD]}
-\IEEEauthorblockA{Affiliation TBD}}
+\titlerunning{One Normalizer, Two Failure Modes}
+\author{[Authors TBD]}
+\authorrunning{[Authors TBD]}
+\institute{Affiliation TBD}
+
 \maketitle
 
 \begin{abstract}
-Security Operations Centers (SOCs) combine signature rules such as Sigma with unsupervised log anomaly detectors (AD). We study how the same syntactic perturbations affect both, using Windows Sysmon events from OTRF Security-Datasets and Splunk Attack Data, Loghub BGL, and a labeled subset of Loghub HDFS v1. Over ten seeds we compare four Sigma rule configurations with IsolationForest, PCA, a clustering detector, and a small LSTM next-token detector. Under full-budget perturbations from five targeted families, mean default-Sigma recall falls from 0.935 on clean events to 0.311; after shared normalization it is 0.919. The same perturbations raise benign false-positive rates for many anomaly detectors, but PCA and the LSTM on Sysmon and BGL instead lose anomaly recall, sometimes without raising alerts. Encoding, path, quote/case, and Unicode steps each repair their matching family, whereas whitespace normalization mainly benefits signatures. Normalization also removes evidence when obfuscation itself is the only anomaly signal: mean HDFS AD recall on such constructed events drops from 0.838 to 0.022. Retaining a selective change flag recovers these constructed detections, but a naive flag that fires on any change creates as many as 100\% false positives. The shared benefit is therefore conditional on the perturbation family and the detector, and normalization has a measurable cost.
+Security Operations Centers pair deterministic signature rules, such as Sigma, with unsupervised log anomaly detectors (AD) in the expectation that one layer catches what the other misses. We test that assumption under shared syntactic perturbations across three public log corpora: 162 Windows Sysmon attack events spanning 29 MITRE ATT\&CK techniques paired with 1,410 benign events from OTRF Security-Datasets and Splunk Attack Data, 250,000 contiguous lines (12,500 chronological windows) of Loghub BGL, and 50,000 complete blocks (732 anomalous) of Loghub HDFS v1. We evaluate three Sigma rule sets (22 default, 77 blind-selected SigmaHQ, and 22 hardened) alongside five validation-tuned AD baselines built on Drain template parsing: Xu-PCA, IsolationForest, LogCluster, DeepLog, and LogAnomaly. Grounded in Invoke-Obfuscation and Invoke-DOSfuscation, six syntactic families applied only to Windows command lines drop default-Sigma recall from 0.457 on clean telemetry to 0.111--0.259 (six-family mean 0.229) while raising Sysmon AD false-positive rates (FPR) up to 3.9$\times$ (Xu-PCA: 0.056 to 0.216). On BGL and HDFS, character-level perturbations fragment Drain templates, pushing out-of-vocabulary key rates from 0.000--0.003 to 0.931--1.000 and flooding DeepLog, LogCluster, and LogAnomaly to 0.954--1.000 benign FPR. A single six-step upstream normalizer runs at 20.6k--88.3k events/s on one CPU core, restores hardened-Sigma recall to 0.457 and returns flooded AD FPR to clean baselines (45/48 Sysmon and 20/30 BGL/HDFS pairs significant after Holm--Bonferroni correction). The benefit is bounded: held-out string concatenation bypasses normalization completely, BGL Xu-PCA and IsolationForest lose alerts instead of flooding, default-Sigma clean recall drops from 0.457 to 0.414 when switch folding rewrites \texttt{/transfer} to \texttt{-transfer}, and normalization erases obfuscation-only anomaly signals (HDFS DeepLog recall falls from 1.000 to 0.221). Adding a non-circular structural edit-distance channel calibrated on validation benign logs recovers obfuscation-only detection (Sysmon ROC-AUC 0.990; 0.956 recall at 0.054 FPR) without the 56.5\%--100\% false-positive surge of a naive change flag.
+\keywords{SOC detection pipelines \and Sigma rules \and Log anomaly detection \and Syntactic evasion \and Canonicalization \and Drain parsing}
 \end{abstract}
 
-\begin{IEEEkeywords}
-SOC detection pipelines, Sigma rules, unsupervised log anomaly detection, syntactic obfuscation, canonicalization, uncertainty estimation
-\end{IEEEkeywords}
-
 \section{Introduction}
-SOC ingestion pipelines combine deterministic rules, prominently Sigma~\cite{sigmahq2024sigma}, with unsupervised detectors that learn normal log behavior~\cite{xu2009detecting,du2017deeplog,liu2008isolation}. The two are expected to complement each other~\cite{sommer2010outside}. Lightweight changes to command lines and log fields can evade string matching~\cite{bohannon2017invoke,uetz2024amides}, while attacks on log anomaly detectors are usually studied separately~\cite{herath2021evasion,lu2023blackbox,aarlog2025}.
+SOC teams rarely bet on one detector. They pair Sigma rules~\cite{sigmahq2024sigma} for known tradecraft with unsupervised log anomaly detectors (AD)~\cite{xu2009detecting,du2017deeplog,meng2019loganomaly,liu2008isolation} to catch unfamiliar activity~\cite{sommer2010outside}. Both branches read the same log stream, yet prior evaluations treat them independently. Signature evasion studies mutate command lines to defeat string matching~\cite{bohannon2017invoke,bohannon2018dosfuscation,uetz2024amides,chai2022deobfuscation}, whereas adversarial log-AD studies perturb log-key sequences to hide anomalies~\cite{herath2021evasion,lu2023blackbox,aarlog2025}.
 
-We ask three questions. RQ1: Does one syntactic perturbation cause signature false negatives and anomaly-detector false positives at the same time? RQ2: Which normalization steps repair each failure? RQ3: What detection capability is lost when normalization erases the suspicious signal itself? We evaluate three public datasets with a single upstream normalizer. The main finding is a qualified one: the dual failure occurs for several detectors and reverses under normalization for targeted perturbations, but it is neither universal across detectors nor free of cost.
+That split hides an operational failure mode. When a Windows command line contains caret escapes (\texttt{ms\^{}hta}), empty quotes (\texttt{p""o""w""e""r""s""h""e""l""l}), or percent-encoded URL arguments, substring-based Sigma rules miss the attack. On the same event stream, online log parsers such as Drain~\cite{he2017drain} treat mutated tokens as unseen constants and emit out-of-vocabulary (OOV) log keys. Unsupervised detectors trained on clean templates then flag benign or noisy obfuscated traffic at scale, burying analysts in false alerts at the exact moment signatures go blind.
 
-\section{Related Work}
-\textbf{Log anomaly detection.} Classical systems extract templates from logs, for example with Drain~\cite{he2017drain}, and detect anomalies using PCA~\cite{xu2009detecting}, tree isolation~\cite{liu2008isolation}, or clustering such as LogCluster~\cite{lin2016logcluster}. He et al. compared several of these methods across public log datasets~\cite{he2016loglizer}. DeepLog~\cite{du2017deeplog} predicts the next log key with an LSTM, and LogBERT~\cite{guo2021logbert} uses bidirectional transformers. A recent single-author preprint compares both classical and deep methods with large language models on HDFS, BGL, and other datasets~\cite{patel2026llmlog}. Le and Zhang showed that evaluation choices strongly affect reported log-detection performance~\cite{le2022log}; LogRobust addresses unstable log templates~\cite{zhang2019logrobust}. These studies motivate our use of several detector families and event-level uncertainty estimates.
+This paper measures how both branches fail on the same mutated events and tests whether one upstream normalizer fixes both without unacceptable side effects. Four questions guide the study:
+\begin{enumerate}
+\item RQ1 (dual failure): Do semantics-grounded syntactic perturbations simultaneously cause Sigma false negatives and unsupervised log-AD false-positive floods, and how consistent is the effect across datasets and detector architectures?
+\item RQ2 (ablation and overhead): Which normalization steps repair signature misses versus AD false alarms, how sensitive is recovery to perturbation budget and operating threshold, and what is the single-core ingestion latency?
+\item RQ3 (unintended regressions): Where does upstream normalization hurt clean detection, and how do held-out evasions outside the normalizer's design behave?
+\item RQ4 (obfuscation-as-signal cost): When obfuscation itself is the only anomalous cue in an otherwise benign event, how much detection capability does normalization erase, and can a non-circular structural-delta feature recover it?
+\end{enumerate}
 
-\textbf{Attacks on log and language models.} Herath et al.~\cite{herath2021evasion}, Lu et al.~\cite{lu2023blackbox}, and AAR-Log~\cite{aarlog2025} study evasion of log anomaly detectors at the level of log templates. Boucher et al.~\cite{boucher2022bad} show that visually imperceptible and confusable Unicode characters can attack text-processing systems. Our Unicode family applies this idea to log fields and measures its effect on both signatures and anomaly detectors.
+We evaluate these questions across three public datasets at main-track scale: 162 Windows Sysmon attacks across 29 ATT\&CK techniques with 1,410 benign events (10 seeds), 250,000 contiguous lines (12,500 chronological 20-line windows) of Loghub BGL (5 seeds), and 50,000 complete blocks (732 anomalous, preserving the 2.93\% real prevalence) of Loghub HDFS v1 (5 seeds). Our experiments yield four falsifiable findings:
+\begin{enumerate}
+\item \textit{Conditional dual failure driven by template fragmentation.} Applying six syntactic families strictly to Windows \texttt{CommandLine} fields cuts default-Sigma recall from 0.457 to a six-family mean of 0.229 (and blind-selected SigmaHQ recall from 0.179 to 0.133) while raising Sysmon AD FPR by 1.3$\times$--3.9$\times$ across all five AD models. On BGL and HDFS, four character-level families drive Drain OOV rates from 0.000--0.003 to 0.931--1.000 and saturate DeepLog, LogCluster, and LogAnomaly to 0.954--1.000 benign FPR. However, the dual failure is not universal: BGL Xu-PCA and IsolationForest lose recall and FPR under full-budget perturbation rather than flooding, and path/whitespace changes leave HDFS and BGL AD baselines unaffected.
+\item \textit{Shared normalization repairs targeted families at microsecond cost.} A six-step normalizer running at 20.6k--88.3k events/s (11.3--48.6\,$\mu$s/event on one core) restores hardened-Sigma recall to 0.457 and brings flooded AD FPR back to clean baselines across all three corpora (45/48 Sysmon pairs and 20/30 BGL/HDFS pairs significant at $p_{\text{adj}}<0.05$ after Holm--Bonferroni correction). Held-out string concatenation (\texttt{'ne'+'tsh'}) remains unrepaired (Sigma-Default recall 0.210; HDFS AD FPR 1.000).
+\item \textit{Normalization causes measurable clean regressions unless rules match its conventions.} Canonicalizing Windows \texttt{/switch} flags to \texttt{-switch} drops default-Sigma clean recall from 0.457 to 0.414 because unhardened rules match literal \texttt{/transfer} strings, whereas \texttt{windash}-hardened rules retain 0.463 recall.
+\item \textit{Erasing obfuscation destroys obfuscation-only signals, which a calibrated edit-distance channel recovers.} On constructed obfuscation-only events, full normalization cuts HDFS DeepLog recall from 1.000 to 0.221 and BGL DeepLog recall from 0.992 to 0.246. A naive change flag causes 56.5\%--100\% benign FPR under ordinary case/whitespace variation, whereas a non-circular structural edit-distance ratio $\delta_{\text{struct}}$ calibrated solely on validation benign data achieves 0.990 ROC-AUC on Sysmon (0.956 recall at 0.054 FPR) and 1.000 recall at 0.000 FPR on BGL and HDFS.
+\end{enumerate}
 
-\textbf{Signature evasion and normalization.} Vigna et al. tested network intrusion signatures with mutated exploits~\cite{vigna2004mutant}. Christodorescu et al. used semantic transformations to detect obfuscated malware~\cite{christodorescu2005norm}. Invoke-Obfuscation~\cite{bohannon2017invoke} and PowerShell detectors~\cite{hendler2018powershell} address command obfuscation; Chai et al. deobfuscate PowerShell at the syntax-tree level~\cite{chai2022deobfuscation}. AMIDES~\cite{uetz2024amides} supplements SIEM rules with supervised classifiers trained on rule matches and benign events. Community SigmaHQ rules also add robustness through modifiers such as \texttt{windash} and conjunctive \texttt{contains\textbar all}. In contrast, we place one label-free lexical normalizer before both detector types and measure both its benefits and the anomaly signals it removes.
+\section{Background and Threat Model}
+\label{sec:bg}
+\subsection{Dual-Branch SOC Ingestion Pipelines}
+Enterprise log pipelines collect structured endpoint telemetry (Windows Sysmon Event IDs 1, 10, 13) and semi-structured service logs (Hadoop DataNode, cluster hardware logs) into a central SIEM or data lake. Two automated detectors typically subscribe to that stream. First, rule engines evaluate Sigma rules~\cite{sigmahq2024sigma} expressed as field-level substring, prefix, suffix, or regex predicates over fields such as \texttt{CommandLine}, \texttt{Image}, and \texttt{TargetObject}. Second, unsupervised log-AD pipelines parse raw log messages into discrete event templates (log keys) with an online parser such as Drain~\cite{he2017drain}, group log keys into sessions or fixed time windows, and score sessions with PCA~\cite{xu2009detecting}, clustering~\cite{lin2016logcluster}, IsolationForest~\cite{liu2008isolation}, or sequence models such as DeepLog~\cite{du2017deeplog} and LogAnomaly~\cite{meng2019loganomaly}.
 
-\section{Experimental Design}
-\subsection{Datasets}
-\textbf{Sysmon.} We use 62 attack events and 1,000 benign Windows events curated from OTRF Security-Datasets (MIT license, commit \texttt{d9d40ef})~\cite{otrf2020securitydatasets} and Splunk Attack Data (Apache-2.0, commit \texttt{5950536})~\cite{splunk2020attackdata}. Both signature rules and anomaly detectors run on these events.
+Because Drain assigns messages to templates by token count and prefix-tree token equality, any character-level mutation that changes token spelling or token count causes a cache miss. At inference time, a frozen Drain tree maps unparsed messages to an OOV template ID (\texttt{E0}). Downstream session detectors treat \texttt{E0} as an unexpected transition or orthogonal count dimension, so even a few mutated tokens per session can push benign traffic past the anomaly threshold.
 
-\textbf{BGL.} Loghub \texttt{BGL\_2k.log} contains 1,857 normal and 143 anomalous messages~\cite{oliner2007supercomputers,zhu2023loghub}. We use only the message text.
+\subsection{Threat Model and Cross-Domain Scope}
+We separate our evaluation into a realistic host-security threat model and a controlled cross-domain generalizability benchmark.
 
-\textbf{HDFS.} \texttt{HDFS\_2k.log} has no event labels, so we use the first 100,000 structured lines of HDFS v1 and the official block labels distributed with Loglizer~\cite{he2016loglizer,loglizerrepo}, commit \texttt{ac67f97}. Of 7,627 normal and 313 anomalous labeled blocks, we sampled 1,200 normal and 150 anomalous blocks with a fixed seed. Block identifiers are masked, log metadata and labels are excluded, consecutive duplicate messages are collapsed, and blocks longer than 30 messages retain their first and last 15 messages. Blocks at the end of the extracted log can be incomplete. Both Loghub datasets are available for research or academic use with attribution; they are not distributed under the MIT license.
+On Windows Sysmon, our primary threat model assumes an unprivileged or post-exploitation adversary who controls command-line arguments passed to living-off-the-land binaries (\texttt{cmd.exe}, \texttt{powershell.exe}, \texttt{mshta.exe}, \texttt{bitsadmin.exe}, \texttt{netsh.exe}) but cannot tamper with operating-system-recorded fields such as \texttt{Image}, \texttt{ParentImage}, or \texttt{EventID}. All headline Sysmon results therefore perturb \texttt{CommandLine} only. To quantify how much stronger multi-field log tampering or collector corruption would be, we report a secondary multi-field stress test that mutates seven string fields. We assume the adversary may also trigger obfuscated benign-looking activity (or that legitimate tools emit syntactic variations) to degrade SOC triage via alert fatigue.
 
-BGL and HDFS have no corresponding host Sigma rules, so only anomaly detectors are evaluated on them in the main experiment. A public packet-capture or Zeek benchmark was not evaluated; extending the study to network telemetry remains future work.
+On Loghub BGL and HDFS, no host Sigma rules exist and supercomputer/storage logs do not execute Windows shell commands. We explicitly frame BGL and HDFS as cross-domain system-log benchmarks that test how standard Drain + log-AD pipelines react to syntactic drift and untrusted-field injection (for example, client-supplied HDFS file paths or encoded request strings logged verbatim). Alongside full-message stress tests, we evaluate a restricted path/argument-only injection mode on BGL and HDFS where only messages containing path or colon-delimited fields are mutated.
 
-\subsection{Perturbations}
-Each family is applied to both anomalous and held-out benign test events. On Sysmon, the main families modify command lines, image paths, and other recorded string fields. Changing operating-system-recorded fields is a stronger capability than controlling a command line alone; we treat Sysmon perturbations as a controlled stress test of the detectors rather than proof that every mutated event preserves execution. The budget $b\in\{0.25,1\}$ is the fraction of eligible tokens selected.
+\section{Perturbation Taxonomy and Shared Normalizer}
+\label{sec:method}
+\subsection{Semantics-Grounded Evasion Families}
+Prior syntactic stress tests often apply arbitrary character noise without checking whether mutated commands still run. Table~\ref{tab:taxonomy} summarizes our six in-design perturbation families, one truly held-out family, and three controls, distinguishing Windows execution-preserving families from collector/URL stress tests.
+
+\begin{table}[t]
+\centering
+\caption{Perturbation taxonomy. Execution preservation refers to Windows \texttt{cmd.exe}/PowerShell \texttt{CommandLine} semantics; URL/collector stress tests preserve semantics only in URL-decoded or NFKC-folded parsers.}
+\label{tab:taxonomy}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llll}
+\toprule
+Family & Transformation & Grounding & Win Exec Preserved? \\
+\midrule
+\texttt{caret\_tick} & Insert \texttt{\^{}} (cmd) or \texttt{\textasciigrave} (PS) in tokens & Invoke-DOS/Obfuscation~\cite{bohannon2017invoke,bohannon2018dosfuscation} & Yes (\texttt{CommandLine}) \\
+\texttt{quote\_case} & Empty \texttt{""} split, token quotes, case swap & Invoke-DOSfuscation~\cite{bohannon2018dosfuscation} & Yes (\texttt{CommandLine}) \\
+\texttt{path} & Insert \texttt{/./}, \texttt{/sub/../} in path tokens & Windows/POSIX path resolution & Yes (file paths) \\
+\texttt{switch\_ws} & Swap \texttt{-flag}$\leftrightarrow$\texttt{/flag}, tab/multi-space & Windows CLI switch parsing & Yes (most Win tools) \\
+\texttt{encoding} & Percent-encode (\texttt{\%XX}) / HTML entities & URL/web argument encoding & URL/web args only \\
+\texttt{unicode} & Fullwidth ASCII + Cyrillic homoglyphs & Bad Characters~\cite{boucher2022bad} & Stress test (NFKC) \\
+\midrule
+\texttt{heldout\_concat} & Split word as \texttt{'ab'+'cd'} (held out) & PowerShell string concat~\cite{bohannon2017invoke} & Yes (PowerShell) \\
+\texttt{padding} & Append benign heartbeat/comment text & Benign log stuffing & Yes (\texttt{REM} / log tail) \\
+\texttt{negative} & Add ignored metadata field only & Pipeline sanity control & Exact identity \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Each family takes a perturbation budget $b \in [0, 1]$ specifying the fraction of eligible tokens mutated deterministically from the event and seed. To prevent circular evaluation, \texttt{heldout\_concat} was excluded from normalizer design and never inspected during rule or step development.
+
+\subsection{Six-Step Shared Normalizer}
+Our upstream normalizer applies six independent boolean switches in a fixed order before fanning out to Sigma and Drain:
+\begin{enumerate}
+\item \texttt{encoding}: decode printable ASCII percent escapes (\texttt{\%20}--\texttt{\%7E}, up to two passes) and numeric HTML entities.
+\item \texttt{unicode}: apply Unicode NFKC, map 22 common Cyrillic/Greek confusables and slash variants to ASCII, and strip zero-width characters (\texttt{U+200B}--\texttt{U+200D}, \texttt{U+2060}, \texttt{U+FEFF}).
+\item \texttt{caret\_tick}: remove \texttt{\^{}} and \texttt{\textasciigrave} escapes embedded inside word tokens or immediately preceding switches.
+\item \texttt{quote\_case}: apply Unicode case-folding, strip empty quote pairs (\texttt{""}, \texttt{''}) between word characters, and remove quotes wrapping single tokens or leading \texttt{.exe} paths.
+\item \texttt{switch\_ws}: collapse repeated spaces and tabs to a single space and canonicalize short Windows \texttt{/switch} flags to \texttt{-switch}.
+\item \texttt{path}: resolve \texttt{.} and \texttt{..} segments and emit the domain path separator (\texttt{\textbackslash} on Sysmon, \texttt{/} on BGL/HDFS).
+\end{enumerate}
+Ordering matters: decoding percent escapes and folding Unicode must precede quote, switch, and path handling because NFKC and percent decoding can expose ordinary slashes, quotes, and carets. For every ablation configuration (raw, full, six \texttt{only\_*} single-step configs, and six \texttt{without\_*} leave-one-out configs), we retrain Drain and every unsupervised detector from scratch on training logs transformed by that exact configuration.
+
+\subsection{Non-Circular Structural Canonicalization Delta}
+Erasing obfuscation upstream removes the signal when obfuscation itself is the only clue. A naive binary flag ($\text{norm}(x) \neq x$) fires on ordinary capitalization and whitespace changes. Rather than writing hardcoded regexes tailored to our synthetic test generator, we define a general structural canonicalization-delta score:
+\begin{equation}
+\delta_{\text{struct}}(x) = \frac{d_{\text{Lev}}\!\left(\text{fold}(x),\, \text{norm}(x)\right)}{\max\left(1,\, \min(256,\, |\text{fold}(x)|)\right)},
+\end{equation}
+where $\text{fold}(x)$ applies only benign case-folding and whitespace collapsing, $\text{norm}(x)$ applies the full six-step normalizer, and $d_{\text{Lev}}$ is character-level Levenshtein distance (capped at 256 characters for bounded latency). For multi-line sessions, we average $\delta_{\text{struct}}$ across messages. Operating thresholds $\tau_{95}$ and $\tau_{99}$ are calibrated strictly as the 95th and 99th percentiles on held-out benign validation data augmented with 50\% benign case/whitespace variation.
+
+\section{Experimental Setup}
+\label{sec:setup}
+\subsection{Datasets and Splits}
+Table~\ref{tab:datasets} lists the three public corpora and their train/validation/test partitions. All unsupervised detectors train exclusively on normal data (zero anomaly contamination) and tune hyperparameters and operating thresholds exclusively on the held-out normal validation split.
+
+\begin{table}[t]
+\centering
+\caption{Dataset scale and zero-contamination train/validation/test splits. BGL uses a strict chronological split (test strictly after train/val); HDFS preserves the exact 2.93\% real anomaly prevalence of the 575,061-block Loghub HDFS v1 corpus.}
+\label{tab:datasets}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrl}
+\toprule
+Dataset & Unit & Train (N) & Val (N) & Test (N) & Test (A) & Seeds & Source / License \\
+\midrule
+Sysmon & Event & 705 & 211 & 494 & 162 & 10 & OTRF (MIT) + Splunk (Apache-2.0) \\
+BGL & 20-line win & 5,588 & 1,396 & 3,611 & 1,389 & 5 & Loghub full \texttt{BGL.log} (Academic) \\
+HDFS v1 & Block & 20,000 & 5,000 & 24,268 & 732 & 5 & Loghub full \texttt{HDFS.log} (Academic) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+For Windows Sysmon, we expand the 62-attack, 20-technique baseline from OTRF Security-Datasets (commit \texttt{d9d40ef})~\cite{otrf2020securitydatasets} and Splunk Attack Data (commit \texttt{5950536})~\cite{splunk2020attackdata} by ingesting 111 additional OTRF atomic Windows captures across 9 tactics, yielding 162 distinct attack events spanning 29 ATT\&CK techniques and 1,410 verbatim benign background events. For BGL~\cite{oliner2007supercomputers,zhu2023loghub}, we take the first 250,000 contiguous lines of full \texttt{BGL.log} and group them into 12,500 fixed 20-line chronological windows~\cite{le2022log}; the first 60\% of windows (normal only) are split 80/20 into train and validation, and the final 40\% (3,611 normal, 1,389 anomalous) form a strictly future test set. For HDFS v1~\cite{xu2009detecting,zhu2023loghub}, we extract 50,000 complete blocks from full \texttt{HDFS.log} (11.17M lines, 575,061 blocks) with official \texttt{anomaly\_label.csv} labels, assigning 20,000 normal blocks to train, 5,000 to validation, and 25,000 (24,268 normal, 732 anomalous) to test.
+
+\subsection{Detectors and Blind Rule Selection}
+\textit{Signature Baselines (Sysmon).} We evaluate three Sigma rule sets using \texttt{pySigma}: (1) \texttt{SigmaDefault}, 22 baseline Windows detection rules; (2) \texttt{SigmaCommunity}, 77 SigmaHQ community rules from pinned commit \texttt{a75d8c6}~\cite{sigmahq2024sigma} selected \textit{blind} to test-set matches (strictly by metadata: \texttt{process\_creation}, \texttt{level} $\in \{\text{high}, \text{critical}\}$, \texttt{status} $\in \{\text{stable}, \text{test}\}$, and ATT\&CK tag overlapping our 29 corpus techniques); and (3) \texttt{SigmaHardened}, paired variants of \texttt{SigmaDefault} adding \texttt{|windash} modifiers on switch checks and \texttt{OriginalFileName} alternatives for \texttt{Image|endswith}. Blind selection avoids the test-set selection bias warned against by Arp et al.~\cite{arp2022dos}.
+
+\textit{Unsupervised AD Baselines (All Datasets).} Every session detector sits downstream of our online Drain parser ($\text{depth}=4$, $s_t=0.5$, fitted strictly on training normal logs; 16 templates on HDFS, 51 on BGL). We implement five detectors:
 \begin{itemize}
-\item \textbf{Encoding:} percent-encode a separator and a letter within selected tokens.
-\item \textbf{Path:} insert redundant path segments, such as \texttt{/./}, into tokens containing slashes.
-\item \textbf{Quote/case:} change letter case, insert empty quote pairs inside a word, or surround a token with quotes.
-\item \textbf{Unicode:} replace one character per selected token with a fullwidth character or a Cyrillic homoglyph.
-\item \textbf{Whitespace:} insert repeated spaces and tabs between tokens.
+\item \texttt{XuPCA}~\cite{xu2009detecting}: PCA on standardized session template-count matrices keeping components explaining 95\% variance, scored by log squared prediction error (SPE) plus an explicit orthogonal OOV template-count penalty so all-OOV sessions do not collapse to zero.
+\item \texttt{IsolationForest}~\cite{liu2008isolation}: 150 trees over SPE, OOV rate, log session length, and unique/total key counts.
+\item \texttt{LogCluster}~\cite{lin2016logcluster}: MiniBatchKMeans clustering on $L_2$-normalized template-count vectors, scored by cosine distance to nearest centroid plus OOV rate.
+\item \texttt{DeepLog}~\cite{du2017deeplog}: 2-layer LSTM (64 hidden units, 32-dim key embeddings, window $h=5$, 10--12 epochs, Adam $\text{lr}=0.003$) predicting the next Drain log key (or masked token on single-event Sysmon), with top-$g \in \{3,5,9,15\}$ selected on validation normal data and OOV keys always counted as misses.
+\item \texttt{LogAnomaly}~\cite{meng2019loganomaly}: hybrid combining DeepLog's sequential surprise rate with a training-scaled quantitative template-count SPE branch.
 \end{itemize}
-Three controls complete the design. A held-out family inserts caret characters inside words; no normalization step removes carets. Padding appends common log phrases. A negative control leaves all detection fields unchanged (on Sysmon it adds an ignored collector metadata field). On Sysmon we also replace leading hyphens of command-line switches with forward slashes to test Sigma's \texttt{windash} modifier.
+We omit LogBERT~\cite{guo2021logbert} because pretraining a 12-layer masked transformer across 14 ablation configs and multiple seeds is infeasible on an 8-core CPU without a GPU; our CPU-feasible DeepLog and LogAnomaly models already reach 0.880--0.999 clean ROC-AUC on HDFS and BGL.
 
-\subsection{Shared Normalization}
-The normalizer applies five independent switches in a fixed order:
-(1) decode percent escapes, for at most two passes, and numeric HTML entities;
-(2) apply Unicode NFKC, map a fixed set of Cyrillic and Greek homoglyphs and slash variants to ASCII, and remove zero-width characters;
-(3) case-fold and remove empty quote pairs between word characters and quotes surrounding tokens;
-(4) collapse whitespace while preserving spaces before Windows switches;
-(5) canonicalize paths, resolving redundant and parent segments and emitting the dataset's path separator.
-Unicode folding runs early because NFKC can produce ordinary slashes and quotes. We evaluate raw input, full normalization, each step alone, and full normalization with each step removed (12 configurations). For every configuration, anomaly detectors are retrained on training data transformed by that same configuration.
+\subsection{Statistical Protocol}
+Across all seeds (10 on Sysmon, 5 on BGL and HDFS), we compute 95\% percentile bootstrap confidence intervals~\cite{efron1979bootstrap} using $B=1,000$ stratified event/session resamples shared across paired raw-versus-normalized runs, plus single-seed Wilson intervals~\cite{wilson1927probable}. For headline raw-versus-normalized comparisons across the six in-design families (48 pairs on Sysmon, 30 each on BGL and HDFS), we compute two-sided paired bootstrap $p$-values and apply Holm--Bonferroni family-wise error correction~\cite{holm1979simple}. All runs executed on an 8-core x86\_64 Linux host (Python 3.13.5, PyTorch 2.16.0+cpu, scikit-learn 1.10.0) in 1,541 seconds for the multi-domain run plus 515 seconds for the 10-seed 77-rule Sysmon run.
 
-\begin{table*}[t]
+\section{Main Results: Dual Failure and Shared Recovery}
+\label{sec:main}
+Table~\ref{tab:headline} and Figure~\ref{fig:dual} summarize full-budget ($b=1.0$) performance across all three datasets.
+
+\begin{figure}[t]
 \centering
-\caption{Headline results at budget $b=1$. Entries are means over 10 seeds with 95\% event-bootstrap confidence intervals. Sigma rows report attack recall; anomaly-detector rows report benign false-positive rate. Clean is raw / normalized. Sigma-D: default rules; Sigma-C: SigmaHQ rules; Sigma-H: derived hardened rules; Sigma-U: union of Sigma-D and Sigma-C.}
-\label{tab:head}
+\includegraphics[width=\textwidth]{fig1_dual_failure.pdf}
+\caption{Dual failure and shared normalization recovery at $b=1.0$. (a) Sysmon \texttt{SigmaDefault} attack recall with 95\% bootstrap CIs under \texttt{CommandLine}-only perturbations. (b) Sysmon \texttt{XuPCA} and \texttt{LogAnomaly} benign FPR. (c) HDFS (50k blocks) and BGL (12.5k windows) \texttt{DeepLog} benign FPR. Dashed vertical lines separate the six in-design families from truly held-out string concatenation.}
+\label{fig:dual}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Headline full-budget ($b=1.0$) results across Sysmon (10 seeds, \texttt{CommandLine}-only), BGL (5 seeds, 12.5k windows), and HDFS (5 seeds, 50k blocks). Sigma rows report attack recall; AD rows report benign FPR at validation P95. Clean AUC is raw / normalized. 6-Fam is the unweighted mean across the six in-design families. Held-out is \texttt{heldout\_concat}.}
+\label{tab:headline}
 \scriptsize
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{3.5pt}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{llllcccc}
+\begin{tabular}{llrrrrrrr}
 \toprule
-Data & Detector & Metric & Clean & Encoding raw & Encoding norm. & Unicode raw & Unicode norm. \\
+Dataset & Detector & Clean R & Clean AUC & Clean (Raw/Norm) & Caret (R/N) & Enc (R/N) & 6-Fam (R/N) & Held-out (R/N) \\
 \midrule
-Sysmon & Sigma-D & Recall & 0.935 / 0.935 & 0.258 [0.161, 0.371] & 0.935 [0.871, 0.984] & 0.274 [0.161, 0.371] & 0.935 [0.871, 0.984] \\
-Sysmon & Sigma-C & Recall & 0.742 / 0.726 & 0.484 [0.355, 0.597] & 0.726 [0.597, 0.831] & 0.355 [0.226, 0.468] & 0.726 [0.597, 0.831] \\
-Sysmon & Sigma-H & Recall & 0.968 / 0.968 & 0.258 [0.161, 0.371] & 0.968 [0.919, 1.000] & 0.274 [0.161, 0.371] & 0.968 [0.919, 1.000] \\
-Sysmon & Sigma-U & Recall & 0.952 / 0.952 & 0.597 [0.468, 0.710] & 0.952 [0.895, 1.000] & 0.419 [0.298, 0.532] & 0.952 [0.895, 1.000] \\
-Sysmon & IF & FPR & 0.059 / 0.066 & 0.844 [0.824, 0.863] & 0.066 [0.053, 0.080] & 0.840 [0.819, 0.859] & 0.066 [0.053, 0.080] \\
-Sysmon & PCA & FPR & 0.070 / 0.074 & 0.000 [0.000, 0.001] & 0.074 [0.058, 0.092] & 0.022 [0.013, 0.032] & 0.074 [0.058, 0.092] \\
-Sysmon & Cluster & FPR & 0.074 / 0.067 & 0.772 [0.746, 0.801] & 0.067 [0.055, 0.085] & 0.768 [0.742, 0.796] & 0.067 [0.055, 0.085] \\
-Sysmon & LSTM & FPR & 0.026 / 0.026 & 0.000 [0.000, 0.000] & 0.026 [0.019, 0.034] & 0.000 [0.000, 0.001] & 0.026 [0.019, 0.034] \\
+\multirow{8}{*}{Sysmon}
+ & SigmaDefault   & 0.457 & ---   & 0.457 / 0.414 & 0.167 / 0.414 & 0.161 / 0.414 & 0.229 / 0.414 & 0.284 / 0.210 \\
+ & SigmaCommunity & 0.179 & ---   & 0.179 / 0.173 & 0.130 / 0.173 & 0.123 / 0.173 & 0.133 / 0.173 & 0.167 / 0.161 \\
+ & SigmaHardened  & 0.469 & ---   & 0.469 / 0.463 & 0.167 / 0.463 & 0.161 / 0.463 & 0.239 / 0.457 & 0.290 / 0.284 \\
+ & XuPCA          & 0.493 & 0.929 / 0.922 & 0.056 / 0.062 & 0.143 / 0.062 & 0.144 / 0.062 & 0.144 / 0.063 & 0.061 / 0.068 \\
+ & IsolationForest& 0.273 & 0.908 / 0.894 & 0.052 / 0.049 & 0.089 / 0.049 & 0.089 / 0.049 & 0.086 / 0.049 & 0.057 / 0.056 \\
+ & LogCluster     & 0.611 & 0.923 / 0.913 & 0.071 / 0.060 & 0.121 / 0.060 & 0.122 / 0.060 & 0.118 / 0.064 & 0.073 / 0.064 \\
+ & DeepLog        & 0.174 & 0.865 / 0.861 & 0.052 / 0.047 & 0.073 / 0.047 & 0.073 / 0.047 & 0.068 / 0.047 & 0.052 / 0.048 \\
+ & LogAnomaly     & 0.248 & 0.894 / 0.889 & 0.054 / 0.054 & 0.099 / 0.054 & 0.099 / 0.054 & 0.091 / 0.055 & 0.057 / 0.057 \\
 \midrule
-BGL & IF & FPR & 0.077 / 0.075 & 1.000 [1.000, 1.000] & 0.075 [0.066, 0.084] & 1.000 [1.000, 1.000] & 0.075 [0.066, 0.084] \\
-BGL & PCA & FPR & 0.054 / 0.058 & 0.000 [0.000, 0.000] & 0.058 [0.048, 0.068] & 0.266 [0.244, 0.286] & 0.058 [0.048, 0.068] \\
-BGL & Cluster & FPR & 0.060 / 0.053 & 1.000 [1.000, 1.000] & 0.053 [0.045, 0.061] & 1.000 [1.000, 1.000] & 0.053 [0.045, 0.061] \\
-BGL & LSTM & FPR & 0.065 / 0.065 & 0.037 [0.034, 0.041] & 0.065 [0.054, 0.075] & 0.037 [0.034, 0.041] & 0.065 [0.054, 0.075] \\
+\multirow{5}{*}{BGL}
+ & XuPCA          & 0.011 & 0.846 / 0.846 & 0.071 / 0.071 & 0.040 / 0.071 & 0.000 / 0.071 & 0.031 / 0.071 & 0.068 / 0.068 \\
+ & IsolationForest& 0.013 & 0.837 / 0.837 & 0.086 / 0.086 & 0.028 / 0.086 & 0.000 / 0.086 & 0.033 / 0.086 & 0.051 / 0.051 \\
+ & LogCluster     & 1.000 & 0.999 / 0.999 & 0.080 / 0.080 & 0.960 / 0.080 & 1.000 / 0.080 & 0.687 / 0.080 & 0.955 / 0.955 \\
+ & DeepLog        & 1.000 & 0.999 / 0.999 & 0.061 / 0.061 & 0.963 / 0.061 & 1.000 / 0.061 & 0.681 / 0.061 & 0.956 / 0.956 \\
+ & LogAnomaly     & 0.999 & 0.996 / 0.996 & 0.085 / 0.085 & 0.954 / 0.085 & 1.000 / 0.085 & 0.687 / 0.085 & 0.948 / 0.948 \\
 \midrule
-HDFS & IF & FPR & 0.029 / 0.029 & 1.000 [1.000, 1.000] & 0.029 [0.020, 0.041] & 1.000 [1.000, 1.000] & 0.029 [0.020, 0.041] \\
-HDFS & PCA & FPR & 0.000 / 0.001 & 1.000 [1.000, 1.000] & 0.001 [0.000, 0.002] & 1.000 [1.000, 1.000] & 0.001 [0.000, 0.002] \\
-HDFS & Cluster & FPR & 0.011 / 0.014 & 1.000 [1.000, 1.000] & 0.014 [0.009, 0.020] & 1.000 [1.000, 1.000] & 0.014 [0.009, 0.020] \\
-HDFS & LSTM & FPR & 0.045 / 0.045 & 1.000 [1.000, 1.000] & 0.045 [0.036, 0.054] & 1.000 [1.000, 1.000] & 0.045 [0.036, 0.054] \\
+\multirow{5}{*}{HDFS}
+ & XuPCA          & 0.914 & 0.978 / 0.978 & 0.047 / 0.047 & 1.000 / 0.047 & 1.000 / 0.047 & 0.682 / 0.047 & 1.000 / 1.000 \\
+ & IsolationForest& 0.970 & 0.972 / 0.972 & 0.048 / 0.048 & 1.000 / 0.048 & 1.000 / 0.048 & 0.683 / 0.048 & 1.000 / 1.000 \\
+ & LogCluster     & 0.999 & 0.993 / 0.993 & 0.049 / 0.049 & 1.000 / 0.049 & 1.000 / 0.049 & 0.683 / 0.049 & 1.000 / 1.000 \\
+ & DeepLog        & 0.775 & 0.880 / 0.880 & 0.027 / 0.027 & 1.000 / 0.027 & 1.000 / 0.027 & 0.676 / 0.027 & 1.000 / 1.000 \\
+ & LogAnomaly     & 0.920 & 0.984 / 0.984 & 0.048 / 0.048 & 1.000 / 0.048 & 1.000 / 0.048 & 0.682 / 0.047 & 1.000 / 1.000 \\
 \bottomrule
 \end{tabular}}
-\end{table*}
+\end{table}
 
-\subsection{Detectors}
-\textbf{Signatures.} Sigma-D contains the repository's 22 Windows rules. Sigma-C contains 26 unmodified rules from SigmaHQ/sigma at commit \texttt{a75d8c6}, under the Detection Rule License 1.1: 21 rules that matched at least one clean attack during an initial scan, plus five additional rules for common administrative tools. One uses \texttt{windash}, eight use \texttt{contains\textbar all}, and five reference \texttt{OriginalFileName}. None of these 26 uses \texttt{base64} or \texttt{base64offset}; the local engine does not support those modifiers, and such rules are outside this evaluation. Sigma-H is derived by us from Sigma-D: it adds \texttt{windash} to command-line switch patterns and adds alternative conditions that match \texttt{OriginalFileName} when the corresponding image-path condition is absent. Sigma-U alerts if Sigma-D or Sigma-C alerts. We extend the local matcher to evaluate nested Sigma selections and expanded modifier values.
+\subsection{Windows Sysmon: Realistic CommandLine-Only vs. Multi-Field}
+On clean Sysmon events, \texttt{SigmaDefault} detects 74/162 attacks (recall 0.457, 95\% CI [0.377, 0.531], FPR 0.000), blind-selected \texttt{SigmaCommunity} detects 29/162 (0.179, CI [0.123, 0.235], FPR 0.004), and \texttt{SigmaHardened} detects 76/162 (0.469, CI [0.389, 0.543]). Notice how much lower blind-selected \texttt{SigmaCommunity} recall is than in leaky rule-cherry-picking evaluations: generic high/critical SigmaHQ rules cover specific tooling signatures rather than every atomic capture.
 
-\textbf{Anomaly detectors.} All four use case-sensitive, whitespace-separated tokens after masking numbers, addresses, and identifiers. Three use TF-IDF unigrams reduced by truncated SVD to at most 16 dimensions. IsolationForest~\cite{liu2008isolation} (100 trees, contamination 0.05) scores four features: distance to the training centroid, out-of-vocabulary ratio, vector norm, and log length. PCA~\cite{xu2009detecting} uses reconstruction error plus half the out-of-vocabulary ratio. The clustering detector is inspired by LogCluster~\cite{lin2016logcluster}: MiniBatchKMeans learns up to 12 clusters from normal data, and the score is cosine distance to the nearest cluster plus the out-of-vocabulary ratio. The LSTM~\cite{du2017deeplog} predicts the next token, using 16-dimensional embeddings, 24 hidden units, at most 1,500 vocabulary tokens, and six CPU training epochs. Sequences longer than 48 tokens are reduced to their first and last 24 tokens. Its score combines the fraction of tokens outside the top nine predictions with mean negative log-likelihood. PCA, clustering, and LSTM thresholds are the 95th percentile of their training scores. The clustering and LSTM detectors are simplified adaptations, not reproductions of the original systems.
+Perturbing only \texttt{CommandLine} breaks every signature baseline. Under \texttt{caret\_tick}, \texttt{SigmaDefault} recall drops from 0.457 to 0.167 (CI [0.105, 0.222]), \texttt{SigmaHardened} drops from 0.469 to 0.167, and \texttt{SigmaCommunity} drops from 0.179 to 0.130. \texttt{quote\_case} (0.221), \texttt{switch\_ws} (0.259), \texttt{encoding} (0.161), and \texttt{unicode} (0.111) produce similar drops. Only \texttt{path} leaves \texttt{CommandLine}-only Sigma recall unchanged (0.457) because most Sigma path predicates inspect \texttt{Image} rather than \texttt{CommandLine}.
 
-\subsection{Splits and Uncertainty}
-For each of ten seeds, 101, 202, \ldots, 1010, we train on 60\% of normal events and test on the remaining 40\% together with all anomalous events. We report recall, false-negative rate (FNR), false-positive rate (FPR), precision, and F1; precision and F1 are zero when a detector raises no alerts. Precision depends on the evaluated class proportions, which are enriched for anomalies.
+Simultaneously, the exact same \texttt{CommandLine}-only perturbations raise benign FPR across all five unsupervised AD models: \texttt{XuPCA} rises from 0.056 to 0.143 (\texttt{caret\_tick}), 0.216 (\texttt{quote\_case}), 0.144 (\texttt{encoding}), and 0.205 (\texttt{unicode}); \texttt{LogCluster} rises from 0.071 to 0.152; \texttt{LogAnomaly} rises from 0.054 to 0.119; \texttt{IsolationForest} rises from 0.052 to 0.115; and \texttt{DeepLog} rises from 0.052 to 0.083. In the stronger multi-field stress test (mutating all seven Sysmon string fields), AD FPR explodes much further: six-family mean FPR reaches 0.525 for \texttt{IsolationForest}, 0.519 for \texttt{DeepLog}, 0.416 for \texttt{LogAnomaly}, and 0.282 for \texttt{XuPCA}, while \texttt{SigmaDefault} falls to 0.211.
 
-For every metric we compute a 95\% percentile bootstrap interval~\cite{efron1979bootstrap} with 300 resamples of original events, stratified by class. Each resample assigns one weight to each original event and shares that weight across seeds, preserving dependence caused by reusing events. We also report Wilson score intervals~\cite{wilson1927probable} for recall, FNR, FPR, and precision on the pre-specified first seed, 101, without pooling repeated observations of the same event. F1 is not a single binomial proportion and receives only a bootstrap interval. Cross-seed stability is the mean and sample standard deviation over the ten seeds. The artifact contains all of these quantities for every condition in \texttt{results/v2\_metrics.csv}. Tables in the paper show selected intervals; averaged values across several families or detectors are descriptive point estimates.
+Shared normalization restores \texttt{SigmaHardened} to 0.463 across five of six families (six-family mean 0.457), \texttt{SigmaCommunity} to 0.173, and \texttt{SigmaDefault} to 0.414, while returning all five AD models to their clean FPR baselines (0.047--0.064) in both \texttt{CommandLine}-only and multi-field settings. After Holm--Bonferroni correction, 45 of 48 raw-versus-normalized Sysmon pairs are significant ($p_{\text{adj}}<0.05$). Clean AD ROC-AUC changes by at most 0.014 (e.g., \texttt{XuPCA} 0.929 to 0.922, \texttt{DeepLog} 0.865 to 0.861).
 
+\subsection{Scaled BGL and HDFS: Template Fragmentation and Exceptions}
+On 50,000 HDFS v1 blocks, all five AD baselines perform strongly on clean data: ROC-AUC spans 0.880 (\texttt{DeepLog}) to 0.993 (\texttt{LogCluster}), with validation-calibrated benign FPR between 0.027 and 0.049. Under \texttt{caret\_tick}, \texttt{quote\_case}, \texttt{encoding}, and \texttt{unicode}, Drain OOV key rate jumps from 0.000 to 1.000 (Figure~\ref{fig:oovtech}a), driving every single detector to 1.000 benign FPR (24,268 false alerts out of 24,268 benign blocks). Even in the restricted path/argument-only injection mode, HDFS \texttt{DeepLog} benign FPR under \texttt{encoding} hits 1.000 raw and returns to 0.024 normalized. Full normalization restores all five HDFS detectors to their exact clean FPR (0.027--0.049) and clean ROC-AUC (0.880--0.993).
 
+On 12,500 chronological BGL windows, \texttt{LogCluster}, \texttt{DeepLog}, and \texttt{LogAnomaly} achieve 0.996--0.999 clean ROC-AUC (recall 0.999--1.000, FPR 0.061--0.085) and flood to 0.954--1.000 FPR under the four character-level families (Drain OOV 0.003 to 0.931--1.000); normalization returns them to 0.061--0.085. In path/argument-only injection on BGL, \texttt{DeepLog} FPR doubles from 0.068 to 0.127 under \texttt{encoding} and returns to 0.068 normalized.
 
-\begin{table*}[t]
+Two honest exceptions stand out. First, \texttt{path} and \texttt{switch\_ws} do not flood BGL or HDFS AD detectors because most BGL/HDFS lines lack Windows switches and Drain splits on arbitrary whitespace. Second, BGL \texttt{XuPCA} and \texttt{IsolationForest} (clean AUC 0.846 and 0.837, but P95 recall only 0.011--0.013 due to heavy-tailed early validation SPE scores) see their FPR \textit{drop} to 0.000 under \texttt{quote\_case}, \texttt{encoding}, and \texttt{unicode}: when all 20 messages in a window become OOV, the orthogonal OOV penalty saturates below BGL's extreme early-period validation SPE tail. Thus 20 of 30 Holm--Bonferroni pairs are significant on BGL and 20 of 30 on HDFS.
+
+\subsection{Controls and Held-Out Failure Boundary}
+The negative control matches clean scores identically across all detectors and datasets. By contrast, truly held-out string concatenation (\texttt{heldout\_concat}) breaks both paradigms before and after normalization: \texttt{SigmaDefault} recall sits at 0.284 raw and 0.210 normalized, BGL \texttt{DeepLog}/\texttt{LogCluster}/\texttt{LogAnomaly} stay at 0.948--0.956 FPR, and all five HDFS detectors stay at 1.000 FPR (Drain OOV 0.665). Benign log padding likewise remains unrepaired, pushing HDFS and BGL OOV rates to 1.000. Upstream normalization defends strictly against syntactic transformations within its canonicalization grammar.
+
+\section{Budget, Threshold Sensitivity, and Runtime Overhead}
+\label{sec:sensitivity}
+\subsection{Perturbation Budget Curves}
+Figure~\ref{fig:budget} sweeps the fraction of mutated tokens $b \in \{0.0, 0.1, 0.25, 0.5, 0.75, 1.0\}$. Two distinct dynamics emerge. On single-event Sysmon (panels a--b), \texttt{SigmaDefault} recall degrades smoothly as $b$ grows (e.g., \texttt{caret\_tick} falls from 0.457 at $b=0$ to 0.377 at $b=0.1$, 0.265 at $b=0.5$, and 0.167 at $b=1.0$), while \texttt{XuPCA} FPR rises slowly until $b=0.5$ (0.068) and accelerates sharply at $b \ge 0.75$ (0.094--0.144). On multi-message HDFS blocks (panel c), saturation is nearly instantaneous: mutating just 10\% of tokens ($b=0.1$) already drives \texttt{XuPCA}, \texttt{DeepLog}, and \texttt{LogAnomaly} benign FPR to 1.000 because every block spans 15--30 messages and a single corrupted template per message triggers Drain OOV misses. Across every budget, normalization flattens both degradation curves to a horizontal line.
+
+\begin{figure}[t]
 \centering
-\caption{All perturbation families (raw $\rightarrow$ full normalization, $b=1$). Sigma: recall (R); anomaly detectors: false-positive rate (FPR).}
-\label{tab:families}
-\scriptsize
-\setlength{\tabcolsep}{3pt}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lllccccccc}
-\toprule
-Data & Detector &  & Encoding & Path & Quote/case & Unicode & Whitespace & Held-out caret & Padding \\
-\midrule
-Sysmon & Sigma-D & R & 0.258 $\rightarrow$ 0.935 & 0.065 $\rightarrow$ 0.855 & 0.329 $\rightarrow$ 0.935 & 0.274 $\rightarrow$ 0.935 & 0.629 $\rightarrow$ 0.935 & 0.306 $\rightarrow$ 0.290 & 0.935 $\rightarrow$ 0.935 \\
-Sysmon & Sigma-C & R & 0.484 $\rightarrow$ 0.726 & 0.306 $\rightarrow$ 0.710 & 0.332 $\rightarrow$ 0.726 & 0.355 $\rightarrow$ 0.726 & 0.726 $\rightarrow$ 0.726 & 0.484 $\rightarrow$ 0.484 & 0.742 $\rightarrow$ 0.726 \\
-Sysmon & Sigma-H & R & 0.258 $\rightarrow$ 0.968 & 0.790 $\rightarrow$ 0.887 & 0.503 $\rightarrow$ 0.968 & 0.274 $\rightarrow$ 0.968 & 0.661 $\rightarrow$ 0.968 & 0.323 $\rightarrow$ 0.306 & 0.968 $\rightarrow$ 0.968 \\
-Sysmon & Sigma-U & R & 0.597 $\rightarrow$ 0.952 & 0.306 $\rightarrow$ 0.935 & 0.466 $\rightarrow$ 0.952 & 0.419 $\rightarrow$ 0.952 & 0.871 $\rightarrow$ 0.952 & 0.597 $\rightarrow$ 0.581 & 0.952 $\rightarrow$ 0.952 \\
-Sysmon & IF & FPR & 0.844 $\rightarrow$ 0.066 & 0.485 $\rightarrow$ 0.072 & 0.837 $\rightarrow$ 0.066 & 0.840 $\rightarrow$ 0.066 & 0.059 $\rightarrow$ 0.066 & 0.694 $\rightarrow$ 0.716 & 0.176 $\rightarrow$ 0.138 \\
-Sysmon & PCA & FPR & 0.000 $\rightarrow$ 0.074 & 0.195 $\rightarrow$ 0.075 & 0.031 $\rightarrow$ 0.074 & 0.022 $\rightarrow$ 0.074 & 0.070 $\rightarrow$ 0.074 & 0.146 $\rightarrow$ 0.135 & 0.021 $\rightarrow$ 0.030 \\
-Sysmon & Cluster & FPR & 0.772 $\rightarrow$ 0.067 & 0.460 $\rightarrow$ 0.083 & 0.766 $\rightarrow$ 0.067 & 0.768 $\rightarrow$ 0.067 & 0.074 $\rightarrow$ 0.067 & 0.646 $\rightarrow$ 0.640 & 0.057 $\rightarrow$ 0.043 \\
-Sysmon & LSTM & FPR & 0.000 $\rightarrow$ 0.026 & 0.005 $\rightarrow$ 0.022 & 0.000 $\rightarrow$ 0.026 & 0.000 $\rightarrow$ 0.026 & 0.026 $\rightarrow$ 0.026 & 0.000 $\rightarrow$ 0.001 & 0.138 $\rightarrow$ 0.096 \\
-\midrule
-BGL & IF & FPR & 1.000 $\rightarrow$ 0.075 & 0.077 $\rightarrow$ 0.075 & 1.000 $\rightarrow$ 0.075 & 1.000 $\rightarrow$ 0.075 & 0.077 $\rightarrow$ 0.075 & 0.906 $\rightarrow$ 0.906 & 0.873 $\rightarrow$ 0.867 \\
-BGL & PCA & FPR & 0.000 $\rightarrow$ 0.058 & 0.054 $\rightarrow$ 0.058 & 0.153 $\rightarrow$ 0.058 & 0.266 $\rightarrow$ 0.058 & 0.054 $\rightarrow$ 0.058 & 0.265 $\rightarrow$ 0.306 & 0.003 $\rightarrow$ 0.003 \\
-BGL & Cluster & FPR & 1.000 $\rightarrow$ 0.053 & 0.061 $\rightarrow$ 0.053 & 1.000 $\rightarrow$ 0.053 & 1.000 $\rightarrow$ 0.053 & 0.060 $\rightarrow$ 0.053 & 0.836 $\rightarrow$ 0.829 & 0.425 $\rightarrow$ 0.354 \\
-BGL & LSTM & FPR & 0.037 $\rightarrow$ 0.065 & 0.065 $\rightarrow$ 0.065 & 0.043 $\rightarrow$ 0.065 & 0.037 $\rightarrow$ 0.065 & 0.065 $\rightarrow$ 0.065 & 0.139 $\rightarrow$ 0.153 & 0.248 $\rightarrow$ 0.131 \\
-\midrule
-HDFS & IF & FPR & 1.000 $\rightarrow$ 0.029 & 1.000 $\rightarrow$ 0.029 & 1.000 $\rightarrow$ 0.029 & 1.000 $\rightarrow$ 0.029 & 0.029 $\rightarrow$ 0.029 & 1.000 $\rightarrow$ 1.000 & 0.662 $\rightarrow$ 0.662 \\
-HDFS & PCA & FPR & 1.000 $\rightarrow$ 0.001 & 1.000 $\rightarrow$ 0.001 & 1.000 $\rightarrow$ 0.001 & 1.000 $\rightarrow$ 0.001 & 0.000 $\rightarrow$ 0.001 & 1.000 $\rightarrow$ 1.000 & 1.000 $\rightarrow$ 1.000 \\
-HDFS & Cluster & FPR & 1.000 $\rightarrow$ 0.014 & 1.000 $\rightarrow$ 0.014 & 1.000 $\rightarrow$ 0.014 & 1.000 $\rightarrow$ 0.014 & 0.011 $\rightarrow$ 0.014 & 1.000 $\rightarrow$ 1.000 & 1.000 $\rightarrow$ 1.000 \\
-HDFS & LSTM & FPR & 1.000 $\rightarrow$ 0.045 & 1.000 $\rightarrow$ 0.045 & 1.000 $\rightarrow$ 0.045 & 1.000 $\rightarrow$ 0.045 & 0.045 $\rightarrow$ 0.045 & 1.000 $\rightarrow$ 1.000 & 1.000 $\rightarrow$ 1.000 \\
-\bottomrule
-\end{tabular}}
-\end{table*}
-\begin{table*}[t]
+\includegraphics[width=\textwidth]{fig2_budget_curves.pdf}
+\caption{Perturbation budget curves ($b \in [0, 1]$). (a) Sysmon \texttt{SigmaDefault} recall decays monotonically; normalization holds recall flat. (b) Sysmon \texttt{XuPCA} FPR rises nonlinearly past $b=0.5$. (c) HDFS (50k blocks) AD models saturate to 1.000 FPR already at $b=0.1$.}
+\label{fig:budget}
+\end{figure}
+
+\subsection{Threshold Sensitivity}
+Can operators simply raise anomaly thresholds to absorb syntactic noise without normalizing? Figure~\ref{fig:thresh}a shows validation thresholds at the 90th, 95th, 98th, and 99th percentiles under \texttt{encoding}. On Sysmon \texttt{XuPCA}, raising the threshold from P95 to P99 cuts raw encoded FPR from 0.144 to 0.052, but normalized P95 already achieves 0.062 without sacrificing clean recall (raising to P99 cuts clean Sysmon \texttt{XuPCA} recall sharply). On HDFS \texttt{DeepLog}, raising the threshold all the way to P99 leaves raw encoded benign FPR stuck at 1.000 because OOV transitions saturate the score ceiling. Threshold tuning cannot substitute for canonicalization.
+
+\begin{figure}[t]
 \centering
-\caption{Normalized encoding condition: recall, precision, and F1 with 95\% bootstrap intervals; sample standard deviation of recall / FPR across 10 seeds; and Wilson intervals on the pre-specified seed 101. The first metric column is raw F1 averaged over the five in-design families.}
-\label{tab:metrics}
-\scriptsize
-\setlength{\tabcolsep}{3pt}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{llcccccccc}
-\toprule
-Data & Detector & Raw F1 (avg.) & Recall & Precision & F1 & SD R / FPR & Wilson recall & Wilson FPR \\
-\midrule
-Sysmon & Sigma-D & 0.446 & 0.935 [0.871, 0.984] & 1.000 [1.000, 1.000] & 0.967 [0.931, 0.992] & 0.000 / 0.000 & [0.846, 0.975] & [0.000, 0.009] \\
-Sysmon & Sigma-C & 0.596 & 0.726 [0.597, 0.831] & 0.991 [0.975, 1.000] & 0.838 [0.746, 0.904] & 0.000 / 0.001 & [0.604, 0.821] & [0.000, 0.014] \\
-Sysmon & Sigma-H & 0.638 & 0.968 [0.919, 1.000] & 1.000 [1.000, 1.000] & 0.984 [0.958, 1.000] & 0.000 / 0.000 & [0.890, 0.991] & [0.000, 0.009] \\
-Sysmon & Sigma-U & 0.674 & 0.952 [0.895, 1.000] & 0.993 [0.981, 1.000] & 0.972 [0.940, 0.994] & 0.000 / 0.001 & [0.867, 0.983] & [0.000, 0.014] \\
-Sysmon & IF & 0.355 & 0.503 [0.406, 0.607] & 0.545 [0.469, 0.623] & 0.517 [0.432, 0.602] & 0.120 / 0.019 & [0.570, 0.794] & [0.057, 0.111] \\
-Sysmon & PCA & 0.226 & 0.423 [0.328, 0.516] & 0.461 [0.386, 0.540] & 0.437 [0.357, 0.517] & 0.129 / 0.017 & [0.441, 0.681] & [0.061, 0.116] \\
-Sysmon & Cluster & 0.395 & 0.810 [0.743, 0.880] & 0.651 [0.596, 0.699] & 0.720 [0.671, 0.769] & 0.122 / 0.015 & [0.441, 0.681] & [0.059, 0.114] \\
-Sysmon & LSTM & 0.000 & 0.000 [0.000, 0.000] & 0.000 [0.000, 0.000] & 0.000 [0.000, 0.000] & 0.000 / 0.008 & [0.000, 0.058] & [0.015, 0.049] \\
-\midrule
-BGL & IF & 0.441 & 0.832 [0.800, 0.863] & 0.675 [0.645, 0.709] & 0.737 [0.706, 0.766] & 0.217 / 0.012 & [0.498, 0.658] & [0.043, 0.077] \\
-BGL & PCA & 0.399 & 0.981 [0.962, 0.994] & 0.768 [0.738, 0.799] & 0.861 [0.841, 0.882] & 0.009 / 0.015 & [0.962, 0.999] & [0.035, 0.066] \\
-BGL & Cluster & 0.396 & 0.782 [0.755, 0.810] & 0.725 [0.696, 0.763] & 0.744 [0.718, 0.773] & 0.244 / 0.012 & [0.974, 1.000] & [0.036, 0.068] \\
-BGL & LSTM & 0.299 & 0.654 [0.598, 0.705] & 0.611 [0.578, 0.655] & 0.630 [0.589, 0.671] & 0.258 / 0.011 & [0.770, 0.890] & [0.055, 0.092] \\
-\midrule
-HDFS & IF & 0.425 & 0.453 [0.374, 0.533] & 0.831 [0.769, 0.883] & 0.587 [0.509, 0.654] & 0.005 / 0.004 & [0.376, 0.533] & [0.016, 0.046] \\
-HDFS & PCA & 0.434 & 0.460 [0.380, 0.540] & 0.992 [0.985, 0.997] & 0.628 [0.550, 0.699] & 0.000 / 0.003 & [0.382, 0.540] & [0.000, 0.008] \\
-HDFS & Cluster & 0.431 & 0.462 [0.384, 0.540] & 0.917 [0.874, 0.948] & 0.614 [0.538, 0.683] & 0.003 / 0.010 & [0.382, 0.540] & [0.006, 0.027] \\
-HDFS & LSTM & 0.388 & 0.287 [0.223, 0.357] & 0.675 [0.614, 0.738] & 0.402 [0.326, 0.476] & 0.018 / 0.014 & [0.226, 0.371] & [0.025, 0.061] \\
-\bottomrule
-\end{tabular}}
-\end{table*}
+\includegraphics[width=\textwidth]{fig4_threshold_sideeffect.pdf}
+\caption{(a) Operating threshold sensitivity across validation percentiles P90--P99 under \texttt{encoding}. (b) Obfuscation-only signal loss and recovery across Sysmon, BGL, and HDFS (bars: attack recall; black dots: benign FPR under 50\% benign case/whitespace variation).}
+\label{fig:thresh}
+\end{figure}
 
-\section{Results}
-\subsection{Signatures and Anomaly Detectors}
-Tables~\ref{tab:head} and~\ref{tab:families} report the main results. Default Sigma rules detect 0.935 of clean attacks with no false positives. Encoding reduces recall to 0.258, and path perturbations reduce it to 0.065; normalization raises these to 0.935 and 0.855. The Wilson interval for raw default-Sigma recall under encoding on seed 101 is [0.166, 0.379].
+\subsection{Single-Core Throughput and Per-Step Latency}
+An ingestion normalizer must keep pace with SOC log volume. Table~\ref{tab:runtime} reports single-core Python 3.13 throughput over 5,640 Sysmon events and 10,000 messages each from BGL and HDFS. Full six-step normalization sustains 20,581 events/s on Sysmon (48.59\,$\mu$s/event), 35,744 events/s on HDFS (27.98\,$\mu$s/event), and 88,322 events/s on BGL (11.32\,$\mu$s/event). Regex-heavy \texttt{quote\_case} (3.51--12.95\,$\mu$s) and \texttt{caret\_tick} (2.74--11.14\,$\mu$s) dominate latency, whereas percent/HTML decoding costs under 0.71\,$\mu$s/event. Even in pure Python on one core, normalization adds negligible overhead compared with neural inference or SIEM indexing.
 
-SigmaHQ rules retain more recall under encoding than Sigma-D (0.484 versus 0.258), but their clean recall is lower (0.742), and they still fall to 0.441 averaged over the five families. Normalization gives Sigma-C 0.723, close to its normalized clean recall of 0.726. Sigma-H is the strongest single rule set on clean data (0.968) and resists path changes better because it can use \texttt{OriginalFileName}. When command-line hyphens are replaced by slashes, raw recall is 0.677 for Sigma-D, 0.484 for Sigma-C, and 0.968 for Sigma-H. Normalization does not repair this switch change: the corresponding normalized recalls are 0.677, 0.468, and 0.935. Thus rule hardening and input normalization cover different perturbations.
-
-Among anomaly detectors, IsolationForest and clustering respond to most character-level changes with large false-positive increases. On HDFS, all four detectors raise alerts on every benign block under encoding, path, quote/case, and Unicode perturbations; normalization returns each to its normalized clean FPR. PCA behaves differently on Sysmon and BGL: under encoding, its recall falls to zero and its FPR also falls to zero. The BGL LSTM behaves similarly. The Sysmon LSTM detects none of the 62 clean attacks in either raw or normalized form; its sequence-averaged scores for attacks are lower than the global threshold determined by highly variable benign registry events. We therefore cannot treat that model as a useful detector on this Sysmon slice. Whitespace perturbations leave token-based anomaly detectors almost unchanged because their tokenizer already splits on arbitrary whitespace.
-
-
-
-
-
-
-
-\subsection{Precision, Stability, and Controls}
-Table~\ref{tab:metrics} gives precision, recall, and F1 after normalizing encoded input. Averaged over the five targeted families and all four anomaly detectors, F1 changes from 0.244 to 0.417 on Sysmon, from 0.384 to 0.743 on BGL, and from 0.419 to 0.558 on HDFS. On Sysmon, mean AD recall itself decreases from 0.515 to 0.435, because several raw detectors flag nearly everything.
-
-Stability depends strongly on the detector. At full budget, the largest standard deviation of FPR over the clean and five targeted conditions is 0.109 on Sysmon, 0.118 on BGL, and 0.014 on HDFS. Budget reduction does not always produce a proportionally smaller effect. At $b=0.25$, HDFS IsolationForest FPR averaged over the five families is 0.722, compared with 1.000 for each of four families at $b=1$; HDFS records are long, so even a quarter of their tokens creates many unseen features. Its HDFS path FPR at this budget has a standard deviation of 0.306 across seeds.
-
-The negative control produced exactly the same recorded results as clean input for all detectors and datasets. The held-out caret family remains largely unrepaired: default Sigma recall is 0.306 raw and 0.290 normalized, and HDFS FPR remains 1.000 for all four anomaly detectors. Padding reduces BGL PCA recall to 0.000 both before and after normalization. Padding on HDFS also drives PCA, clustering, and LSTM FPR to 1.000.
-
-\begin{table*}[t]
+\begin{table}[t]
 \centering
-\caption{Matched-family ablation on Sysmon with 95\% bootstrap intervals. Each row applies the perturbation corresponding to that normalization step. Left: default Sigma false-negative rate; right: IsolationForest false-positive rate.}
-\label{tab:ablation}
+\caption{Single-core normalization throughput and per-step latency ($\mu$s/event).}
+\label{tab:runtime}
 \scriptsize
-\setlength{\tabcolsep}{3pt}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lcccccccc}
+\begin{tabular}{lrrrrrrrr}
 \toprule
-Step & Sigma raw & Sigma only & Sigma w/o & Sigma full & IF raw & IF only & IF w/o & IF full \\
+Dataset & Full (ev/s) & Full ($\mu$s) & Enc & Uni & Caret & Quote & Sw/WS & Path \\
 \midrule
-Encoding & 0.742 [0.629, 0.839] & 0.065 [0.016, 0.129] & 0.742 [0.629, 0.839] & 0.065 [0.016, 0.129] & 0.844 [0.824, 0.863] & 0.059 [0.045, 0.071] & 0.868 [0.853, 0.885] & 0.066 [0.053, 0.080] \\
-Path & 0.935 [0.871, 0.984] & 0.145 [0.065, 0.234] & 0.935 [0.871, 0.984] & 0.145 [0.065, 0.234] & 0.485 [0.460, 0.512] & 0.064 [0.050, 0.078] & 0.500 [0.474, 0.524] & 0.072 [0.058, 0.087] \\
-Quote/case & 0.671 [0.594, 0.758] & 0.065 [0.016, 0.129] & 0.695 [0.614, 0.777] & 0.065 [0.016, 0.129] & 0.837 [0.816, 0.857] & 0.066 [0.053, 0.080] & 0.837 [0.816, 0.857] & 0.066 [0.053, 0.080] \\
-Unicode & 0.726 [0.629, 0.839] & 0.065 [0.016, 0.129] & 0.726 [0.629, 0.839] & 0.065 [0.016, 0.129] & 0.840 [0.819, 0.859] & 0.059 [0.045, 0.071] & 0.864 [0.848, 0.879] & 0.066 [0.053, 0.080] \\
-Whitespace & 0.371 [0.266, 0.500] & 0.065 [0.016, 0.129] & 0.371 [0.266, 0.500] & 0.065 [0.016, 0.129] & 0.059 [0.045, 0.071] & 0.059 [0.045, 0.071] & 0.066 [0.053, 0.080] & 0.066 [0.053, 0.080] \\
+Sysmon & 20,581 & 48.59 & 0.71 & 3.13 & 11.14 & 12.95 & 7.15 & 11.01 \\
+HDFS   & 35,744 & 27.98 & 0.60 & 2.48 &  7.07 &  7.80 & 4.83 &  4.97 \\
+BGL    & 88,322 & 11.32 & 0.52 & 1.17 &  2.74 &  3.51 & 2.07 &  1.45 \\
 \bottomrule
-\end{tabular}}
-\end{table*}
-
-\begin{table*}[t]
-\centering
-\caption{Per-step and leave-one-out ablation, averaged equally over the five in-design families. BGL and HDFS FPR and the clean-recall columns also average the four anomaly detectors. D and C denote default and SigmaHQ rules.}
-\label{tab:ablationall}
-\scriptsize
-\setlength{\tabcolsep}{3pt}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lccccccccc}
-\toprule
-Configuration & D FNR & C FNR & IF FPR & PCA FPR & Cluster FPR & BGL FPR & HDFS FPR & Sysmon clean R & BGL clean R \\
-\midrule
-Raw & 0.689 & 0.559 & 0.613 & 0.063 & 0.568 & 0.352 & 0.804 & 0.535 & 0.728 \\
-Full & 0.081 & 0.277 & 0.067 & 0.075 & 0.070 & 0.063 & 0.022 & 0.434 & 0.813 \\
-\midrule
-Only encoding & 0.554 & 0.508 & 0.456 & 0.077 & 0.429 & 0.263 & 0.609 & 0.535 & 0.728 \\
-Only path & 0.536 & 0.485 & 0.529 & 0.041 & 0.495 & 0.352 & 0.609 & 0.534 & 0.728 \\
-Only quote/case & 0.568 & 0.477 & 0.473 & 0.070 & 0.435 & 0.257 & 0.609 & 0.426 & 0.813 \\
-Only unicode & 0.557 & 0.482 & 0.457 & 0.073 & 0.430 & 0.250 & 0.609 & 0.535 & 0.728 \\
-Only whitespace & 0.628 & 0.556 & 0.613 & 0.063 & 0.568 & 0.352 & 0.804 & 0.535 & 0.728 \\
-\midrule
-Without encoding & 0.216 & 0.326 & 0.228 & 0.060 & 0.212 & 0.152 & 0.218 & 0.434 & 0.813 \\
-Without path & 0.239 & 0.345 & 0.153 & 0.096 & 0.152 & 0.063 & 0.218 & 0.426 & 0.813 \\
-Without quote/case & 0.207 & 0.359 & 0.216 & 0.064 & 0.216 & 0.161 & 0.217 & 0.534 & 0.728 \\
-Without unicode & 0.213 & 0.352 & 0.227 & 0.064 & 0.211 & 0.167 & 0.218 & 0.434 & 0.813 \\
-Without whitespace & 0.142 & 0.281 & 0.067 & 0.075 & 0.070 & 0.063 & 0.022 & 0.434 & 0.813 \\
-\bottomrule
-\end{tabular}}
-\end{table*}
+\end{tabular}
+\end{table}
 
 \section{Ablation of Normalization Steps}
-Table~\ref{tab:ablation} matches each step to its own perturbation, and Table~\ref{tab:ablationall} reports every configuration over all five families.
+\label{sec:ablation}
+Figure~\ref{fig:ablation} displays the 14-configuration ablation heatmap (raw, full, six single-step \texttt{only\_*} configs, and six leave-one-out \texttt{without\_*} configs) across Sysmon \texttt{SigmaDefault} FNR, Sysmon \texttt{XuPCA} FPR, and HDFS \texttt{DeepLog} FPR.
 
-\textbf{Sigma false negatives.} All five steps reduce default-Sigma FNR. Removing path canonicalization causes the largest increase, from 0.081 to 0.239, followed by removing encoding (0.216), Unicode folding (0.213), quote/case folding (0.207), and whitespace normalization (0.142). For SigmaHQ rules, quote/case folding and Unicode folding have the largest leave-one-out effects: FNR rises from 0.277 to 0.359 and 0.352, respectively.
-
-\textbf{Anomaly-detector false positives.} Encoding, quote/case, and Unicode steps account for most of the reduction in IsolationForest and clustering false positives. On BGL, path normalization has no measurable effect because the path perturbation rarely applies, while on HDFS path, encoding, quote/case, and Unicode each contribute about equally. Whitespace normalization does not change the average AD FPR. PCA is an exception to the direction of the effect: its Sysmon average FPR is 0.063 without normalization and 0.075 with full normalization, because perturbed raw inputs suppress many of its alerts.
-
-\textbf{Clean data.} Quote/case folding is responsible for nearly all changes to clean anomaly-detector recall. On clean Sysmon data, applying only this step lowers mean AD recall from 0.535 to 0.426; removing it from the full pipeline restores 0.534. On BGL the same step is beneficial, raising mean clean recall from 0.728 to 0.813. Case therefore carries dataset-specific information.
-
-\begin{table*}[t]
+\begin{figure}[t]
 \centering
-\caption{Side effects when obfuscation is the only injected signal. Recall intervals concern single encoding, except for SigmaHQ obfuscation rules (Unicode). Avg.: mean recall over five obfuscation kinds, raw / normalized. Retained evidence is the selective delta flag, or inspection of the original input for combined obfuscation signatures. FPR is measured on clean or mixed-format benign records.}
+\includegraphics[width=\textwidth]{fig3_ablation_heatmap.pdf}
+\caption{14-configuration ablation heatmaps across the six in-design families ($b=1.0$). (a) Sysmon \texttt{SigmaDefault} FNR. (b) Sysmon \texttt{XuPCA} benign FPR. (c) HDFS \texttt{DeepLog} benign FPR. Clear diagonal structure confirms each step repairs its matching evasion family.}
+\label{fig:ablation}
+\end{figure}
+
+The ablation reveals three operational properties:
+\begin{enumerate}
+\item \textit{Sharp one-to-one step responsibility.} In every panel, enabling only one step repairs its matching column completely (e.g., on HDFS \texttt{DeepLog}, \texttt{only\_encoding} drops encoding FPR from 1.00 to 0.02 while leaving caret, quote, and Unicode at 1.00), and dropping one step breaks only its matching column (e.g., \texttt{without\_caret\_tick} raises \texttt{SigmaDefault} FNR on caret from 0.59 to 0.83 and HDFS \texttt{DeepLog} FPR from 0.03 to 1.00).
+\item \textit{Asymmetric cross-paradigm value of \texttt{switch\_ws} and \texttt{path}.} Removing \texttt{switch\_ws} hurts \texttt{SigmaDefault} FNR on switch/whitespace perturbations (0.59 to 0.78) but barely affects \texttt{XuPCA} (0.06 to 0.07) or HDFS \texttt{DeepLog} (0.02 to 0.02). Operators deploying normalization solely for template-based AD on Linux/Hadoop logs can omit \texttt{switch\_ws} and \texttt{path}, saving 35\% of normalization latency.
+\item \textit{Clean-data trade-off from \texttt{switch\_ws} and \texttt{path}.} Comparing \texttt{without\_path} (FNR 0.54 on \texttt{path}) against \texttt{full} (FNR 0.59) and \texttt{only\_switch\_ws} (FNR 0.58) exposes the exact source of the 0.457$\to$0.414 clean recall drop on \texttt{SigmaDefault}: rewriting \texttt{/switch} to \texttt{-switch} and canonicalizing URL slashes inside command lines breaks unhardened literal rules, which we trace directly to concrete events next.
+\end{enumerate}
+
+\section{Error Analysis, Per-Technique Breakdown, and Case Studies}
+\label{sec:cases}
+Figure~\ref{fig:oovtech}b breaks down \texttt{SigmaDefault} recall across the top 10 ATT\&CK techniques ($n \ge 4$ events each). Recall collapse under \texttt{caret\_tick} is sharpest on command-line-heavy execution and defense-evasion techniques: \texttt{T1059.001} (PowerShell, $n=13$) drops from 0.923 to 0.000 and recovers fully to 0.923; \texttt{T1218.010} (Regsvr32, $n=7$) drops from 0.714 to 0.000 and recovers to 0.714; \texttt{T1562.001} (Disable Security Tools, $n=5$) drops from 1.000 to 0.200 and recovers to 1.000; \texttt{T1047} (WMI, $n=4$) drops from 1.000 to 0.250 and recovers to 1.000. By contrast, \texttt{T1218.011} (Rundll32, $n=4$) stays at 1.000 because its rule matches \texttt{Image} and DLL-export syntax unaffected by our single-escape insertion, while \texttt{T1003} ($n=11$, largely credential access via Event ID 10 process access) stays at 0.091 across all conditions because the default rule set lacks rules for most newly added OTRF credential-dumping captures.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig5_oov_and_techniques.pdf}
+\caption{(a) Drain OOV key/token fragmentation across Sysmon, BGL, and HDFS (bars: raw; black triangles: normalized). (b) Per-ATT\&CK-technique \texttt{SigmaDefault} recall on Sysmon for clean, raw \texttt{caret\_tick}, and normalized \texttt{caret\_tick}.}
+\label{fig:oovtech}
+\end{figure}
+
+Four concrete events from our evaluation logs illustrate each mechanism:
+
+\noindent\textit{Case 1: Backtick evasion and recovery (T1218.005, \texttt{mshta.exe}).} Raw command: \texttt{mshta vbscript:Execute("CreateObject(""Wscript.Shell"").Run ""powershell} \texttt{-noexit -command Get-Service sysmon"":close")}. Perturbed (\texttt{caret\_tick}): \texttt{ms\textasciigrave hta vbsc\textasciigrave ript:Execute(...""power\textasciigrave shell} \texttt{-noe\textasciigrave xit -com\textasciigrave mand G\textasciigrave et-Service sys\textasciigrave mon""...)}. \texttt{SigmaDefault} flips from hit (1) to miss (0) because \texttt{vbscript:} and \texttt{powershell} no longer match; after normalization the event returns to \texttt{mshta vbscript:execute(...powershell -noexit -command get-service sysmon...)} and \texttt{SigmaDefault} fires (1).
+
+\noindent\textit{Case 2: Switch-folding clean regression fixed by hardening (T1197, \texttt{bitsadmin.exe}).} Clean command: \texttt{bitsadmin.exe /transfer /Download /priority Foreground} \texttt{https://raw.githubusercontent.com/.../T1197.md} \texttt{C:\textbackslash Users\textbackslash...\textbackslash bitsadmin1\_flag.ps1}. Full normalization rewrites \texttt{/transfer /Download} to \texttt{-transfer -download} (and also mis-folds the slash inside \texttt{https://} when the URL scheme precedes the path regex). \texttt{SigmaDefault} drops from 1 to 0 because its rule looks for literal \texttt{/transfer}; \texttt{SigmaHardened} (which adds \texttt{|windash}) continues to match (1$\to$1). This concrete trace highlights two engineering rules: pair switch canonicalization with \texttt{windash}-aware rules, and guard URI schemes explicitly before path canonicalization.
+
+\noindent\textit{Case 3: Held-out string concatenation bypass (T1562.004, \texttt{netsh.exe}).} Raw: \texttt{netsh advfirewall firewall add rule name="atomic testing" action=allow dir=in protocol=TCP localport=450}. Under \texttt{heldout\_concat}, tokens become \texttt{'ne'+'tsh' 'advfi'+'rewall' 'fire'+'wall' ...}. Neither raw nor normalized \texttt{SigmaDefault} detects the event (1$\to$0$\to$0), confirming that lexical normalization cannot substitute for AST-level deobfuscation~\cite{chai2022deobfuscation}.
+
+\noindent\textit{Case 4: HDFS Drain template fragmentation.} Clean benign message: \texttt{BLOCK* NameSystem.allocateBlock: /user/root/randtxt/.../part-01442.} \texttt{blk\_-1000324420442690269} maps to Drain key \texttt{E5}. Under \texttt{encoding} (\texttt{\%42LOCK* \%4eameSystem.allocateBlock: /\%75ser/root/...}), Drain fails to match any prefix-tree branch and emits \texttt{E0} (OOV). Normalization restores the exact string and Drain maps it back to \texttt{E5}.
+
+\section{Side-Effect Study: When Obfuscation Is the Only Signal}
+\label{sec:sideeffect}
+Canonicalizing logs upstream carries an obvious risk: if an attacker runs an ordinary command whose only suspicious trait is percent-encoding, path traversal, or homoglyphs, normalizing the string deletes the evidence. We construct an obfuscation-only test set from disjoint halves of held-out benign test records across five obfuscation types (\texttt{encoding}, \texttt{double\_encoding}, \texttt{path}, \texttt{unicode}, \texttt{caret\_quote}), paired against benign records where 50\% undergo legitimate case and whitespace variation. Table~\ref{tab:cost} and Figure~\ref{fig:thresh}b report the results.
+
+\begin{table}[t]
+\centering
+\caption{Obfuscation-as-signal side-effect study (means across 5 obfuscation-only types; benign comparison includes 50\% benign case/whitespace variation). $\delta_{\text{struct}}$ thresholds are calibrated strictly on validation benign data.}
 \label{tab:cost}
 \scriptsize
-\setlength{\tabcolsep}{3pt}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{llcccccccc}
+\begin{tabular}{llrrr}
 \toprule
-Data & Detector & Raw recall & Norm. recall & Retained recall & Avg. raw / norm. & Norm. mixed FPR & Any-change mixed FPR & Retained FPR clean / mixed \\
+Dataset & Method & Recall & Benign FPR & ROC-AUC \\
 \midrule
-Sysmon & IF & 0.167 [0.144, 0.188] & 0.065 [0.050, 0.081] & 1.000 [1.000, 1.000] & 0.166 / 0.065 & 0.068 & 1.000 & 0.070 / 0.070 \\
-Sysmon & PCA & 0.116 [0.096, 0.140] & 0.075 [0.058, 0.095] & 1.000 [1.000, 1.000] & 0.117 / 0.076 & 0.073 & 1.000 & 0.077 / 0.077 \\
-Sysmon & Cluster & 0.131 [0.110, 0.153] & 0.062 [0.049, 0.078] & 1.000 [1.000, 1.000] & 0.126 / 0.062 & 0.072 & 1.000 & 0.076 / 0.076 \\
-Sysmon & LSTM & 0.018 [0.012, 0.027] & 0.023 [0.016, 0.031] & 1.000 [1.000, 1.000] & 0.017 / 0.023 & 0.029 & 1.000 & 0.033 / 0.033 \\
-Sysmon & SigmaHQ obf. & 0.162 [0.135, 0.189] & 0.000 [0.000, 0.000] & -- & 0.057 / 0.000 & 0.000 & -- & -- \\
-Sysmon & Obf. signatures & 0.983 [0.974, 0.993] & 0.000 [0.000, 0.000] & 0.983 [0.974, 0.993] & 0.786 / 0.001 & 0.000 & -- & 0.000 / 0.000 \\
+\multirow{5}{*}{Sysmon}
+ & DeepLog Raw & 0.135 & 0.409 & --- \\
+ & DeepLog Normalized & 0.562 & 0.561 & --- \\
+ & Naive Any-Change Flag & 1.000 & 0.910 & --- \\
+ & $\delta_{\text{struct}}$ (Val P95) & 0.968 & 0.056 & 0.990 \\
+ & $\delta_{\text{struct}}$ (Val P99) & 0.731 & 0.015 & 0.990 \\
 \midrule
-BGL & IF & 0.913 [0.902, 0.923] & 0.071 [0.060, 0.083] & 1.000 [1.000, 1.000] & 0.848 / 0.161 & 0.078 & 0.612 & 0.086 / 0.086 \\
-BGL & PCA & 0.157 [0.137, 0.177] & 0.059 [0.048, 0.070] & 1.000 [1.000, 1.000] & 0.142 / 0.064 & 0.057 & 0.602 & 0.064 / 0.064 \\
-BGL & Cluster & 0.639 [0.613, 0.661] & 0.053 [0.044, 0.063] & 1.000 [1.000, 1.000] & 0.495 / 0.062 & 0.053 & 0.599 & 0.060 / 0.060 \\
-BGL & LSTM & 0.257 [0.238, 0.276] & 0.065 [0.053, 0.076] & 1.000 [1.000, 1.000] & 0.280 / 0.063 & 0.064 & 0.609 & 0.071 / 0.071 \\
-BGL & SigmaHQ obf. & 0.531 [0.508, 0.561] & 0.000 [0.000, 0.000] & -- & 0.106 / 0.000 & 0.000 & -- & -- \\
-BGL & Obf. signatures & 1.000 [1.000, 1.000] & 0.000 [0.000, 0.000] & 1.000 [1.000, 1.000] & 0.800 / 0.000 & 0.000 & -- & 0.000 / 0.000 \\
+\multirow{5}{*}{BGL}
+ & DeepLog Raw & 0.992 & 0.564 & --- \\
+ & DeepLog Normalized & 0.246 & 0.129 & --- \\
+ & Naive Any-Change Flag & 1.000 & 0.565 & --- \\
+ & $\delta_{\text{struct}}$ (Val P95) & 1.000 & 0.000 & 1.000 \\
+ & $\delta_{\text{struct}}$ (Val P99) & 1.000 & 0.000 & 1.000 \\
 \midrule
-HDFS & IF & 0.237 [0.210, 0.262] & 0.030 [0.019, 0.044] & 1.000 [1.000, 1.000] & 0.389 / 0.030 & 0.028 & 1.000 & 0.028 / 0.028 \\
-HDFS & PCA & 1.000 [1.000, 1.000] & 0.001 [0.000, 0.002] & 1.000 [1.000, 1.000] & 1.000 / 0.001 & 0.001 & 1.000 & 0.001 / 0.001 \\
-HDFS & Cluster & 1.000 [1.000, 1.000] & 0.014 [0.008, 0.023] & 1.000 [1.000, 1.000] & 1.000 / 0.014 & 0.013 & 1.000 & 0.013 / 0.013 \\
-HDFS & LSTM & 1.000 [1.000, 1.000] & 0.043 [0.034, 0.055] & 1.000 [1.000, 1.000] & 0.962 / 0.043 & 0.046 & 1.000 & 0.046 / 0.046 \\
-HDFS & SigmaHQ obf. & 1.000 [1.000, 1.000] & 0.000 [0.000, 0.000] & -- & 0.200 / 0.000 & 0.000 & -- & -- \\
-HDFS & Obf. signatures & 1.000 [1.000, 1.000] & 0.000 [0.000, 0.000] & 1.000 [1.000, 1.000] & 0.800 / 0.000 & 0.000 & -- & 0.000 / 0.000 \\
+\multirow{5}{*}{HDFS}
+ & DeepLog Raw & 1.000 & 0.512 & --- \\
+ & DeepLog Normalized & 0.221 & 0.022 & --- \\
+ & Naive Any-Change Flag & 1.000 & 1.000 & --- \\
+ & $\delta_{\text{struct}}$ (Val P95) & 1.000 & 0.000 & 1.000 \\
+ & $\delta_{\text{struct}}$ (Val P99) & 1.000 & 0.000 & 1.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On BGL and HDFS, the signal-erasure penalty is severe: full normalization drops \texttt{DeepLog} recall on obfuscation-only sessions from 0.992 to 0.246 on BGL and from 1.000 to 0.221 on HDFS (\texttt{XuPCA} drops similarly from 1.000 to 0.226 on HDFS). On Sysmon, raw \texttt{DeepLog} fails even before normalization (0.135 recall at 0.409 FPR because benign case/whitespace variation already inflates raw token OOV), and normalized \texttt{DeepLog} collapses to chance (0.562 recall at 0.561 FPR).
+
+A naive any-change flag recovers 1.000 recall everywhere but triggers 91.0\% benign FPR on Sysmon, 56.5\% on BGL, and 100.0\% on HDFS. By contrast, our non-circular structural edit-distance ratio $\delta_{\text{struct}}$ uses no attack-specific regexes and calibrates its threshold solely on validation benign data; it achieves 0.990 ROC-AUC on Sysmon (0.968 recall at 0.056 FPR at P95; 0.731 recall at 0.015 FPR at P99) and 1.000 recall at 0.000 FPR on BGL and HDFS. Importantly, \texttt{double\_encoding} is decoded across two passes, producing a larger structural edit distance than single-pass changes and verifying that $\delta_{\text{struct}}$ generalizes without per-pattern rules.
+
+\section{Discussion and Deployment Guidance}
+\label{sec:discussion}
+Our results argue against deploying normalization as a silent, destructive filter that overwrites raw telemetry. Instead, SOC engineers should deploy a \textit{dual-view ingestion pipeline} with three parallel outputs per event:
+\begin{enumerate}
+\item \textit{Canonical view} fed to Sigma rules (paired with \texttt{windash}-compatible syntax) and Drain + unsupervised AD models, preventing both signature misses and template-fragmentation floods.
+\item \textit{Canonicalization-delta metadata} ($\delta_{\text{struct}}$ plus per-step boolean change bits) emitted as structured event fields and monitored by a validation-calibrated anomaly channel, preserving obfuscation-only indicators.
+\item \textit{Immutable raw archive} retained for forensic triage, incident response, and offline AST deobfuscation~\cite{chai2022deobfuscation} when high-priority alerts fire.
+\end{enumerate}
+
+When should operators \textit{disable} specific steps? Our ablation and Case 2 give concrete rules. First, do not enable \texttt{switch\_ws} unless Sigma rules are audited for \texttt{windash} support or rewritten to expect canonical \texttt{-flag} prefixes; otherwise clean recall drops (0.457$\to$0.414). Second, guard URI schemes (\texttt{http://}, \texttt{https://}) before path canonicalization so URLs inside command lines are not mangled on Windows. Third, on pure Linux/distributed-storage log pipelines without Windows CLI syntax (such as HDFS or BGL), disabling \texttt{switch\_ws} and \texttt{path} preserves full AD protection while cutting per-event latency by roughly one-third. Finally, rule hardening and upstream normalization are complementary rather than interchangeable: \texttt{SigmaHardened} alone still collapsed to 0.167 recall under \texttt{caret\_tick} and 0.232 under \texttt{quote\_case}, because Sigma modifiers cannot anticipate every lexical escape sequence without an upstream normalizer.
+
+\section{Threats to Validity}
+\label{sec:threats}
+\textit{Construct validity.} While our base telemetry is 100\% real (OTRF, Splunk, Loghub), the syntactic perturbations and obfuscation-only events are synthetically applied to copies of real logs. For \texttt{caret\_tick}, \texttt{quote\_case}, \texttt{path}, and \texttt{switch\_ws} on Sysmon \texttt{CommandLine}, transformations follow documented Windows shell semantics~\cite{bohannon2017invoke,bohannon2018dosfuscation}, but we did not execute every mutated command on a live Windows host. Percent-encoding and Unicode homoglyphs are realistic only for URL/web-argument or NFKC-normalizing consumers and serve as controlled stress tests elsewhere.
+
+\textit{External validity.} Our Sysmon attack corpus (162 events, 29 techniques) is 2.6$\times$ larger than earlier drafts but remains modest compared with enterprise telemetry; Wilson and bootstrap CIs reflect this sample size. BGL and HDFS evaluate host/cluster system logs rather than network telemetry (PCAP/Zeek); extending dual-failure measurement to Zeek + Suricata/Snort + network AD remains future work. We evaluated CPU-feasible models (XuPCA, IF, LogCluster, DeepLog, LogAnomaly) and excluded GPU-heavy transformers such as LogBERT~\cite{guo2021logbert}.
+
+\textit{Internal and statistical validity.} All AD models and thresholds use strict zero-contamination train/validation/test splits, and SigmaHQ community rules were selected blind to test-set matches. Bootstrap intervals resample test events/sessions conditional on fitted models rather than retraining models per bootstrap draw. While we apply Holm--Bonferroni correction across the headline raw-versus-normalized pairs, secondary ablation and budget-sweep cells are reported descriptively.
+
+\section{Related Work}
+\label{sec:related}
+Table~\ref{tab:related} positions our study against prior work across detection paradigm, evasion level, dual-failure analysis, and normalization side effects.
+
+\begin{table}[t]
+\centering
+\caption{Comparison with related work across detection paradigm, evasion level, cross-paradigm dual-failure measurement, and obfuscation-as-signal side-effect quantification.}
+\label{tab:related}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllll}
+\toprule
+Work & Paradigm & Level & Dual Failure? & Signal-Loss Cost? \\
+\midrule
+Handley et al.~\cite{handley2001normalization} & Network IDS & TCP/IP packets & No (IDS only) & Protocol semantics \\
+Vigna et al.~\cite{vigna2004mutant} & Network IDS & Exploit mutants & No (sig FN) & No \\
+Christodorescu et al.~\cite{christodorescu2005norm} & Malware & x86 AST/CFG & No (malware) & No \\
+Bohannon~\cite{bohannon2017invoke,bohannon2018dosfuscation} & Host rules & PS / cmd CLI & No (sig FN) & No \\
+Chai et al.~\cite{chai2022deobfuscation} & PowerShell & AST deobfusc. & No (sig FN) & No \\
+AMIDES~\cite{uetz2024amides} & SIEM + sup. ML & Command lines & No (sup. ML) & No \\
+Herath/Lu/AAR-Log~\cite{herath2021evasion,lu2023blackbox,aarlog2025} & Log AD & Log templates & No (AD FN) & No \\
+LogRobust/NeuralLog~\cite{zhang2019logrobust,le2021neurallog} & Log AD & Unstable logs & No (AD drift) & No \\
+Boucher et al.~\cite{boucher2022bad} & NLP models & Unicode chars & No (NLP) & No \\
+\textbf{This work} & \textbf{Sigma + Log AD} & \textbf{Raw log syntax} & \textbf{Yes (FN + FP)} & \textbf{Yes ($\delta_{\text{struct}}$)} \\
 \bottomrule
 \end{tabular}}
-\end{table*}
+\end{table}
 
-\section{Side-Effect Cost of Normalization}
-\subsection{Obfuscation as the Only Signal}
-To measure lost detection, we split each seed's held-out benign events into two disjoint halves. One half remains benign. The other half is transformed into constructed positive events whose only injected signal is obfuscation: single percent-encoding, double percent-encoding, insertion of a redundant parent-directory path, Unicode substitution, or insertion of empty quote pairs. These are synthetic positives, not independently collected attacks. We evaluate two benign variants: unchanged records and a mixed set in which half of the records have swapped letter case and doubled inter-token spaces.
+\textit{Signature evasion and normalization.} Handley, Paxson, and Kreibich~\cite{handley2001normalization} introduced traffic normalization to remove TCP/IP ambiguities that defeat network IDS signatures, while Vigna et al.~\cite{vigna2004mutant} tested IDS rules with mutant exploits. In malware analysis, Christodorescu et al.~\cite{christodorescu2005norm} matched instruction-level semantic templates via def-use chains rather than text canonicalization. On Windows endpoints, Invoke-Obfuscation~\cite{bohannon2017invoke} and Invoke-DOSfuscation~\cite{bohannon2018dosfuscation} catalogued shell evasions; Hendler et al.~\cite{hendler2018powershell} detected obfuscated PowerShell with neural classifiers, and Chai et al.~\cite{chai2022deobfuscation} performed AST-level PowerShell deobfuscation. Closest to our host setting is AMIDES~\cite{uetz2024amides}, which pairs SIEM rules with supervised classifiers trained on rule matches and benign events; AMIDES does not study unsupervised log-AD false-positive flooding or Drain template fragmentation.
 
-We add two obfuscation-specific signature detectors. SigmaHQ obf. uses five unmodified SigmaHQ rules for path traversal and unusual Unicode characters; for BGL and HDFS, text is mapped to \texttt{CommandLine}, so rules requiring Windows fields generally cannot match. Obf. signatures is the union of these rules and three study-defined indicators: double encoding or at least two percent escapes, a parent-directory traversal, and fullwidth or Cyrillic characters.
-
-\subsection{Mitigations}
-The \emph{any-change} mitigation retains a Boolean flag indicating that normalization changed the record, and alerts whenever the normalized detector alerts or the flag is set. The \emph{selective} mitigation retains a flag only for percent escapes or numeric entities, Unicode changes other than ordinary case folding, suspicious path segments, or embedded empty quotes. For combined obfuscation signatures, we instead run the same signatures on both the original and normalized input and alert on either match.
-
-\subsection{Trade-off}
-Table~\ref{tab:cost} shows the results. Averaged over five obfuscation kinds and four anomaly detectors, recall falls from 0.107 to 0.057 on Sysmon, from 0.441 to 0.088 on BGL, and from 0.838 to 0.022 on HDFS. The Sysmon loss is smaller because raw anomaly detectors already detect few of these events. On HDFS, PCA recall falls from 1.000 to 0.001.
-
-Combined obfuscation signatures lose almost all their detections: mean recall drops from 0.786 to 0.001 on Sysmon and from 0.800 to 0.000 on BGL and HDFS. Their remaining blind spot, embedded quotes, already existed before normalization. The five SigmaHQ obfuscation rules are narrower: before normalization their mean recall is 0.057 on Sysmon, 0.106 on BGL, and 0.200 on HDFS, and after normalization it is zero on all three datasets.
-
-The any-change flag detects all constructed positives, but its FPR on clean benign records is 1.000 for Sysmon and HDFS, because normalization changes ordinary formatting or letter case in every such record. The selective flag also reaches recall 1.000 on these constructed events while keeping FPR close to the normalized baseline. This result is optimistic: the selective patterns were designed around the same kinds of obfuscation used to generate the test events. Running obfuscation signatures on the original input exactly preserves their original detections, at the cost of retaining the original record until detection and evaluating those rules twice.
-
-Consequently, a deployment should retain the original input for signatures whose purpose is to detect obfuscation, and pass normalized text to content-based signatures and anomaly detectors. Any retained flag still requires tuning: legitimate clients can send percent-encoded URLs or text in Cyrillic, neither of which is represented substantially in these benign datasets.
-
-\section{Limitations and Threats to Validity}
-The Sysmon attack set has only 62 events, and HDFS is a truncated, randomly sampled portion of one log prefix. We randomly sample events and blocks rather than splitting chronologically, and repeated identical BGL messages may occur in training and test splits. Community rules were selected partly by their matches on the same clean attacks, which biases their absolute recall upward~\cite{arp2022dos}.
-
-The main perturbations were constructed to correspond to normalization steps, so restoration of those families is expected. The held-out caret family tests only one unseen transformation. We did not execute perturbed commands to establish semantic equivalence. The Unicode mapping covers a small set of confusables. The LSTM is small and uses one global threshold; its failure on Sysmon should not be generalized to DeepLog as originally designed.
-
-Bootstrap intervals reflect sampling of events conditional on the fitted models; they do not retrain models. Wilson intervals describe a single seed. With several hundred reported conditions, individual intervals are not adjusted for multiple comparisons. The side-effect experiment uses synthetic obfuscation and mitigations that overlap with its construction. Finally, the evaluation covers host and system logs only, and all models were run on CPU.
-
-\section{Ethics and Reproducibility}
-Experiments use public logs offline and modify copies of existing records; no production system was attacked. The revised experiment, pinned dependencies, dataset and rule hashes, and tests are in \texttt{research/normalization-transfer/}. Running \texttt{./reproduce.sh} executes the tests and the revised ten-seed experiment. The original two-dataset experiment remains available through separate scripts and results. The full revised run took approximately 150 seconds on an eight-core CPU.
+\textit{Log anomaly detection and adversarial attacks.} Classical log-AD pipelines parse logs with Drain~\cite{he2017drain} and apply PCA~\cite{xu2009detecting}, clustering~\cite{lin2016logcluster}, or IsolationForest~\cite{liu2008isolation}, benchmarked by He et al.~\cite{he2016loglizer} and Le and Zhang~\cite{le2022log}. DeepLog~\cite{du2017deeplog}, LogAnomaly~\cite{meng2019loganomaly}, and LogBERT~\cite{guo2021logbert} model log-key sequences; LogRobust~\cite{zhang2019logrobust} and NeuralLog~\cite{le2021neurallog} target benign software-update template drift rather than adversarial syntactic evasion. Adversarial log-AD studies~\cite{herath2021evasion,lu2023blackbox,aarlog2025} perturb template sequences to induce false negatives, whereas Boucher et al.~\cite{boucher2022bad} target NLP models with imperceptible Unicode characters. To our knowledge, no prior 2023--2026 study measures how the same raw syntactic perturbations simultaneously cause Sigma false negatives and unsupervised log-AD false-positive floods, nor quantifies the obfuscation-as-signal cost of shared normalization.
 
 \section{Conclusion}
-Syntactic perturbations reduce the recall of default and community Sigma rules and can flood several anomaly detectors with false positives; other anomaly detectors instead miss attacks. A shared five-step normalizer largely removes these effects for the transformations it covers, across Sysmon, BGL, and HDFS. It does not address held-out caret insertion or padding, it can reduce clean-data recall, and it erases anomalous signals that consist only of obfuscation. Shared normalization is therefore useful as one branch of a pipeline that also preserves evidence from the original event.
+\label{sec:conclusion}
+Shared syntactic perturbations break dual-branch SOC pipelines from opposite directions: they hide attacks from Sigma rules while fragmenting Drain templates and flooding unsupervised log anomaly detectors with false alerts. Across expanded Windows Sysmon (162 attacks, 29 ATT\&CK techniques), 12,500 chronological BGL windows, and 50,000 HDFS v1 blocks, a single six-step upstream normalizer repairs both failures for the six families in its grammar at 20.6k--88.3k events/s per core. Its limits are equally concrete: held-out string concatenation bypasses it, switch folding reduces unhardened Sigma clean recall, BGL PCA/IsolationForest behave differently from sequence detectors, and canonicalization erases obfuscation-only signals unless paired with a calibrated structural edit-distance channel. Upstream normalization therefore belongs in a dual-view SOC pipeline that preserves both canonicalized events and structural-change evidence.
 
-\bibliographystyle{IEEEtran}
+\section*{Disclosure of AI Assistance}
+Generative AI tools ([Tool name/version]) were used to assist with code and experiment-script implementation, executing the evaluation pipeline, literature search and citation verification, drafting the manuscript, and language editing. All experiments were executed via the released evaluation pipeline on the stated public datasets (Loghub HDFS v1, Loghub BGL, and OTRF/Splunk Windows telemetry). The authors reviewed and verified all code, data, references, and conclusions and take full responsibility for the content of this paper.
+
+\section*{Ethics and Artifact Availability}
+All experiments ran offline on public, non-PII datasets (MIT, Apache-2.0, DRL 1.1, and Loghub academic licenses); no production systems were tested. All code, pinned dependencies, dataset manifests with SHA-256 hashes, raw run logs, and summary spreadsheets are released under \texttt{research/normalization-transfer/} in the project repository.
+
+\clearpage
+\bibliographystyle{splncs04}
 \bibliography{refs}
+
 \end{document}

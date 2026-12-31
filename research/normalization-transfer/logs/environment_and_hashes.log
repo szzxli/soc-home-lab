@@ -1,0 +1,64 @@
+=== TIMESTAMP: 2026-12-31T10:18:05-08:00 ===
+=== UNAME: Linux grok-bot-vm-510979012 6.12.115+ #1 SMP PREEMPT_DYNAMIC Thu Dec  3 10:58:39 UTC 2026 x86_64 GNU/Linux ===
+=== CPU: CPU(s):                                  8
+Model name:                              Intel(R) Xeon(R) Processor
+NUMA node0 CPU(s):                       0-7 ===
+=== PYTHON: Python 3.13.5 ===
+=== PIP FREEZE ===
+certifi==2026.11.20
+charset-normalizer==3.5.3
+cloudpickle==3.1.3
+contourpy==1.4.0
+cycler==0.12.1
+diskcache-community==5.8.5
+et_xmlfile==2.0.0
+filelock==4.7.0
+fonttools==4.69.1
+fsspec==2026.9.0
+google-re2==1.1.20261208
+idna==3.22
+iniconfig==2.3.1
+Jinja2==3.1.6
+joblib==1.6.0
+jq==1.13.0
+kiwisolver==1.5.1
+MarkupSafe==3.0.4
+matplotlib==3.11.2
+mpmath==1.3.0
+narwhals==2.31.0
+networkx==3.7
+numpy==2.6.0
+openpyxl==3.1.5
+packaging==26.4
+pillow==13.0.0
+pluggy==1.7.0
+Pygments==2.21.1
+pyparsing==3.3.4
+pySigma==2.6.0
+pytest==9.2.0
+python-dateutil==4.0.0
+PyYAML==6.0.5
+requests==2.34.2
+scikit-learn==1.10.0
+scipy==1.18.1
+setuptools==84.2.1
+sympy==1.14.0
+threadpoolctl==3.8.0
+torch==2.16.0+cpu
+types-PyYAML==6.0.12.20261230
+typing_extensions==4.16.0
+tzdata==2026.6
+urllib3==2.8.1
+=== DATA SHA256 ===
+d67fd82a711aea0157a9b83175892c6ee60e384a2ddf5bc51f39118453816da8  /workspace/paper-v3-work/data/loghub/BGL.zip
+04f919f2185821f23f045dca611a7586429bdabc601bd7b43f30005f8e289b01  /workspace/paper-v3-work/data/loghub/HDFS_v1.zip
+098c6d3816e917f5f6e277ca4a8201dd0680539a06ac3554535289209d413b76  /workspace/paper-v3-work/data/sysmon/sysmon_attacks.jsonl
+3ce12213eedd72aac87da4125cd9e8c49b99dca449ceff813f8291c1b4852d93  /workspace/paper-v3-work/data/sysmon/sysmon_benign.jsonl
+06fc97eb8dd327ab825815e945c63b377452b191127785f131a9b4b84c0c6c2e  /workspace/paper-v3-work/data/processed/bgl_test_anom.jsonl
+21c4b73ec11dff7ebb88a1e7909ba9233fc477d20db3365dc87cf97855dd0a06  /workspace/paper-v3-work/data/processed/bgl_test_norm.jsonl
+8914349a69449e6e73f5edfe17902590f18a1fcdf34f7944c85dd2807cfc1281  /workspace/paper-v3-work/data/processed/bgl_train.jsonl
+d9125a655055b59da500a8b52e8b35675cba92a2db61efd1aeacf48dc1cdf697  /workspace/paper-v3-work/data/processed/bgl_val.jsonl
+9685a458988707db9fc2f26af63994e3ea4bfe7640403244df0b016d7a434419  /workspace/paper-v3-work/data/processed/hdfs_test_anom.jsonl
+5b2db718e5849ef015cf2f7d940e511968acc65db52a6a5d6fbdecd5f053d07c  /workspace/paper-v3-work/data/processed/hdfs_test_norm.jsonl
+7b6dca40905b5faf6467322349a1644943196e7d4cd43794e7d8ff4e6234eee1  /workspace/paper-v3-work/data/processed/hdfs_train.jsonl
+e9ac70946044e3688c5fb9541bf66013760b14a0c4de7a7110730f4276b730ae  /workspace/paper-v3-work/data/processed/hdfs_val.jsonl

@@ -1,0 +1,33 @@
+---
+pid: 1226853
+cwd: "/workspace/paper-v3-work/data/loghub"
+command: "source /tmp/audit-venv/bin/activate && python3 /workspace/paper-v3-work/code/run_v3.py"
+title: "Run full v3 5-seed benchmark on scaled Sysmon (162/1410), BGL (12.5k windows), and HDFS (50k blocks)"
+status: succeeded
+started_at: 2026-12-31T17:40:59.528Z
+running_for_ms: 1700038  
+---
+Starting full v3 5-seed benchmark on 8 cores...
+done sysmon seed=404 (82.7s)
+done sysmon seed=101 (82.9s)
+done sysmon seed=202 (83.0s)
+done sysmon seed=303 (84.0s)
+done sysmon seed=505 (84.2s)
+done bgl seed=101 (485.6s)
+done bgl seed=303 (486.0s)
+done bgl seed=202 (490.8s)
+done bgl seed=404 (481.7s)
+done bgl seed=505 (487.9s)
+done hdfs seed=303 (1076.2s)
+done hdfs seed=202 (1077.7s)
+done hdfs seed=101 (1083.1s)
+done hdfs seed=404 (1045.0s)
+done hdfs seed=505 (1048.2s)
+Running single-core throughput benchmark...
+ALL DONE in 1541.39s -> /workspace/paper-v3-work/results/v3_results.json
+
+---
+exit_code: 0
+elapsed_ms: 1700038
+ended_at: 2026-12-31T18:09:19.566Z
+---
