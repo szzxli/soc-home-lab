@@ -354,12 +354,13 @@ enough of the attack chain to hunt on.
 - [xmlseclibs empty HMAC key — forged signatures pass (CVE-2026-160417)](hunt-checklist-xmlseclibs-160417.md)
 - [Apache ActiveMQ unauthenticated RCE via WebSocket connector (CVE-2026-149118)](hunt-checklist-activemq-149118.md)
 - [Rocket TE Web unauthenticated WebSocket TCP proxy (CVE-2026-155261)](hunt-checklist-rocket-rte-web-155261.md)
-- [PaperCut NG/MF exploited chain — 7 CVEs, fix 26.0.8 / 25.0.15](hunt-checklist-papercut-ng-mf-december-2026.md)
+- [PaperCut NG/MF exploited chain — 8 CVEs, fix 26.0.8 / 25.0.15](hunt-checklist-papercut-ng-mf-december-2026.md)
 - [HaloPSA Halo2Shell unauthenticated chain to SYSTEM (CVE-2026-160777)](hunt-checklist-halopsa-160777.md)
 - [GLPI core + GenericObject plugin — session-file exposure and PHP code injection (CVE-2020-15175 / CVE-2026-52728)](hunt-checklist-glpi-december-2026.md)
 - [Nu Html Checker web service unauthenticated RCE via request-supplied schemas (CVE-2026-161211)](hunt-checklist-nu-validator-161211.md)
 - [CAREL boss supervisors predictable privileged credentials (CVE-2026-149358)](hunt-checklist-carel-boss-149358.md)
 - [mailcow SOGo unauthenticated file read to every mailbox (CVE-2026-160795)](hunt-checklist-mailcow-sogo-160795.md)
+- [Linux kernel ConfusedTCP remote memory corruption (CVE-2026-157840)](hunt-checklist-linux-confusedtcp-157840.md)
 
 The in-repo detectors above ship with their samples; three of them (BeyondTrust, Atlassian, Nextcloud) also ship a **noisy** sample variant in [`samples/noisy/`](./samples/noisy/)
 (thousands of lines, benign look-alikes, missing fields). Expected TP/FP numbers

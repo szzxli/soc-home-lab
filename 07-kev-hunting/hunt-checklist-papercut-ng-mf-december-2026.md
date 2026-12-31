@@ -1,4 +1,4 @@
-# PaperCut NG/MF exploited chain — 7 CVEs, fix 26.0.8 / 25.0.15
+# PaperCut NG/MF exploited chain — 8 CVEs, fix 26.0.8 / 25.0.15
 
 Work top to bottom. Check the box when done, note what you found.
 
@@ -11,8 +11,9 @@ Work top to bottom. Check the box when done, note what you found.
 > - **CVE-2026-160617** · PaperCut PaperCut NG/MF · **not in CISA KEV** (Sensitive settings exposure via incomplete deny list applied before name normalization (CWE-184), CVSS v4.0 7.1: authenticated attacker from an allowed address reads sensitive configuration values. PaperCut NG/MF before 26.0.8 / 25.0.15 (24.x and earlier: no fix, move to 26.0.8). Vendor bulletin 2026-12-29 (released 2026-12-28 23:00 UTC): targeted attacks on internet-facing servers chained up to 4 of 7 vulnerabilities to remote code execution on the Application Server. Not in CISA KEV at 2026-12-28 check.)
 > - **CVE-2026-150054** · PaperCut PaperCut NG/MF · **not in CISA KEV** (Insecure Release Station token generation (CWE-341), CVSS v4.0 6.3: unauthenticated attacker obtains a token, bypasses station authorization on held print jobs and, where internal user management is enabled, registers an unauthorized internal user. PaperCut NG/MF before 26.0.8 / 25.0.15 (24.x and earlier: no fix, move to 26.0.8). Vendor bulletin 2026-12-29 (released 2026-12-28 23:00 UTC): targeted attacks on internet-facing servers chained up to 4 of 7 vulnerabilities to remote code execution on the Application Server. Not in CISA KEV at 2026-12-28 check.)
 > - **CVE-2026-160618** · PaperCut NG/MF · **in CISA KEV** ("PaperCut MF External Control of File Name or Path Vulnerability") · added 2026-12-30 · federal due 2027-01-13
+> - **CVE-2026-94182** · PaperCut PaperCut NG/MF · **in CISA KEV** ("PaperCut NG/MF Weak Authentication Vulnerability") · added 2026-12-30 · federal due 2027-01-02
 >
-> **Sources:** CISA KEV: [160619](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-160619) · [160620](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-160620) · [160621](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-160621) · [160616](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-160616) · [160617](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-160617) · [150054](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-150054) · [160618](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-160618) · NVD: [160619](https://nvd.nist.gov/vuln/detail/CVE-2026-160619) · [160620](https://nvd.nist.gov/vuln/detail/CVE-2026-160620) · [160621](https://nvd.nist.gov/vuln/detail/CVE-2026-160621) · [160616](https://nvd.nist.gov/vuln/detail/CVE-2026-160616) · [160617](https://nvd.nist.gov/vuln/detail/CVE-2026-160617) · [150054](https://nvd.nist.gov/vuln/detail/CVE-2026-150054) · [160618](https://nvd.nist.gov/vuln/detail/CVE-2026-160618) · Vendor advisory: [PaperCut NG/MF Security Bulletin (29 Dec 2026)](https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/)
+> **Sources:** CISA KEV: [160619](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-160619) · [160620](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-160620) · [160621](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-160621) · [160616](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-160616) · [160617](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-160617) · [150054](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-150054) · [160618](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-160618) · [94182](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-94182) · NVD: [160619](https://nvd.nist.gov/vuln/detail/CVE-2026-160619) · [160620](https://nvd.nist.gov/vuln/detail/CVE-2026-160620) · [160621](https://nvd.nist.gov/vuln/detail/CVE-2026-160621) · [160616](https://nvd.nist.gov/vuln/detail/CVE-2026-160616) · [160617](https://nvd.nist.gov/vuln/detail/CVE-2026-160617) · [150054](https://nvd.nist.gov/vuln/detail/CVE-2026-150054) · [160618](https://nvd.nist.gov/vuln/detail/CVE-2026-160618) · [94182](https://nvd.nist.gov/vuln/detail/CVE-2026-94182) · Vendor advisory: [PaperCut NG/MF Security Bulletin (29 Dec 2026)](https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/)
 >
 > **Verified against CISA KEV on 2026-12-30 (catalog version 2026.12.30).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
 <!-- kev-verify:end -->
@@ -22,8 +23,9 @@ Detection and exposure review only — no exploit steps in this lab.
 > **Status**
 > - PaperCut NG/MF **26.x up to 26.0.7** and **25.x up
 >   to 25.0.14** on Windows, Linux and macOS; **24.x and
->   earlier have no fix**. CISA catalog 2026.12.30 lists three of these seven
->   vulnerabilities; see the CISA KEV status at the top. PaperCut confirms targeted attacks
+>   earlier have no fix**. CISA catalog 2026.12.30 lists four of the eight
+>   vulnerabilities in this pack; see the CISA KEV
+>   status at the top. PaperCut confirms targeted attacks
 >   on internet-facing servers chaining up to 4 of these
 >   7 vulnerabilities to remote code execution on the
 >   Application Server (bulletin 2026-12-29, released
@@ -43,6 +45,13 @@ Detection and exposure review only — no exploit steps in this lab.
 >   tokens; unauthorized internal user registration.
 > - **CVE-2026-160618** (5.9) scan-to-folder arbitrary
 >   file write (privileged).
+> - **CVE-2026-94182** (9.3, CWE-1390) Release Station
+>   XML-RPC weak authentication: unauthenticated token
+>   for protected functionality when
+>   `auth.release-station.allowed-addresses` keeps its
+>   default `*`. From the 10 December bulletin, fixed in
+>   26.0.7 / 25.0.14 plus two Release Station
+>   configuration changes; entered CISA KEV 2026-12-30.
 > - **Fixed in 26.0.8 / 25.0.15.** Hive, Pocket, Mobility
 >   Print and Print Deploy are not affected.
 >
@@ -64,6 +73,13 @@ Detection and exposure review only — no exploit steps in this lab.
 - [ ] Review the vendor upgrade checklist first —
       standalone Release Stations stop connecting until
       hardened per the 10 December bulletin.
+- [ ] Set `auth.release-station.allowed-addresses` to
+      your Release Station addresses (`127.0.0.1` if you
+      use none) and disable legacy Release Station
+      authentication
+      (`security.release-station.legacy-authentication-enabled=N`)
+      — required for CVE-2026-94182 even after upgrading,
+      and even if you do not use Release Stations.
 
 ## 3. Hunt the window (vendor indicators)
 - [ ] Unfamiliar accounts, names mimicking an admin,
@@ -91,12 +107,13 @@ Detection and exposure review only — no exploit steps in this lab.
 ## Unknown
 - PaperCut has not established that every listed issue
   was used in attacks; per-CVE exploitation is
-  **UNVERIFIED**. CISA catalog 2026.12.30 lists three of the seven;
+  **UNVERIFIED**. CISA catalog 2026.12.30 lists four of the eight;
   see the status at the top of this page.
 
 ## Sources
 - Bulletin: https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/
 - Advance notice: https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/
+- 10 December bulletin (CVE-2026-94182): https://www.papercut.com/kb/Main/security-bulletin-dec-2026/
 
 ## After you practice
 Record how long internet exposure lasted before the

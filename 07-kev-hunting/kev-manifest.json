@@ -1943,6 +1943,21 @@
       "vulnerabilityName": "Apache Axis Unsafe Reflection Vulnerability",
       "dateAdded": "2026-11-18",
       "dueDate": "2026-11-21"
+    },
+    "CVE-2026-94182": {
+      "inKev": true,
+      "vendorProject": "PaperCut",
+      "product": "PaperCut NG/MF",
+      "note": "Weak authentication (CWE-1390) in Release Station XML-RPC functionality, CVSS v4.0 9.3: an unauthenticated remote attacker obtains a valid authentication token and accesses protected functionality, including user data and print jobs and creation of internal users, when auth.release-station.allowed-addresses keeps its default *. Affected PaperCut NG/MF before 26.0.7 (25.x before 25.0.14); fixed in 26.0.7 / 25.0.14 plus two Release Station configuration changes (vendor bulletin 2026-12-10, no exploitation known then). Upgrade to 26.0.8 / 25.0.15 for the exploited December chain as well. Added to CISA KEV 2026-12-30, federal due 2027-01-02.",
+      "vulnerabilityName": "PaperCut NG/MF Weak Authentication Vulnerability",
+      "dateAdded": "2026-12-30",
+      "dueDate": "2027-01-02"
+    },
+    "CVE-2026-157840": {
+      "inKev": false,
+      "vendorProject": "Linux",
+      "product": "Linux kernel",
+      "note": "ConfusedTCP: type confusion (CWE-843) in IPv4 ICMP error handling (tcp_v4_err / udp_err / ipv4_sk_update_pmtu) caches an IPv4 route in an IPv6 socket, so the next IPv6 send reads out of bounds and corrupts kernel memory; CVSS v3.1 9.8 (Linux CNA), researcher rates 8.1. Unauthenticated remote trigger on dual-stack hosts with an open TCP port (SYN-cookie route needs spoofable source addresses; hash-collision route is slower); remote crash demonstrated on default Ubuntu 24.04, code execution only in a lab with KASLR off. Disclosed 2026-12-29; fixed in 7.4, 7.3.11, 6.18.71, 6.12.124, 6.6.167, 6.1.197 (last three released 2026-12-30); 5.15 / 5.10 have no upstream fix. No in-the-wild exploitation reported and researcher PoC withheld at disclosure; not in CISA KEV at the 2026-12-30 check (catalog 2026.12.30)."
     }
   },
   "packs": [
@@ -3440,7 +3455,7 @@
     },
     {
       "id": "papercut-ng-mf-december-2026",
-      "title": "PaperCut NG/MF exploited chain — 7 CVEs, fix 26.0.8 / 25.0.15",
+      "title": "PaperCut NG/MF exploited chain — 8 CVEs, fix 26.0.8 / 25.0.15",
       "file": "07-kev-hunting/hunt-checklist-papercut-ng-mf-december-2026.md",
       "cves": [
         "CVE-2026-160619",
@@ -3449,7 +3464,8 @@
         "CVE-2026-160616",
         "CVE-2026-160617",
         "CVE-2026-150054",
-        "CVE-2026-160618"
+        "CVE-2026-160618",
+        "CVE-2026-94182"
       ],
       "vendorAdvisory": {
         "label": "PaperCut NG/MF Security Bulletin (29 Dec 2026)",
@@ -3457,12 +3473,13 @@
       },
       "lab": {
         "title": "PaperCut NG/MF — Exploited Chain Review",
-        "summary": "Targeted attacks chained up to 4 of 7 PaperCut NG/MF flaws (two CVSS v4.0 9.2) to Application Server RCE: keep internet access blocked, upgrade Application/Site/secondary servers together to 26.0.8 or 25.0.15 (24.x has no fix), then hunt mimic admin accounts, lib-ext jars and scan actions.",
+        "summary": "Targeted attacks chained up to 4 of 7 PaperCut NG/MF flaws (two CVSS v4.0 9.2) to Application Server RCE, and the earlier Release Station weak-authentication flaw CVE-2026-94182 entered KEV on 2026-12-30: keep internet access blocked, upgrade Application/Site/secondary servers together to 26.0.8 or 25.0.15 (24.x has no fix), restrict Release Station allowed addresses, then hunt mimic admin accounts, lib-ext jars and scan actions.",
         "tasks": [
           "Inventory NG/MF versions and internet exposure incl. reverse proxies",
           "Upgrade all servers together to 26.0.8 / 25.0.15 and confirm version",
           "Hunt mimic/unknown admin accounts, lib-ext jars, scan actions",
-          "Keep public access blocked until upgraded and checked"
+          "Keep public access blocked until upgraded and checked",
+          "Restrict auth.release-station.allowed-addresses and disable legacy Release Station authentication"
         ]
       }
     },
@@ -3728,6 +3745,28 @@
           "Update to 2026-12b or disable SOGo",
           "Change hand-set DOVECOT_MASTER_PASS after updating",
           "Hunt traversal requests and master-user logins"
+        ]
+      }
+    },
+    {
+      "id": "linux-confusedtcp-157840",
+      "title": "Linux kernel ConfusedTCP remote memory corruption (CVE-2026-157840)",
+      "file": "07-kev-hunting/hunt-checklist-linux-confusedtcp-157840.md",
+      "cves": [
+        "CVE-2026-157840"
+      ],
+      "vendorAdvisory": {
+        "label": "CVE record CVE-2026-157840",
+        "url": "https://www.cve.org/CVERecord?id=CVE-2026-157840"
+      },
+      "lab": {
+        "title": "Linux ConfusedTCP — Dual-Stack Kernel Review",
+        "summary": "Forged ICMPv4 errors cache an IPv4 route in an IPv6 socket and corrupt kernel memory on dual-stack hosts (CVE-2026-157840, CVSS v3.1 9.8, disclosed 2026-12-29, no exploitation reported). Fixed in 7.4 / 7.3.11 / 6.18.71 / 6.12.124 / 6.6.167 / 6.1.197; distribution packages lag, so check the running kernel and reboot into a fixed one.",
+        "tasks": [
+          "Inventory dual-stack hosts by running kernel version",
+          "Install a fixed kernel (or distro backport) and reboot",
+          "Where no fix exists, apply the ICMP error firewall mitigation",
+          "Hunt kernel panics mentioning ip6_xmit in previous-boot logs"
         ]
       }
     }
