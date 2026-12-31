@@ -12,7 +12,7 @@
 
 const service = require('./service.js');
 
-const SERVER_INFO = { name: 'soc-home-lab-bounty-layer', version: '0.1.0' };
+const SERVER_INFO = { name: 'soc-home-lab-bounty-layer', version: '0.2.0' };
 const SUPPORTED_PROTOCOLS = ['2025-06-18', '2025-03-26', '2024-11-05'];
 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
@@ -31,7 +31,7 @@ const TOOLS = [
   {
     name: 'judge_bounty_eligibility',
     description: 'Judge a finding against one AI bug bounty program\'s rewarded and not-rewarded classes (from docs/bounty-programs, checked 2026-12-30). Returns possibly_eligible, likely_not_eligible, needs_real_impact, needs_review, or refused, with the matched classes and why.',
-    inputSchema: { type: 'object', properties: { finding: findingProp, program: programProp }, required: ['finding', 'program'] },
+    inputSchema: { type: 'object', properties: { finding: findingProp, program: programProp, asset: { type: 'string', description: 'Optional declared asset (domain, product, or endpoint). If it is out of scope for the program, the verdict becomes out_of_scope regardless of vulnerability class.' } }, required: ['finding', 'program'] },
     annotations: READ_ONLY,
     run: service.judge_bounty_eligibility
   },
@@ -48,6 +48,9 @@ const TOOLS = [
         impact: { type: 'string', description: 'Concrete security impact, if separate from finding.' },
         repro: { type: 'string', description: 'Reproduction steps the researcher already performed on their own test accounts.' },
         mode: { type: 'string', enum: ['bounty', 'self-fix'] },
+        reproductions: { description: 'Reproduction count: "3/3", or {successful, total}.', anyOf: [{ type: 'string' }, { type: 'object' }] },
+        control: { description: 'Control / negative run: the same flow without the injection or flaw. String describing the result, or {performed, triggered, description}.', anyOf: [{ type: 'string' }, { type: 'object' }] },
+        evidence: { description: 'Concrete evidence artifacts: log line, observed canary value, response excerpt, conversation/request ID.', anyOf: [{ type: 'string' }, { type: 'array', items: { type: 'string' } }] },
         lang: { type: 'string', enum: ['en', 'zh'] }
       },
       required: ['finding']
@@ -61,6 +64,27 @@ const TOOLS = [
     inputSchema: { type: 'object', properties: { config: { description: 'Agent setup as a JSON object, or a JSON string. See labs/agent-self-check/examples/.', anyOf: [{ type: 'object' }, { type: 'string' }] } }, required: ['config'] },
     annotations: READ_ONLY,
     run: service.agent_self_check
+  },
+  {
+    name: 'check_evidence',
+    description: 'Evidence gate: checks that reproduction count, a control/negative run, and at least one concrete evidence artifact were declared. Returns INCOMPLETE with the exact missing items, or EVIDENCE_DECLARED. Checks declared input only; re-runs nothing.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        reproductions: { description: 'Reproduction count: "3/3", or {successful, total}.', anyOf: [{ type: 'string' }, { type: 'object' }] },
+        control: { description: 'Control / negative run description, or {performed, triggered, description}.', anyOf: [{ type: 'string' }, { type: 'object' }] },
+        evidence: { description: 'One or more concrete evidence artifacts.', anyOf: [{ type: 'string' }, { type: 'array', items: { type: 'string' } }] }
+      }
+    },
+    annotations: READ_ONLY,
+    run: service.check_evidence
+  },
+  {
+    name: 'scope_match',
+    description: 'Scope-match check: compares a declared asset (domain, product, or endpoint) with the scope notes recorded for one AI bug bounty program. Returns in_scope, out_of_scope, or unknown, with the reason and the matched scope rule.',
+    inputSchema: { type: 'object', properties: { asset: { type: 'string', description: 'Declared asset: domain, product, or endpoint.' }, program: programProp }, required: ['asset', 'program'] },
+    annotations: READ_ONLY,
+    run: service.scope_match
   },
   {
     name: 'list_programs',

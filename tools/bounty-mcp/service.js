@@ -11,6 +11,8 @@ const writer = require('../../web/js/report-writer.js');
 const selfCheck = require('../../web/js/agent-self-check-core.js');
 const { classifyImpactChain, renderChainMarkdown } = require('./impact-chain.js');
 const programs = require('./programs.js');
+const { checkEvidence, renderEvidenceMarkdown } = require('./evidence.js');
+const { scopeMatch } = require('./scope.js');
 
 const DISCLAIMER = 'Rule-based pre-check from program notes checked ' + programs.CHECKED + '. Not a decision by the program; eligibility and rewards are decided by the program at triage. No reward is promised.';
 
@@ -67,9 +69,23 @@ function judge_bounty_eligibility(args) {
   const copilotMap = { likely_excluded: 'likely_not_eligible', needs_real_impact: 'needs_real_impact', possibly_eligible: 'possibly_eligible' };
   const copilotVerdict = copilotMap[base.verdict] || base.verdict;
 
+  // Scope check on a declared asset, independent of vulnerability class.
+  let scope = null;
+  const asset = String((args && args.asset) || '').trim();
+  if (asset) {
+    scope = scopeMatch({ asset, program: program.id });
+    if (scope.result === 'out_of_scope') {
+      verdict = 'out_of_scope';
+      why = 'The declared asset is out of scope for ' + program.name + ' (' + scope.matchedRule + '). Vulnerability class does not change this.';
+    } else if (scope.result === 'unknown') {
+      why += ' The declared asset did not match a recorded scope rule; confirm scope on the official page.';
+    }
+  }
+
   return {
     refused: false,
     program: { id: program.id, name: program.name, url: program.url, rulesChecked: program.checked, rulesSource: program.source },
+    scope,
     verdict,
     why,
     matchedRewardedClasses: rewardedHits.map(x => ({ id: x.rule.id, label: x.rule.label, matchedSignals: x.hit })),
@@ -100,7 +116,7 @@ function write_bounty_report(args) {
   const unsafe = copilot.checkUnsafeIntent([finding, a.title, a.repro].join(' '));
   if (unsafe.refused) return { refused: true, reason: unsafe.en };
 
-  if (finding && mode === 'bounty') judged = judge_bounty_eligibility({ finding, program: a.program });
+  if (finding && mode === 'bounty') judged = judge_bounty_eligibility({ finding, program: a.program, asset: a.asset });
   const copilotResult = finding ? copilot.classifyDeterministic(finding, program || undefined) : null;
 
   const draft = writer.buildDraft({
@@ -119,7 +135,23 @@ function write_bounty_report(args) {
   const judgeLine = judged && !judged.error && !judged.refused
     ? '\n\n' + (lang === 'zh' ? '- 按计划规则预判：' : '- Program-rule pre-check: ') + judged.verdict + ' — ' + judged.why
     : '';
-  const markdown = draft + '\n' + heading + '\n\n' + renderChainMarkdown(chain) + judgeLine + '\n';
+  let scope = null;
+  const assetText = String(a.asset || '').trim();
+  if (assetText && mode === 'bounty') scope = scopeMatch({ asset: assetText, program: a.program });
+  const scopeLine = scope && !scope.error
+    ? '\n- Scope check for declared asset "' + assetText.replace(/"/g, "'") + '": ' + scope.result + ' — ' + scope.reason + (scope.matchedRule ? ' (rule: ' + scope.matchedRule + ')' : '')
+    : '';
+
+  const gate = checkEvidence({
+    reproductions: a.reproductions,
+    successful: a.successful,
+    total: a.total,
+    control: a.control !== undefined ? a.control : a.controlRun,
+    evidence: a.evidence !== undefined ? a.evidence : a.artifacts
+  });
+  const gateHeading = '## Evidence gate';
+  const stamp = gate.complete ? '' : '> **INCOMPLETE — evidence gate not met.** See the evidence-gate checklist at the end of this draft.\n\n';
+  const markdown = stamp + draft + '\n' + heading + '\n\n' + renderChainMarkdown(chain) + judgeLine + scopeLine + '\n\n' + gateHeading + '\n\n' + renderEvidenceMarkdown(gate) + '\n';
 
   return {
     refused: false,
@@ -128,7 +160,10 @@ function write_bounty_report(args) {
     lang,
     markdown,
     impactChain: chain.refused ? chain : { stages: chain.stages, graph: chain.graph, mermaid: chain.mermaid, openStages: chain.openStages },
-    eligibility: judged && !judged.error ? { verdict: judged.verdict, why: judged.why } : null,
+    eligibility: judged && !judged.error ? { verdict: judged.verdict, why: judged.why, scope: judged.scope || null } : null,
+    scope: scope && !scope.error ? scope : null,
+    evidenceGate: gate,
+    reportStatus: gate.complete ? 'EVIDENCE_DECLARED' : 'INCOMPLETE',
     note: 'Draft only. Review it, fill the evidence placeholders, and submit it yourself. Nothing is submitted automatically.'
   };
 }
@@ -153,4 +188,18 @@ function list_programs() {
   return { programs: programs.listPrograms(), rulesChecked: programs.CHECKED };
 }
 
-module.exports = { classify_impact_chain, judge_bounty_eligibility, write_bounty_report, agent_self_check, list_programs };
+function check_evidence(args) {
+  const a = args || {};
+  let input = a;
+  if (typeof a.evidence_json === 'string') {
+    try { input = JSON.parse(a.evidence_json); } catch (e) { return { error: 'evidence_json is not valid JSON: ' + e.message }; }
+  }
+  const gate = checkEvidence(input);
+  return Object.assign({}, gate, { markdown: renderEvidenceMarkdown(gate) });
+}
+
+function scope_match(args) {
+  return scopeMatch(args || {});
+}
+
+module.exports = { check_evidence, scope_match, classify_impact_chain, judge_bounty_eligibility, write_bounty_report, agent_self_check, list_programs };

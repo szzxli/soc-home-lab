@@ -32,7 +32,7 @@ test('MCP handshake, tools/list, and notifications', () => {
   assert.strictEqual(out[0].result.protocolVersion, '2025-06-18');
   assert.ok(out[0].result.capabilities.tools);
   const names = out[1].result.tools.map(t => t.name).sort();
-  assert.deepStrictEqual(names, ['agent_self_check', 'classify_impact_chain', 'judge_bounty_eligibility', 'list_programs', 'write_bounty_report']);
+  assert.deepStrictEqual(names, ['agent_self_check', 'check_evidence', 'classify_impact_chain', 'judge_bounty_eligibility', 'list_programs', 'scope_match', 'write_bounty_report']);
   for (const tool of out[1].result.tools) {
     assert.strictEqual(tool.annotations.readOnlyHint, true, tool.name + ' must be read-only');
     assert.strictEqual(tool.annotations.openWorldHint, false, tool.name + ' must not reach outside');

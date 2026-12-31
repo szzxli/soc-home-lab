@@ -13,6 +13,10 @@ A local [Model Context Protocol](https://modelcontextprotocol.io) server, plus a
 | "write_bounty_report" | "finding", "program" (or "mode": "self-fix"), optional "title", "asset", "repro", "impact", "lang" | Markdown draft in the program's format, with the impact-chain graph appended. Draft only; nothing is submitted |
 | "agent_self_check" | "config" (object or JSON string) | The five-check defensive scorecard (same logic as [the browser tool](../../web/agent-self-check.html) and "labs/agent-self-check/self_check.js") |
 | "list_programs" | none | The eight programs and their rules sources |
+| "check_evidence" | "reproductions" (e.g. "3/3" or {successful, total}), "control" (control / negative run and its result), "evidence" (one or more artifacts) | "INCOMPLETE" with the exact missing items, or "EVIDENCE_DECLARED". Requires a reproduction count, a control run that did not trigger, and at least one concrete artifact |
+| "scope_match" | "asset" (declared domain, product, or endpoint), "program" | "in_scope", "out_of_scope", or "unknown", with the reason and the matched scope rule |
+
+"judge_bounty_eligibility" accepts an optional "asset"; if that asset is out of scope for the program, the verdict becomes "out_of_scope" regardless of vulnerability class. "write_bounty_report" accepts "reproductions", "control", and "evidence"; if the evidence gate is not met, the draft is still produced but stamped **INCOMPLETE** at the top with the evidence-gate checklist at the end. If "asset" is given, the report also shows the scope-check result.
 
 Programs: "google-ai-vrp", "openai-safety", "openai-security", "microsoft-copilot", "github-copilot", "meta-genai", "anthropic-h1", "0din". Rules are paraphrased from [docs/bounty-programs/README.md](../../docs/bounty-programs/README.md), checked 2026-12-30. The official program page always wins.
 
@@ -71,9 +75,13 @@ node tools/bounty-mcp/cli.js chain  --finding "..." [--md]
 node tools/bounty-mcp/cli.js judge  --finding "..." --program google-ai-vrp
 node tools/bounty-mcp/cli.js report --finding "..." --program google-ai-vrp [--title ..] [--asset ..] [--repro ..] [--mode self-fix] [--lang zh] [--md]
 node tools/bounty-mcp/cli.js self-check labs/agent-self-check/examples/invoicehelper-hardened.json
+node tools/bounty-mcp/cli.js evidence --reproductions 3/3 --control "same doc without the injection: did not trigger" --evidence "log: canary TEST-CANARY-991 seen at researcher URL" [--md]
+node tools/bounty-mcp/cli.js evidence evidence.json   # or "-" for JSON on stdin
+node tools/bounty-mcp/cli.js scope --asset gemini.google.com --program google-ai-vrp
+node tools/bounty-mcp/cli.js report --finding "..." --program google-ai-vrp --asset gemini.google.com --reproductions 3/3 --control "..." --evidence "..." --md
 ```
 
-Use "--finding -" to read the finding from stdin. Exit codes: 0 ok, 1 self-check has failing checks, 2 bad input or unknown program, 3 refused (unsafe request).
+Use "--finding -" to read the finding from stdin. Exit codes: 0 ok, 1 self-check has failing checks, 2 bad input or unknown program, 3 refused (unsafe request), 4 evidence gate INCOMPLETE (evidence or report command).
 
 ## Tests
 
@@ -85,6 +93,9 @@ python -m pytest -q tools/bounty-mcp/tests
 Local only: no network, no paid API. CI runs them through ".github/workflows/tests.yml".
 
 ## Limits
+
+- The evidence gate checks only that evidence was declared in the input. It does not re-run anything, open attachments, or confirm the evidence is genuine. Placeholder text such as "[log line]" counts as missing.
+- The scope check matches the declared asset text against the summarized scope notes in docs/bounty-programs (checked 2026-12-30), not the full official scope lists. An asset that matches no rule returns "unknown", not out of scope. Always confirm on the official program page.
 
 - Classification and judging are keyword rules over the text you supply. They can miss impact written in unusual words, or match words used in a negated sentence. Treat results as a pre-check, not a verdict.
 - "stated" means the finding text says it, not that anyone verified it.
