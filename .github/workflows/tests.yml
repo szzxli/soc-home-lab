@@ -52,7 +52,8 @@ jobs:
             labs/fuzzing-re/tests \
             labs/traffic-lab/tests \
             labs/log-anomaly-transfer/tests \
-            labs/agent-self-check/tests
+            labs/agent-self-check/tests \
+            tools/bounty-mcp/tests
           do
             echo "== $suite"
             python -m pytest -q "$suite"

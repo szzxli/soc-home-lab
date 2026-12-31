@@ -6,6 +6,8 @@ A guide for individual researchers to legitimate bug bounty programs that accept
 
 - [Pre-test checklist](pre-test-checklist.md): complete before every test session.
 - [Report template](report-template.md): generic report plus per-program field mappings.
+- [Borrow analysis](borrow-analysis.md): features of open-source AI pentest agents worth borrowing for judging, reporting, and self-check.
+- [Bounty-layer MCP server and CLI](../../tools/bounty-mcp/README.md): call the impact-chain, eligibility, report, and self-check tools from Claude Code, Codex, or other MCP hosts.
 
 ## Comparison
 
