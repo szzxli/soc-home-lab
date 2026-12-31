@@ -6,13 +6,13 @@
   "epssSource": "https://api.first.org/data/v1/epss",
   "kevSource": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
   "summary": {
-    "totalInKev": 103,
+    "totalInKev": 104,
     "verifiedPair": 20,
     "detectorOnly": 5,
-    "checklistOnly": 61,
+    "checklistOnly": 62,
     "gap": 17,
     "criticalUncovered": 4,
-    "epssScored": 102
+    "epssScored": 103
   },
   "items": [
     {
@@ -1830,6 +1830,25 @@
       "tier": "medium",
       "checklists": [
         "07-kev-hunting/hunt-checklist-trellix-hx-december-2026.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-94182",
+      "vendor": "PaperCut",
+      "product": "PaperCut NG/MF",
+      "name": "PaperCut NG/MF Weak Authentication Vulnerability",
+      "dateAdded": "2026-12-30",
+      "dueDate": "2027-01-02",
+      "epss": 0.0076,
+      "percentile": 0.5711,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 26.5,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-papercut-ng-mf-december-2026.md"
       ],
       "detectors": [],
       "tests": []

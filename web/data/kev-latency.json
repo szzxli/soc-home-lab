@@ -11,7 +11,7 @@
     "verifiedMissingHistory": [],
     "weekStart": "2026-12-23",
     "weekEnd": "2026-12-30",
-    "newThisWeek": 18,
+    "newThisWeek": 19,
     "newThisWeekVerified": 1
   },
   "pairs": [
@@ -237,6 +237,17 @@
     }
   ],
   "newThisWeek": [
+    {
+      "cve": "CVE-2026-94182",
+      "vendor": "PaperCut",
+      "product": "PaperCut NG/MF",
+      "dateAdded": "2026-12-30",
+      "coverage": "checklist_only",
+      "epss": 0.0076,
+      "pairDate": null,
+      "pairCommit": null,
+      "latencyDays": null
+    },
     {
       "cve": "CVE-2026-160619",
       "vendor": "PaperCut",
