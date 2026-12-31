@@ -28,7 +28,6 @@
 <a class="brand" href="./">soc<span>-home-lab</span></a>
 <ul>
 <li><a href="labs.html">Hands-on Labs</a></li>
-<li><a href="agent-self-check.html">Agent Self-Check</a></li>
 <li class="opt"><a href="./#labs">Labs</a></li>
 <li><a href="./#kev">KEV hunts</a></li>
 <li><a href="kev-this-week.html" aria-current="page">KEV this week</a></li>
@@ -46,19 +45,20 @@
 <p class="eyebrow">$ ./verify_kev.py --weekly</p>
 <h1>KEV this week <span class="accent">· coverage</span></h1>
 <p class="lead">What CISA added to the Known Exploited Vulnerabilities catalog this week, and which of those entries already have a hunt pack in this repo. Entries without a pack say so plainly.</p>
-<p id="week-status">This week: 15 new KEV entries; 15 covered by 9 hunt packs; 0 intel-only with reasons recorded. Next weekly update: 2027-01-04.</p>
+<p id="week-status">This week: 16 new KEV entries; 16 covered by 10 hunt packs; 0 intel-only with reasons recorded. Next weekly update: 2027-01-04.</p>
 <p class="sub" style="margin:8px 0 0;font-size:14px"><a href="./">← back to all projects</a></p>
 </header>
 
 <div class="card">
 <h2>Last checked</h2>
-<p>Last checked 2026-12-31 against the CISA KEV catalog (version 2026.12.30, released 2026-12-30). Coverage now: 53 KEV labs covering 83 of 104 tracked in-catalog CVEs. Hunt packs use synthetic training data.</p>
+<p>Last checked 2026-12-31 against the CISA KEV catalog (version 2026.12.31, released 2026-12-31). Coverage now: 54 KEV labs covering 84 of 105 tracked in-catalog CVEs. Hunt packs use synthetic training data.</p>
 <p><button class="btn" id="showWeek" data-count="kev-week-view" aria-expanded="true">Hide this week's KEV entries</button></p>
 <div id="weekTable">
 <div class="table-wrap">
 <table class="sum">
 <thead><tr><th>CVE</th><th>Vendor / product</th><th>Added</th><th>Due</th><th>Coverage</th></tr></thead>
 <tbody>
+<tr><td>CVE-2026-160777</td><td>Halo Service Solutions HaloPSA</td><td>Added 2026-12-31</td><td>Due 2027-01-03</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-halopsa-160777.md">halopsa-160777</a> <a href="lab-record.html?lab=halopsa-160777&ref=lab-cert">Make a self-attested completion record</a>. It is not a certificate and cannot be verified.</td></tr>
 <tr><td>CVE-2026-94182</td><td>PaperCut PaperCut NG/MF</td><td>Added 2026-12-30</td><td>Due 2027-01-02</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-papercut-ng-mf-december-2026.md">papercut-ng-mf-december-2026</a> <a href="lab-record.html?lab=papercut-ng-mf-december-2026&ref=lab-cert">Make a self-attested completion record</a>. It is not a certificate and cannot be verified.</td></tr>
 <tr><td>CVE-2026-160619</td><td>PaperCut MF</td><td>Added 2026-12-30</td><td>Due 2027-01-02</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-papercut-ng-mf-december-2026.md">papercut-ng-mf-december-2026</a> <a href="lab-record.html?lab=papercut-ng-mf-december-2026&ref=lab-cert">Make a self-attested completion record</a>. It is not a certificate and cannot be verified.</td></tr>
 <tr><td>CVE-2026-160618</td><td>PaperCut NG/MF</td><td>Added 2026-12-30</td><td>Due 2027-01-13</td><td><a href="https://github.com/szzxli/soc-home-lab/blob/main/07-kev-hunting/hunt-checklist-papercut-ng-mf-december-2026.md">papercut-ng-mf-december-2026</a> <a href="lab-record.html?lab=papercut-ng-mf-december-2026&ref=lab-cert">Make a self-attested completion record</a>. It is not a certificate and cannot be verified.</td></tr>
