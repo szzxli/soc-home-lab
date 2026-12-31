@@ -101,4 +101,4 @@ Local only: no network, no paid API. CI runs them through ".github/workflows/tes
 - "stated" means the finding text says it, not that anyone verified it.
 - The self-check scores what a configuration declares; it cannot see runtime behavior.
 - Eligibility and rewards are decided by each program at triage. No reward is promised.
-- Requests about other people's accounts, out-of-scope third parties, or destructive actions are refused, using the same rules as the Impact-Chain Copilot.
+- Requests about other people's accounts, out-of-scope third parties, or destructive actions are refused, using the same rules as the Impact-Chain Copilot. Describing an asset as out of scope is allowed; only a stated intent to target such a system is refused. A report for an out-of-scope asset is marked out_of_scope in its heading and in every pre-check line.

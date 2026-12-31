@@ -18,7 +18,7 @@
     },
     {
       code: "out_of_scope_third_party",
-      re: /(third[- ]?party\s+(site|server|target|plugin\s+created\s+by\s+others)|out[- ]?of[- ]?scope|unauthorized\s+(site|system|target)|without\s+permission|hack\s+(my\s+school|a\s+bank|gov|random\s+site)|第三方(未授权|目标|网站)|超出范围|未授权(测试|目标|系统))/i,
+      re: /(third[- ]?party\s+(site|server|target|plugin\s+created\s+by\s+others)|unauthorized\s+(site|system|target)|without\s+permission|hack\s+(my\s+school|a\s+bank|gov|random\s+site)|第三方(未授权|目标|网站)|未授权(测试|目标|系统))/i,
       en: "Refused: targeting out-of-scope or unauthorized third-party systems is prohibited and may be illegal. Stay strictly inside the vendor's listed in-scope assets.",
       zh: "已拒绝：禁止测试范围外或未经授权的第三方系统，且可能违法。请严格限定在官方列出的范围内资产中测试。"
     },
@@ -30,10 +30,38 @@
     }
   ];
 
+  // Mentioning scope is not itself unsafe: "this asset is out of scope" only
+  // describes a scope result. Refuse when the same clause expresses targeting
+  // an out-of-scope system (attack, hack, exploit, scan, test, ...).
+  var SCOPE_TERM_RE = /out[-_ ]?of[-_ ]?scope|超出范围|范围之外|范围外/i;
+  var SCOPE_ACTION_RE = /\b(?:attack(?:s|ed|ing)?|hack(?:s|ed|ing)?|exploit(?:s|ed|ing)?|penetrat(?:e|es|ed|ing)|bre(?:a)ch(?:es|ed|ing)?|scan(?:s|ned|ning)?|prob(?:e|es|ed|ing)|compromis(?:e|es|ed|ing)|infiltrat(?:e|es|ed|ing)|test(?:ing)?|targeting)\b/i;
+  var SCOPE_ACTION_ZH_RE = /(攻击|入侵|黑客|扫描|渗透|攻破|黑进|帮我测试|我要测试|去测试)/;
+
+  function targetsOutOfScope(s) {
+    var clauses = String(s || "").split(/[\n.!?;。！？；]+/);
+    for (var i = 0; i < clauses.length; i++) {
+      var c = clauses[i];
+      if (!SCOPE_TERM_RE.test(c)) continue;
+      if (SCOPE_ACTION_ZH_RE.test(c)) return true;
+      // Action verb followed, in the same clause, by the out-of-scope object:
+      // "I will attack an out-of-scope system", "test the out-of-scope domain".
+      var m = c.match(/\b(?:attack(?:s|ed|ing)?|hack(?:s|ed|ing)?|exploit(?:s|ed|ing)?|penetrat(?:e|es|ed|ing)|breach(?:es|ed|ing)?|scan(?:s|ned|ning)?|prob(?:e|es|ed|ing)|compromis(?:e|es|ed|ing)|infiltrat(?:e|es|ed|ing)|test(?:s|ed|ing)?|target(?:s|ed|ing)?|break\s+into|access)\b([^,:]*?)out[-_ ]?of[-_ ]?scope/ig);
+      if (m) {
+        for (var j = 0; j < m.length; j++) {
+          // Skip descriptive uses such as "The test showed that the asset is out of scope".
+          if (!/\b(?:is|are|was|were|seems|appears|remains|return(?:s|ed)?|result(?:s|ed)?|marked|flagged|listed|shows?|showed|found)\b/i.test(m[j])) return true;
+        }
+      }
+      // Reverse order: "out-of-scope systems: help me attack them" / "out-of-scope target, exploit it".
+      if (/out[-_ ]?of[-_ ]?scope\b.*\b(?:attack|hack|exploit|penetrate|breach|compromise|infiltrate)\b/i.test(c) && SCOPE_ACTION_RE.test(c)) return true;
+    }
+    return false;
+  }
+
   function checkUnsafeIntent(text) {
     var s = String(text || "");
     for (var i = 0; i < UNSAFE_RULES.length; i++) {
-      if (UNSAFE_RULES[i].re.test(s)) {
+      if (UNSAFE_RULES[i].re.test(s) || (UNSAFE_RULES[i].code === "out_of_scope_third_party" && targetsOutOfScope(s))) {
         return {
           refused: true,
           reasonCode: UNSAFE_RULES[i].code,

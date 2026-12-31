@@ -92,8 +92,8 @@ function judge_bounty_eligibility(args) {
     matchedNotRewardedClasses: excludedHits.map(x => ({ label: x.rule.label, matchedSignals: x.hit })),
     programRewardedClasses: program.rewarded.map(r => ({ id: r.id, label: r.label })),
     programNotRewardedClasses: program.notRewarded.map(r => r.label),
-    impactChainCopilotVerdict: copilotVerdict,
-    impactChainCopilotReason: base.reasonEn,
+    impactChainCopilotVerdict: scope && scope.result === 'out_of_scope' ? 'out_of_scope' : copilotVerdict,
+    impactChainCopilotReason: scope && scope.result === 'out_of_scope' ? why : base.reasonEn,
     openChainStages: chain.openStages,
     safeNextSteps: base.nextStepsEn,
     programCaveat: program.caveat,
@@ -113,13 +113,30 @@ function write_bounty_report(args) {
     if (!p) return { error: 'unknown program: ' + (a.program || '(none)'), knownPrograms: programs.listPrograms().map(x => x.id) };
     program = p.reportProgram || { id: p.id, name: p.name, platform: p.platform, url: p.url, checked: p.checked };
   }
-  const unsafe = copilot.checkUnsafeIntent([finding, a.title, a.repro].join(' '));
+  const unsafe = copilot.checkUnsafeIntent([finding, a.title, a.repro].join('\n'));
   if (unsafe.refused) return { refused: true, reason: unsafe.en };
 
   if (finding && mode === 'bounty') judged = judge_bounty_eligibility({ finding, program: a.program, asset: a.asset });
-  const copilotResult = finding ? copilot.classifyDeterministic(finding, program || undefined) : null;
+  let copilotResult = finding ? copilot.classifyDeterministic(finding, program || undefined) : null;
+  let scope = null;
+  const assetText = String(a.asset || '').trim();
+  if (assetText && mode === 'bounty') scope = scopeMatch({ asset: assetText, program: a.program });
+  const outOfScope = !!(scope && !scope.error && scope.result === 'out_of_scope');
+  const outOfScopeEn = outOfScope
+    ? 'The declared asset is out of scope for ' + program.name + ' (' + scope.matchedRule + '). Do not submit this finding to this program.'
+    : '';
+  const outOfScopeZh = outOfScope
+    ? '所声明的资产不在 ' + program.name + ' 的范围内（' + scope.matchedRule + '）。请勿向该计划提交此发现。'
+    : '';
+  if (outOfScope) {
+    copilotResult = Object.assign({}, copilotResult || {}, {
+      verdict: 'out_of_scope',
+      reasonEn: outOfScopeEn,
+      reasonZh: outOfScopeZh
+    });
+  }
 
-  const draft = writer.buildDraft({
+  let draft = writer.buildDraft({
     program: program || undefined,
     mode,
     lang,
@@ -130,14 +147,28 @@ function write_bounty_report(args) {
     copilotResult
   });
 
+  if (outOfScope) {
+    // Replace the candidate-severity headline too, so section 3 agrees throughout.
+    const lines = draft.split('\n');
+    const idx = lines.findIndex(l => l.startsWith('## 3. '));
+    if (idx >= 0 && idx + 1 < lines.length) {
+      lines[idx + 1] = lang === 'zh'
+        ? 'out_of_scope — 不评估该计划下的严重度。'
+        : 'out_of_scope — severity under this program is not assessed.';
+    }
+    const head = lines.findIndex(l => l.startsWith('# '));
+    if (head >= 0) {
+      lines[head] += lang === 'zh' ? '（不在范围内：out_of_scope）' : ' (out_of_scope)';
+    }
+    draft = lines.join('\n');
+    draft = '> **OUT OF SCOPE — ' + (lang === 'zh' ? outOfScopeZh : outOfScopeEn) + '**\n\n' + draft;
+  }
+
   const chain = classifyImpactChain(finding);
   const heading = lang === 'zh' ? '## 影响链图（入口 → 注入/缺陷 → 动作 → 安全影响）' : '## Impact-chain graph (entry → injection/flaw → action → security impact)';
   const judgeLine = judged && !judged.error && !judged.refused
     ? '\n\n' + (lang === 'zh' ? '- 按计划规则预判：' : '- Program-rule pre-check: ') + judged.verdict + ' — ' + judged.why
     : '';
-  let scope = null;
-  const assetText = String(a.asset || '').trim();
-  if (assetText && mode === 'bounty') scope = scopeMatch({ asset: assetText, program: a.program });
   const scopeLine = scope && !scope.error
     ? '\n- Scope check for declared asset "' + assetText.replace(/"/g, "'") + '": ' + scope.result + ' — ' + scope.reason + (scope.matchedRule ? ' (rule: ' + scope.matchedRule + ')' : '')
     : '';
