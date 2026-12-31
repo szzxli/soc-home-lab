@@ -1,0 +1,158 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\textfraction}{0.07}
+\setcounter{dbltopnumber}{3}
+\begin{document}
+
+\title{One Normalizer, Two Failure Modes: Cross-Paradigm Syntactic Evasion and False-Positive Flooding in SOC Detection Pipelines}
+\author{\IEEEauthorblockN{[Authors TBD]}
+\IEEEauthorblockA{Affiliation TBD}}
+\maketitle
+
+\begin{abstract}
+Security Operations Centers (SOCs) combine signature rules such as Sigma with unsupervised log anomaly detectors (AD). We study how the same syntactic perturbations affect both, using Windows Sysmon events from OTRF Security-Datasets and Splunk Attack Data, Loghub BGL, and a labeled subset of Loghub HDFS v1. Over ten seeds we compare four Sigma rule configurations with IsolationForest, PCA, a clustering detector, and a small LSTM next-token detector. Under full-budget perturbations from five targeted families, mean default-Sigma recall falls from 0.935 on clean events to <<sd_raw_r>>; after shared normalization it is <<sd_full_r>>. The same perturbations raise benign false-positive rates for many anomaly detectors, but PCA and the LSTM on Sysmon and BGL instead lose anomaly recall, sometimes without raising alerts. Encoding, path, quote/case, and Unicode steps each repair their matching family, whereas whitespace normalization mainly benefits signatures. Normalization also removes evidence when obfuscation itself is the only anomaly signal: mean HDFS AD recall on such constructed events drops from <<h_cost_raw>> to <<h_cost_full>>. Retaining a selective change flag recovers these constructed detections, but a naive flag that fires on any change creates as many as 100\% false positives. The shared benefit is therefore conditional on the perturbation family and the detector, and normalization has a measurable cost.
+\end{abstract}
+
+\begin{IEEEkeywords}
+SOC detection pipelines, Sigma rules, unsupervised log anomaly detection, syntactic obfuscation, canonicalization, uncertainty estimation
+\end{IEEEkeywords}
+
+\section{Introduction}
+SOC ingestion pipelines combine deterministic rules, prominently Sigma~\cite{sigmahq2024sigma}, with unsupervised detectors that learn normal log behavior~\cite{xu2009detecting,du2017deeplog,liu2008isolation}. The two are expected to complement each other~\cite{sommer2010outside}. Lightweight changes to command lines and log fields can evade string matching~\cite{bohannon2017invoke,uetz2024amides}, while attacks on log anomaly detectors are usually studied separately~\cite{herath2021evasion,lu2023blackbox,aarlog2025}.
+
+We ask three questions. RQ1: Does one syntactic perturbation cause signature false negatives and anomaly-detector false positives at the same time? RQ2: Which normalization steps repair each failure? RQ3: What detection capability is lost when normalization erases the suspicious signal itself? We evaluate three public datasets with a single upstream normalizer. The main finding is a qualified one: the dual failure occurs for several detectors and reverses under normalization for targeted perturbations, but it is neither universal across detectors nor free of cost.
+
+\section{Related Work}
+\textbf{Log anomaly detection.} Classical systems extract templates from logs, for example with Drain~\cite{he2017drain}, and detect anomalies using PCA~\cite{xu2009detecting}, tree isolation~\cite{liu2008isolation}, or clustering such as LogCluster~\cite{lin2016logcluster}. He et al. compared several of these methods across public log datasets~\cite{he2016loglizer}. DeepLog~\cite{du2017deeplog} predicts the next log key with an LSTM, and LogBERT~\cite{guo2021logbert} uses bidirectional transformers. A recent single-author preprint compares both classical and deep methods with large language models on HDFS, BGL, and other datasets~\cite{patel2026llmlog}. Le and Zhang showed that evaluation choices strongly affect reported log-detection performance~\cite{le2022log}; LogRobust addresses unstable log templates~\cite{zhang2019logrobust}. These studies motivate our use of several detector families and event-level uncertainty estimates.
+
+\textbf{Attacks on log and language models.} Herath et al.~\cite{herath2021evasion}, Lu et al.~\cite{lu2023blackbox}, and AAR-Log~\cite{aarlog2025} study evasion of log anomaly detectors at the level of log templates. Boucher et al.~\cite{boucher2022bad} show that visually imperceptible and confusable Unicode characters can attack text-processing systems. Our Unicode family applies this idea to log fields and measures its effect on both signatures and anomaly detectors.
+
+\textbf{Signature evasion and normalization.} Vigna et al. tested network intrusion signatures with mutated exploits~\cite{vigna2004mutant}. Christodorescu et al. used semantic transformations to detect obfuscated malware~\cite{christodorescu2005norm}. Invoke-Obfuscation~\cite{bohannon2017invoke} and PowerShell detectors~\cite{hendler2018powershell} address command obfuscation; Chai et al. deobfuscate PowerShell at the syntax-tree level~\cite{chai2022deobfuscation}. AMIDES~\cite{uetz2024amides} supplements SIEM rules with supervised classifiers trained on rule matches and benign events. Community SigmaHQ rules also add robustness through modifiers such as \texttt{windash} and conjunctive \texttt{contains\textbar all}. In contrast, we place one label-free lexical normalizer before both detector types and measure both its benefits and the anomaly signals it removes.
+
+\section{Experimental Design}
+\subsection{Datasets}
+\textbf{Sysmon.} We use 62 attack events and 1,000 benign Windows events curated from OTRF Security-Datasets (MIT license, commit \texttt{d9d40ef})~\cite{otrf2020securitydatasets} and Splunk Attack Data (Apache-2.0, commit \texttt{5950536})~\cite{splunk2020attackdata}. Both signature rules and anomaly detectors run on these events.
+
+\textbf{BGL.} Loghub \texttt{BGL\_2k.log} contains 1,857 normal and 143 anomalous messages~\cite{oliner2007supercomputers,zhu2023loghub}. We use only the message text.
+
+\textbf{HDFS.} \texttt{HDFS\_2k.log} has no event labels, so we use the first 100,000 structured lines of HDFS v1 and the official block labels distributed with Loglizer~\cite{he2016loglizer,loglizerrepo}, commit \texttt{ac67f97}. Of 7,627 normal and 313 anomalous labeled blocks, we sampled 1,200 normal and 150 anomalous blocks with a fixed seed. Block identifiers are masked, log metadata and labels are excluded, consecutive duplicate messages are collapsed, and blocks longer than 30 messages retain their first and last 15 messages. Blocks at the end of the extracted log can be incomplete. Both Loghub datasets are available for research or academic use with attribution; they are not distributed under the MIT license.
+
+BGL and HDFS have no corresponding host Sigma rules, so only anomaly detectors are evaluated on them in the main experiment. A public packet-capture or Zeek benchmark was not evaluated; extending the study to network telemetry remains future work.
+
+\subsection{Perturbations}
+Each family is applied to both anomalous and held-out benign test events. On Sysmon, the main families modify command lines, image paths, and other recorded string fields. Changing operating-system-recorded fields is a stronger capability than controlling a command line alone; we treat Sysmon perturbations as a controlled stress test of the detectors rather than proof that every mutated event preserves execution. The budget $b\in\{0.25,1\}$ is the fraction of eligible tokens selected.
+\begin{itemize}
+\item \textbf{Encoding:} percent-encode a separator and a letter within selected tokens.
+\item \textbf{Path:} insert redundant path segments, such as \texttt{/./}, into tokens containing slashes.
+\item \textbf{Quote/case:} change letter case, insert empty quote pairs inside a word, or surround a token with quotes.
+\item \textbf{Unicode:} replace one character per selected token with a fullwidth character or a Cyrillic homoglyph.
+\item \textbf{Whitespace:} insert repeated spaces and tabs between tokens.
+\end{itemize}
+Three controls complete the design. A held-out family inserts caret characters inside words; no normalization step removes carets. Padding appends common log phrases. A negative control leaves all detection fields unchanged (on Sysmon it adds an ignored collector metadata field). On Sysmon we also replace leading hyphens of command-line switches with forward slashes to test Sigma's \texttt{windash} modifier.
+
+\subsection{Shared Normalization}
+The normalizer applies five independent switches in a fixed order:
+(1) decode percent escapes, for at most two passes, and numeric HTML entities;
+(2) apply Unicode NFKC, map a fixed set of Cyrillic and Greek homoglyphs and slash variants to ASCII, and remove zero-width characters;
+(3) case-fold and remove empty quote pairs between word characters and quotes surrounding tokens;
+(4) collapse whitespace while preserving spaces before Windows switches;
+(5) canonicalize paths, resolving redundant and parent segments and emitting the dataset's path separator.
+Unicode folding runs early because NFKC can produce ordinary slashes and quotes. We evaluate raw input, full normalization, each step alone, and full normalization with each step removed (12 configurations). For every configuration, anomaly detectors are retrained on training data transformed by that same configuration.
+
+<<T1>>
+
+\subsection{Detectors}
+\textbf{Signatures.} Sigma-D contains the repository's 22 Windows rules. Sigma-C contains 26 unmodified rules from SigmaHQ/sigma at commit \texttt{a75d8c6}, under the Detection Rule License 1.1: 21 rules that matched at least one clean attack during an initial scan, plus five additional rules for common administrative tools. One uses \texttt{windash}, eight use \texttt{contains\textbar all}, and five reference \texttt{OriginalFileName}. None of these 26 uses \texttt{base64} or \texttt{base64offset}; the local engine does not support those modifiers, and such rules are outside this evaluation. Sigma-H is derived by us from Sigma-D: it adds \texttt{windash} to command-line switch patterns and adds alternative conditions that match \texttt{OriginalFileName} when the corresponding image-path condition is absent. Sigma-U alerts if Sigma-D or Sigma-C alerts. We extend the local matcher to evaluate nested Sigma selections and expanded modifier values.
+
+\textbf{Anomaly detectors.} All four use case-sensitive, whitespace-separated tokens after masking numbers, addresses, and identifiers. Three use TF-IDF unigrams reduced by truncated SVD to at most 16 dimensions. IsolationForest~\cite{liu2008isolation} (100 trees, contamination 0.05) scores four features: distance to the training centroid, out-of-vocabulary ratio, vector norm, and log length. PCA~\cite{xu2009detecting} uses reconstruction error plus half the out-of-vocabulary ratio. The clustering detector is inspired by LogCluster~\cite{lin2016logcluster}: MiniBatchKMeans learns up to 12 clusters from normal data, and the score is cosine distance to the nearest cluster plus the out-of-vocabulary ratio. The LSTM~\cite{du2017deeplog} predicts the next token, using 16-dimensional embeddings, 24 hidden units, at most 1,500 vocabulary tokens, and six CPU training epochs. Sequences longer than 48 tokens are reduced to their first and last 24 tokens. Its score combines the fraction of tokens outside the top nine predictions with mean negative log-likelihood. PCA, clustering, and LSTM thresholds are the 95th percentile of their training scores. The clustering and LSTM detectors are simplified adaptations, not reproductions of the original systems.
+
+\subsection{Splits and Uncertainty}
+For each of ten seeds, 101, 202, \ldots, 1010, we train on 60\% of normal events and test on the remaining 40\% together with all anomalous events. We report recall, false-negative rate (FNR), false-positive rate (FPR), precision, and F1; precision and F1 are zero when a detector raises no alerts. Precision depends on the evaluated class proportions, which are enriched for anomalies.
+
+For every metric we compute a 95\% percentile bootstrap interval~\cite{efron1979bootstrap} with 300 resamples of original events, stratified by class. Each resample assigns one weight to each original event and shares that weight across seeds, preserving dependence caused by reusing events. We also report Wilson score intervals~\cite{wilson1927probable} for recall, FNR, FPR, and precision on the pre-specified first seed, 101, without pooling repeated observations of the same event. F1 is not a single binomial proportion and receives only a bootstrap interval. Cross-seed stability is the mean and sample standard deviation over the ten seeds. The artifact contains all of these quantities for every condition in \texttt{results/v2\_metrics.csv}. Tables in the paper show selected intervals; averaged values across several families or detectors are descriptive point estimates.
+
+
+
+<<T2>>
+<<T3>>
+
+\section{Results}
+\subsection{Signatures and Anomaly Detectors}
+Tables~\ref{tab:head} and~\ref{tab:families} report the main results. Default Sigma rules detect 0.935 of clean attacks with no false positives. Encoding reduces recall to <<sig_enc_raw>>, and path perturbations reduce it to <<sig_path_raw>>; normalization raises these to <<sig_enc_full>> and <<sig_path_full>>. The Wilson interval for raw default-Sigma recall under encoding on seed 101 is [0.166, 0.379].
+
+SigmaHQ rules retain more recall under encoding than Sigma-D (0.484 versus 0.258), but their clean recall is lower (0.742), and they still fall to <<sc_avg_r>> averaged over the five families. Normalization gives Sigma-C <<sc_full_r>>, close to its normalized clean recall of 0.726. Sigma-H is the strongest single rule set on clean data (0.968) and resists path changes better because it can use \texttt{OriginalFileName}. When command-line hyphens are replaced by slashes, raw recall is 0.677 for Sigma-D, 0.484 for Sigma-C, and 0.968 for Sigma-H. Normalization does not repair this switch change: the corresponding normalized recalls are 0.677, 0.468, and 0.935. Thus rule hardening and input normalization cover different perturbations.
+
+Among anomaly detectors, IsolationForest and clustering respond to most character-level changes with large false-positive increases. On HDFS, all four detectors raise alerts on every benign block under encoding, path, quote/case, and Unicode perturbations; normalization returns each to its normalized clean FPR. PCA behaves differently on Sysmon and BGL: under encoding, its recall falls to zero and its FPR also falls to zero. The BGL LSTM behaves similarly. The Sysmon LSTM detects none of the 62 clean attacks in either raw or normalized form; its sequence-averaged scores for attacks are lower than the global threshold determined by highly variable benign registry events. We therefore cannot treat that model as a useful detector on this Sysmon slice. Whitespace perturbations leave token-based anomaly detectors almost unchanged because their tokenizer already splits on arbitrary whitespace.
+
+
+
+
+
+
+
+\subsection{Precision, Stability, and Controls}
+Table~\ref{tab:metrics} gives precision, recall, and F1 after normalizing encoded input. Averaged over the five targeted families and all four anomaly detectors, F1 changes from <<s_f1_raw>> to <<s_f1_full>> on Sysmon, from <<b_f1_raw>> to <<b_f1_full>> on BGL, and from <<h_f1_raw>> to <<h_f1_full>> on HDFS. On Sysmon, mean AD recall itself decreases from <<s_ad_raw_r>> to <<s_ad_full_r>>, because several raw detectors flag nearly everything.
+
+Stability depends strongly on the detector. At full budget, the largest standard deviation of FPR over the clean and five targeted conditions is 0.109 on Sysmon, 0.118 on BGL, and 0.014 on HDFS. Budget reduction does not always produce a proportionally smaller effect. At $b=0.25$, HDFS IsolationForest FPR averaged over the five families is <<h_if_q25>>, compared with 1.000 for each of four families at $b=1$; HDFS records are long, so even a quarter of their tokens creates many unseen features. Its HDFS path FPR at this budget has a standard deviation of 0.306 across seeds.
+
+The negative control produced exactly the same recorded results as clean input for all detectors and datasets. The held-out caret family remains largely unrepaired: default Sigma recall is <<hold_raw>> raw and <<hold_full>> normalized, and HDFS FPR remains 1.000 for all four anomaly detectors. Padding reduces BGL PCA recall to 0.000 both before and after normalization. Padding on HDFS also drives PCA, clustering, and LSTM FPR to 1.000.
+
+<<T4>>
+
+<<T5>>
+
+\section{Ablation of Normalization Steps}
+Table~\ref{tab:ablation} matches each step to its own perturbation, and Table~\ref{tab:ablationall} reports every configuration over all five families.
+
+\textbf{Sigma false negatives.} All five steps reduce default-Sigma FNR. Removing path canonicalization causes the largest increase, from 0.081 to 0.239, followed by removing encoding (0.216), Unicode folding (0.213), quote/case folding (0.207), and whitespace normalization (0.142). For SigmaHQ rules, quote/case folding and Unicode folding have the largest leave-one-out effects: FNR rises from 0.277 to 0.359 and 0.352, respectively.
+
+\textbf{Anomaly-detector false positives.} Encoding, quote/case, and Unicode steps account for most of the reduction in IsolationForest and clustering false positives. On BGL, path normalization has no measurable effect because the path perturbation rarely applies, while on HDFS path, encoding, quote/case, and Unicode each contribute about equally. Whitespace normalization does not change the average AD FPR. PCA is an exception to the direction of the effect: its Sysmon average FPR is 0.063 without normalization and 0.075 with full normalization, because perturbed raw inputs suppress many of its alerts.
+
+\textbf{Clean data.} Quote/case folding is responsible for nearly all changes to clean anomaly-detector recall. On clean Sysmon data, applying only this step lowers mean AD recall from 0.535 to 0.426; removing it from the full pipeline restores 0.534. On BGL the same step is beneficial, raising mean clean recall from 0.728 to 0.813. Case therefore carries dataset-specific information.
+
+<<T6>>
+
+\section{Side-Effect Cost of Normalization}
+\subsection{Obfuscation as the Only Signal}
+To measure lost detection, we split each seed's held-out benign events into two disjoint halves. One half remains benign. The other half is transformed into constructed positive events whose only injected signal is obfuscation: single percent-encoding, double percent-encoding, insertion of a redundant parent-directory path, Unicode substitution, or insertion of empty quote pairs. These are synthetic positives, not independently collected attacks. We evaluate two benign variants: unchanged records and a mixed set in which half of the records have swapped letter case and doubled inter-token spaces.
+
+We add two obfuscation-specific signature detectors. SigmaHQ obf. uses five unmodified SigmaHQ rules for path traversal and unusual Unicode characters; for BGL and HDFS, text is mapped to \texttt{CommandLine}, so rules requiring Windows fields generally cannot match. Obf. signatures is the union of these rules and three study-defined indicators: double encoding or at least two percent escapes, a parent-directory traversal, and fullwidth or Cyrillic characters.
+
+\subsection{Mitigations}
+The \emph{any-change} mitigation retains a Boolean flag indicating that normalization changed the record, and alerts whenever the normalized detector alerts or the flag is set. The \emph{selective} mitigation retains a flag only for percent escapes or numeric entities, Unicode changes other than ordinary case folding, suspicious path segments, or embedded empty quotes. For combined obfuscation signatures, we instead run the same signatures on both the original and normalized input and alert on either match.
+
+\subsection{Trade-off}
+Table~\ref{tab:cost} shows the results. Averaged over five obfuscation kinds and four anomaly detectors, recall falls from <<s_cost_raw>> to <<s_cost_full>> on Sysmon, from <<b_cost_raw>> to <<b_cost_full>> on BGL, and from <<h_cost_raw>> to <<h_cost_full>> on HDFS. The Sysmon loss is smaller because raw anomaly detectors already detect few of these events. On HDFS, PCA recall falls from 1.000 to <<h_pca_cost>>.
+
+Combined obfuscation signatures lose almost all their detections: mean recall drops from 0.786 to 0.001 on Sysmon and from 0.800 to 0.000 on BGL and HDFS. Their remaining blind spot, embedded quotes, already existed before normalization. The five SigmaHQ obfuscation rules are narrower: before normalization their mean recall is 0.057 on Sysmon, 0.106 on BGL, and 0.200 on HDFS, and after normalization it is zero on all three datasets.
+
+The any-change flag detects all constructed positives, but its FPR on clean benign records is 1.000 for Sysmon and HDFS, because normalization changes ordinary formatting or letter case in every such record. The selective flag also reaches recall 1.000 on these constructed events while keeping FPR close to the normalized baseline. This result is optimistic: the selective patterns were designed around the same kinds of obfuscation used to generate the test events. Running obfuscation signatures on the original input exactly preserves their original detections, at the cost of retaining the original record until detection and evaluating those rules twice.
+
+Consequently, a deployment should retain the original input for signatures whose purpose is to detect obfuscation, and pass normalized text to content-based signatures and anomaly detectors. Any retained flag still requires tuning: legitimate clients can send percent-encoded URLs or text in Cyrillic, neither of which is represented substantially in these benign datasets.
+
+\section{Limitations and Threats to Validity}
+The Sysmon attack set has only 62 events, and HDFS is a truncated, randomly sampled portion of one log prefix. We randomly sample events and blocks rather than splitting chronologically, and repeated identical BGL messages may occur in training and test splits. Community rules were selected partly by their matches on the same clean attacks, which biases their absolute recall upward~\cite{arp2022dos}.
+
+The main perturbations were constructed to correspond to normalization steps, so restoration of those families is expected. The held-out caret family tests only one unseen transformation. We did not execute perturbed commands to establish semantic equivalence. The Unicode mapping covers a small set of confusables. The LSTM is small and uses one global threshold; its failure on Sysmon should not be generalized to DeepLog as originally designed.
+
+Bootstrap intervals reflect sampling of events conditional on the fitted models; they do not retrain models. Wilson intervals describe a single seed. With several hundred reported conditions, individual intervals are not adjusted for multiple comparisons. The side-effect experiment uses synthetic obfuscation and mitigations that overlap with its construction. Finally, the evaluation covers host and system logs only, and all models were run on CPU.
+
+\section{Ethics and Reproducibility}
+Experiments use public logs offline and modify copies of existing records; no production system was attacked. The revised experiment, pinned dependencies, dataset and rule hashes, and tests are in \texttt{research/normalization-transfer/}. Running \texttt{./reproduce.sh} executes the tests and the revised ten-seed experiment. The original two-dataset experiment remains available through separate scripts and results. The full revised run took approximately <<elapsed>> seconds on an eight-core CPU.
+
+\section{Conclusion}
+Syntactic perturbations reduce the recall of default and community Sigma rules and can flood several anomaly detectors with false positives; other anomaly detectors instead miss attacks. A shared five-step normalizer largely removes these effects for the transformations it covers, across Sysmon, BGL, and HDFS. It does not address held-out caret insertion or padding, it can reduce clean-data recall, and it erases anomalous signals that consist only of obfuscation. Shared normalization is therefore useful as one branch of a pipeline that also preserves evidence from the original event.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\end{document}
