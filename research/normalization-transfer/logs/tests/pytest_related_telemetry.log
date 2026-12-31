@@ -1,0 +1,34 @@
+[2026-12-31T12:10:11-08:00] Related tests outside research/normalization-transfer: shared Windows telemetry and the earlier BGL log-anomaly lab. These are not tests of the study itself.
+[2026-12-31T12:10:11-08:00] $ git rev-parse HEAD
+[2026-12-31T12:10:11-08:00] cwd: /workspace/paper-v4-complete/repo/research/normalization-transfer
+[2026-12-31T12:10:11-08:00] ad0b27bd887ecd07f2c4b5e67bae55fcef4db347
+[2026-12-31T12:10:11-08:00] exit code: 0
+[2026-12-31T12:10:11-08:00] $ /workspace/paper-v4-complete/venv/bin/python -m pytest -v -rs -p no:cacheprovider tools/tests/test_real_telemetry.py
+[2026-12-31T12:10:11-08:00] cwd: /workspace/paper-v4-complete/repo
+[2026-12-31T12:10:11-08:00] ============================= test session starts ==============================
+[2026-12-31T12:10:11-08:00] platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/paper-v4-complete/venv/bin/python
+[2026-12-31T12:10:11-08:00] rootdir: /workspace/paper-v4-complete/repo
+[2026-12-31T12:10:11-08:00] collecting ... collected 5 items
+[2026-12-31T12:10:11-08:00] 
+[2026-12-31T12:10:11-08:00] tools/tests/test_real_telemetry.py::test_normalizer_otrf_event PASSED    [ 20%]
+[2026-12-31T12:10:11-08:00] tools/tests/test_real_telemetry.py::test_normalizer_splunk_xml PASSED    [ 40%]
+[2026-12-31T12:10:11-08:00] tools/tests/test_real_telemetry.py::test_normalizer_cloudtrail_json PASSED [ 60%]
+[2026-12-31T12:10:11-08:00] tools/tests/test_real_telemetry.py::test_all_new_real_telemetry_rules_parse_cleanly PASSED [ 80%]
+[2026-12-31T12:10:14-08:00] tools/tests/test_real_telemetry.py::test_real_telemetry_validation_matches_committed_json PASSED [100%]
+[2026-12-31T12:10:14-08:00] 
+[2026-12-31T12:10:14-08:00] ============================== 5 passed in 2.76s ===============================
+[2026-12-31T12:10:14-08:00] exit code: 0
+[2026-12-31T12:10:14-08:00] $ /workspace/paper-v4-complete/venv/bin/python -m pytest -v -rs -p no:cacheprovider labs/log-anomaly-transfer/tests
+[2026-12-31T12:10:14-08:00] cwd: /workspace/paper-v4-complete/repo
+[2026-12-31T12:10:14-08:00] ============================= test session starts ==============================
+[2026-12-31T12:10:14-08:00] platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/paper-v4-complete/venv/bin/python
+[2026-12-31T12:10:14-08:00] rootdir: /workspace/paper-v4-complete/repo
+[2026-12-31T12:10:15-08:00] collecting ... collected 4 items
+[2026-12-31T12:10:15-08:00] 
+[2026-12-31T12:10:15-08:00] labs/log-anomaly-transfer/tests/test_transfer_eval.py::test_bgl_dataset_counts PASSED [ 25%]
+[2026-12-31T12:10:15-08:00] labs/log-anomaly-transfer/tests/test_transfer_eval.py::test_normalization_steps PASSED [ 50%]
+[2026-12-31T12:10:15-08:00] labs/log-anomaly-transfer/tests/test_transfer_eval.py::test_wilson_ci_bounds PASSED [ 75%]
+[2026-12-31T12:10:19-08:00] labs/log-anomaly-transfer/tests/test_transfer_eval.py::test_transfer_results_committed_and_directional PASSED [100%]
+[2026-12-31T12:10:19-08:00] 
+[2026-12-31T12:10:19-08:00] ============================== 4 passed in 4.57s ===============================
+[2026-12-31T12:10:19-08:00] exit code: 0

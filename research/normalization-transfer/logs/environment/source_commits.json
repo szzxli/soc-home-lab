@@ -1,0 +1,130 @@
+{
+  "repository": "https://github.com/szzxli/soc-home-lab",
+  "tested_commit": "ad0b27bd887ecd07f2c4b5e67bae55fcef4db347",
+  "github_sources": [
+    {
+      "repo": "OTRF/Security-Datasets",
+      "commit": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87",
+      "verified_now": true,
+      "github": {
+        "date": "2023-09-20T14:42:56Z",
+        "sha": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87",
+        "url": "https://github.com/OTRF/Security-Datasets/commit/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87"
+      },
+      "error": null
+    },
+    {
+      "repo": "splunk/attack_data",
+      "commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+      "verified_now": true,
+      "github": {
+        "date": "2026-12-18T11:19:43Z",
+        "sha": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+        "url": "https://github.com/splunk/attack_data/commit/5950536c6392deaf5332da997ce41c48f4ac4e05"
+      },
+      "error": null
+    },
+    {
+      "repo": "SigmaHQ/sigma",
+      "commit": "a75d8c60219e454740c88a104b2526ad94bb03ba",
+      "verified_now": true,
+      "github": {
+        "date": "2026-12-31T12:50:11Z",
+        "sha": "a75d8c60219e454740c88a104b2526ad94bb03ba",
+        "url": "https://github.com/SigmaHQ/sigma/commit/a75d8c60219e454740c88a104b2526ad94bb03ba"
+      },
+      "error": null
+    },
+    {
+      "repo": "logpai/loglizer",
+      "commit": "ac67f9727acb660687a77b9c8042553aaa185cd3",
+      "verified_now": true,
+      "github": {
+        "date": "2023-03-27T11:32:46Z",
+        "sha": "ac67f9727acb660687a77b9c8042553aaa185cd3",
+        "url": "https://github.com/logpai/loglizer/commit/ac67f9727acb660687a77b9c8042553aaa185cd3"
+      },
+      "error": null
+    }
+  ],
+  "loghub": {
+    "original": "https://github.com/logpai/loghub",
+    "official_zenodo": "https://zenodo.org/records/8196385",
+    "verified_identical_mirror": "https://huggingface.co/datasets/YvanCarre/Loghub_dataset",
+    "mirror_revision": "7fe7a4d5972d4d249cc269f908c1d34daae26381",
+    "note": "The original download URL/revision of the full Loghub archives was not recorded in the repository or saved work files. This mirror was located afterward and all five local Loghub files match its published SHA-256 values. This establishes an identical source for re-download, not proof that this was the original download location.",
+    "comparison": [
+      {
+        "mirror_path": "BGL.zip",
+        "local_path": "loghub/BGL.zip",
+        "sha256": "d67fd82a711aea0157a9b83175892c6ee60e384a2ddf5bc51f39118453816da8",
+        "match": true
+      },
+      {
+        "mirror_path": "HDFS_v1.zip",
+        "local_path": "loghub/HDFS_v1.zip",
+        "sha256": "04f919f2185821f23f045dca611a7586429bdabc601bd7b43f30005f8e289b01",
+        "match": true
+      },
+      {
+        "mirror_path": "raw/BGL.log",
+        "local_path": "loghub/BGL.log",
+        "sha256": "666130b15ef44eb32fd02bd053e6c6e007c37696b5e7e8b9d8e45b729876a5d2",
+        "match": true
+      },
+      {
+        "mirror_path": "raw/HDFS.log",
+        "local_path": "loghub/HDFS.log",
+        "sha256": "0783096174d7832c618337f9609e06e04abd86ddd7089b3c12b407e63bfebc52",
+        "match": true
+      },
+      {
+        "mirror_path": "raw/anomaly_label.csv",
+        "local_path": "loghub/preprocessed/anomaly_label.csv",
+        "sha256": "1c711ed6c8848fc3243fb4d092f172f31d128c8a6ec7f26ebba72ab931885ed8",
+        "match": true
+      }
+    ],
+    "earlier_v2_hdfs_sample": "logpai/loglizer at ac67f9727acb660687a77b9c8042553aaa185cd3"
+  },
+  "windows_record_source_counts": {
+    "sysmon/sysmon_attacks.jsonl": [
+      {
+        "source_repo": "OTRF/Security-Datasets",
+        "source_commit": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87",
+        "records": 128
+      },
+      {
+        "source_repo": "splunk/attack_data",
+        "source_commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+        "records": 34
+      }
+    ],
+    "sysmon/sysmon_benign.jsonl": [
+      {
+        "source_repo": "splunk/attack_data",
+        "source_commit": "5950536c6392deaf5332da997ce41c48f4ac4e05",
+        "records": 557
+      },
+      {
+        "source_repo": "OTRF/Security-Datasets",
+        "source_commit": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87",
+        "records": 853
+      }
+    ],
+    "sysmon_100k_benign/otrf_real_benign_100k.jsonl": [
+      {
+        "source_repo": "None",
+        "source_commit": "None",
+        "records": 110000
+      }
+    ],
+    "sysmon_100k_benign/otrf_real_benign_sysmon_1_10_13.jsonl": [
+      {
+        "source_repo": "None",
+        "source_commit": "None",
+        "records": 8651
+      }
+    ]
+  }
+}

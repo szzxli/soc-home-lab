@@ -1,0 +1,13 @@
+Comparison of current hashes with logs/environment_and_hashes.log (v3, 2026-12-31T10:18:05-08:00)
+MATCH  loghub/BGL.zip
+MATCH  loghub/HDFS_v1.zip
+MATCH  sysmon/sysmon_attacks.jsonl
+MATCH  sysmon/sysmon_benign.jsonl
+MATCH  processed/bgl_test_anom.jsonl
+MATCH  processed/bgl_test_norm.jsonl
+MATCH  processed/bgl_train.jsonl
+MATCH  processed/bgl_val.jsonl
+MATCH  processed/hdfs_test_anom.jsonl
+MATCH  processed/hdfs_test_norm.jsonl
+MATCH  processed/hdfs_train.jsonl
+MATCH  processed/hdfs_val.jsonl

@@ -1,0 +1,1257 @@
+fuzz-smoke	UNKNOWN STEP	﻿2026-12-31T17:20:14.1212468Z Current runner version: '2.338.2'
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.1236187Z ##[group]Runner Image Provisioner
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.1237227Z Hosted Compute Agent
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.1237906Z Version: 20261207.648
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.1238607Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.1239387Z Build Date: 2026-12-07T12:11:09Z
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.1240072Z Worker ID: {a18661fb-9a9a-444a-a847-d76e2d9deecd}
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.1240975Z Region: westus
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.1241827Z Cloud: Azure
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.1242472Z ##[endgroup]
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.1244017Z ##[group]Operating System
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.1244686Z Ubuntu
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.1245343Z 26.04.1
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.1245871Z LTS
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.1246427Z ##[endgroup]
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.1247055Z ##[group]Runner Image
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.1247703Z Image: ubuntu-26.04
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.1248328Z Version: 20261214.36.1
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.1249736Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.1251942Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.1252953Z ##[endgroup]
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.1254160Z ##[group]GITHUB_TOKEN Permissions
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.1256139Z Contents: read
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.1256921Z Metadata: read
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.1257500Z ##[endgroup]
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.1259609Z Secret source: Actions
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.1260580Z Cache mode: write
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.1261392Z Prepare workflow directory
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.1613160Z Prepare all required actions
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.1717089Z Getting action download info
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.5767203Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.7687158Z Complete job name: fuzz-smoke
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.8658035Z ##[group]Run actions/checkout@v4
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.8658942Z with:
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.8659491Z   persist-credentials: false
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.8660053Z   repository: szzxli/soc-home-lab
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.8664489Z   token: ***
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.8664966Z   ssh-strict: true
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.8665431Z   ssh-user: git
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.8665874Z   clean: true
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.8666343Z   sparse-checkout-cone-mode: true
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.8666892Z   fetch-depth: 1
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.8667352Z   fetch-tags: false
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.8667822Z   show-progress: true
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.8668283Z   lfs: false
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.8668722Z   submodules: false
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.8669296Z   set-safe-directory: true
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.8669838Z   allow-unsafe-pr-checkout: false
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.8670705Z ##[endgroup]
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.9735837Z Syncing repository: szzxli/soc-home-lab
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.9737683Z ##[group]Getting Git version info
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.9738544Z Working directory is '/home/runner/work/soc-home-lab/soc-home-lab'
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.9739690Z [command]/usr/bin/git version
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.9742803Z git version 2.56.1
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.9762338Z ##[endgroup]
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.9777769Z Temporarily overriding HOME='/home/runner/work/_temp/856f93c0-5069-40de-aeb6-92a5365adc2c' before making global git config changes
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.9783318Z Adding repository directory to the temporary git global config as a safe directory
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.9784789Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/soc-home-lab/soc-home-lab
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.9860166Z Deleting the contents of '/home/runner/work/soc-home-lab/soc-home-lab'
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.9864104Z ##[group]Initializing the repository
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:14.9869375Z [command]/usr/bin/git init /home/runner/work/soc-home-lab/soc-home-lab
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:15.0039492Z hint: Using 'master' as the name for the initial branch. This default branch name
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:15.0041756Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:15.0043779Z hint: to use in all of your new repositories, which will suppress this warning,
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:15.0045679Z hint: call:
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:15.0046595Z hint:
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:15.0047674Z hint: 	git config --global init.defaultBranch <name>
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:15.0048952Z hint:
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:15.0050173Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:15.0052151Z hint: 'development'. The just-created branch can be renamed via this command:
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:15.0053676Z hint:
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:15.0054610Z hint: 	git branch -m <name>
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:15.0055656Z hint:
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:15.0057186Z hint: Disable this message with "git config set advice.defaultBranchName false"
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:15.0061747Z Initialized empty Git repository in /home/runner/work/soc-home-lab/soc-home-lab/.git/
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:15.0076291Z [command]/usr/bin/git remote add origin https://github.com/szzxli/soc-home-lab
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:15.0136931Z ##[endgroup]
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:15.0138238Z ##[group]Disabling automatic garbage collection
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:15.0144712Z [command]/usr/bin/git config --local gc.auto 0
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:15.0185826Z ##[endgroup]
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:15.0186874Z ##[group]Setting up auth
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:15.0193343Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:15.0228942Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:15.0766757Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:15.0802717Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:15.1123516Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:15.1161839Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:15.1437752Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:15.1478982Z ##[endgroup]
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:15.1480389Z ##[group]Fetching the repository
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:15.1490215Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +761fb17bca77ed21cbd50df98fdfc0c0545aeab9:refs/remotes/origin/main
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:16.0676635Z From https://github.com/szzxli/soc-home-lab
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:16.0679170Z  * [new ref]         761fb17bca77ed21cbd50df98fdfc0c0545aeab9 -> origin/main
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:16.0685487Z ##[endgroup]
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:16.0687594Z ##[group]Determining the checkout info
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:16.0689897Z ##[endgroup]
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:16.0692627Z [command]/usr/bin/git sparse-checkout disable
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:16.0754259Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:16.0789969Z ##[group]Checking out the ref
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:16.0794886Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:16.1641929Z Switched to a new branch 'main'
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:16.1647246Z branch 'main' set up to track 'origin/main'.
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:16.1657897Z ##[endgroup]
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:16.1706910Z [command]/usr/bin/git log -1 --format=%H
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:16.1734338Z 761fb17bca77ed21cbd50df98fdfc0c0545aeab9
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:16.1746758Z ##[group]Removing auth
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:16.1751274Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:16.1786927Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:16.2066585Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:16.2089199Z http.https://github.com/.extraheader
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:16.2097226Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:16.2131007Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:16.2398146Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:16.2428735Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:16.2691645Z ##[endgroup]
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:16.2936358Z ##[group]Run sudo apt-get update -qq
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:16.2937806Z ^[[36;1msudo apt-get update -qq^[[0m
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:16.2939152Z ^[[36;1msudo apt-get install -y -qq clang^[[0m
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:16.2981158Z shell: /usr/bin/bash -e {0}
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:16.2982540Z ##[endgroup]
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:21.1421326Z Selecting previously unselected package clang.
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:21.1694119Z (Reading database ... 
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:21.1695375Z (Reading database ... 5%
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:21.1697057Z (Reading database ... 10%
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:21.1698070Z (Reading database ... 15%
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:21.1699554Z (Reading database ... 20%
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:21.1700508Z (Reading database ... 25%
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:21.1701280Z (Reading database ... 30%
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:21.1702216Z (Reading database ... 35%
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:21.1702766Z (Reading database ... 40%
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:21.1703315Z (Reading database ... 45%
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:21.1703852Z (Reading database ... 50%
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:21.2379763Z (Reading database ... 55%
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:21.3393264Z (Reading database ... 60%
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:21.3748749Z (Reading database ... 65%
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:21.4103208Z (Reading database ... 70%
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:21.4507653Z (Reading database ... 75%
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:21.5432408Z (Reading database ... 80%
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:21.7432011Z (Reading database ... 85%
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:21.8913503Z (Reading database ... 90%
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:22.1023439Z (Reading database ... 95%
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:22.1023942Z (Reading database ... 100%
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:22.1024612Z (Reading database ... 214874 files and directories currently installed.)
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:22.1070980Z Preparing to unpack .../clang_1%3a21.1.6-71_amd64v3.deb ...
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:22.1096411Z Unpacking clang (1:21.1.6-71) ...
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:22.1524012Z Setting up clang (1:21.1.6-71) ...
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:22.1746304Z Processing triggers for man-db (2.13.1-1build1) ...
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:22.1769106Z Not building database; man-db/auto-update is not 'true'.
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:22.8153257Z 
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:22.8154311Z Running kernel seems to be up-to-date.
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:22.8155048Z 
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:22.8162878Z Restarting services...
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:22.8253867Z 
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:22.8254390Z Service restarts being deferred:
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:22.8258046Z  systemctl restart hosted-compute-agent.service
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:22.8258567Z 
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:22.8272342Z No containers need to be restarted.
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:22.8272691Z 
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:22.8272913Z No user sessions are running outdated binaries.
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:22.8273285Z 
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:22.8273635Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:23.7075134Z ##[group]Run make -C labs/fuzzing-re fuzz-fixed FUZZ_TIME=60
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:23.7075648Z ^[[36;1mmake -C labs/fuzzing-re fuzz-fixed FUZZ_TIME=60^[[0m
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:23.7115102Z shell: /usr/bin/bash -e {0}
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:23.7115366Z ##[endgroup]
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:23.7511674Z make: Entering directory '/home/runner/work/soc-home-lab/soc-home-lab/labs/fuzzing-re'
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:23.7512561Z python3 fuzz/make_seeds.py
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:23.7624635Z Wrote 5 seed files to /home/runner/work/soc-home-lab/soc-home-lab/labs/fuzzing-re/fuzz/../corpus
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:23.7646542Z mkdir -p bin
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:23.7675616Z clang -Wall -Wextra -Isrc -g -O1 -fsanitize=fuzzer,address,undefined -fno-omit-frame-pointer src/tlv_parser.c fuzz/fuzz_tlv.c -o bin/fuzz_tlv_fixed
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.6112606Z clang -Wall -Wextra -Isrc -g -O1 -fsanitize=address,undefined src/tlv_parser.c src/tlv_parse_cli.c -o bin/tlv_cli_fixed_asan
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9371975Z ./bin/fuzz_tlv_fixed -max_total_time=60 -seed=42 corpus/
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9425743Z INFO: Running with entropic power schedule (0xFF, 100).
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9426102Z INFO: Seed: 42
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9544319Z INFO: Loaded 1 modules   (264 inline 8-bit counters): 264 [0x559e1fc57b80, 0x559e1fc57c88), 
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9545285Z INFO: Loaded 1 PC tables (264 PCs): 264 [0x559e1fc57c88,0x559e1fc58d08), 
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9549897Z INFO:        5 files found in corpus/
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9550968Z INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 4096 bytes
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9553865Z INFO: seed corpus: files: 5 min: 20b max: 66b total: 176b rss: 32Mb
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9564226Z #6	INITED cov: 72 ft: 87 corp: 5/176b exec/s: 0 rss: 33Mb
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9570718Z #8	NEW    cov: 73 ft: 89 corp: 6/198b lim: 66 exec/s: 0 rss: 33Mb L: 22/66 MS: 2 InsertByte-CMP- DE: "\001\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9572125Z #9	NEW    cov: 77 ft: 93 corp: 7/225b lim: 66 exec/s: 0 rss: 33Mb L: 27/66 MS: 1 CrossOver-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9573066Z #10	NEW    cov: 77 ft: 94 corp: 8/246b lim: 66 exec/s: 0 rss: 33Mb L: 21/66 MS: 1 ChangeBit-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9574273Z #13	NEW    cov: 83 ft: 105 corp: 9/278b lim: 66 exec/s: 0 rss: 33Mb L: 32/66 MS: 3 ChangeBit-ChangeByte-CrossOver-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9575532Z #15	NEW    cov: 88 ft: 110 corp: 10/299b lim: 66 exec/s: 0 rss: 33Mb L: 21/66 MS: 2 ChangeBinInt-CrossOver-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9577054Z #19	NEW    cov: 92 ft: 114 corp: 11/325b lim: 66 exec/s: 0 rss: 33Mb L: 26/66 MS: 4 EraseBytes-ShuffleBytes-PersAutoDict-ChangeBinInt- DE: "\001\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9578551Z #30	NEW    cov: 96 ft: 118 corp: 12/345b lim: 66 exec/s: 0 rss: 33Mb L: 20/66 MS: 1 ChangeByte-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9579703Z #41	NEW    cov: 101 ft: 123 corp: 13/370b lim: 66 exec/s: 0 rss: 33Mb L: 25/66 MS: 1 PersAutoDict- DE: "\001\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9581023Z #63	NEW    cov: 101 ft: 124 corp: 14/427b lim: 66 exec/s: 0 rss: 33Mb L: 57/66 MS: 2 CopyPart-InsertRepeatedBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9582855Z #72	NEW    cov: 105 ft: 128 corp: 15/448b lim: 66 exec/s: 0 rss: 33Mb L: 21/66 MS: 4 PersAutoDict-ChangeBit-ShuffleBytes-InsertByte- DE: "\001\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9588141Z #146	REDUCE cov: 105 ft: 128 corp: 15/445b lim: 66 exec/s: 0 rss: 33Mb L: 23/66 MS: 4 ChangeBinInt-ChangeByte-PersAutoDict-EraseBytes- DE: "\001\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9592698Z #152	NEW    cov: 105 ft: 129 corp: 16/511b lim: 66 exec/s: 0 rss: 33Mb L: 66/66 MS: 1 ChangeByte-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9593747Z #164	NEW    cov: 109 ft: 133 corp: 17/515b lim: 66 exec/s: 0 rss: 33Mb L: 4/66 MS: 2 ChangeByte-CrossOver-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9594813Z #210	REDUCE cov: 109 ft: 133 corp: 17/507b lim: 66 exec/s: 0 rss: 33Mb L: 15/66 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9598504Z #267	NEW    cov: 109 ft: 135 corp: 18/573b lim: 66 exec/s: 0 rss: 33Mb L: 66/66 MS: 2 ChangeBinInt-PersAutoDict- DE: "\001\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9600892Z #284	REDUCE cov: 109 ft: 135 corp: 18/572b lim: 66 exec/s: 0 rss: 33Mb L: 3/66 MS: 2 ShuffleBytes-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9603988Z #286	NEW    cov: 113 ft: 139 corp: 19/601b lim: 66 exec/s: 0 rss: 33Mb L: 29/66 MS: 2 CMP-ChangeBinInt- DE: "&\000\000\000\000\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9605380Z #292	REDUCE cov: 113 ft: 139 corp: 19/592b lim: 66 exec/s: 0 rss: 33Mb L: 12/66 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9606565Z #333	NEW    cov: 113 ft: 145 corp: 20/647b lim: 66 exec/s: 0 rss: 34Mb L: 55/66 MS: 1 CrossOver-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9614126Z #510	REDUCE cov: 113 ft: 145 corp: 20/646b lim: 66 exec/s: 0 rss: 34Mb L: 2/66 MS: 2 ChangeBinInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9615633Z #526	NEW    cov: 113 ft: 146 corp: 21/712b lim: 66 exec/s: 0 rss: 34Mb L: 66/66 MS: 1 CopyPart-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9618838Z #562	REDUCE cov: 113 ft: 146 corp: 21/711b lim: 66 exec/s: 0 rss: 34Mb L: 1/66 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9623095Z #654	NEW    cov: 117 ft: 150 corp: 22/757b lim: 66 exec/s: 0 rss: 34Mb L: 46/66 MS: 2 ChangeByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9625199Z #663	REDUCE cov: 117 ft: 150 corp: 22/755b lim: 66 exec/s: 0 rss: 34Mb L: 25/66 MS: 4 CopyPart-InsertByte-InsertRepeatedBytes-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9626596Z #669	NEW    cov: 121 ft: 154 corp: 23/821b lim: 66 exec/s: 0 rss: 34Mb L: 66/66 MS: 1 ChangeByte-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9629733Z #725	REDUCE cov: 121 ft: 154 corp: 23/819b lim: 66 exec/s: 0 rss: 34Mb L: 64/66 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9632032Z #746	REDUCE cov: 121 ft: 154 corp: 23/818b lim: 66 exec/s: 0 rss: 34Mb L: 14/66 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9634005Z #755	REDUCE cov: 121 ft: 154 corp: 23/814b lim: 66 exec/s: 0 rss: 34Mb L: 8/66 MS: 4 ChangeBit-ChangeBit-ChangeBinInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9639004Z #855	REDUCE cov: 121 ft: 154 corp: 23/809b lim: 66 exec/s: 0 rss: 34Mb L: 61/66 MS: 5 CopyPart-ChangeByte-ChangeBinInt-ChangeByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9643722Z #946	REDUCE cov: 121 ft: 154 corp: 23/798b lim: 66 exec/s: 0 rss: 34Mb L: 46/66 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9648746Z #1075	NEW    cov: 122 ft: 155 corp: 24/851b lim: 66 exec/s: 0 rss: 34Mb L: 53/66 MS: 4 EraseBytes-CrossOver-ChangeByte-ChangeBinInt-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9651259Z #1087	NEW    cov: 123 ft: 157 corp: 25/917b lim: 66 exec/s: 0 rss: 34Mb L: 66/66 MS: 2 CrossOver-PersAutoDict- DE: "\001\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9757934Z #1108	REDUCE cov: 123 ft: 157 corp: 25/908b lim: 66 exec/s: 0 rss: 34Mb L: 16/66 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9781237Z #1115	REDUCE cov: 123 ft: 157 corp: 25/905b lim: 66 exec/s: 0 rss: 34Mb L: 11/66 MS: 2 CMP-EraseBytes- DE: "\000\000\000\364"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9783049Z #1171	NEW    cov: 123 ft: 162 corp: 26/971b lim: 66 exec/s: 0 rss: 34Mb L: 66/66 MS: 1 CopyPart-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9784537Z #1185	REDUCE cov: 123 ft: 168 corp: 27/1036b lim: 66 exec/s: 0 rss: 34Mb L: 65/66 MS: 4 ChangeByte-InsertByte-CopyPart-InsertRepeatedBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9786105Z #1240	REDUCE cov: 123 ft: 168 corp: 27/1026b lim: 66 exec/s: 0 rss: 34Mb L: 15/66 MS: 5 ShuffleBytes-InsertRepeatedBytes-InsertByte-EraseBytes-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9787703Z #1302	REDUCE cov: 123 ft: 168 corp: 27/1024b lim: 66 exec/s: 0 rss: 34Mb L: 30/66 MS: 2 PersAutoDict-EraseBytes- DE: "&\000\000\000\000\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9789011Z #1324	NEW    cov: 127 ft: 172 corp: 28/1044b lim: 66 exec/s: 0 rss: 34Mb L: 20/66 MS: 2 CMP-ShuffleBytes- DE: "\000\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9790585Z #1329	REDUCE cov: 127 ft: 172 corp: 28/1043b lim: 66 exec/s: 0 rss: 34Mb L: 10/66 MS: 5 ChangeByte-CrossOver-EraseBytes-ChangeByte-PersAutoDict- DE: "&\000\000\000\000\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9792365Z #1647	REDUCE cov: 127 ft: 172 corp: 28/1040b lim: 66 exec/s: 0 rss: 34Mb L: 7/66 MS: 3 CMP-ChangeBit-EraseBytes- DE: "\001\000\000^"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9793601Z #1669	REDUCE cov: 127 ft: 172 corp: 28/1036b lim: 66 exec/s: 0 rss: 34Mb L: 62/66 MS: 2 ChangeByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9794619Z #1710	REDUCE cov: 127 ft: 172 corp: 28/1010b lim: 66 exec/s: 0 rss: 34Mb L: 27/66 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9795826Z #2161	NEW    cov: 127 ft: 173 corp: 29/1047b lim: 66 exec/s: 0 rss: 35Mb L: 37/66 MS: 1 CopyPart-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9796835Z #2248	REDUCE cov: 127 ft: 173 corp: 29/1046b lim: 66 exec/s: 0 rss: 35Mb L: 19/66 MS: 2 ShuffleBytes-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9798127Z #2257	REDUCE cov: 127 ft: 173 corp: 29/1033b lim: 66 exec/s: 0 rss: 35Mb L: 33/66 MS: 4 ShuffleBytes-CMP-EraseBytes-EraseBytes- DE: "G\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9799331Z #2308	REDUCE cov: 127 ft: 173 corp: 29/1032b lim: 66 exec/s: 0 rss: 35Mb L: 20/66 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9800340Z #2315	REDUCE cov: 127 ft: 173 corp: 29/1029b lim: 66 exec/s: 0 rss: 35Mb L: 59/66 MS: 2 ShuffleBytes-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9801699Z #2496	REDUCE cov: 127 ft: 173 corp: 29/1022b lim: 66 exec/s: 0 rss: 35Mb L: 23/66 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9802645Z #2592	REDUCE cov: 127 ft: 173 corp: 29/1019b lim: 66 exec/s: 0 rss: 35Mb L: 58/66 MS: 1 CrossOver-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9804071Z #2672	REDUCE cov: 127 ft: 173 corp: 29/1014b lim: 66 exec/s: 0 rss: 35Mb L: 50/66 MS: 5 ChangeASCIIInt-EraseBytes-ChangeByte-ChangeByte-PersAutoDict- DE: "\000\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9805458Z #2698	NEW    cov: 127 ft: 179 corp: 30/1080b lim: 66 exec/s: 0 rss: 35Mb L: 66/66 MS: 1 ChangeBit-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9806884Z #2738	REDUCE cov: 127 ft: 179 corp: 30/1073b lim: 66 exec/s: 0 rss: 35Mb L: 8/66 MS: 5 CMP-InsertRepeatedBytes-InsertRepeatedBytes-EraseBytes-CrossOver- DE: "\376\377\377\324"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9808326Z #2834	NEW    cov: 127 ft: 180 corp: 31/1139b lim: 66 exec/s: 0 rss: 35Mb L: 66/66 MS: 1 ChangeBinInt-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9809251Z #2965	REDUCE cov: 127 ft: 180 corp: 31/1137b lim: 66 exec/s: 0 rss: 35Mb L: 63/66 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9810188Z #2991	REDUCE cov: 127 ft: 180 corp: 31/1132b lim: 66 exec/s: 0 rss: 35Mb L: 15/66 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9811156Z #3067	REDUCE cov: 127 ft: 180 corp: 31/1130b lim: 66 exec/s: 0 rss: 35Mb L: 18/66 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9812491Z #3144	REDUCE cov: 128 ft: 181 corp: 32/1193b lim: 66 exec/s: 0 rss: 35Mb L: 63/66 MS: 2 ChangeBinInt-PersAutoDict- DE: "\000\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9813770Z #3602	REDUCE cov: 128 ft: 181 corp: 32/1192b lim: 66 exec/s: 0 rss: 35Mb L: 17/66 MS: 3 ShuffleBytes-ChangeByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9815177Z #3691	REDUCE cov: 128 ft: 181 corp: 32/1187b lim: 66 exec/s: 0 rss: 35Mb L: 32/66 MS: 4 PersAutoDict-ChangeByte-ChangeBit-EraseBytes- DE: "\001\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9816908Z #3861	REDUCE cov: 128 ft: 181 corp: 32/1163b lim: 66 exec/s: 0 rss: 35Mb L: 22/66 MS: 5 EraseBytes-ChangeBinInt-PersAutoDict-InsertByte-EraseBytes- DE: "\001\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9818664Z #4660	REDUCE cov: 128 ft: 181 corp: 32/1152b lim: 72 exec/s: 0 rss: 36Mb L: 11/66 MS: 4 ShuffleBytes-PersAutoDict-EraseBytes-EraseBytes- DE: "\000\000\000\364"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9819964Z #5036	REDUCE cov: 128 ft: 181 corp: 32/1142b lim: 72 exec/s: 0 rss: 36Mb L: 22/66 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9820903Z #5117	REDUCE cov: 128 ft: 181 corp: 32/1139b lim: 72 exec/s: 0 rss: 36Mb L: 16/66 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9822209Z #5349	NEW    cov: 129 ft: 182 corp: 33/1164b lim: 72 exec/s: 0 rss: 36Mb L: 25/66 MS: 2 PersAutoDict-ShuffleBytes- DE: "G\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9826272Z #5740	REDUCE cov: 129 ft: 182 corp: 33/1163b lim: 72 exec/s: 0 rss: 36Mb L: 21/66 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9847436Z #6427	NEW    cov: 129 ft: 184 corp: 34/1184b lim: 78 exec/s: 0 rss: 36Mb L: 21/66 MS: 2 CopyPart-ChangeBit-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9851640Z #6563	NEW    cov: 129 ft: 186 corp: 35/1250b lim: 78 exec/s: 0 rss: 36Mb L: 66/66 MS: 1 ShuffleBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9854821Z #6616	REDUCE cov: 129 ft: 186 corp: 35/1247b lim: 78 exec/s: 0 rss: 36Mb L: 26/66 MS: 3 InsertRepeatedBytes-InsertByte-CrossOver-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9861149Z #6857	NEW    cov: 129 ft: 192 corp: 36/1313b lim: 78 exec/s: 0 rss: 36Mb L: 66/66 MS: 1 CMP- DE: ")LOG"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9864257Z #6895	REDUCE cov: 129 ft: 192 corp: 36/1311b lim: 78 exec/s: 0 rss: 36Mb L: 48/66 MS: 3 ChangeBit-ChangeBinInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9887800Z #8118	REDUCE cov: 129 ft: 192 corp: 36/1304b lim: 90 exec/s: 0 rss: 37Mb L: 26/66 MS: 3 PersAutoDict-CopyPart-EraseBytes- DE: "&\000\000\000\000\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9892980Z #8325	REDUCE cov: 129 ft: 192 corp: 36/1303b lim: 90 exec/s: 0 rss: 37Mb L: 14/66 MS: 2 ChangeBit-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9896805Z #8408	NEW    cov: 129 ft: 198 corp: 37/1323b lim: 90 exec/s: 0 rss: 37Mb L: 20/66 MS: 3 ChangeByte-CopyPart-ChangeBit-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9903397Z #8673	NEW    cov: 129 ft: 206 corp: 38/1408b lim: 90 exec/s: 0 rss: 37Mb L: 85/85 MS: 5 CopyPart-EraseBytes-CrossOver-ChangeBit-PersAutoDict- DE: "\001\000\000^"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9906538Z #8769	REDUCE cov: 129 ft: 206 corp: 38/1383b lim: 90 exec/s: 0 rss: 37Mb L: 38/85 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9909014Z #8805	REDUCE cov: 129 ft: 206 corp: 38/1380b lim: 90 exec/s: 0 rss: 37Mb L: 14/85 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9916099Z #9086	REDUCE cov: 129 ft: 206 corp: 38/1379b lim: 90 exec/s: 0 rss: 37Mb L: 7/85 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9927126Z #9627	REDUCE cov: 129 ft: 206 corp: 38/1376b lim: 90 exec/s: 0 rss: 37Mb L: 63/85 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9928789Z #9629	REDUCE cov: 129 ft: 206 corp: 38/1371b lim: 90 exec/s: 0 rss: 37Mb L: 21/85 MS: 2 ChangeBinInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9941683Z #10230	REDUCE cov: 129 ft: 206 corp: 38/1368b lim: 90 exec/s: 0 rss: 37Mb L: 13/85 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9943792Z #10246	REDUCE cov: 129 ft: 206 corp: 38/1367b lim: 90 exec/s: 0 rss: 37Mb L: 62/85 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9950088Z #10466	REDUCE cov: 129 ft: 206 corp: 38/1353b lim: 90 exec/s: 0 rss: 37Mb L: 45/85 MS: 5 CMP-ChangeByte-CopyPart-InsertByte-EraseBytes- DE: "\001\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9951950Z #10487	REDUCE cov: 129 ft: 206 corp: 38/1351b lim: 90 exec/s: 0 rss: 37Mb L: 36/85 MS: 1 CrossOver-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9968893Z #11408	REDUCE cov: 129 ft: 206 corp: 38/1345b lim: 96 exec/s: 0 rss: 38Mb L: 30/85 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:27.9972232Z #11470	REDUCE cov: 129 ft: 206 corp: 38/1320b lim: 96 exec/s: 0 rss: 38Mb L: 41/85 MS: 2 CMP-EraseBytes- DE: "\000\011"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0015931Z #12912	REDUCE cov: 129 ft: 213 corp: 39/1399b lim: 108 exec/s: 0 rss: 38Mb L: 79/85 MS: 2 EraseBytes-CopyPart-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0020261Z #12996	REDUCE cov: 129 ft: 213 corp: 39/1386b lim: 108 exec/s: 0 rss: 38Mb L: 14/85 MS: 4 PersAutoDict-ChangeASCIIInt-ChangeBit-EraseBytes- DE: "\000\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0022220Z #13077	NEW    cov: 129 ft: 219 corp: 40/1454b lim: 108 exec/s: 0 rss: 39Mb L: 68/85 MS: 1 CMP- DE: "\007\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0027231Z #13338	REDUCE cov: 129 ft: 219 corp: 40/1453b lim: 108 exec/s: 0 rss: 39Mb L: 13/85 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0029158Z #13873	REDUCE cov: 129 ft: 219 corp: 40/1446b lim: 108 exec/s: 0 rss: 39Mb L: 34/85 MS: 5 InsertByte-InsertRepeatedBytes-PersAutoDict-EraseBytes-EraseBytes- DE: "\000\000\000\364"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0031076Z #13934	REDUCE cov: 129 ft: 219 corp: 40/1445b lim: 108 exec/s: 0 rss: 39Mb L: 10/85 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0041599Z #14253	REDUCE cov: 129 ft: 219 corp: 40/1434b lim: 108 exec/s: 0 rss: 39Mb L: 55/85 MS: 4 ShuffleBytes-CrossOver-EraseBytes-PersAutoDict- DE: "\000\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0044111Z #14319	REDUCE cov: 129 ft: 219 corp: 40/1433b lim: 108 exec/s: 0 rss: 39Mb L: 7/85 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0054938Z #14755	REDUCE cov: 129 ft: 219 corp: 40/1431b lim: 108 exec/s: 0 rss: 40Mb L: 14/85 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0062465Z #15079	REDUCE cov: 129 ft: 219 corp: 40/1427b lim: 108 exec/s: 0 rss: 40Mb L: 62/85 MS: 4 CopyPart-CopyPart-ChangeBinInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0076813Z #15658	REDUCE cov: 129 ft: 219 corp: 40/1411b lim: 108 exec/s: 0 rss: 40Mb L: 63/85 MS: 4 InsertRepeatedBytes-CopyPart-CopyPart-CrossOver-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0085228Z #16065	REDUCE cov: 129 ft: 219 corp: 40/1408b lim: 108 exec/s: 0 rss: 40Mb L: 11/85 MS: 2 CopyPart-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0090313Z #16272	REDUCE cov: 129 ft: 219 corp: 40/1406b lim: 108 exec/s: 0 rss: 40Mb L: 12/85 MS: 2 ChangeBinInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0098680Z #16688	REDUCE cov: 129 ft: 219 corp: 40/1396b lim: 108 exec/s: 0 rss: 40Mb L: 58/85 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0113870Z #17470	REDUCE cov: 129 ft: 219 corp: 40/1393b lim: 114 exec/s: 0 rss: 40Mb L: 22/85 MS: 2 ChangeBinInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0122236Z #17878	REDUCE cov: 129 ft: 219 corp: 40/1384b lim: 114 exec/s: 0 rss: 40Mb L: 76/76 MS: 3 ChangeASCIIInt-PersAutoDict-EraseBytes- DE: "\007\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0148635Z #19018	REDUCE cov: 130 ft: 220 corp: 41/1496b lim: 120 exec/s: 0 rss: 41Mb L: 112/112 MS: 5 ShuffleBytes-EraseBytes-CrossOver-EraseBytes-InsertRepeatedBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0152063Z #19134	REDUCE cov: 130 ft: 220 corp: 41/1495b lim: 120 exec/s: 0 rss: 41Mb L: 61/112 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0154995Z #19245	REDUCE cov: 130 ft: 222 corp: 42/1606b lim: 120 exec/s: 0 rss: 41Mb L: 111/112 MS: 1 CopyPart-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0156861Z #19267	REDUCE cov: 130 ft: 222 corp: 42/1592b lim: 120 exec/s: 0 rss: 41Mb L: 98/111 MS: 2 EraseBytes-InsertRepeatedBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0168024Z #19813	REDUCE cov: 130 ft: 222 corp: 42/1543b lim: 120 exec/s: 0 rss: 41Mb L: 62/98 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0180829Z #20474	REDUCE cov: 130 ft: 222 corp: 42/1541b lim: 126 exec/s: 0 rss: 41Mb L: 12/98 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0185416Z #20612	REDUCE cov: 130 ft: 222 corp: 42/1537b lim: 126 exec/s: 0 rss: 41Mb L: 94/94 MS: 3 InsertRepeatedBytes-PersAutoDict-EraseBytes- DE: "\376\377\377\324"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0186719Z #20628	REDUCE cov: 130 ft: 229 corp: 43/1615b lim: 126 exec/s: 0 rss: 41Mb L: 78/94 MS: 1 CrossOver-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0209775Z #21800	REDUCE cov: 130 ft: 229 corp: 43/1610b lim: 132 exec/s: 0 rss: 41Mb L: 61/94 MS: 2 ChangeBit-CrossOver-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0215692Z #22041	REDUCE cov: 130 ft: 229 corp: 43/1609b lim: 132 exec/s: 0 rss: 41Mb L: 25/94 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0225368Z #22497	REDUCE cov: 130 ft: 229 corp: 43/1599b lim: 132 exec/s: 0 rss: 41Mb L: 53/94 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0238050Z #23135	REDUCE cov: 130 ft: 229 corp: 43/1591b lim: 132 exec/s: 0 rss: 42Mb L: 26/94 MS: 3 ChangeBinInt-ChangeBit-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0244614Z #23421	REDUCE cov: 130 ft: 229 corp: 43/1590b lim: 132 exec/s: 0 rss: 42Mb L: 60/94 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0250408Z #23687	REDUCE cov: 130 ft: 229 corp: 43/1588b lim: 132 exec/s: 0 rss: 42Mb L: 8/94 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0259321Z #24123	REDUCE cov: 130 ft: 229 corp: 43/1586b lim: 132 exec/s: 0 rss: 42Mb L: 76/94 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0283310Z #25415	REDUCE cov: 130 ft: 229 corp: 43/1585b lim: 139 exec/s: 0 rss: 42Mb L: 12/94 MS: 2 ChangeASCIIInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0299036Z #26261	REDUCE cov: 130 ft: 229 corp: 43/1583b lim: 146 exec/s: 0 rss: 42Mb L: 10/94 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0316889Z #27237	REDUCE cov: 130 ft: 229 corp: 43/1581b lim: 153 exec/s: 0 rss: 42Mb L: 10/94 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0371837Z #30237	REDUCE cov: 130 ft: 229 corp: 43/1576b lim: 181 exec/s: 0 rss: 43Mb L: 71/94 MS: 5 CrossOver-ChangeASCIIInt-ChangeByte-InsertByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0387993Z #31080	REDUCE cov: 130 ft: 229 corp: 43/1574b lim: 188 exec/s: 0 rss: 43Mb L: 20/94 MS: 3 ChangeBinInt-ChangeASCIIInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0393190Z #31306	REDUCE cov: 130 ft: 230 corp: 44/1596b lim: 188 exec/s: 0 rss: 43Mb L: 22/94 MS: 1 ChangeBinInt-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0416317Z #32503	REDUCE cov: 130 ft: 230 corp: 44/1595b lim: 195 exec/s: 0 rss: 44Mb L: 11/94 MS: 2 CrossOver-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0463043Z #35125	REDUCE cov: 130 ft: 231 corp: 45/1658b lim: 216 exec/s: 0 rss: 44Mb L: 63/94 MS: 2 ChangeBit-PersAutoDict- DE: "\007\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0473867Z #35646	REDUCE cov: 130 ft: 231 corp: 45/1650b lim: 216 exec/s: 0 rss: 44Mb L: 54/94 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0488152Z #36322	NEW    cov: 130 ft: 242 corp: 46/1713b lim: 216 exec/s: 0 rss: 44Mb L: 63/94 MS: 1 ChangeByte-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0500044Z #36923	REDUCE cov: 130 ft: 242 corp: 46/1712b lim: 216 exec/s: 0 rss: 45Mb L: 24/94 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0544892Z #39267	REDUCE cov: 130 ft: 242 corp: 46/1711b lim: 237 exec/s: 0 rss: 45Mb L: 28/94 MS: 4 ChangeBit-PersAutoDict-EraseBytes-CrossOver- DE: "&\000\000\000\000\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0556942Z #39822	REDUCE cov: 130 ft: 242 corp: 46/1686b lim: 237 exec/s: 0 rss: 45Mb L: 28/94 MS: 5 ChangeASCIIInt-ShuffleBytes-InsertByte-PersAutoDict-EraseBytes- DE: "\007\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0579129Z #41025	REDUCE cov: 130 ft: 242 corp: 46/1683b lim: 244 exec/s: 0 rss: 45Mb L: 60/94 MS: 3 ChangeBinInt-CMP-EraseBytes- DE: "\377\377\377\262"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0595003Z #41797	REDUCE cov: 130 ft: 242 corp: 46/1658b lim: 251 exec/s: 0 rss: 46Mb L: 33/94 MS: 2 ChangeBit-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0625369Z #43316	REDUCE cov: 130 ft: 242 corp: 46/1653b lim: 266 exec/s: 0 rss: 46Mb L: 23/94 MS: 4 PersAutoDict-ChangeBit-ChangeBinInt-EraseBytes- DE: "\001\000\000^"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0660323Z #45109	REDUCE cov: 130 ft: 242 corp: 46/1628b lim: 282 exec/s: 0 rss: 46Mb L: 38/94 MS: 3 CMP-ChangeBinInt-EraseBytes- DE: "\344\377\377\377"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0668526Z #45440	REDUCE cov: 130 ft: 242 corp: 46/1626b lim: 282 exec/s: 0 rss: 46Mb L: 74/94 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0675761Z #45721	REDUCE cov: 130 ft: 242 corp: 46/1601b lim: 282 exec/s: 0 rss: 46Mb L: 33/94 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0753374Z #49917	REDUCE cov: 130 ft: 244 corp: 47/1643b lim: 322 exec/s: 0 rss: 47Mb L: 42/94 MS: 1 CMP- DE: "\003\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0757689Z #50039	REDUCE cov: 130 ft: 244 corp: 47/1638b lim: 322 exec/s: 0 rss: 47Mb L: 28/94 MS: 2 CopyPart-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0809958Z #52905	REDUCE cov: 130 ft: 244 corp: 47/1637b lim: 346 exec/s: 0 rss: 48Mb L: 10/94 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0826616Z #53693	REDUCE cov: 130 ft: 244 corp: 47/1636b lim: 346 exec/s: 0 rss: 48Mb L: 21/94 MS: 3 InsertByte-ShuffleBytes-CrossOver-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0856372Z #55219	REDUCE cov: 130 ft: 244 corp: 47/1611b lim: 354 exec/s: 0 rss: 49Mb L: 36/94 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0896329Z #57365	REDUCE cov: 130 ft: 244 corp: 47/1610b lim: 370 exec/s: 0 rss: 49Mb L: 21/94 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0907774Z #57793	REDUCE cov: 130 ft: 244 corp: 47/1609b lim: 370 exec/s: 0 rss: 49Mb L: 73/94 MS: 3 ChangeBinInt-ChangeByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0929276Z #58839	REDUCE cov: 130 ft: 246 corp: 48/1630b lim: 378 exec/s: 0 rss: 49Mb L: 21/94 MS: 1 ChangeBinInt-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0953041Z #60005	REDUCE cov: 130 ft: 246 corp: 48/1629b lim: 386 exec/s: 0 rss: 50Mb L: 35/94 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0972404Z #60771	REDUCE cov: 130 ft: 246 corp: 48/1628b lim: 386 exec/s: 0 rss: 50Mb L: 12/94 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.0999377Z #62133	REDUCE cov: 130 ft: 246 corp: 48/1612b lim: 394 exec/s: 0 rss: 50Mb L: 32/94 MS: 2 PersAutoDict-EraseBytes- DE: "\377\377\377\262"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.1033100Z #63744	REDUCE cov: 130 ft: 246 corp: 48/1610b lim: 410 exec/s: 0 rss: 51Mb L: 58/94 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.1086923Z #66605	REDUCE cov: 130 ft: 246 corp: 48/1608b lim: 434 exec/s: 0 rss: 51Mb L: 71/94 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.1123535Z #68439	REDUCE cov: 130 ft: 246 corp: 48/1606b lim: 450 exec/s: 0 rss: 52Mb L: 58/94 MS: 4 ChangeBinInt-ShuffleBytes-ChangeBit-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.1152165Z #69855	NEW    cov: 130 ft: 258 corp: 49/1665b lim: 458 exec/s: 0 rss: 52Mb L: 59/94 MS: 1 CopyPart-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.1189386Z #71786	REDUCE cov: 130 ft: 258 corp: 49/1664b lim: 474 exec/s: 0 rss: 52Mb L: 58/94 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.1215013Z #73060	REDUCE cov: 130 ft: 266 corp: 50/1783b lim: 482 exec/s: 0 rss: 53Mb L: 119/119 MS: 4 ChangeByte-ChangeBit-InsertByte-CrossOver-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.1231117Z #73761	REDUCE cov: 130 ft: 266 corp: 50/1782b lim: 482 exec/s: 0 rss: 53Mb L: 11/119 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.1235173Z #73813	REDUCE cov: 130 ft: 266 corp: 50/1779b lim: 482 exec/s: 0 rss: 53Mb L: 116/116 MS: 2 ChangeBit-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.1255256Z #74749	REDUCE cov: 130 ft: 266 corp: 50/1778b lim: 490 exec/s: 0 rss: 53Mb L: 22/116 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.1305941Z #77141	REDUCE cov: 130 ft: 266 corp: 50/1772b lim: 506 exec/s: 0 rss: 54Mb L: 110/110 MS: 2 CopyPart-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.1355070Z #79647	REDUCE cov: 130 ft: 266 corp: 50/1767b lim: 523 exec/s: 0 rss: 55Mb L: 28/110 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.1384273Z #81088	REDUCE cov: 130 ft: 266 corp: 50/1757b lim: 532 exec/s: 0 rss: 55Mb L: 48/110 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.1400937Z #81859	REDUCE cov: 130 ft: 266 corp: 50/1754b lim: 532 exec/s: 0 rss: 55Mb L: 107/107 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.1406333Z #82000	REDUCE cov: 130 ft: 266 corp: 50/1751b lim: 532 exec/s: 0 rss: 55Mb L: 29/107 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.1410926Z #82110	REDUCE cov: 131 ft: 267 corp: 51/1889b lim: 532 exec/s: 0 rss: 55Mb L: 138/138 MS: 5 InsertRepeatedBytes-ChangeBinInt-ChangeBit-CopyPart-ChangeByte-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.1423268Z #82651	REDUCE cov: 131 ft: 267 corp: 51/1878b lim: 532 exec/s: 0 rss: 55Mb L: 127/127 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.1430324Z #82856	REDUCE cov: 131 ft: 267 corp: 51/1837b lim: 532 exec/s: 0 rss: 55Mb L: 86/107 MS: 5 InsertByte-ChangeByte-PersAutoDict-CMP-EraseBytes- DE: "\000\000\000\000"-"\253\263\376\367"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.1465526Z #84652	REDUCE cov: 131 ft: 267 corp: 51/1833b lim: 541 exec/s: 0 rss: 56Mb L: 82/107 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.1476559Z #85083	REDUCE cov: 131 ft: 267 corp: 51/1820b lim: 541 exec/s: 0 rss: 56Mb L: 22/107 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.1484787Z #85372	REDUCE cov: 131 ft: 267 corp: 51/1806b lim: 541 exec/s: 0 rss: 56Mb L: 68/107 MS: 4 ChangeBit-ChangeByte-CMP-EraseBytes- DE: "<\000\000\000\000\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.1535184Z #87959	REDUCE cov: 131 ft: 268 corp: 52/1864b lim: 559 exec/s: 0 rss: 57Mb L: 58/107 MS: 2 InsertRepeatedBytes-ChangeBit-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.1540570Z #88130	REDUCE cov: 131 ft: 268 corp: 52/1844b lim: 559 exec/s: 0 rss: 57Mb L: 38/107 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.1553573Z #88670	REDUCE cov: 131 ft: 268 corp: 52/1843b lim: 559 exec/s: 0 rss: 57Mb L: 37/107 MS: 5 CMP-CrossOver-ChangeByte-ChangeBinInt-EraseBytes- DE: "\030\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.1559835Z #88921	REDUCE cov: 131 ft: 268 corp: 52/1833b lim: 559 exec/s: 0 rss: 57Mb L: 27/107 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.1614339Z #91447	REDUCE cov: 131 ft: 268 corp: 52/1825b lim: 577 exec/s: 0 rss: 57Mb L: 58/107 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.1628489Z #92073	REDUCE cov: 131 ft: 268 corp: 52/1824b lim: 577 exec/s: 0 rss: 58Mb L: 57/107 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.1661597Z #93704	REDUCE cov: 131 ft: 268 corp: 52/1823b lim: 586 exec/s: 0 rss: 58Mb L: 26/107 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.1679498Z #94511	REDUCE cov: 131 ft: 268 corp: 52/1819b lim: 586 exec/s: 0 rss: 58Mb L: 103/103 MS: 2 PersAutoDict-EraseBytes- DE: "\001\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.1704076Z #95717	REDUCE cov: 131 ft: 268 corp: 52/1817b lim: 595 exec/s: 0 rss: 59Mb L: 20/103 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.1811228Z #101459	REDUCE cov: 131 ft: 268 corp: 52/1812b lim: 649 exec/s: 0 rss: 60Mb L: 16/103 MS: 2 ChangeBit-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.1828838Z #102265	REDUCE cov: 131 ft: 268 corp: 52/1811b lim: 649 exec/s: 0 rss: 60Mb L: 15/103 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.1837929Z #102594	REDUCE cov: 131 ft: 268 corp: 52/1810b lim: 649 exec/s: 0 rss: 60Mb L: 67/103 MS: 4 CMP-InsertRepeatedBytes-EraseBytes-EraseBytes- DE: "\376\377\377\374"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.1866553Z #104021	REDUCE cov: 131 ft: 270 corp: 53/1994b lim: 658 exec/s: 0 rss: 61Mb L: 184/184 MS: 2 InsertRepeatedBytes-CrossOver-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.1874082Z #104292	REDUCE cov: 131 ft: 270 corp: 53/1919b lim: 658 exec/s: 0 rss: 61Mb L: 109/109 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.1892622Z #105062	REDUCE cov: 131 ft: 270 corp: 53/1918b lim: 658 exec/s: 0 rss: 61Mb L: 108/108 MS: 5 InsertRepeatedBytes-PersAutoDict-CMP-ChangeByte-EraseBytes- DE: "\344\377\377\377"-"\022E\006\357\026|\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.1894487Z #105068	REDUCE cov: 131 ft: 270 corp: 53/1917b lim: 658 exec/s: 0 rss: 61Mb L: 107/107 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.1923715Z #106509	REDUCE cov: 131 ft: 270 corp: 53/1912b lim: 667 exec/s: 0 rss: 61Mb L: 62/107 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.1935163Z #106976	REDUCE cov: 131 ft: 270 corp: 53/1904b lim: 667 exec/s: 0 rss: 61Mb L: 95/107 MS: 2 ShuffleBytes-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.1955972Z #107882	REDUCE cov: 131 ft: 270 corp: 53/1891b lim: 676 exec/s: 0 rss: 62Mb L: 15/107 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.1970541Z #108539	REDUCE cov: 131 ft: 270 corp: 53/1866b lim: 676 exec/s: 0 rss: 62Mb L: 82/95 MS: 2 PersAutoDict-EraseBytes- DE: "\001\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.1974319Z #108597	REDUCE cov: 131 ft: 270 corp: 53/1862b lim: 676 exec/s: 0 rss: 62Mb L: 51/95 MS: 3 InsertByte-EraseBytes-CMP- DE: "\001\000\000\000\000\000\000'"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.1979214Z #108769	REDUCE cov: 131 ft: 270 corp: 53/1837b lim: 676 exec/s: 0 rss: 62Mb L: 33/95 MS: 2 ChangeBit-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.1984975Z #108965	REDUCE cov: 131 ft: 270 corp: 53/1828b lim: 676 exec/s: 0 rss: 62Mb L: 73/95 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.2012410Z #110297	NEW    cov: 131 ft: 289 corp: 54/1956b lim: 685 exec/s: 0 rss: 62Mb L: 128/128 MS: 2 ChangeByte-CopyPart-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.2017510Z #110458	REDUCE cov: 131 ft: 289 corp: 54/1941b lim: 685 exec/s: 0 rss: 62Mb L: 43/128 MS: 1 CrossOver-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.2069302Z #113124	REDUCE cov: 131 ft: 289 corp: 54/1939b lim: 703 exec/s: 0 rss: 63Mb L: 24/128 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.2078699Z #113477	REDUCE cov: 131 ft: 289 corp: 54/1938b lim: 703 exec/s: 0 rss: 63Mb L: 23/128 MS: 3 CrossOver-InsertByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.2193173Z #119304	REDUCE cov: 131 ft: 289 corp: 54/1936b lim: 757 exec/s: 0 rss: 65Mb L: 20/128 MS: 2 ChangeByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.2209132Z #120017	REDUCE cov: 131 ft: 289 corp: 54/1930b lim: 757 exec/s: 0 rss: 65Mb L: 22/128 MS: 3 EraseBytes-CrossOver-InsertByte-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.2228193Z #120831	NEW    cov: 131 ft: 311 corp: 55/2184b lim: 757 exec/s: 0 rss: 65Mb L: 254/254 MS: 4 ChangeBit-ChangeByte-ChangeBit-CopyPart-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.2249930Z #121762	REDUCE cov: 131 ft: 311 corp: 55/2171b lim: 766 exec/s: 0 rss: 65Mb L: 82/254 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.2256574Z #121974	REDUCE cov: 131 ft: 311 corp: 55/2169b lim: 766 exec/s: 0 rss: 65Mb L: 27/254 MS: 2 ChangeASCIIInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.2264401Z #122241	REDUCE cov: 131 ft: 311 corp: 55/2167b lim: 766 exec/s: 0 rss: 65Mb L: 21/254 MS: 2 InsertByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.2329054Z #125357	REDUCE cov: 131 ft: 311 corp: 55/2166b lim: 793 exec/s: 0 rss: 66Mb L: 63/254 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.2368466Z #127168	REDUCE cov: 131 ft: 311 corp: 55/2165b lim: 811 exec/s: 0 rss: 67Mb L: 62/254 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.2375732Z #127394	REDUCE cov: 131 ft: 311 corp: 55/2163b lim: 811 exec/s: 0 rss: 67Mb L: 13/254 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.2434317Z #129991	REDUCE cov: 131 ft: 311 corp: 55/2157b lim: 829 exec/s: 0 rss: 68Mb L: 16/254 MS: 2 ShuffleBytes-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.2447246Z #130454	REDUCE cov: 131 ft: 311 corp: 55/2148b lim: 829 exec/s: 0 rss: 68Mb L: 245/245 MS: 3 CMP-ChangeASCIIInt-EraseBytes- DE: "\377\377\377\377"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.2527856Z #134281	REDUCE cov: 131 ft: 311 corp: 55/2147b lim: 865 exec/s: 0 rss: 69Mb L: 19/245 MS: 2 CopyPart-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.2556808Z #135368	REDUCE cov: 131 ft: 311 corp: 55/2144b lim: 874 exec/s: 0 rss: 69Mb L: 242/242 MS: 2 ChangeASCIIInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.2685662Z #140181	NEW    cov: 131 ft: 312 corp: 56/2313b lim: 919 exec/s: 0 rss: 71Mb L: 169/242 MS: 3 InsertRepeatedBytes-ShuffleBytes-InsertRepeatedBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.2745804Z #142199	REDUCE cov: 131 ft: 312 corp: 56/2282b lim: 937 exec/s: 0 rss: 72Mb L: 211/211 MS: 3 ChangeByte-ShuffleBytes-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.2772479Z #143071	REDUCE cov: 131 ft: 312 corp: 56/2267b lim: 937 exec/s: 0 rss: 72Mb L: 154/211 MS: 2 ChangeByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.2803326Z #144067	REDUCE cov: 131 ft: 326 corp: 57/2478b lim: 946 exec/s: 0 rss: 73Mb L: 211/211 MS: 1 CrossOver-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.2807927Z #144140	REDUCE cov: 131 ft: 326 corp: 57/2446b lim: 946 exec/s: 0 rss: 73Mb L: 122/211 MS: 3 ChangeBinInt-CopyPart-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.2834618Z #145017	REDUCE cov: 131 ft: 326 corp: 57/2439b lim: 946 exec/s: 0 rss: 73Mb L: 115/211 MS: 2 ShuffleBytes-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.2913441Z #147680	REDUCE cov: 131 ft: 326 corp: 57/2420b lim: 964 exec/s: 0 rss: 74Mb L: 192/211 MS: 3 CMP-ChangeByte-EraseBytes- DE: "\332\242\013\357\026|\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.2915664Z #147689	REDUCE cov: 131 ft: 326 corp: 57/2404b lim: 964 exec/s: 0 rss: 74Mb L: 176/211 MS: 4 ChangeBinInt-ChangeByte-ChangeBinInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.2939878Z #148495	REDUCE cov: 131 ft: 326 corp: 57/2368b lim: 964 exec/s: 0 rss: 75Mb L: 140/211 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.3016578Z #151217	REDUCE cov: 131 ft: 327 corp: 58/2579b lim: 991 exec/s: 0 rss: 76Mb L: 211/211 MS: 2 ChangeBit-ChangeBit-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.3043089Z #152133	REDUCE cov: 131 ft: 327 corp: 58/2571b lim: 1000 exec/s: 0 rss: 76Mb L: 203/211 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.3076552Z #153195	REDUCE cov: 131 ft: 327 corp: 58/2546b lim: 1009 exec/s: 0 rss: 77Mb L: 178/211 MS: 2 ChangeASCIIInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.3084870Z #153402	REDUCE cov: 131 ft: 327 corp: 58/2538b lim: 1009 exec/s: 0 rss: 77Mb L: 170/211 MS: 2 InsertByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.3093607Z #153658	REDUCE cov: 131 ft: 327 corp: 58/2536b lim: 1009 exec/s: 0 rss: 77Mb L: 60/211 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.3107551Z #154058	REDUCE cov: 131 ft: 327 corp: 58/2512b lim: 1009 exec/s: 0 rss: 77Mb L: 187/187 MS: 5 CrossOver-ShuffleBytes-InsertRepeatedBytes-ChangeBinInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.3128278Z #154764	REDUCE cov: 131 ft: 341 corp: 59/2815b lim: 1009 exec/s: 0 rss: 78Mb L: 303/303 MS: 1 CopyPart-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.3195537Z #157216	REDUCE cov: 131 ft: 341 corp: 59/2813b lim: 1027 exec/s: 0 rss: 79Mb L: 126/303 MS: 2 PersAutoDict-EraseBytes- DE: "\377\377\377\377"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.3200550Z #157362	REDUCE cov: 131 ft: 341 corp: 59/2802b lim: 1027 exec/s: 0 rss: 79Mb L: 129/303 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.3215005Z #157780	REDUCE cov: 131 ft: 341 corp: 59/2716b lim: 1027 exec/s: 0 rss: 79Mb L: 217/217 MS: 3 ChangeBit-PersAutoDict-EraseBytes- DE: "&\000\000\000\000\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.3300402Z #160911	REDUCE cov: 131 ft: 342 corp: 60/2832b lim: 1057 exec/s: 0 rss: 80Mb L: 116/217 MS: 1 InsertByte-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.3302238Z #160922	REDUCE cov: 131 ft: 342 corp: 60/2831b lim: 1057 exec/s: 0 rss: 80Mb L: 15/217 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.3378899Z #163674	REDUCE cov: 131 ft: 342 corp: 60/2829b lim: 1077 exec/s: 0 rss: 81Mb L: 168/217 MS: 2 ShuffleBytes-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.3511752Z #168333	REDUCE cov: 131 ft: 342 corp: 60/2824b lim: 1117 exec/s: 0 rss: 83Mb L: 182/217 MS: 4 CopyPart-ChangeBit-EraseBytes-PersAutoDict- DE: "<\000\000\000\000\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.3529779Z #168774	REDUCE cov: 131 ft: 342 corp: 60/2823b lim: 1117 exec/s: 0 rss: 83Mb L: 114/217 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.3756988Z #177397	REDUCE cov: 131 ft: 342 corp: 60/2821b lim: 1197 exec/s: 0 rss: 87Mb L: 114/217 MS: 3 ChangeByte-CrossOver-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.4177545Z #192503	REDUCE cov: 131 ft: 342 corp: 60/2808b lim: 1347 exec/s: 0 rss: 93Mb L: 155/217 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.4419070Z #201604	REDUCE cov: 131 ft: 342 corp: 60/2802b lim: 1437 exec/s: 0 rss: 97Mb L: 56/217 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.4657874Z #210070	REDUCE cov: 131 ft: 342 corp: 60/2789b lim: 1517 exec/s: 0 rss: 101Mb L: 116/217 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.4687651Z #211111	REDUCE cov: 131 ft: 342 corp: 60/2776b lim: 1527 exec/s: 0 rss: 101Mb L: 25/217 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.4712614Z #211917	REDUCE cov: 131 ft: 342 corp: 60/2763b lim: 1527 exec/s: 0 rss: 102Mb L: 142/217 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.4743893Z #212998	REDUCE cov: 131 ft: 342 corp: 60/2737b lim: 1537 exec/s: 0 rss: 102Mb L: 90/217 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.4772898Z #214044	REDUCE cov: 131 ft: 342 corp: 60/2733b lim: 1547 exec/s: 0 rss: 103Mb L: 86/217 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.4797677Z #214920	REDUCE cov: 131 ft: 342 corp: 60/2730b lim: 1547 exec/s: 0 rss: 103Mb L: 83/217 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.4829959Z #216076	REDUCE cov: 131 ft: 342 corp: 60/2717b lim: 1557 exec/s: 0 rss: 104Mb L: 17/217 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.4937175Z #220108	REDUCE cov: 131 ft: 342 corp: 60/2692b lim: 1597 exec/s: 0 rss: 105Mb L: 58/217 MS: 2 ChangeASCIIInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.5088174Z #225941	REDUCE cov: 131 ft: 343 corp: 61/2821b lim: 1647 exec/s: 0 rss: 108Mb L: 129/217 MS: 3 CopyPart-CrossOver-CopyPart-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.5164327Z #228747	REDUCE cov: 131 ft: 361 corp: 62/2928b lim: 1667 exec/s: 0 rss: 109Mb L: 107/217 MS: 1 CopyPart-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.5240377Z #231683	REDUCE cov: 131 ft: 361 corp: 62/2926b lim: 1687 exec/s: 0 rss: 111Mb L: 15/217 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.5268150Z #232739	NEW    cov: 131 ft: 362 corp: 63/3055b lim: 1697 exec/s: 0 rss: 111Mb L: 129/217 MS: 1 ShuffleBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.5332081Z #235090	REDUCE cov: 131 ft: 362 corp: 63/3042b lim: 1717 exec/s: 0 rss: 112Mb L: 20/217 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.5378391Z #236732	NEW    cov: 131 ft: 364 corp: 64/3275b lim: 1727 exec/s: 0 rss: 113Mb L: 233/233 MS: 2 InsertRepeatedBytes-InsertByte-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.5383543Z #236842	REDUCE cov: 131 ft: 364 corp: 64/3243b lim: 1727 exec/s: 0 rss: 113Mb L: 201/217 MS: 5 CopyPart-CopyPart-ChangeBinInt-ShuffleBytes-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.5389739Z #237006	REDUCE cov: 131 ft: 364 corp: 64/3222b lim: 1727 exec/s: 0 rss: 113Mb L: 180/217 MS: 4 CrossOver-PersAutoDict-ChangeASCIIInt-EraseBytes- DE: "\007\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.5438259Z #238744	REDUCE cov: 131 ft: 364 corp: 64/3170b lim: 1737 exec/s: 0 rss: 114Mb L: 128/217 MS: 3 InsertByte-CopyPart-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.5445058Z #238915	NEW    cov: 131 ft: 366 corp: 65/3348b lim: 1737 exec/s: 0 rss: 114Mb L: 178/217 MS: 1 CopyPart-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.5455452Z #239221	REDUCE cov: 131 ft: 366 corp: 65/3346b lim: 1737 exec/s: 0 rss: 114Mb L: 56/217 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.5515630Z #241427	REDUCE cov: 131 ft: 366 corp: 65/3321b lim: 1757 exec/s: 0 rss: 116Mb L: 153/217 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.5598221Z #244548	REDUCE cov: 131 ft: 366 corp: 65/3303b lim: 1787 exec/s: 0 rss: 117Mb L: 135/217 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.5606394Z #244758	REDUCE cov: 131 ft: 366 corp: 65/3290b lim: 1787 exec/s: 0 rss: 117Mb L: 44/217 MS: 5 ChangeBit-ShuffleBytes-ShuffleBytes-CopyPart-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.5621115Z #245230	REDUCE cov: 131 ft: 366 corp: 65/3270b lim: 1787 exec/s: 0 rss: 118Mb L: 108/217 MS: 2 CopyPart-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.5779055Z #251246	REDUCE cov: 131 ft: 366 corp: 65/3269b lim: 1837 exec/s: 0 rss: 121Mb L: 55/217 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.5814712Z #252532	REDUCE cov: 131 ft: 366 corp: 65/3268b lim: 1847 exec/s: 0 rss: 121Mb L: 10/217 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.5909122Z #256018	REDUCE cov: 131 ft: 366 corp: 65/3265b lim: 1877 exec/s: 0 rss: 123Mb L: 126/217 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.6198065Z #267040	REDUCE cov: 131 ft: 366 corp: 65/3258b lim: 1977 exec/s: 0 rss: 128Mb L: 44/217 MS: 2 PersAutoDict-EraseBytes- DE: "\001\000\000\000\000\000\000'"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.6293882Z #270675	REDUCE cov: 131 ft: 366 corp: 65/3255b lim: 2007 exec/s: 0 rss: 130Mb L: 105/217 MS: 5 InsertRepeatedBytes-PersAutoDict-ShuffleBytes-ShuffleBytes-EraseBytes- DE: "\376\377\377\374"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.6438468Z #276071	REDUCE cov: 131 ft: 366 corp: 65/3252b lim: 2057 exec/s: 0 rss: 133Mb L: 126/217 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.6685443Z #285407	REDUCE cov: 131 ft: 366 corp: 65/3243b lim: 2145 exec/s: 0 rss: 137Mb L: 208/208 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.6699399Z #285873	REDUCE cov: 131 ft: 366 corp: 65/3242b lim: 2145 exec/s: 0 rss: 138Mb L: 54/208 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.6783561Z #289004	REDUCE cov: 131 ft: 374 corp: 66/3520b lim: 2167 exec/s: 0 rss: 139Mb L: 278/278 MS: 1 CopyPart-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.6867500Z #292062	REDUCE cov: 131 ft: 374 corp: 66/3519b lim: 2189 exec/s: 0 rss: 141Mb L: 104/278 MS: 3 PersAutoDict-EraseBytes-InsertRepeatedBytes- DE: "\007\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.7159003Z #303074	REDUCE cov: 131 ft: 374 corp: 66/3518b lim: 2288 exec/s: 0 rss: 146Mb L: 125/278 MS: 2 ChangeASCIIInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.7339715Z #309945	REDUCE cov: 131 ft: 374 corp: 66/3508b lim: 2354 exec/s: 0 rss: 150Mb L: 125/278 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.7440572Z #313594	NEW    cov: 131 ft: 375 corp: 67/3571b lim: 2387 exec/s: 0 rss: 152Mb L: 63/278 MS: 4 ChangeBinInt-ChangeByte-ChangeBinInt-CMP- DE: "\000\000\000\372"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.7487856Z #315279	REDUCE cov: 131 ft: 375 corp: 67/3546b lim: 2398 exec/s: 0 rss: 152Mb L: 29/278 MS: 5 CMP-ChangeBit-ShuffleBytes-EraseBytes-InsertByte- DE: "\000\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.7656015Z #321539	REDUCE cov: 131 ft: 375 corp: 67/3500b lim: 2453 exec/s: 0 rss: 156Mb L: 232/232 MS: 5 ShuffleBytes-ShuffleBytes-ChangeBinInt-CopyPart-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.8002060Z #334872	REDUCE cov: 131 ft: 375 corp: 67/3497b lim: 2585 exec/s: 0 rss: 162Mb L: 40/232 MS: 3 ChangeBit-CMP-EraseBytes- DE: "\001\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.8243552Z #344383	REDUCE cov: 131 ft: 375 corp: 67/3472b lim: 2673 exec/s: 0 rss: 166Mb L: 38/232 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.8272288Z #345364	REDUCE cov: 131 ft: 375 corp: 67/3451b lim: 2673 exec/s: 0 rss: 167Mb L: 104/232 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.8404536Z #350386	REDUCE cov: 131 ft: 375 corp: 67/3426b lim: 2717 exec/s: 0 rss: 169Mb L: 38/232 MS: 2 ChangeBinInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.8486136Z #353459	REDUCE cov: 131 ft: 376 corp: 68/3560b lim: 2739 exec/s: 0 rss: 170Mb L: 134/232 MS: 3 ChangeBit-ChangeBinInt-PersAutoDict- DE: "&\000\000\000\000\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.8616974Z #358283	REDUCE cov: 131 ft: 376 corp: 68/3550b lim: 2783 exec/s: 0 rss: 173Mb L: 94/232 MS: 4 ChangeByte-ChangeBit-InsertByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.8636691Z #358929	REDUCE cov: 131 ft: 376 corp: 68/3535b lim: 2783 exec/s: 0 rss: 173Mb L: 29/232 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.8745505Z #363006	REDUCE cov: 131 ft: 376 corp: 68/3532b lim: 2816 exec/s: 0 rss: 175Mb L: 57/232 MS: 2 ChangeBit-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.8830030Z #366164	REDUCE cov: 131 ft: 376 corp: 68/3529b lim: 2838 exec/s: 0 rss: 177Mb L: 42/232 MS: 3 EraseBytes-ChangeBinInt-InsertByte-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.9153315Z #378430	REDUCE cov: 131 ft: 376 corp: 68/3528b lim: 2959 exec/s: 0 rss: 183Mb L: 181/232 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.9176365Z #379169	REDUCE cov: 131 ft: 376 corp: 68/3520b lim: 2959 exec/s: 0 rss: 183Mb L: 126/232 MS: 4 ChangeByte-EraseBytes-ChangeByte-InsertRepeatedBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.9242388Z #381605	REDUCE cov: 131 ft: 376 corp: 68/3518b lim: 2981 exec/s: 0 rss: 184Mb L: 105/232 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.9469534Z #390306	REDUCE cov: 131 ft: 376 corp: 68/3507b lim: 3058 exec/s: 0 rss: 188Mb L: 83/232 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.9586183Z #393880	RELOAD cov: 131 ft: 377 corp: 69/3536b lim: 3091 exec/s: 393880 rss: 191Mb
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:28.9695292Z #397986	REDUCE cov: 131 ft: 377 corp: 69/3532b lim: 3124 exec/s: 397986 rss: 193Mb L: 79/232 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.0112946Z #414077	REDUCE cov: 131 ft: 377 corp: 69/3523b lim: 3278 exec/s: 414077 rss: 201Mb L: 133/232 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.0453060Z #427233	REDUCE cov: 131 ft: 377 corp: 69/3522b lim: 3399 exec/s: 427233 rss: 207Mb L: 103/232 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.0462472Z #427520	REDUCE cov: 131 ft: 378 corp: 70/3595b lim: 3399 exec/s: 427520 rss: 207Mb L: 73/232 MS: 2 ChangeByte-ShuffleBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.0662061Z #435276	REDUCE cov: 131 ft: 378 corp: 70/3591b lim: 3476 exec/s: 435276 rss: 211Mb L: 53/232 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.0687316Z #436158	REDUCE cov: 131 ft: 378 corp: 70/3579b lim: 3476 exec/s: 436158 rss: 211Mb L: 220/220 MS: 2 ChangeBinInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.0756409Z #438665	REDUCE cov: 131 ft: 378 corp: 70/3566b lim: 3498 exec/s: 438665 rss: 212Mb L: 92/220 MS: 2 ChangeByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.1115653Z #452402	REDUCE cov: 131 ft: 378 corp: 70/3564b lim: 3630 exec/s: 452402 rss: 219Mb L: 77/220 MS: 2 ShuffleBytes-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.1562572Z #469792	REDUCE cov: 131 ft: 378 corp: 70/3555b lim: 3795 exec/s: 469792 rss: 227Mb L: 33/220 MS: 5 ShuffleBytes-ChangeByte-EraseBytes-ChangeBinInt-CrossOver-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.2096745Z #490040	REDUCE cov: 131 ft: 378 corp: 70/3542b lim: 3993 exec/s: 490040 rss: 236Mb L: 41/220 MS: 3 ChangeByte-ChangeByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.2139025Z #491566	REDUCE cov: 131 ft: 378 corp: 70/3539b lim: 4004 exec/s: 491566 rss: 237Mb L: 23/220 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.2306033Z #497987	REDUCE cov: 131 ft: 379 corp: 71/3767b lim: 4059 exec/s: 497987 rss: 240Mb L: 228/228 MS: 1 CopyPart-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.2482224Z #504920	REDUCE cov: 131 ft: 379 corp: 71/3766b lim: 4096 exec/s: 504920 rss: 243Mb L: 19/228 MS: 3 CMP-EraseBytes-ChangeBinInt- DE: "\000\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.2508494Z #505851	REDUCE cov: 131 ft: 379 corp: 71/3749b lim: 4096 exec/s: 505851 rss: 244Mb L: 211/220 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.2555244Z #507481	REDUCE cov: 131 ft: 379 corp: 71/3748b lim: 4096 exec/s: 507481 rss: 245Mb L: 125/220 MS: 5 InsertByte-ChangeASCIIInt-ChangeBit-EraseBytes-CMP- DE: "\000\000{\366\357\253\033\025"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.2734034Z #514392	REDUCE cov: 131 ft: 379 corp: 71/3735b lim: 4096 exec/s: 514392 rss: 248Mb L: 25/220 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.2829366Z #518035	REDUCE cov: 131 ft: 379 corp: 71/3705b lim: 4096 exec/s: 518035 rss: 250Mb L: 95/220 MS: 3 EraseBytes-InsertByte-ChangeByte-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.2866654Z #519412	REDUCE cov: 131 ft: 379 corp: 71/3702b lim: 4096 exec/s: 519412 rss: 250Mb L: 30/220 MS: 2 ChangeBinInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.2912394Z #521105	REDUCE cov: 131 ft: 379 corp: 71/3680b lim: 4096 exec/s: 521105 rss: 251Mb L: 73/220 MS: 3 InsertByte-InsertByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.3135983Z #529781	REDUCE cov: 131 ft: 383 corp: 72/3929b lim: 4096 exec/s: 529781 rss: 255Mb L: 249/249 MS: 1 CrossOver-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.3378754Z #538967	REDUCE cov: 131 ft: 383 corp: 72/3926b lim: 4096 exec/s: 538967 rss: 260Mb L: 246/246 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.3414686Z #540269	REDUCE cov: 131 ft: 384 corp: 73/4267b lim: 4096 exec/s: 540269 rss: 260Mb L: 341/341 MS: 2 InsertByte-InsertRepeatedBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.3511406Z #543770	NEW    cov: 131 ft: 386 corp: 74/4608b lim: 4096 exec/s: 543770 rss: 262Mb L: 341/341 MS: 1 CopyPart-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.3607626Z #546636	REDUCE cov: 131 ft: 386 corp: 74/4577b lim: 4096 exec/s: 546636 rss: 264Mb L: 310/341 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.3772904Z #552467	REDUCE cov: 131 ft: 386 corp: 74/4555b lim: 4096 exec/s: 552467 rss: 268Mb L: 319/319 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.3847232Z #555169	REDUCE cov: 131 ft: 387 corp: 75/4865b lim: 4096 exec/s: 555169 rss: 269Mb L: 310/319 MS: 2 ShuffleBytes-ChangeBit-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.3933923Z #558161	REDUCE cov: 131 ft: 387 corp: 75/4839b lim: 4096 exec/s: 558161 rss: 271Mb L: 185/319 MS: 2 CopyPart-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.3950428Z #558652	REDUCE cov: 131 ft: 387 corp: 75/4831b lim: 4096 exec/s: 558652 rss: 271Mb L: 302/319 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.3969002Z #559218	REDUCE cov: 131 ft: 387 corp: 75/4830b lim: 4096 exec/s: 559218 rss: 272Mb L: 70/319 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.3985502Z #559666	REDUCE cov: 131 ft: 387 corp: 75/4816b lim: 4096 exec/s: 559666 rss: 272Mb L: 305/310 MS: 3 ChangeBit-ChangeASCIIInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.4047740Z #561663	REDUCE cov: 131 ft: 387 corp: 75/4811b lim: 4096 exec/s: 561663 rss: 273Mb L: 300/310 MS: 2 ChangeByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.4272576Z #569544	REDUCE cov: 131 ft: 387 corp: 75/4789b lim: 4096 exec/s: 569544 rss: 278Mb L: 224/310 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.4411022Z #574451	REDUCE cov: 131 ft: 387 corp: 75/4721b lim: 4096 exec/s: 574451 rss: 281Mb L: 232/310 MS: 2 ShuffleBytes-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.4673899Z #583867	REDUCE cov: 131 ft: 387 corp: 75/4716b lim: 4096 exec/s: 583867 rss: 287Mb L: 72/310 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.4712628Z #585133	REDUCE cov: 131 ft: 387 corp: 75/4697b lim: 4096 exec/s: 585133 rss: 288Mb L: 291/302 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.5032936Z #596699	REDUCE cov: 131 ft: 391 corp: 76/5186b lim: 4096 exec/s: 596699 rss: 295Mb L: 489/489 MS: 1 CopyPart-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.5042919Z #596935	REDUCE cov: 131 ft: 391 corp: 76/5170b lim: 4096 exec/s: 596935 rss: 295Mb L: 473/473 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.5099083Z #598773	REDUCE cov: 131 ft: 391 corp: 76/5049b lim: 4096 exec/s: 598773 rss: 296Mb L: 352/352 MS: 3 InsertRepeatedBytes-CMP-EraseBytes- DE: "\253\263\376\367"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.5152436Z #600664	REDUCE cov: 131 ft: 391 corp: 76/5047b lim: 4096 exec/s: 600664 rss: 298Mb L: 17/352 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.5339650Z #607177	REDUCE cov: 131 ft: 391 corp: 76/5037b lim: 4096 exec/s: 607177 rss: 302Mb L: 342/342 MS: 3 InsertRepeatedBytes-ChangeByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.5387888Z #608834	REDUCE cov: 131 ft: 391 corp: 76/5024b lim: 4096 exec/s: 608834 rss: 303Mb L: 16/342 MS: 2 ShuffleBytes-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.5786982Z #623040	REDUCE cov: 131 ft: 391 corp: 76/5018b lim: 4096 exec/s: 623040 rss: 312Mb L: 179/342 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.5882641Z #626451	REDUCE cov: 131 ft: 391 corp: 76/5005b lim: 4096 exec/s: 626451 rss: 314Mb L: 49/342 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.6149255Z #635809	REDUCE cov: 131 ft: 392 corp: 77/5910b lim: 4096 exec/s: 635809 rss: 320Mb L: 905/905 MS: 3 ShuffleBytes-CrossOver-CopyPart-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.6309329Z #640565	REDUCE cov: 131 ft: 392 corp: 77/5889b lim: 4096 exec/s: 640565 rss: 324Mb L: 270/905 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.6469847Z #646156	REDUCE cov: 131 ft: 392 corp: 77/5864b lim: 4096 exec/s: 646156 rss: 327Mb L: 31/905 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.6588759Z #650348	REDUCE cov: 131 ft: 392 corp: 77/5845b lim: 4096 exec/s: 650348 rss: 330Mb L: 323/905 MS: 2 ChangeASCIIInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.6639307Z #651974	REDUCE cov: 131 ft: 392 corp: 77/5840b lim: 4096 exec/s: 651974 rss: 331Mb L: 297/905 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.6848416Z #659186	REDUCE cov: 131 ft: 399 corp: 78/6282b lim: 4096 exec/s: 659186 rss: 336Mb L: 442/905 MS: 2 ChangeASCIIInt-CopyPart-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.7001966Z #664270	REDUCE cov: 131 ft: 399 corp: 78/6279b lim: 4096 exec/s: 664270 rss: 340Mb L: 41/905 MS: 4 CMP-CopyPart-ChangeBinInt-EraseBytes- DE: "\000\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.7075250Z #666622	REDUCE cov: 131 ft: 399 corp: 78/6215b lim: 4096 exec/s: 666622 rss: 342Mb L: 841/841 MS: 2 PersAutoDict-EraseBytes- DE: "\000\000{\366\357\253\033\025"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.7122663Z #668253	REDUCE cov: 131 ft: 399 corp: 78/6210b lim: 4096 exec/s: 668253 rss: 343Mb L: 836/836 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.7225662Z #671524	REDUCE cov: 131 ft: 399 corp: 78/6150b lim: 4096 exec/s: 671524 rss: 345Mb L: 382/836 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.7312268Z #674496	REDUCE cov: 131 ft: 399 corp: 78/6124b lim: 4096 exec/s: 674496 rss: 347Mb L: 194/836 MS: 2 PersAutoDict-EraseBytes- DE: "\377\377\377\377"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.7490265Z #680303	REDUCE cov: 131 ft: 399 corp: 78/6108b lim: 4096 exec/s: 680303 rss: 352Mb L: 366/836 MS: 2 ChangeBinInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.7778321Z #689880	REDUCE cov: 131 ft: 399 corp: 78/6106b lim: 4096 exec/s: 689880 rss: 359Mb L: 38/836 MS: 2 EraseBytes-ChangeBit-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.7997179Z #697153	REDUCE cov: 131 ft: 399 corp: 78/6044b lim: 4096 exec/s: 697153 rss: 364Mb L: 774/774 MS: 3 ChangeASCIIInt-InsertByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.8029076Z #698199	REDUCE cov: 131 ft: 399 corp: 78/5972b lim: 4096 exec/s: 698199 rss: 365Mb L: 294/774 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.8151183Z #702065	REDUCE cov: 131 ft: 399 corp: 78/5961b lim: 4096 exec/s: 702065 rss: 368Mb L: 763/763 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.8260743Z #705551	REDUCE cov: 131 ft: 399 corp: 78/5960b lim: 4096 exec/s: 705551 rss: 371Mb L: 15/763 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.8264307Z #705578	REDUCE cov: 131 ft: 399 corp: 78/5959b lim: 4096 exec/s: 705578 rss: 371Mb L: 322/763 MS: 2 InsertRepeatedBytes-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.8328460Z #707617	REDUCE cov: 131 ft: 399 corp: 78/5951b lim: 4096 exec/s: 707617 rss: 372Mb L: 755/755 MS: 4 CMP-InsertByte-InsertRepeatedBytes-EraseBytes- DE: "\377\377\377\377\377\377\377\222"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.8391039Z #709688	REDUCE cov: 131 ft: 400 corp: 79/5984b lim: 4096 exec/s: 709688 rss: 374Mb L: 33/755 MS: 1 CopyPart-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.8468749Z #712344	REDUCE cov: 131 ft: 400 corp: 79/5949b lim: 4096 exec/s: 712344 rss: 375Mb L: 259/755 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.8540332Z #714645	REDUCE cov: 131 ft: 400 corp: 79/5936b lim: 4096 exec/s: 714645 rss: 377Mb L: 60/755 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.8560514Z #715216	REDUCE cov: 131 ft: 400 corp: 79/5916b lim: 4096 exec/s: 715216 rss: 378Mb L: 250/755 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.8604709Z #716518	REDUCE cov: 131 ft: 404 corp: 80/6687b lim: 4096 exec/s: 716518 rss: 379Mb L: 771/771 MS: 2 ShuffleBytes-CopyPart-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.9106874Z #733464	REDUCE cov: 131 ft: 404 corp: 80/6674b lim: 4096 exec/s: 733464 rss: 391Mb L: 29/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.9410055Z #743722	REDUCE cov: 131 ft: 405 corp: 81/6799b lim: 4096 exec/s: 743722 rss: 399Mb L: 125/771 MS: 3 ChangeByte-PersAutoDict-CopyPart- DE: "\007\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.9713796Z #752857	REDUCE cov: 131 ft: 405 corp: 81/6797b lim: 4096 exec/s: 376428 rss: 407Mb L: 29/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.9756865Z #754143	REDUCE cov: 131 ft: 405 corp: 81/6793b lim: 4096 exec/s: 377071 rss: 408Mb L: 121/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.9862019Z #757555	REDUCE cov: 131 ft: 405 corp: 81/6769b lim: 4096 exec/s: 378777 rss: 411Mb L: 97/771 MS: 2 PersAutoDict-EraseBytes- DE: "\001\000\000\000\000\000\000'"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:29.9975376Z #761296	REDUCE cov: 131 ft: 405 corp: 81/6767b lim: 4096 exec/s: 380648 rss: 414Mb L: 27/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.0130508Z #766211	REDUCE cov: 131 ft: 405 corp: 81/6738b lim: 4096 exec/s: 383105 rss: 418Mb L: 85/771 MS: 5 InsertRepeatedBytes-ChangeByte-CopyPart-EraseBytes-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.0170511Z #767462	REDUCE cov: 131 ft: 405 corp: 81/6711b lim: 4096 exec/s: 383731 rss: 419Mb L: 205/771 MS: 1 CrossOver-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.0473399Z #777128	REDUCE cov: 131 ft: 405 corp: 81/6695b lim: 4096 exec/s: 388564 rss: 427Mb L: 81/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.0901611Z #791593	REDUCE cov: 131 ft: 405 corp: 81/6670b lim: 4096 exec/s: 395796 rss: 438Mb L: 183/771 MS: 5 ChangeBit-ChangeASCIIInt-ChangeBit-ChangeASCIIInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.0982079Z #794212	REDUCE cov: 131 ft: 405 corp: 81/6541b lim: 4096 exec/s: 397106 rss: 439Mb L: 626/771 MS: 4 CopyPart-ChangeBit-EraseBytes-CMP- DE: "\001>"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.1174154Z #796822	REDUCE cov: 131 ft: 405 corp: 81/6540b lim: 4096 exec/s: 398411 rss: 441Mb L: 321/771 MS: 5 ChangeBit-EraseBytes-CMP-ShuffleBytes-CrossOver- DE: "\336\011\376\356f|\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.1320442Z #802163	REDUCE cov: 131 ft: 405 corp: 81/6538b lim: 4096 exec/s: 401081 rss: 441Mb L: 83/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.1567189Z #811692	REDUCE cov: 131 ft: 405 corp: 81/6530b lim: 4096 exec/s: 405846 rss: 442Mb L: 75/771 MS: 4 InsertRepeatedBytes-ChangeByte-ChangeBit-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.1578483Z #812018	REDUCE cov: 131 ft: 405 corp: 81/6527b lim: 4096 exec/s: 406009 rss: 442Mb L: 27/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.1886965Z #822616	REDUCE cov: 131 ft: 405 corp: 81/6526b lim: 4096 exec/s: 411308 rss: 444Mb L: 37/771 MS: 3 ChangeBit-ChangeBinInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.2207869Z #833802	REDUCE cov: 131 ft: 405 corp: 81/6525b lim: 4096 exec/s: 416901 rss: 449Mb L: 16/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.2279675Z #835993	REDUCE cov: 131 ft: 405 corp: 81/6524b lim: 4096 exec/s: 417996 rss: 450Mb L: 15/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.3167681Z #864594	REDUCE cov: 131 ft: 405 corp: 81/6508b lim: 4096 exec/s: 432297 rss: 457Mb L: 234/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.3318894Z #870121	REDUCE cov: 131 ft: 405 corp: 81/6505b lim: 4096 exec/s: 435060 rss: 457Mb L: 256/771 MS: 2 ChangeByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.4111228Z #897872	REDUCE cov: 131 ft: 405 corp: 81/6487b lim: 4096 exec/s: 448936 rss: 467Mb L: 238/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.4910535Z #924282	REDUCE cov: 131 ft: 406 corp: 82/6614b lim: 4096 exec/s: 462141 rss: 470Mb L: 127/771 MS: 5 EraseBytes-InsertRepeatedBytes-ChangeBinInt-EraseBytes-ChangeBit-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.4929174Z #924865	REDUCE cov: 131 ft: 406 corp: 82/6613b lim: 4096 exec/s: 462432 rss: 470Mb L: 36/771 MS: 3 InsertByte-ShuffleBytes-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.4937058Z #925052	REDUCE cov: 131 ft: 406 corp: 82/6592b lim: 4096 exec/s: 462526 rss: 470Mb L: 106/771 MS: 2 InsertRepeatedBytes-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.4958082Z #925742	REDUCE cov: 131 ft: 406 corp: 82/6572b lim: 4096 exec/s: 462871 rss: 470Mb L: 86/771 MS: 5 ShuffleBytes-ChangeBinInt-ChangeByte-CrossOver-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.4962008Z #925788	REDUCE cov: 131 ft: 406 corp: 82/6538b lim: 4096 exec/s: 462894 rss: 470Mb L: 52/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.5005233Z #927278	REDUCE cov: 131 ft: 406 corp: 82/6525b lim: 4096 exec/s: 463639 rss: 470Mb L: 39/771 MS: 5 InsertByte-ChangeBinInt-ChangeBinInt-ChangeByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.5110773Z #931355	REDUCE cov: 131 ft: 406 corp: 82/6488b lim: 4096 exec/s: 465677 rss: 470Mb L: 146/771 MS: 2 ChangeBit-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.5228202Z #935824	REDUCE cov: 131 ft: 406 corp: 82/6481b lim: 4096 exec/s: 467912 rss: 471Mb L: 13/771 MS: 4 ChangeBit-ShuffleBytes-CrossOver-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.5337767Z #939965	REDUCE cov: 131 ft: 406 corp: 82/6474b lim: 4096 exec/s: 469982 rss: 471Mb L: 32/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.5848202Z #958041	REDUCE cov: 131 ft: 406 corp: 82/6436b lim: 4096 exec/s: 479020 rss: 476Mb L: 108/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.6273256Z #970307	REDUCE cov: 131 ft: 406 corp: 82/6435b lim: 4096 exec/s: 485153 rss: 477Mb L: 26/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.6761288Z #988880	NEW    cov: 131 ft: 408 corp: 83/6751b lim: 4096 exec/s: 494440 rss: 478Mb L: 316/771 MS: 3 ChangeBinInt-InsertRepeatedBytes-CrossOver-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.6860757Z #992495	REDUCE cov: 131 ft: 408 corp: 83/6741b lim: 4096 exec/s: 496247 rss: 478Mb L: 306/771 MS: 5 PersAutoDict-ChangeASCIIInt-ChangeByte-PersAutoDict-EraseBytes- DE: "\022E\006\357\026|\000\000"-"\000\000\000\364"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.7091716Z #1000816	REDUCE cov: 131 ft: 408 corp: 83/6739b lim: 4096 exec/s: 500408 rss: 480Mb L: 304/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.7115981Z #1001592	REDUCE cov: 131 ft: 408 corp: 83/6726b lim: 4096 exec/s: 500796 rss: 480Mb L: 59/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.7283401Z #1007450	REDUCE cov: 131 ft: 408 corp: 83/6723b lim: 4096 exec/s: 503725 rss: 483Mb L: 301/771 MS: 3 ChangeBit-ChangeASCIIInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.7473395Z #1014377	REDUCE cov: 131 ft: 408 corp: 83/6706b lim: 4096 exec/s: 507188 rss: 485Mb L: 284/771 MS: 2 PersAutoDict-EraseBytes- DE: "\007\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.7678907Z #1018010	REDUCE cov: 131 ft: 408 corp: 83/6701b lim: 4096 exec/s: 509005 rss: 486Mb L: 279/771 MS: 3 ChangeASCIIInt-InsertByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.7686318Z #1018217	REDUCE cov: 131 ft: 408 corp: 83/6699b lim: 4096 exec/s: 509108 rss: 486Mb L: 57/771 MS: 2 CMP-EraseBytes- DE: "\014\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.7711612Z #1019134	REDUCE cov: 131 ft: 408 corp: 83/6683b lim: 4096 exec/s: 509567 rss: 486Mb L: 222/771 MS: 2 ChangeBinInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.7834012Z #1023671	REDUCE cov: 131 ft: 408 corp: 83/6681b lim: 4096 exec/s: 511835 rss: 486Mb L: 92/771 MS: 2 ShuffleBytes-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.7855515Z #1024414	REDUCE cov: 131 ft: 408 corp: 83/6677b lim: 4096 exec/s: 512207 rss: 486Mb L: 16/771 MS: 3 ChangeBinInt-PersAutoDict-EraseBytes- DE: "\001>"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.7857311Z #1024415	REDUCE cov: 131 ft: 408 corp: 83/6652b lim: 4096 exec/s: 512207 rss: 486Mb L: 83/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.7879575Z #1025261	REDUCE cov: 131 ft: 408 corp: 83/6650b lim: 4096 exec/s: 512630 rss: 486Mb L: 79/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.8035931Z #1031157	REDUCE cov: 131 ft: 408 corp: 83/6648b lim: 4096 exec/s: 515578 rss: 486Mb L: 77/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.8361615Z #1043780	REDUCE cov: 131 ft: 408 corp: 83/6647b lim: 4096 exec/s: 521890 rss: 486Mb L: 91/771 MS: 3 EraseBytes-PersAutoDict-CrossOver- DE: "\344\377\377\377"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.8485738Z #1048576	pulse  cov: 131 ft: 408 corp: 83/6647b lim: 4096 exec/s: 524288 rss: 487Mb
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.8765385Z #1059001	REDUCE cov: 131 ft: 408 corp: 83/6645b lim: 4096 exec/s: 529500 rss: 488Mb L: 89/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.9676762Z #1089533	REDUCE cov: 131 ft: 408 corp: 83/6639b lim: 4096 exec/s: 363177 rss: 495Mb L: 127/771 MS: 2 CopyPart-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.9830485Z #1095509	REDUCE cov: 131 ft: 408 corp: 83/6634b lim: 4096 exec/s: 365169 rss: 495Mb L: 122/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:30.9974300Z #1101055	REDUCE cov: 131 ft: 408 corp: 83/6609b lim: 4096 exec/s: 367018 rss: 495Mb L: 197/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:31.0014198Z #1102536	REDUCE cov: 131 ft: 408 corp: 83/6607b lim: 4096 exec/s: 367512 rss: 495Mb L: 120/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:31.0160077Z #1108049	REDUCE cov: 131 ft: 408 corp: 83/6605b lim: 4096 exec/s: 369349 rss: 495Mb L: 277/771 MS: 3 ShuffleBytes-PersAutoDict-EraseBytes- DE: "\253\263\376\367"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:31.0433840Z #1118820	REDUCE cov: 131 ft: 408 corp: 83/6603b lim: 4096 exec/s: 372940 rss: 495Mb L: 30/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:31.0515383Z #1121858	REDUCE cov: 131 ft: 408 corp: 83/6585b lim: 4096 exec/s: 373952 rss: 495Mb L: 23/771 MS: 3 ChangeByte-ChangeByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:31.0782917Z #1131609	REDUCE cov: 131 ft: 408 corp: 83/6572b lim: 4096 exec/s: 377203 rss: 497Mb L: 44/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:31.0919176Z #1133596	REDUCE cov: 131 ft: 408 corp: 83/6559b lim: 4096 exec/s: 377865 rss: 498Mb L: 16/771 MS: 2 ChangeByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:31.0951874Z #1134719	REDUCE cov: 131 ft: 408 corp: 83/6558b lim: 4096 exec/s: 378239 rss: 498Mb L: 26/771 MS: 3 ShuffleBytes-EraseBytes-InsertByte-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:31.1240880Z #1145755	REDUCE cov: 131 ft: 408 corp: 83/6557b lim: 4096 exec/s: 381918 rss: 498Mb L: 15/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:31.1415981Z #1152331	REDUCE cov: 131 ft: 408 corp: 83/6553b lim: 4096 exec/s: 384110 rss: 498Mb L: 116/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:31.1654451Z #1161624	REDUCE cov: 131 ft: 408 corp: 83/6552b lim: 4096 exec/s: 387208 rss: 498Mb L: 88/771 MS: 3 CMP-ShuffleBytes-EraseBytes- DE: "\376\377\377\377"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:31.1754688Z #1163933	REDUCE cov: 131 ft: 408 corp: 83/6514b lim: 4096 exec/s: 387977 rss: 498Mb L: 143/771 MS: 4 ChangeByte-PersAutoDict-CMP-EraseBytes- DE: "\376\377\377\377"-"G\001\000e"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:31.2326513Z #1185879	REDUCE cov: 131 ft: 408 corp: 83/6501b lim: 4096 exec/s: 395293 rss: 499Mb L: 15/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:31.2556238Z #1191717	REDUCE cov: 131 ft: 409 corp: 84/6580b lim: 4096 exec/s: 397239 rss: 500Mb L: 79/771 MS: 3 ChangeBit-CMP-CopyPart- DE: "\037\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:31.3006752Z #1209184	REDUCE cov: 131 ft: 409 corp: 84/6567b lim: 4096 exec/s: 403061 rss: 500Mb L: 35/771 MS: 2 ShuffleBytes-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:31.3099742Z #1212781	REDUCE cov: 131 ft: 409 corp: 84/6564b lim: 4096 exec/s: 404260 rss: 500Mb L: 13/771 MS: 2 CrossOver-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:31.4406724Z #1261762	REDUCE cov: 131 ft: 409 corp: 84/6561b lim: 4096 exec/s: 420587 rss: 501Mb L: 194/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:31.5791324Z #1314673	REDUCE cov: 131 ft: 409 corp: 84/6560b lim: 4096 exec/s: 438224 rss: 501Mb L: 29/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:31.5893378Z #1318674	REDUCE cov: 131 ft: 409 corp: 84/6552b lim: 4096 exec/s: 439558 rss: 501Mb L: 36/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:31.7293145Z #1363520	REDUCE cov: 131 ft: 409 corp: 84/6539b lim: 4096 exec/s: 454506 rss: 502Mb L: 25/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:31.7503454Z #1368813	REDUCE cov: 131 ft: 409 corp: 84/6538b lim: 4096 exec/s: 456271 rss: 502Mb L: 87/771 MS: 3 CMP-EraseBytes-CopyPart- DE: "\001\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:31.8659572Z #1406996	REDUCE cov: 131 ft: 409 corp: 84/6514b lim: 4096 exec/s: 468998 rss: 506Mb L: 170/771 MS: 3 InsertByte-CopyPart-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:31.9490215Z #1433109	REDUCE cov: 131 ft: 409 corp: 84/6501b lim: 4096 exec/s: 477703 rss: 511Mb L: 16/771 MS: 3 ChangeBinInt-CrossOver-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:31.9846192Z #1445914	REDUCE cov: 131 ft: 409 corp: 84/6491b lim: 4096 exec/s: 361478 rss: 511Mb L: 73/771 MS: 3 CopyPart-InsertByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:32.0248984Z #1460816	REDUCE cov: 131 ft: 409 corp: 84/6481b lim: 4096 exec/s: 365204 rss: 512Mb L: 214/771 MS: 2 ChangeASCIIInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:32.0374042Z #1464887	REDUCE cov: 131 ft: 409 corp: 84/6480b lim: 4096 exec/s: 366221 rss: 514Mb L: 213/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:32.0629675Z #1470863	REDUCE cov: 131 ft: 409 corp: 84/6477b lim: 4096 exec/s: 367715 rss: 516Mb L: 210/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:32.0717068Z #1474179	REDUCE cov: 131 ft: 409 corp: 84/6476b lim: 4096 exec/s: 368544 rss: 516Mb L: 209/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:32.1346542Z #1497383	REDUCE cov: 131 ft: 409 corp: 84/6475b lim: 4096 exec/s: 374345 rss: 517Mb L: 59/771 MS: 4 ChangeASCIIInt-ChangeByte-PersAutoDict-EraseBytes- DE: "\377\377\377\377\377\377\377\222"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:32.1869991Z #1512536	REDUCE cov: 131 ft: 409 corp: 84/6474b lim: 4096 exec/s: 378134 rss: 522Mb L: 86/771 MS: 3 ChangeByte-PersAutoDict-EraseBytes- DE: "\376\377\377\377"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:32.1883401Z #1512960	REDUCE cov: 131 ft: 409 corp: 84/6470b lim: 4096 exec/s: 378240 rss: 522Mb L: 230/771 MS: 4 ChangeByte-ChangeASCIIInt-ChangeBinInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:32.4272583Z #1591291	REDUCE cov: 131 ft: 409 corp: 84/6467b lim: 4096 exec/s: 397822 rss: 533Mb L: 113/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:32.5144921Z #1619817	REDUCE cov: 131 ft: 409 corp: 84/6459b lim: 4096 exec/s: 404954 rss: 538Mb L: 69/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:32.5688607Z #1640589	REDUCE cov: 131 ft: 409 corp: 84/6457b lim: 4096 exec/s: 410147 rss: 538Mb L: 168/771 MS: 2 ChangeBinInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:32.6080044Z #1654191	REDUCE cov: 131 ft: 409 corp: 84/6456b lim: 4096 exec/s: 413547 rss: 543Mb L: 15/771 MS: 2 ChangeASCIIInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:32.6751346Z #1675829	REDUCE cov: 131 ft: 409 corp: 84/6426b lim: 4096 exec/s: 418957 rss: 544Mb L: 164/771 MS: 3 CMP-ShuffleBytes-EraseBytes- DE: "\370\000\000\000\000\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:32.8463561Z #1733122	REDUCE cov: 131 ft: 409 corp: 84/6425b lim: 4096 exec/s: 433280 rss: 551Mb L: 14/771 MS: 3 CopyPart-ChangeBit-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:32.8700616Z #1741476	REDUCE cov: 131 ft: 409 corp: 84/6423b lim: 4096 exec/s: 435369 rss: 551Mb L: 23/771 MS: 4 ChangeByte-EraseBytes-CopyPart-InsertByte-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:32.8760070Z #1743413	REDUCE cov: 131 ft: 409 corp: 84/6420b lim: 4096 exec/s: 435853 rss: 551Mb L: 161/771 MS: 2 ChangeByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:32.9020286Z #1752514	REDUCE cov: 131 ft: 409 corp: 84/6419b lim: 4096 exec/s: 438128 rss: 551Mb L: 208/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:32.9092174Z #1755024	REDUCE cov: 131 ft: 409 corp: 84/6417b lim: 4096 exec/s: 438756 rss: 551Mb L: 206/771 MS: 5 InsertByte-ChangeBinInt-ShuffleBytes-ChangeBit-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:32.9173031Z #1757880	REDUCE cov: 131 ft: 409 corp: 84/6410b lim: 4096 exec/s: 439470 rss: 551Mb L: 161/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:33.0342041Z #1791526	REDUCE cov: 131 ft: 409 corp: 84/6404b lim: 4096 exec/s: 358305 rss: 552Mb L: 155/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:33.0379058Z #1792635	REDUCE cov: 131 ft: 426 corp: 85/6874b lim: 4096 exec/s: 358527 rss: 552Mb L: 470/771 MS: 4 CopyPart-PersAutoDict-CopyPart-CopyPart- DE: "\037\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:33.1545339Z #1829101	REDUCE cov: 131 ft: 426 corp: 85/6873b lim: 4096 exec/s: 365820 rss: 552Mb L: 12/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:33.1925299Z #1839614	REDUCE cov: 131 ft: 426 corp: 85/6872b lim: 4096 exec/s: 367922 rss: 552Mb L: 58/771 MS: 3 ChangeBinInt-EraseBytes-ChangeASCIIInt-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:33.2656232Z #1865136	REDUCE cov: 131 ft: 426 corp: 85/6841b lim: 4096 exec/s: 373027 rss: 552Mb L: 439/771 MS: 2 ChangeASCIIInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:33.2772322Z #1869214	REDUCE cov: 131 ft: 426 corp: 85/6838b lim: 4096 exec/s: 373842 rss: 552Mb L: 20/771 MS: 3 ChangeBinInt-EraseBytes-CrossOver-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:33.3681239Z #1898465	REDUCE cov: 131 ft: 426 corp: 85/6836b lim: 4096 exec/s: 379693 rss: 552Mb L: 204/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:33.4297756Z #1917392	REDUCE cov: 131 ft: 426 corp: 85/6811b lim: 4096 exec/s: 383478 rss: 552Mb L: 44/771 MS: 2 ChangeASCIIInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:33.4662824Z #1929742	REDUCE cov: 131 ft: 426 corp: 85/6794b lim: 4096 exec/s: 385948 rss: 552Mb L: 109/771 MS: 5 CMP-ChangeBit-InsertByte-PersAutoDict-EraseBytes- DE: "\001\014h\357\026|\000\000"-"\000\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:33.4769260Z #1933385	REDUCE cov: 131 ft: 426 corp: 85/6767b lim: 4096 exec/s: 386677 rss: 552Mb L: 82/771 MS: 3 ChangeByte-ShuffleBytes-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:33.5122720Z #1945182	REDUCE cov: 131 ft: 426 corp: 85/6764b lim: 4096 exec/s: 389036 rss: 552Mb L: 79/771 MS: 2 InsertByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:33.5604847Z #1959463	REDUCE cov: 131 ft: 426 corp: 85/6748b lim: 4096 exec/s: 391892 rss: 552Mb L: 610/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:33.5924229Z #1970061	REDUCE cov: 131 ft: 426 corp: 85/6741b lim: 4096 exec/s: 394012 rss: 552Mb L: 64/771 MS: 3 ChangeBinInt-EraseBytes-CopyPart-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:33.5929003Z #1970138	REDUCE cov: 131 ft: 426 corp: 85/6739b lim: 4096 exec/s: 394027 rss: 552Mb L: 77/771 MS: 2 ShuffleBytes-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:33.6199902Z #1979379	REDUCE cov: 131 ft: 426 corp: 85/6738b lim: 4096 exec/s: 395875 rss: 552Mb L: 76/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:33.6728199Z #1995615	REDUCE cov: 131 ft: 426 corp: 85/6731b lim: 4096 exec/s: 399123 rss: 552Mb L: 57/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:33.8185451Z #2043616	REDUCE cov: 131 ft: 426 corp: 85/6728b lim: 4096 exec/s: 408723 rss: 552Mb L: 158/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:33.8346096Z #2048874	REDUCE cov: 131 ft: 426 corp: 85/6725b lim: 4096 exec/s: 409774 rss: 552Mb L: 436/771 MS: 3 ChangeASCIIInt-ChangeBinInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:33.8887228Z #2065250	REDUCE cov: 131 ft: 426 corp: 85/6724b lim: 4096 exec/s: 413050 rss: 552Mb L: 72/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:33.9885169Z #2097152	pulse  cov: 131 ft: 426 corp: 85/6724b lim: 4096 exec/s: 349525 rss: 552Mb
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:34.0451846Z #2118006	REDUCE cov: 131 ft: 426 corp: 85/6723b lim: 4096 exec/s: 353001 rss: 552Mb L: 14/771 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:34.0527804Z #2120667	REDUCE cov: 131 ft: 433 corp: 86/7541b lim: 4096 exec/s: 353444 rss: 552Mb L: 818/818 MS: 1 CopyPart-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:34.0672671Z #2123083	NEW    cov: 131 ft: 443 corp: 87/8359b lim: 4096 exec/s: 353847 rss: 552Mb L: 818/818 MS: 1 CopyPart-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:34.0858362Z #2128794	NEW    cov: 131 ft: 451 corp: 88/9924b lim: 4096 exec/s: 354799 rss: 552Mb L: 1565/1565 MS: 1 CopyPart-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:34.1186908Z #2138274	REDUCE cov: 131 ft: 451 corp: 88/9922b lim: 4096 exec/s: 356379 rss: 552Mb L: 74/1565 MS: 5 ChangeBinInt-CMP-ChangeBinInt-ChangeByte-EraseBytes- DE: "\210@\"\357\246{\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:34.1248376Z #2139987	REDUCE cov: 131 ft: 451 corp: 88/9695b lim: 4096 exec/s: 356664 rss: 552Mb L: 1338/1338 MS: 3 PersAutoDict-CrossOver-EraseBytes- DE: "\376\377\377\377"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:34.1320150Z #2141953	REDUCE cov: 131 ft: 451 corp: 88/9694b lim: 4096 exec/s: 356992 rss: 552Mb L: 73/1338 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:34.1525363Z #2145589	REDUCE cov: 131 ft: 451 corp: 88/9392b lim: 4096 exec/s: 357598 rss: 552Mb L: 1036/1036 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:34.1994804Z #2159611	REDUCE cov: 131 ft: 451 corp: 88/9304b lim: 4096 exec/s: 359935 rss: 552Mb L: 730/1036 MS: 2 ChangeByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:34.2149345Z #2163852	REDUCE cov: 131 ft: 451 corp: 88/9298b lim: 4096 exec/s: 360642 rss: 552Mb L: 812/1036 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:34.2773000Z #2180238	REDUCE cov: 131 ft: 451 corp: 88/9274b lim: 4096 exec/s: 363373 rss: 552Mb L: 788/1036 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:34.3172483Z #2189303	REDUCE cov: 131 ft: 463 corp: 89/9838b lim: 4096 exec/s: 364883 rss: 552Mb L: 564/1036 MS: 5 InsertByte-InsertRepeatedBytes-InsertByte-CopyPart-CopyPart-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:34.3342296Z #2194059	REDUCE cov: 131 ft: 463 corp: 89/9774b lim: 4096 exec/s: 365676 rss: 552Mb L: 500/1036 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:34.4108509Z #2214895	REDUCE cov: 131 ft: 463 corp: 89/9771b lim: 4096 exec/s: 369149 rss: 552Mb L: 227/1036 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:34.4141897Z #2215876	REDUCE cov: 131 ft: 463 corp: 89/9754b lim: 4096 exec/s: 369312 rss: 552Mb L: 96/1036 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:34.4459506Z #2225957	REDUCE cov: 131 ft: 463 corp: 89/9752b lim: 4096 exec/s: 370992 rss: 552Mb L: 18/1036 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:34.4943598Z #2237904	REDUCE cov: 131 ft: 463 corp: 89/9705b lim: 4096 exec/s: 372984 rss: 552Mb L: 741/1036 MS: 2 ChangeASCIIInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:34.5163401Z #2244685	REDUCE cov: 131 ft: 463 corp: 89/9689b lim: 4096 exec/s: 374114 rss: 552Mb L: 484/1036 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:34.5292452Z #2248682	REDUCE cov: 131 ft: 463 corp: 89/9598b lim: 4096 exec/s: 374780 rss: 552Mb L: 393/1036 MS: 2 ChangeByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:34.5595354Z #2255098	REDUCE cov: 131 ft: 463 corp: 89/9561b lim: 4096 exec/s: 375849 rss: 552Mb L: 356/1036 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:34.6758437Z #2288769	REDUCE cov: 131 ft: 463 corp: 89/9560b lim: 4096 exec/s: 381461 rss: 552Mb L: 35/1036 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:34.7330419Z #2303696	REDUCE cov: 131 ft: 463 corp: 89/9547b lim: 4096 exec/s: 383949 rss: 552Mb L: 83/1036 MS: 2 ChangeASCIIInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:34.7733522Z #2315848	REDUCE cov: 131 ft: 463 corp: 89/9544b lim: 4096 exec/s: 385974 rss: 552Mb L: 24/1036 MS: 2 CopyPart-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:34.8884574Z #2345459	REDUCE cov: 131 ft: 463 corp: 89/9541b lim: 4096 exec/s: 390909 rss: 552Mb L: 201/1036 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:34.8910101Z #2346069	REDUCE cov: 131 ft: 463 corp: 89/9539b lim: 4096 exec/s: 391011 rss: 552Mb L: 199/1036 MS: 5 CrossOver-ChangeASCIIInt-PersAutoDict-ChangeBit-EraseBytes- DE: "&\000\000\000\000\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:34.9955678Z #2374446	REDUCE cov: 131 ft: 463 corp: 89/9522b lim: 4096 exec/s: 339206 rss: 552Mb L: 182/1036 MS: 2 ChangeByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:35.0154214Z #2379907	REDUCE cov: 131 ft: 463 corp: 89/9520b lim: 4096 exec/s: 339986 rss: 552Mb L: 55/1036 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:35.0654858Z #2392173	REDUCE cov: 131 ft: 463 corp: 89/9506b lim: 4096 exec/s: 341739 rss: 552Mb L: 422/1036 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:35.0712136Z #2393701	REDUCE cov: 131 ft: 463 corp: 89/9477b lim: 4096 exec/s: 341957 rss: 552Mb L: 1007/1007 MS: 3 ChangeByte-PersAutoDict-EraseBytes- DE: "\001\014h\357\026|\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:35.1965966Z #2427732	REDUCE cov: 131 ft: 463 corp: 89/9468b lim: 4096 exec/s: 346818 rss: 552Mb L: 413/1007 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:35.2161096Z #2431518	REDUCE cov: 131 ft: 463 corp: 89/9465b lim: 4096 exec/s: 347359 rss: 552Mb L: 179/1007 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:35.3072461Z #2455774	REDUCE cov: 131 ft: 464 corp: 90/9504b lim: 4096 exec/s: 350824 rss: 552Mb L: 39/1007 MS: 1 CopyPart-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:35.3684985Z #2472685	REDUCE cov: 131 ft: 464 corp: 90/9501b lim: 4096 exec/s: 353240 rss: 552Mb L: 41/1007 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:35.5040390Z #2507586	REDUCE cov: 131 ft: 464 corp: 90/9500b lim: 4096 exec/s: 358226 rss: 552Mb L: 28/1007 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:35.5912257Z #2531064	REDUCE cov: 131 ft: 464 corp: 90/9452b lim: 4096 exec/s: 361580 rss: 552Mb L: 308/1007 MS: 3 ChangeByte-ChangeASCIIInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:35.6169500Z #2538170	REDUCE cov: 131 ft: 464 corp: 90/9451b lim: 4096 exec/s: 362595 rss: 552Mb L: 609/1007 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:35.6702271Z #2551854	REDUCE cov: 131 ft: 464 corp: 90/9450b lim: 4096 exec/s: 364550 rss: 552Mb L: 1006/1006 MS: 4 ChangeBit-ChangeASCIIInt-ChangeASCIIInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:35.7113689Z #2562185	REDUCE cov: 131 ft: 464 corp: 90/9413b lim: 4096 exec/s: 366026 rss: 552Mb L: 969/969 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:35.7162598Z #2563440	REDUCE cov: 131 ft: 464 corp: 90/9369b lim: 4096 exec/s: 366205 rss: 552Mb L: 697/969 MS: 5 InsertByte-ChangeBit-ChangeByte-ChangeBit-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:35.8086676Z #2589691	REDUCE cov: 131 ft: 464 corp: 90/9356b lim: 4096 exec/s: 369955 rss: 552Mb L: 113/969 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:35.8555992Z #2604483	REDUCE cov: 131 ft: 464 corp: 90/9354b lim: 4096 exec/s: 372069 rss: 552Mb L: 39/969 MS: 2 CopyPart-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:35.9273646Z #2625290	REDUCE cov: 131 ft: 464 corp: 90/9241b lim: 4096 exec/s: 375041 rss: 552Mb L: 617/969 MS: 2 ChangeByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:35.9613055Z #2633896	REDUCE cov: 131 ft: 464 corp: 90/9232b lim: 4096 exec/s: 329237 rss: 552Mb L: 218/969 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:36.0091886Z #2649182	REDUCE cov: 131 ft: 464 corp: 90/9219b lim: 4096 exec/s: 331147 rss: 552Mb L: 28/969 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:36.0730575Z #2667439	REDUCE cov: 131 ft: 464 corp: 90/9194b lim: 4096 exec/s: 333429 rss: 552Mb L: 54/969 MS: 2 ChangeByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:36.0830715Z #2670640	REDUCE cov: 131 ft: 464 corp: 90/9128b lim: 4096 exec/s: 333830 rss: 552Mb L: 903/903 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:36.2498196Z #2720332	REDUCE cov: 131 ft: 464 corp: 90/9119b lim: 4096 exec/s: 340041 rss: 552Mb L: 894/894 MS: 2 ChangeBit-CrossOver-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:36.2672107Z #2725650	REDUCE cov: 131 ft: 464 corp: 90/9110b lim: 4096 exec/s: 340706 rss: 552Mb L: 146/894 MS: 3 PersAutoDict-ShuffleBytes-EraseBytes- DE: "G\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:36.3172280Z #2739072	REDUCE cov: 131 ft: 464 corp: 90/9076b lim: 4096 exec/s: 342384 rss: 552Mb L: 663/894 MS: 2 ChangeByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:36.3638443Z #2751828	REDUCE cov: 135 ft: 468 corp: 91/10835b lim: 4096 exec/s: 343978 rss: 552Mb L: 1759/1759 MS: 1 CopyPart-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:36.3978527Z #2762695	REDUCE cov: 135 ft: 468 corp: 91/10768b lim: 4096 exec/s: 345336 rss: 552Mb L: 1692/1692 MS: 2 ChangeBinInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:36.4075642Z #2765832	REDUCE cov: 135 ft: 468 corp: 91/10704b lim: 4096 exec/s: 345729 rss: 552Mb L: 1628/1628 MS: 2 ChangeBit-CrossOver-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:36.4187769Z #2769369	REDUCE cov: 135 ft: 468 corp: 91/10639b lim: 4096 exec/s: 346171 rss: 552Mb L: 829/1628 MS: 2 ShuffleBytes-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:36.4505836Z #2775648	REDUCE cov: 135 ft: 468 corp: 91/10568b lim: 4096 exec/s: 346956 rss: 552Mb L: 592/1628 MS: 4 ChangeByte-ChangeASCIIInt-ChangeBinInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:36.4649221Z #2779922	REDUCE cov: 135 ft: 468 corp: 91/10550b lim: 4096 exec/s: 347490 rss: 552Mb L: 1610/1610 MS: 4 EraseBytes-ChangeByte-CMP-InsertRepeatedBytes- DE: "\000\000{V\357\037\366p"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:36.5496874Z #2804359	REDUCE cov: 135 ft: 468 corp: 91/10536b lim: 4096 exec/s: 350544 rss: 552Mb L: 1596/1596 MS: 2 ShuffleBytes-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:36.6288358Z #2826970	REDUCE cov: 135 ft: 468 corp: 91/10523b lim: 4096 exec/s: 353371 rss: 552Mb L: 41/1596 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:36.6412526Z #2830456	REDUCE cov: 135 ft: 468 corp: 91/10510b lim: 4096 exec/s: 353807 rss: 552Mb L: 604/1596 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:36.6463287Z #2831858	REDUCE cov: 135 ft: 468 corp: 91/10508b lim: 4096 exec/s: 353982 rss: 552Mb L: 177/1596 MS: 2 EraseBytes-CrossOver-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:36.6732472Z #2837976	REDUCE cov: 135 ft: 468 corp: 91/10490b lim: 4096 exec/s: 354747 rss: 552Mb L: 811/1596 MS: 3 ChangeBit-ChangeASCIIInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:36.6800272Z #2839568	REDUCE cov: 135 ft: 468 corp: 91/10435b lim: 4096 exec/s: 354946 rss: 552Mb L: 756/1596 MS: 2 ChangeBinInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:36.6988278Z #2842765	REDUCE cov: 135 ft: 468 corp: 91/10418b lim: 4096 exec/s: 355345 rss: 552Mb L: 739/1596 MS: 2 ChangeBinInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:36.7308356Z #2850261	REDUCE cov: 135 ft: 468 corp: 91/10405b lim: 4096 exec/s: 356282 rss: 552Mb L: 726/1596 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:36.9409382Z #2894512	REDUCE cov: 135 ft: 468 corp: 91/10396b lim: 4096 exec/s: 361814 rss: 552Mb L: 1587/1587 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:36.9570222Z #2898239	REDUCE cov: 135 ft: 468 corp: 91/10395b lim: 4096 exec/s: 322026 rss: 552Mb L: 23/1587 MS: 2 PersAutoDict-EraseBytes- DE: "\000\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:36.9607428Z #2898971	REDUCE cov: 135 ft: 468 corp: 91/10253b lim: 4096 exec/s: 322107 rss: 552Mb L: 584/1587 MS: 2 EraseBytes-CrossOver-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:37.0223586Z #2912237	REDUCE cov: 135 ft: 468 corp: 91/10222b lim: 4096 exec/s: 323581 rss: 552Mb L: 553/1587 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:37.0879744Z #2927488	REDUCE cov: 135 ft: 468 corp: 91/10209b lim: 4096 exec/s: 325276 rss: 552Mb L: 540/1587 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:37.0976398Z #2929869	REDUCE cov: 135 ft: 468 corp: 91/10196b lim: 4096 exec/s: 325541 rss: 552Mb L: 527/1587 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:37.2998790Z #2978380	REDUCE cov: 135 ft: 468 corp: 91/10188b lim: 4096 exec/s: 330931 rss: 552Mb L: 519/1587 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:37.3067940Z #2980277	REDUCE cov: 135 ft: 468 corp: 91/10171b lim: 4096 exec/s: 331141 rss: 552Mb L: 160/1587 MS: 2 ChangeByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:37.3170245Z #2982997	REDUCE cov: 135 ft: 468 corp: 91/10170b lim: 4096 exec/s: 331444 rss: 552Mb L: 72/1587 MS: 5 ChangeByte-EraseBytes-PersAutoDict-ChangeBinInt-ChangeASCIIInt- DE: "\037\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:37.3433752Z #2987648	REDUCE cov: 135 ft: 468 corp: 91/10169b lim: 4096 exec/s: 331960 rss: 552Mb L: 518/1587 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:37.3728796Z #2994891	REDUCE cov: 135 ft: 468 corp: 91/10164b lim: 4096 exec/s: 332765 rss: 552Mb L: 155/1587 MS: 3 ChangeByte-ChangeBinInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:37.3901111Z #2998737	REDUCE cov: 135 ft: 468 corp: 91/10146b lim: 4096 exec/s: 333193 rss: 552Mb L: 500/1587 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:37.4375601Z #3007753	REDUCE cov: 135 ft: 468 corp: 91/10137b lim: 4096 exec/s: 334194 rss: 552Mb L: 64/1587 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:37.5335604Z #3028005	REDUCE cov: 135 ft: 468 corp: 91/10097b lim: 4096 exec/s: 336445 rss: 552Mb L: 564/1587 MS: 2 EraseBytes-CrossOver-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:37.5802469Z #3036566	REDUCE cov: 135 ft: 468 corp: 91/10090b lim: 4096 exec/s: 337396 rss: 552Mb L: 493/1587 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:37.5959859Z #3039927	REDUCE cov: 135 ft: 468 corp: 91/10084b lim: 4096 exec/s: 337769 rss: 552Mb L: 1581/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:37.6376973Z #3047345	REDUCE cov: 135 ft: 468 corp: 91/10040b lim: 4096 exec/s: 338593 rss: 552Mb L: 520/1581 MS: 3 InsertRepeatedBytes-ChangeASCIIInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:37.6378717Z #3047361	REDUCE cov: 135 ft: 468 corp: 91/10035b lim: 4096 exec/s: 338595 rss: 552Mb L: 515/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:37.7324019Z #3064328	REDUCE cov: 135 ft: 468 corp: 91/10032b lim: 4096 exec/s: 340480 rss: 552Mb L: 490/1581 MS: 2 ShuffleBytes-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:37.7352690Z #3064839	REDUCE cov: 135 ft: 468 corp: 91/10031b lim: 4096 exec/s: 340537 rss: 552Mb L: 71/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:37.7575199Z #3069910	REDUCE cov: 135 ft: 468 corp: 91/10015b lim: 4096 exec/s: 341101 rss: 552Mb L: 474/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:37.7653953Z #3071341	REDUCE cov: 135 ft: 468 corp: 91/10012b lim: 4096 exec/s: 341260 rss: 552Mb L: 512/1581 MS: 1 CrossOver-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:37.7927506Z #3075677	REDUCE cov: 135 ft: 468 corp: 91/9974b lim: 4096 exec/s: 341741 rss: 552Mb L: 474/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:37.8018876Z #3077448	REDUCE cov: 135 ft: 468 corp: 91/9944b lim: 4096 exec/s: 341938 rss: 552Mb L: 444/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:37.9557578Z #3109014	REDUCE cov: 135 ft: 468 corp: 91/9937b lim: 4096 exec/s: 310901 rss: 552Mb L: 406/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:37.9962196Z #3113471	REDUCE cov: 135 ft: 468 corp: 91/9932b lim: 4096 exec/s: 311347 rss: 552Mb L: 469/1581 MS: 2 ChangeASCIIInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:38.0440817Z #3122527	REDUCE cov: 135 ft: 468 corp: 91/9916b lim: 4096 exec/s: 312252 rss: 552Mb L: 292/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:38.3320425Z #3178560	REDUCE cov: 135 ft: 468 corp: 91/9870b lim: 4096 exec/s: 317856 rss: 552Mb L: 398/1581 MS: 3 ChangeBinInt-PersAutoDict-EraseBytes- DE: "\000\000{\366\357\253\033\025"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:38.3576350Z #3182381	REDUCE cov: 135 ft: 468 corp: 91/9845b lim: 4096 exec/s: 318238 rss: 552Mb L: 373/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:38.3657571Z #3184057	REDUCE cov: 135 ft: 468 corp: 91/9793b lim: 4096 exec/s: 318405 rss: 552Mb L: 417/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:38.4546842Z #3202579	REDUCE cov: 135 ft: 468 corp: 91/9790b lim: 4096 exec/s: 320257 rss: 552Mb L: 38/1581 MS: 2 InsertByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:38.5625060Z #3223270	REDUCE cov: 135 ft: 468 corp: 91/9775b lim: 4096 exec/s: 322327 rss: 552Mb L: 577/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:38.5897421Z #3227911	REDUCE cov: 135 ft: 468 corp: 91/9771b lim: 4096 exec/s: 322791 rss: 552Mb L: 573/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:38.6268579Z #3236333	REDUCE cov: 135 ft: 468 corp: 91/9770b lim: 4096 exec/s: 323633 rss: 552Mb L: 416/1581 MS: 2 ShuffleBytes-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:38.6366413Z #3238564	REDUCE cov: 135 ft: 468 corp: 91/9746b lim: 4096 exec/s: 323856 rss: 552Mb L: 349/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:38.6733084Z #3245480	REDUCE cov: 135 ft: 476 corp: 92/10541b lim: 4096 exec/s: 324548 rss: 552Mb L: 795/1581 MS: 1 CopyPart-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:38.7742374Z #3265971	REDUCE cov: 135 ft: 476 corp: 92/10511b lim: 4096 exec/s: 326597 rss: 552Mb L: 543/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:38.8074744Z #3271747	REDUCE cov: 135 ft: 476 corp: 92/10499b lim: 4096 exec/s: 327174 rss: 552Mb L: 404/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:38.8430784Z #3280084	REDUCE cov: 135 ft: 476 corp: 92/10483b lim: 4096 exec/s: 328008 rss: 552Mb L: 527/1581 MS: 2 ChangeBinInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:39.2138556Z #3357945	REDUCE cov: 135 ft: 476 corp: 92/10470b lim: 4096 exec/s: 305267 rss: 552Mb L: 514/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:39.2177404Z #3358846	REDUCE cov: 135 ft: 476 corp: 92/10461b lim: 4096 exec/s: 305349 rss: 552Mb L: 395/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:39.2555182Z #3366062	REDUCE cov: 135 ft: 476 corp: 92/10458b lim: 4096 exec/s: 306005 rss: 552Mb L: 511/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:39.3243839Z #3381258	REDUCE cov: 135 ft: 476 corp: 92/10454b lim: 4096 exec/s: 307387 rss: 552Mb L: 345/1581 MS: 1 CrossOver-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:39.3585236Z #3389164	REDUCE cov: 135 ft: 476 corp: 92/10441b lim: 4096 exec/s: 308105 rss: 552Mb L: 382/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:39.3652073Z #3390605	REDUCE cov: 135 ft: 476 corp: 92/10438b lim: 4096 exec/s: 308236 rss: 552Mb L: 379/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:39.4265776Z #3403511	REDUCE cov: 135 ft: 476 corp: 92/10426b lim: 4096 exec/s: 309410 rss: 552Mb L: 499/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:39.4668362Z #3411432	REDUCE cov: 135 ft: 476 corp: 92/10425b lim: 4096 exec/s: 310130 rss: 552Mb L: 378/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:39.4998276Z #3417359	REDUCE cov: 135 ft: 476 corp: 92/10388b lim: 4096 exec/s: 310669 rss: 552Mb L: 462/1581 MS: 2 ChangeASCIIInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:39.5585496Z #3429527	REDUCE cov: 135 ft: 476 corp: 92/10380b lim: 4096 exec/s: 311775 rss: 552Mb L: 370/1581 MS: 3 ShuffleBytes-ChangeBit-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:39.6109078Z #3441853	REDUCE cov: 135 ft: 476 corp: 92/10372b lim: 4096 exec/s: 312895 rss: 552Mb L: 454/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:39.7559950Z #3473765	REDUCE cov: 135 ft: 476 corp: 92/10359b lim: 4096 exec/s: 315796 rss: 552Mb L: 441/1581 MS: 2 ChangeASCIIInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:39.7733507Z #3476201	REDUCE cov: 135 ft: 476 corp: 92/10357b lim: 4096 exec/s: 316018 rss: 552Mb L: 439/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:39.8010085Z #3482700	REDUCE cov: 135 ft: 476 corp: 92/10341b lim: 4096 exec/s: 316609 rss: 552Mb L: 423/1581 MS: 4 ChangeBinInt-ChangeBit-ChangeBinInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:40.0248566Z #3530208	REDUCE cov: 135 ft: 476 corp: 92/10317b lim: 4096 exec/s: 294184 rss: 552Mb L: 399/1581 MS: 3 CopyPart-ChangeBinInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:40.0389485Z #3533414	REDUCE cov: 135 ft: 476 corp: 92/10309b lim: 4096 exec/s: 294451 rss: 552Mb L: 391/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:40.1746428Z #3563350	REDUCE cov: 135 ft: 476 corp: 92/10287b lim: 4096 exec/s: 296945 rss: 552Mb L: 348/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:40.3977564Z #3614566	REDUCE cov: 135 ft: 476 corp: 92/10285b lim: 4096 exec/s: 301213 rss: 552Mb L: 346/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:40.4926209Z #3636707	REDUCE cov: 135 ft: 476 corp: 92/10280b lim: 4096 exec/s: 303058 rss: 552Mb L: 340/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:40.6278891Z #3667448	REDUCE cov: 135 ft: 476 corp: 92/10272b lim: 4096 exec/s: 305620 rss: 552Mb L: 383/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:40.7249391Z #3690114	REDUCE cov: 135 ft: 476 corp: 92/10259b lim: 4096 exec/s: 307509 rss: 552Mb L: 279/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:40.8148045Z #3710795	REDUCE cov: 135 ft: 476 corp: 92/10241b lim: 4096 exec/s: 309232 rss: 552Mb L: 261/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:40.8905629Z #3727902	REDUCE cov: 135 ft: 476 corp: 92/10234b lim: 4096 exec/s: 310658 rss: 552Mb L: 376/1581 MS: 2 ChangeBit-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:40.9270163Z #3737008	REDUCE cov: 135 ft: 476 corp: 92/10231b lim: 4096 exec/s: 311417 rss: 552Mb L: 343/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:40.9502077Z #3741144	REDUCE cov: 135 ft: 476 corp: 92/10223b lim: 4096 exec/s: 311762 rss: 552Mb L: 253/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:41.0719050Z #3768853	REDUCE cov: 135 ft: 476 corp: 92/10194b lim: 4096 exec/s: 289911 rss: 552Mb L: 224/1581 MS: 4 ChangeBit-ChangeByte-ChangeByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:41.0838848Z #3771675	REDUCE cov: 135 ft: 476 corp: 92/10182b lim: 4096 exec/s: 290128 rss: 552Mb L: 364/1581 MS: 2 ChangeASCIIInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:41.1853502Z #3793541	REDUCE cov: 135 ft: 476 corp: 92/10169b lim: 4096 exec/s: 291810 rss: 552Mb L: 327/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:41.1868797Z #3793878	REDUCE cov: 135 ft: 477 corp: 93/11343b lim: 4096 exec/s: 291836 rss: 552Mb L: 1174/1581 MS: 2 ChangeBit-CopyPart-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:41.2412124Z #3806869	REDUCE cov: 135 ft: 477 corp: 93/11330b lim: 4096 exec/s: 292836 rss: 552Mb L: 211/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:41.3176964Z #3824011	REDUCE cov: 135 ft: 477 corp: 93/11322b lim: 4096 exec/s: 294154 rss: 552Mb L: 356/1581 MS: 2 CMP-EraseBytes- DE: "\000\000\000\325"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:41.4674372Z #3857108	REDUCE cov: 135 ft: 477 corp: 93/11321b lim: 4096 exec/s: 296700 rss: 552Mb L: 37/1581 MS: 2 ShuffleBytes-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:41.5648895Z #3879234	REDUCE cov: 135 ft: 477 corp: 93/11317b lim: 4096 exec/s: 298402 rss: 552Mb L: 352/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:41.7626750Z #3923691	REDUCE cov: 135 ft: 477 corp: 93/11300b lim: 4096 exec/s: 301822 rss: 552Mb L: 194/1581 MS: 2 ChangeBit-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:41.8015763Z #3933352	REDUCE cov: 135 ft: 477 corp: 93/11275b lim: 4096 exec/s: 302565 rss: 552Mb L: 169/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:41.8357822Z #3940106	REDUCE cov: 135 ft: 477 corp: 93/11259b lim: 4096 exec/s: 303085 rss: 552Mb L: 327/1581 MS: 4 ChangeASCIIInt-ChangeASCIIInt-ChangeASCIIInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:41.9313471Z #3963023	REDUCE cov: 135 ft: 477 corp: 93/11251b lim: 4096 exec/s: 304847 rss: 552Mb L: 161/1581 MS: 2 ChangeBit-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:41.9334797Z #3963469	REDUCE cov: 135 ft: 477 corp: 93/11243b lim: 4096 exec/s: 304882 rss: 552Mb L: 153/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:41.9459771Z #3966540	REDUCE cov: 135 ft: 484 corp: 94/11928b lim: 4096 exec/s: 305118 rss: 552Mb L: 685/1581 MS: 1 CopyPart-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:41.9865759Z #3975462	REDUCE cov: 135 ft: 484 corp: 94/11927b lim: 4096 exec/s: 283961 rss: 552Mb L: 152/1581 MS: 2 ChangeByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:42.0081250Z #3980884	REDUCE cov: 135 ft: 484 corp: 94/11917b lim: 4096 exec/s: 284348 rss: 552Mb L: 342/1581 MS: 2 ChangeASCIIInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:42.1056948Z #4005055	REDUCE cov: 135 ft: 484 corp: 94/11916b lim: 4096 exec/s: 286075 rss: 552Mb L: 151/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:42.2196457Z #4031936	REDUCE cov: 135 ft: 484 corp: 94/11903b lim: 4096 exec/s: 287995 rss: 552Mb L: 329/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:42.2538419Z #4040884	REDUCE cov: 135 ft: 484 corp: 94/11896b lim: 4096 exec/s: 288634 rss: 552Mb L: 144/1581 MS: 3 InsertRepeatedBytes-InsertByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:42.3180051Z #4056236	REDUCE cov: 135 ft: 484 corp: 94/11875b lim: 4096 exec/s: 289731 rss: 552Mb L: 123/1581 MS: 2 ChangeBit-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:42.6006681Z #4113953	REDUCE cov: 135 ft: 484 corp: 94/11859b lim: 4096 exec/s: 293853 rss: 552Mb L: 311/1581 MS: 2 ShuffleBytes-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:42.6429873Z #4123244	REDUCE cov: 135 ft: 484 corp: 94/11855b lim: 4096 exec/s: 294517 rss: 552Mb L: 119/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:42.8672114Z #4175795	REDUCE cov: 135 ft: 484 corp: 94/11854b lim: 4096 exec/s: 298271 rss: 552Mb L: 22/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:42.8946942Z #4182971	REDUCE cov: 135 ft: 485 corp: 95/11906b lim: 4096 exec/s: 298783 rss: 552Mb L: 52/1581 MS: 1 CopyPart-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:42.9292546Z #4189572	REDUCE cov: 135 ft: 485 corp: 95/11904b lim: 4096 exec/s: 299255 rss: 552Mb L: 50/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:42.9499182Z #4194304	pulse  cov: 135 ft: 485 corp: 95/11904b lim: 4096 exec/s: 299593 rss: 552Mb
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:42.9620477Z #4197018	REDUCE cov: 135 ft: 485 corp: 95/11902b lim: 4096 exec/s: 279801 rss: 552Mb L: 48/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:43.2631301Z #4258289	REDUCE cov: 135 ft: 485 corp: 95/11901b lim: 4096 exec/s: 283885 rss: 552Mb L: 47/1581 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:43.5897279Z #4326508	REDUCE cov: 135 ft: 485 corp: 95/11898b lim: 4096 exec/s: 288433 rss: 552Mb L: 403/1581 MS: 4 ChangeASCIIInt-ShuffleBytes-ChangeASCIIInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:43.6248659Z #4334889	REDUCE cov: 135 ft: 485 corp: 95/11897b lim: 4096 exec/s: 288992 rss: 552Mb L: 1580/1580 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:43.6464280Z #4340261	REDUCE cov: 135 ft: 485 corp: 95/11888b lim: 4096 exec/s: 289350 rss: 552Mb L: 15/1580 MS: 2 ChangeBinInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:43.8724479Z #4390589	REDUCE cov: 135 ft: 485 corp: 95/11863b lim: 4096 exec/s: 292705 rss: 552Mb L: 304/1580 MS: 3 ShuffleBytes-ChangeBit-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:43.9042448Z #4398501	REDUCE cov: 135 ft: 485 corp: 95/11862b lim: 4096 exec/s: 293233 rss: 552Mb L: 608/1580 MS: 2 CMP-EraseBytes- DE: "\001\000\000\000\000\000\000\354"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:44.0359284Z #4428229	REDUCE cov: 135 ft: 485 corp: 95/11854b lim: 4096 exec/s: 276764 rss: 552Mb L: 171/1580 MS: 3 ChangeBinInt-ShuffleBytes-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:44.9073542Z #4619175	REDUCE cov: 135 ft: 485 corp: 95/11814b lim: 4096 exec/s: 288698 rss: 552Mb L: 287/1580 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:45.0445856Z #4650377	REDUCE cov: 135 ft: 485 corp: 95/11813b lim: 4096 exec/s: 273551 rss: 552Mb L: 402/1580 MS: 2 CopyPart-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:45.1538247Z #4676788	REDUCE cov: 135 ft: 497 corp: 96/12041b lim: 4096 exec/s: 275105 rss: 552Mb L: 228/1580 MS: 1 CopyPart-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:45.1676316Z #4680140	REDUCE cov: 135 ft: 497 corp: 96/12038b lim: 4096 exec/s: 275302 rss: 552Mb L: 1171/1580 MS: 2 ChangeBinInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:45.1929173Z #4685111	REDUCE cov: 135 ft: 497 corp: 96/12030b lim: 4096 exec/s: 275594 rss: 552Mb L: 111/1580 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:45.3105411Z #4713652	REDUCE cov: 135 ft: 497 corp: 96/12025b lim: 4096 exec/s: 277273 rss: 552Mb L: 306/1580 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:45.4212572Z #4738744	REDUCE cov: 135 ft: 497 corp: 96/12022b lim: 4096 exec/s: 278749 rss: 552Mb L: 155/1580 MS: 2 ChangeBit-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:45.6270461Z #4785555	REDUCE cov: 135 ft: 497 corp: 96/12015b lim: 4096 exec/s: 281503 rss: 552Mb L: 395/1580 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:46.1112655Z #4896112	REDUCE cov: 135 ft: 497 corp: 96/12006b lim: 4096 exec/s: 272006 rss: 552Mb L: 11/1580 MS: 2 EraseBytes-PersAutoDict- DE: "\001>"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:46.3542521Z #4950845	REDUCE cov: 135 ft: 497 corp: 96/12005b lim: 4096 exec/s: 275046 rss: 552Mb L: 394/1580 MS: 3 ShuffleBytes-CMP-EraseBytes- DE: "\267\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:46.6139775Z #5012681	REDUCE cov: 135 ft: 497 corp: 96/12001b lim: 4096 exec/s: 278482 rss: 552Mb L: 390/1580 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:46.8749098Z #5072533	REDUCE cov: 135 ft: 497 corp: 96/11988b lim: 4096 exec/s: 281807 rss: 552Mb L: 291/1580 MS: 2 ChangeBinInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:46.9450883Z #5089004	REDUCE cov: 135 ft: 497 corp: 96/11879b lim: 4096 exec/s: 282722 rss: 552Mb L: 1471/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:47.0522678Z #5113406	REDUCE cov: 135 ft: 497 corp: 96/11877b lim: 4096 exec/s: 269126 rss: 552Mb L: 304/1471 MS: 2 ChangeBinInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:47.1345003Z #5131828	REDUCE cov: 135 ft: 497 corp: 96/11856b lim: 4096 exec/s: 270096 rss: 552Mb L: 283/1471 MS: 2 ChangeBinInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:47.2574854Z #5158999	REDUCE cov: 135 ft: 497 corp: 96/11853b lim: 4096 exec/s: 271526 rss: 552Mb L: 8/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:47.4031406Z #5191501	REDUCE cov: 135 ft: 497 corp: 96/11850b lim: 4096 exec/s: 273236 rss: 552Mb L: 288/1471 MS: 2 ChangeBinInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:47.4910788Z #5209919	REDUCE cov: 135 ft: 497 corp: 96/11841b lim: 4096 exec/s: 274206 rss: 552Mb L: 274/1471 MS: 3 ChangeByte-ChangeASCIIInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:47.5351182Z #5219880	REDUCE cov: 135 ft: 497 corp: 96/11840b lim: 4096 exec/s: 274730 rss: 552Mb L: 287/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:47.7184625Z #5256643	REDUCE cov: 135 ft: 497 corp: 96/11802b lim: 4096 exec/s: 276665 rss: 552Mb L: 87/1471 MS: 3 ChangeASCIIInt-CrossOver-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:48.0256783Z #5320857	REDUCE cov: 135 ft: 497 corp: 96/11799b lim: 4096 exec/s: 266042 rss: 552Mb L: 152/1471 MS: 4 ChangeBinInt-ShuffleBytes-ChangeBit-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:48.1759244Z #5350483	REDUCE cov: 135 ft: 497 corp: 96/11774b lim: 4096 exec/s: 267524 rss: 552Mb L: 262/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:48.5209158Z #5425439	REDUCE cov: 135 ft: 497 corp: 96/11773b lim: 4096 exec/s: 271271 rss: 552Mb L: 261/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:48.6443408Z #5449649	REDUCE cov: 135 ft: 497 corp: 96/11771b lim: 4096 exec/s: 272482 rss: 552Mb L: 769/1471 MS: 5 InsertByte-ChangeBinInt-InsertByte-ShuffleBytes-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:48.9771167Z #5518653	REDUCE cov: 135 ft: 497 corp: 96/11770b lim: 4096 exec/s: 262793 rss: 552Mb L: 27/1471 MS: 4 ChangeBinInt-CopyPart-ChangeByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:49.0621150Z #5536269	REDUCE cov: 135 ft: 497 corp: 96/11763b lim: 4096 exec/s: 263631 rss: 552Mb L: 15/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:49.4725401Z #5623020	REDUCE cov: 135 ft: 497 corp: 96/11760b lim: 4096 exec/s: 267762 rss: 552Mb L: 387/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:49.6969362Z #5671691	REDUCE cov: 135 ft: 497 corp: 96/11752b lim: 4096 exec/s: 270080 rss: 552Mb L: 787/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:49.7162544Z #5676162	REDUCE cov: 135 ft: 497 corp: 96/11744b lim: 4096 exec/s: 270293 rss: 552Mb L: 779/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:49.7212862Z #5677308	REDUCE cov: 135 ft: 497 corp: 96/11743b lim: 4096 exec/s: 270348 rss: 552Mb L: 86/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:49.7556433Z #5684354	REDUCE cov: 135 ft: 497 corp: 96/11736b lim: 4096 exec/s: 270683 rss: 552Mb L: 79/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:50.0705610Z #5752465	REDUCE cov: 135 ft: 497 corp: 96/11733b lim: 4096 exec/s: 261475 rss: 552Mb L: 258/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:50.5281373Z #5847541	REDUCE cov: 135 ft: 497 corp: 96/11717b lim: 4096 exec/s: 265797 rss: 552Mb L: 763/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:50.7141367Z #5884370	REDUCE cov: 135 ft: 499 corp: 97/12248b lim: 4096 exec/s: 267471 rss: 552Mb L: 531/1471 MS: 4 ChangeBinInt-CopyPart-CopyPart-PersAutoDict- DE: "\370\000\000\000\000\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:50.7180924Z #5885171	REDUCE cov: 135 ft: 499 corp: 97/12040b lim: 4096 exec/s: 267507 rss: 552Mb L: 323/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:50.7600943Z #5892949	REDUCE cov: 135 ft: 499 corp: 97/12034b lim: 4096 exec/s: 267861 rss: 552Mb L: 317/1471 MS: 3 InsertByte-ChangeASCIIInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:50.7838701Z #5898246	REDUCE cov: 135 ft: 499 corp: 97/12024b lim: 4096 exec/s: 268102 rss: 552Mb L: 307/1471 MS: 2 ChangeBinInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:50.7911093Z #5899664	REDUCE cov: 135 ft: 499 corp: 97/11999b lim: 4096 exec/s: 268166 rss: 552Mb L: 660/1471 MS: 3 ChangeBinInt-ChangeBinInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:50.8205519Z #5904395	REDUCE cov: 135 ft: 499 corp: 97/11986b lim: 4096 exec/s: 268381 rss: 552Mb L: 294/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:51.1129149Z #5964745	REDUCE cov: 135 ft: 499 corp: 97/11971b lim: 4096 exec/s: 259336 rss: 552Mb L: 279/1471 MS: 5 ShuffleBytes-ShuffleBytes-EraseBytes-InsertRepeatedBytes-PersAutoDict- DE: "\377\377\377\377"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:51.2760660Z #5999127	REDUCE cov: 135 ft: 499 corp: 97/11946b lim: 4096 exec/s: 260831 rss: 552Mb L: 635/1471 MS: 2 ChangeBinInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:51.3418896Z #6012698	REDUCE cov: 135 ft: 499 corp: 97/11945b lim: 4096 exec/s: 261421 rss: 552Mb L: 10/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:51.8858433Z #6125739	REDUCE cov: 135 ft: 499 corp: 97/11943b lim: 4096 exec/s: 266336 rss: 552Mb L: 226/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:52.2772816Z #6208206	REDUCE cov: 135 ft: 499 corp: 97/11936b lim: 4096 exec/s: 258675 rss: 552Mb L: 756/1471 MS: 2 ShuffleBytes-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:52.5326561Z #6260635	REDUCE cov: 135 ft: 499 corp: 97/11925b lim: 4096 exec/s: 260859 rss: 552Mb L: 376/1471 MS: 4 ShuffleBytes-CrossOver-ChangeASCIIInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:52.6623675Z #6286955	REDUCE cov: 135 ft: 499 corp: 97/11923b lim: 4096 exec/s: 261956 rss: 552Mb L: 277/1471 MS: 5 EraseBytes-ChangeASCIIInt-ChangeByte-InsertRepeatedBytes-PersAutoDict- DE: "\000\000\000\372"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:53.2796963Z #6416607	REDUCE cov: 135 ft: 499 corp: 97/11920b lim: 4096 exec/s: 256664 rss: 552Mb L: 753/1471 MS: 2 ChangeByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:54.1517253Z #6595141	REDUCE cov: 135 ft: 499 corp: 97/11895b lim: 4096 exec/s: 253659 rss: 552Mb L: 583/1471 MS: 4 ChangeByte-ShuffleBytes-PersAutoDict-EraseBytes- DE: "\376\377\377\374"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:54.4795173Z #6663407	REDUCE cov: 135 ft: 499 corp: 97/11894b lim: 4096 exec/s: 256284 rss: 552Mb L: 7/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:54.6628784Z #6703143	REDUCE cov: 135 ft: 499 corp: 97/11891b lim: 4096 exec/s: 257813 rss: 552Mb L: 373/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:54.8352480Z #6740314	REDUCE cov: 135 ft: 499 corp: 97/11878b lim: 4096 exec/s: 259242 rss: 552Mb L: 622/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:55.5635528Z #6893930	REDUCE cov: 135 ft: 499 corp: 97/11877b lim: 4096 exec/s: 255330 rss: 552Mb L: 78/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:55.6206141Z #6904983	REDUCE cov: 135 ft: 499 corp: 97/11876b lim: 4096 exec/s: 255740 rss: 552Mb L: 54/1471 MS: 3 CopyPart-EraseBytes-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:56.1732189Z #7020504	REDUCE cov: 135 ft: 499 corp: 97/11873b lim: 4096 exec/s: 250732 rss: 552Mb L: 619/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:56.1835070Z #7022863	REDUCE cov: 135 ft: 499 corp: 97/11872b lim: 4096 exec/s: 250816 rss: 552Mb L: 72/1471 MS: 4 EraseBytes-InsertByte-ChangeByte-ChangeASCIIInt-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:56.6408925Z #7121304	REDUCE cov: 135 ft: 499 corp: 97/11871b lim: 4096 exec/s: 254332 rss: 552Mb L: 71/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:57.8337367Z #7371830	REDUCE cov: 135 ft: 499 corp: 97/11863b lim: 4096 exec/s: 254201 rss: 552Mb L: 250/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:58.8106178Z #7577026	REDUCE cov: 135 ft: 499 corp: 97/11861b lim: 4096 exec/s: 252567 rss: 552Mb L: 33/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:58.8699720Z #7589022	REDUCE cov: 135 ft: 499 corp: 97/11848b lim: 4096 exec/s: 252967 rss: 552Mb L: 740/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:58.9437397Z #7604133	REDUCE cov: 135 ft: 499 corp: 97/11840b lim: 4096 exec/s: 253471 rss: 552Mb L: 732/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:58.9583950Z #7607295	REDUCE cov: 135 ft: 499 corp: 97/11827b lim: 4096 exec/s: 245396 rss: 552Mb L: 606/1471 MS: 2 ChangeByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:59.1083998Z #7638622	REDUCE cov: 135 ft: 499 corp: 97/11811b lim: 4096 exec/s: 246407 rss: 552Mb L: 716/1471 MS: 2 ChangeBit-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:59.4686007Z #7716623	REDUCE cov: 135 ft: 499 corp: 97/11810b lim: 4096 exec/s: 248923 rss: 552Mb L: 715/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:20:59.8569682Z #7800601	REDUCE cov: 135 ft: 499 corp: 97/11803b lim: 4096 exec/s: 251632 rss: 552Mb L: 79/1471 MS: 3 CopyPart-ChangeBit-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:00.0061204Z #7832622	REDUCE cov: 135 ft: 499 corp: 97/11790b lim: 4096 exec/s: 244769 rss: 552Mb L: 58/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:00.3105008Z #7896693	REDUCE cov: 135 ft: 499 corp: 97/11789b lim: 4096 exec/s: 246771 rss: 552Mb L: 7/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:01.1993615Z #8085784	REDUCE cov: 135 ft: 499 corp: 97/11780b lim: 4096 exec/s: 245023 rss: 552Mb L: 706/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:01.2558180Z #8099371	REDUCE cov: 135 ft: 499 corp: 97/11763b lim: 4096 exec/s: 245435 rss: 552Mb L: 356/1471 MS: 2 ChangeASCIIInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:01.5427519Z #8161765	REDUCE cov: 135 ft: 499 corp: 97/11754b lim: 4096 exec/s: 247326 rss: 552Mb L: 74/1471 MS: 4 InsertRepeatedBytes-ChangeBinInt-ShuffleBytes-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:01.6940793Z #8193942	REDUCE cov: 135 ft: 499 corp: 97/11738b lim: 4096 exec/s: 248301 rss: 552Mb L: 690/1471 MS: 2 ChangeBit-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:02.3484959Z #8330783	REDUCE cov: 135 ft: 499 corp: 97/11735b lim: 4096 exec/s: 245023 rss: 552Mb L: 353/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:02.5153642Z #8366177	REDUCE cov: 135 ft: 499 corp: 97/11733b lim: 4096 exec/s: 246064 rss: 552Mb L: 688/1471 MS: 4 InsertByte-ChangeByte-ChangeBit-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:02.6163314Z #8388608	pulse  cov: 135 ft: 499 corp: 97/11733b lim: 4096 exec/s: 246723 rss: 552Mb
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:03.6738712Z #8616971	REDUCE cov: 135 ft: 499 corp: 97/11731b lim: 4096 exec/s: 246199 rss: 552Mb L: 31/1471 MS: 4 CopyPart-CopyPart-EraseBytes-InsertByte-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:04.2224503Z #8732378	REDUCE cov: 135 ft: 499 corp: 97/11730b lim: 4096 exec/s: 242566 rss: 552Mb L: 14/1471 MS: 2 EraseBytes-CopyPart-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:04.3850943Z #8767784	REDUCE cov: 135 ft: 499 corp: 97/11717b lim: 4096 exec/s: 243549 rss: 552Mb L: 675/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:04.6621148Z #8828405	REDUCE cov: 135 ft: 499 corp: 97/11704b lim: 4096 exec/s: 245233 rss: 552Mb L: 662/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:04.7453283Z #8846322	REDUCE cov: 135 ft: 499 corp: 97/11702b lim: 4096 exec/s: 245731 rss: 552Mb L: 23/1471 MS: 2 CopyPart-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:04.8004998Z #8857674	REDUCE cov: 135 ft: 499 corp: 97/11689b lim: 4096 exec/s: 246046 rss: 552Mb L: 649/1471 MS: 2 ChangeBinInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:04.9174826Z #8881565	REDUCE cov: 135 ft: 499 corp: 97/11688b lim: 4096 exec/s: 246710 rss: 552Mb L: 78/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:04.9886964Z #8896482	REDUCE cov: 135 ft: 499 corp: 97/11686b lim: 4096 exec/s: 240445 rss: 552Mb L: 224/1471 MS: 2 ShuffleBytes-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:05.2311786Z #8948856	REDUCE cov: 135 ft: 499 corp: 97/11685b lim: 4096 exec/s: 241860 rss: 552Mb L: 648/1471 MS: 4 CopyPart-ChangeBinInt-ChangeASCIIInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:05.2354256Z #8949708	REDUCE cov: 135 ft: 499 corp: 97/11684b lim: 4096 exec/s: 241884 rss: 552Mb L: 13/1471 MS: 2 ChangeBit-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:05.5470984Z #9016659	REDUCE cov: 135 ft: 499 corp: 97/11676b lim: 4096 exec/s: 243693 rss: 552Mb L: 242/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:05.6886195Z #9046295	REDUCE cov: 135 ft: 499 corp: 97/11675b lim: 4096 exec/s: 244494 rss: 552Mb L: 241/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:06.0607156Z #9128327	REDUCE cov: 135 ft: 499 corp: 97/11674b lim: 4096 exec/s: 240219 rss: 552Mb L: 77/1471 MS: 2 ChangeBit-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:06.2562571Z #9170713	REDUCE cov: 135 ft: 499 corp: 97/11673b lim: 4096 exec/s: 241334 rss: 552Mb L: 647/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:07.4049640Z #9426140	REDUCE cov: 135 ft: 499 corp: 97/11672b lim: 4096 exec/s: 241695 rss: 552Mb L: 273/1471 MS: 2 ShuffleBytes-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:07.4261215Z #9431229	REDUCE cov: 135 ft: 499 corp: 97/11664b lim: 4096 exec/s: 241826 rss: 552Mb L: 598/1471 MS: 4 ChangeBit-ChangeASCIIInt-ChangeBinInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:07.4269593Z #9431380	REDUCE cov: 135 ft: 499 corp: 97/11661b lim: 4096 exec/s: 241830 rss: 552Mb L: 270/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:07.7075781Z #9494461	REDUCE cov: 135 ft: 511 corp: 98/12101b lim: 4096 exec/s: 243447 rss: 552Mb L: 440/1471 MS: 1 CopyPart-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:07.8410711Z #9523833	REDUCE cov: 135 ft: 511 corp: 98/12098b lim: 4096 exec/s: 244200 rss: 552Mb L: 238/1471 MS: 2 CMP-EraseBytes- DE: "#\000\000\000\000\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:07.9914016Z #9557075	REDUCE cov: 135 ft: 511 corp: 98/12095b lim: 4096 exec/s: 238926 rss: 552Mb L: 215/1471 MS: 2 ChangeByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:08.2693000Z #9617666	REDUCE cov: 135 ft: 512 corp: 99/12114b lim: 4096 exec/s: 240441 rss: 552Mb L: 19/1471 MS: 1 CopyPart-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:08.3240276Z #9628005	REDUCE cov: 135 ft: 512 corp: 99/12112b lim: 4096 exec/s: 240700 rss: 552Mb L: 17/1471 MS: 4 ChangeBit-InsertByte-ChangeByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:08.8400700Z #9740717	REDUCE cov: 135 ft: 512 corp: 99/12099b lim: 4096 exec/s: 243517 rss: 552Mb L: 59/1471 MS: 2 ChangeASCIIInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:09.1895069Z #9817323	REDUCE cov: 135 ft: 512 corp: 99/12089b lim: 4096 exec/s: 239446 rss: 552Mb L: 588/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:09.3268538Z #9847459	REDUCE cov: 135 ft: 512 corp: 99/12076b lim: 4096 exec/s: 240181 rss: 552Mb L: 575/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:09.4560466Z #9877237	REDUCE cov: 135 ft: 512 corp: 99/12047b lim: 4096 exec/s: 240908 rss: 552Mb L: 186/1471 MS: 3 EraseBytes-ShuffleBytes-CrossOver-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:09.4819430Z #9881758	REDUCE cov: 135 ft: 512 corp: 99/12035b lim: 4096 exec/s: 241018 rss: 552Mb L: 174/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:09.4841054Z #9882196	REDUCE cov: 135 ft: 512 corp: 99/12028b lim: 4096 exec/s: 241029 rss: 552Mb L: 167/1471 MS: 3 CMP-ChangeASCIIInt-EraseBytes- DE: "\356\000\000\000\000\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:09.5154976Z #9889648	REDUCE cov: 135 ft: 512 corp: 99/12027b lim: 4096 exec/s: 241210 rss: 552Mb L: 53/1471 MS: 2 CMP-EraseBytes- DE: "\001\000\000\000\000\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:09.5212178Z #9891110	REDUCE cov: 135 ft: 512 corp: 99/12011b lim: 4096 exec/s: 241246 rss: 552Mb L: 151/1471 MS: 2 ChangeBit-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:10.0152274Z #9995287	REDUCE cov: 135 ft: 512 corp: 99/12004b lim: 4096 exec/s: 237983 rss: 552Mb L: 144/1471 MS: 2 ChangeASCIIInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:10.5499991Z #10112104	REDUCE cov: 135 ft: 512 corp: 99/12000b lim: 4096 exec/s: 240764 rss: 552Mb L: 78/1471 MS: 2 EraseBytes-ShuffleBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:10.5844261Z #10118730	REDUCE cov: 135 ft: 512 corp: 99/11999b lim: 4096 exec/s: 240922 rss: 552Mb L: 16/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:10.7942134Z #10166176	REDUCE cov: 135 ft: 512 corp: 99/11993b lim: 4096 exec/s: 242051 rss: 552Mb L: 264/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:11.2170858Z #10257419	REDUCE cov: 135 ft: 512 corp: 99/11985b lim: 4096 exec/s: 238544 rss: 552Mb L: 639/1471 MS: 3 ChangeASCIIInt-ChangeByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:11.4632130Z #10312656	REDUCE cov: 135 ft: 512 corp: 99/11976b lim: 4096 exec/s: 239829 rss: 552Mb L: 344/1471 MS: 2 ChangeByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:12.0969901Z #10450287	REDUCE cov: 135 ft: 512 corp: 99/11969b lim: 4096 exec/s: 237506 rss: 552Mb L: 71/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:12.9399270Z #10635394	REDUCE cov: 135 ft: 512 corp: 99/11953b lim: 4096 exec/s: 241713 rss: 552Mb L: 623/1471 MS: 2 ChangeBit-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:13.7923383Z #10821702	REDUCE cov: 135 ft: 512 corp: 99/11947b lim: 4096 exec/s: 240482 rss: 552Mb L: 232/1471 MS: 3 EraseBytes-ChangeBit-ChangeBit-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:14.2655172Z #10922713	REDUCE cov: 135 ft: 512 corp: 99/11940b lim: 4096 exec/s: 237450 rss: 552Mb L: 225/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:14.2941813Z #10928000	REDUCE cov: 135 ft: 512 corp: 99/11938b lim: 4096 exec/s: 237565 rss: 552Mb L: 223/1471 MS: 2 ChangeASCIIInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:14.5755478Z #10991761	REDUCE cov: 135 ft: 512 corp: 99/11937b lim: 4096 exec/s: 238951 rss: 552Mb L: 13/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:15.0582667Z #11099113	REDUCE cov: 135 ft: 512 corp: 99/11931b lim: 4096 exec/s: 236151 rss: 552Mb L: 217/1471 MS: 2 PersAutoDict-EraseBytes- DE: "\037\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:15.1706372Z #11121720	REDUCE cov: 135 ft: 512 corp: 99/11919b lim: 4096 exec/s: 236632 rss: 552Mb L: 332/1471 MS: 2 CopyPart-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:15.3682825Z #11166116	REDUCE cov: 135 ft: 512 corp: 99/11911b lim: 4096 exec/s: 237576 rss: 552Mb L: 567/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:16.3875501Z #11393352	REDUCE cov: 135 ft: 512 corp: 99/11910b lim: 4096 exec/s: 237361 rss: 552Mb L: 143/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:16.7353576Z #11471509	REDUCE cov: 135 ft: 512 corp: 99/11907b lim: 4096 exec/s: 238989 rss: 552Mb L: 261/1471 MS: 2 ChangeBinInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:16.9843802Z #11525607	REDUCE cov: 135 ft: 512 corp: 99/11906b lim: 4096 exec/s: 235216 rss: 552Mb L: 12/1471 MS: 3 CrossOver-ChangeByte-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:17.4228410Z #11623313	REDUCE cov: 135 ft: 512 corp: 99/11904b lim: 4096 exec/s: 237210 rss: 552Mb L: 215/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:18.0511413Z #11763519	REDUCE cov: 135 ft: 513 corp: 100/11992b lim: 4096 exec/s: 235270 rss: 552Mb L: 88/1471 MS: 1 CopyPart-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:18.5171344Z #11864995	REDUCE cov: 135 ft: 513 corp: 100/11984b lim: 4096 exec/s: 237299 rss: 552Mb L: 216/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:19.1318249Z #12003606	REDUCE cov: 135 ft: 513 corp: 100/11971b lim: 4096 exec/s: 235364 rss: 552Mb L: 248/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:19.2192259Z #12023342	REDUCE cov: 135 ft: 513 corp: 100/11961b lim: 4096 exec/s: 235751 rss: 552Mb L: 557/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:19.3731337Z #12058210	REDUCE cov: 135 ft: 513 corp: 100/11951b lim: 4096 exec/s: 236435 rss: 552Mb L: 277/1471 MS: 3 PersAutoDict-PersAutoDict-EraseBytes- DE: "\007\000"-"\344\377\377\377"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:20.7992634Z #12381568	REDUCE cov: 135 ft: 513 corp: 100/11923b lim: 4096 exec/s: 238107 rss: 552Mb L: 269/1471 MS: 3 EraseBytes-ChangeByte-ChangeByte-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:20.8505899Z #12394227	REDUCE cov: 135 ft: 513 corp: 100/11917b lim: 4096 exec/s: 238350 rss: 552Mb L: 263/1471 MS: 4 ChangeBit-ChangeASCIIInt-EraseBytes-CopyPart-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:21.0558237Z #12440161	REDUCE cov: 135 ft: 513 corp: 100/11916b lim: 4096 exec/s: 234720 rss: 552Mb L: 214/1471 MS: 4 ShuffleBytes-CopyPart-ChangeASCIIInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:21.5065830Z #12542697	REDUCE cov: 135 ft: 513 corp: 100/11913b lim: 4096 exec/s: 236654 rss: 552Mb L: 554/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:21.8569432Z #12621058	REDUCE cov: 135 ft: 513 corp: 100/11909b lim: 4096 exec/s: 238133 rss: 552Mb L: 60/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:21.9713434Z #12647869	REDUCE cov: 135 ft: 513 corp: 100/11906b lim: 4096 exec/s: 234219 rss: 552Mb L: 551/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:22.6488099Z #12803465	REDUCE cov: 135 ft: 513 corp: 100/11900b lim: 4096 exec/s: 237101 rss: 552Mb L: 617/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:24.3990060Z #13199247	REDUCE cov: 135 ft: 513 corp: 100/11877b lim: 4096 exec/s: 235700 rss: 552Mb L: 129/1471 MS: 2 ChangeBinInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:24.4733439Z #13216088	REDUCE cov: 135 ft: 513 corp: 100/11865b lim: 4096 exec/s: 236001 rss: 552Mb L: 202/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:25.6918292Z #13496124	REDUCE cov: 135 ft: 513 corp: 100/11852b lim: 4096 exec/s: 236774 rss: 552Mb L: 604/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:26.2232366Z #13617070	REDUCE cov: 135 ft: 513 corp: 100/11851b lim: 4096 exec/s: 234777 rss: 552Mb L: 128/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:26.2782587Z #13629826	REDUCE cov: 135 ft: 513 corp: 100/11850b lim: 4096 exec/s: 234997 rss: 552Mb L: 247/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:27.4624716Z #13900587	REDUCE cov: 135 ft: 513 corp: 100/11842b lim: 4096 exec/s: 235603 rss: 552Mb L: 120/1471 MS: 1 EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:27.7458950Z #13964147	REDUCE cov: 135 ft: 513 corp: 100/11832b lim: 4096 exec/s: 236680 rss: 552Mb L: 26/1471 MS: 5 CrossOver-PersAutoDict-InsertRepeatedBytes-EraseBytes-EraseBytes- DE: "\001\000\000\000\000\000\000\000"-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.7025946Z #14180935	REDUCE cov: 135 ft: 513 corp: 100/11829b lim: 4096 exec/s: 236348 rss: 552Mb L: 548/1471 MS: 3 ChangeBit-ChangeBinInt-EraseBytes-
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.9544379Z #14236940	DONE   cov: 135 ft: 513 corp: 100/11829b lim: 4096 exec/s: 233392 rss: 552Mb
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.9545653Z ###### Recommended dictionary. ######
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.9546363Z "\001\000\000\000" # Uses: 37167
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.9546925Z "&\000\000\000\000\000\000\000" # Uses: 36847
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.9547628Z "\000\000\000\364" # Uses: 36653
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.9548273Z "\000\000\000\000" # Uses: 36580
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.9548808Z "\001\000\000^" # Uses: 36891
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.9549303Z "G\000\000\000" # Uses: 36429
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.9549802Z "\376\377\377\324" # Uses: 36726
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.9550310Z ")LOG" # Uses: 36881
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.9550755Z "\000\011" # Uses: 37002
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.9551231Z "\007\000" # Uses: 36478
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.9551908Z "\377\377\377\262" # Uses: 36254
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.9552444Z "\344\377\377\377" # Uses: 36456
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.9552968Z "\003\000\000\000" # Uses: 36433
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.9553488Z "\253\263\376\367" # Uses: 36084
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.9554173Z "<\000\000\000\000\000\000\000" # Uses: 35975
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.9554784Z "\030\000\000\000" # Uses: 36413
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.9555310Z "\376\377\377\374" # Uses: 36322
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.9555858Z "\022E\006\357\026|\000\000" # Uses: 35989
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.9556382Z "\001\000\000\000\000\000\000'" # Uses: 36335
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.9556761Z "\377\377\377\377" # Uses: 35888
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.9557107Z "\332\242\013\357\026|\000\000" # Uses: 35867
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.9557384Z "\000\000\000\372" # Uses: 35076
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.9557631Z "\000\000{\366\357\253\033\025" # Uses: 34381
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.9557908Z "\377\377\377\377\377\377\377\222" # Uses: 33358
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.9558174Z "\001>" # Uses: 32980
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.9558389Z "\336\011\376\356f|\000\000" # Uses: 33176
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.9558645Z "\014\000" # Uses: 32546
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.9558860Z "\376\377\377\377" # Uses: 32106
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.9559094Z "G\001\000e" # Uses: 31595
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.9559311Z "\037\000" # Uses: 32027
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.9559555Z "\370\000\000\000\000\000\000\000" # Uses: 30172
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.9559843Z "\001\014h\357\026|\000\000" # Uses: 29931
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.9560098Z "\210@\"\357\246{\000\000" # Uses: 28591
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.9560352Z "\000\000{V\357\037\366p" # Uses: 27366
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.9560606Z "\000\000\000\325" # Uses: 24555
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.9560852Z "\001\000\000\000\000\000\000\354" # Uses: 22934
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.9561115Z "\267\000" # Uses: 21686
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.9561337Z "#\000\000\000\000\000\000\000" # Uses: 10633
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.9561952Z "\356\000\000\000\000\000\000\000" # Uses: 9923
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.9562443Z "\001\000\000\000\000\000\000\000" # Uses: 9707
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.9562920Z ###### End of recommended dictionary. ######
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:28.9563427Z Done 14236940 runs in 61 second(s)
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:29.1535961Z make: Leaving directory '/home/runner/work/soc-home-lab/soc-home-lab/labs/fuzzing-re'
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:29.1662927Z Post job cleanup.
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:29.2562434Z [command]/usr/bin/git version
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:29.2610485Z git version 2.56.1
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:29.2650666Z Temporarily overriding HOME='/home/runner/work/_temp/66066b5b-3e79-40ec-9bf3-a28dff697745' before making global git config changes
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:29.2652174Z Adding repository directory to the temporary git global config as a safe directory
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:29.2655949Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/soc-home-lab/soc-home-lab
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:29.2698927Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:29.2737095Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:29.3093124Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:29.3136626Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:29.3472796Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:29.3508752Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:29.3975193Z Cleaning up orphan processes
+fuzz-smoke	UNKNOWN STEP	2026-12-31T17:21:29.4372183Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+pytest	UNKNOWN STEP	﻿2026-12-31T17:20:11.6676995Z Current runner version: '2.338.2'
+pytest	UNKNOWN STEP	2026-12-31T17:20:11.6698410Z ##[group]Runner Image Provisioner
+pytest	UNKNOWN STEP	2026-12-31T17:20:11.6699145Z Hosted Compute Agent
+pytest	UNKNOWN STEP	2026-12-31T17:20:11.6699720Z Version: 20261207.648
+pytest	UNKNOWN STEP	2026-12-31T17:20:11.6700236Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+pytest	UNKNOWN STEP	2026-12-31T17:20:11.6700815Z Build Date: 2026-12-07T12:11:09Z
+pytest	UNKNOWN STEP	2026-12-31T17:20:11.6701444Z Worker ID: {12917d16-9589-4ead-be22-43b8b332b928}
+pytest	UNKNOWN STEP	2026-12-31T17:20:11.6702069Z Region: centralus
+pytest	UNKNOWN STEP	2026-12-31T17:20:11.6702817Z Cloud: Azure
+pytest	UNKNOWN STEP	2026-12-31T17:20:11.6703279Z ##[endgroup]
+pytest	UNKNOWN STEP	2026-12-31T17:20:11.6704532Z ##[group]Operating System
+pytest	UNKNOWN STEP	2026-12-31T17:20:11.6705145Z Ubuntu
+pytest	UNKNOWN STEP	2026-12-31T17:20:11.6705608Z 26.04.1
+pytest	UNKNOWN STEP	2026-12-31T17:20:11.6706066Z LTS
+pytest	UNKNOWN STEP	2026-12-31T17:20:11.6706492Z ##[endgroup]
+pytest	UNKNOWN STEP	2026-12-31T17:20:11.6706940Z ##[group]Runner Image
+pytest	UNKNOWN STEP	2026-12-31T17:20:11.6707484Z Image: ubuntu-26.04
+pytest	UNKNOWN STEP	2026-12-31T17:20:11.6707988Z Version: 20261214.36.1
+pytest	UNKNOWN STEP	2026-12-31T17:20:11.6709453Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+pytest	UNKNOWN STEP	2026-12-31T17:20:11.6710770Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+pytest	UNKNOWN STEP	2026-12-31T17:20:11.6711653Z ##[endgroup]
+pytest	UNKNOWN STEP	2026-12-31T17:20:11.6712690Z ##[group]GITHUB_TOKEN Permissions
+pytest	UNKNOWN STEP	2026-12-31T17:20:11.6714419Z Contents: read
+pytest	UNKNOWN STEP	2026-12-31T17:20:11.6714899Z Metadata: read
+pytest	UNKNOWN STEP	2026-12-31T17:20:11.6715439Z ##[endgroup]
+pytest	UNKNOWN STEP	2026-12-31T17:20:11.6717241Z Secret source: Actions
+pytest	UNKNOWN STEP	2026-12-31T17:20:11.6718102Z Cache mode: write
+pytest	UNKNOWN STEP	2026-12-31T17:20:11.6718675Z Prepare workflow directory
+pytest	UNKNOWN STEP	2026-12-31T17:20:11.7003331Z Prepare all required actions
+pytest	UNKNOWN STEP	2026-12-31T17:20:11.7064689Z Getting action download info
+pytest	UNKNOWN STEP	2026-12-31T17:20:11.9716407Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.0597265Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.2591488Z Complete job name: pytest
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3086983Z ##[group]Run actions/checkout@v4
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3087398Z with:
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3087643Z   persist-credentials: false
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3087927Z   repository: szzxli/soc-home-lab
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3089791Z   token: ***
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3090021Z   ssh-strict: true
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3090257Z   ssh-user: git
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3090485Z   clean: true
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3090724Z   sparse-checkout-cone-mode: true
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3090998Z   fetch-depth: 1
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3091231Z   fetch-tags: false
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3091469Z   show-progress: true
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3091706Z   lfs: false
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3091926Z   submodules: false
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3092173Z   set-safe-directory: true
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3092605Z   allow-unsafe-pr-checkout: false
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3092954Z ##[endgroup]
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3718390Z Syncing repository: szzxli/soc-home-lab
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3719923Z ##[group]Getting Git version info
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3720638Z Working directory is '/home/runner/work/soc-home-lab/soc-home-lab'
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3721585Z [command]/usr/bin/git version
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3722027Z git version 2.56.1
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3733053Z ##[endgroup]
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3738418Z Temporarily overriding HOME='/home/runner/work/_temp/05002766-542a-40c6-bc76-977231dc6364' before making global git config changes
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3739615Z Adding repository directory to the temporary git global config as a safe directory
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3742157Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/soc-home-lab/soc-home-lab
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3795707Z Deleting the contents of '/home/runner/work/soc-home-lab/soc-home-lab'
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3803540Z ##[group]Initializing the repository
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3806523Z [command]/usr/bin/git init /home/runner/work/soc-home-lab/soc-home-lab
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3886972Z hint: Using 'master' as the name for the initial branch. This default branch name
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3888766Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3890026Z hint: to use in all of your new repositories, which will suppress this warning,
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3891079Z hint: call:
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3891571Z hint:
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3892026Z hint: 	git config --global init.defaultBranch <name>
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3892901Z hint:
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3893417Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3894315Z hint: 'development'. The just-created branch can be renamed via this command:
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3894949Z hint:
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3895290Z hint: 	git branch -m <name>
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3895679Z hint:
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3896197Z hint: Disable this message with "git config set advice.defaultBranchName false"
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3897109Z Initialized empty Git repository in /home/runner/work/soc-home-lab/soc-home-lab/.git/
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3912702Z [command]/usr/bin/git remote add origin https://github.com/szzxli/soc-home-lab
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3958369Z ##[endgroup]
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3958809Z ##[group]Disabling automatic garbage collection
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3962375Z [command]/usr/bin/git config --local gc.auto 0
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3993106Z ##[endgroup]
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3993591Z ##[group]Setting up auth
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.3998550Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.4029673Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.4364738Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.4391806Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.4599957Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.4625692Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.4826814Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.4858334Z ##[endgroup]
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.4859022Z ##[group]Fetching the repository
+pytest	UNKNOWN STEP	2026-12-31T17:20:12.4864926Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +761fb17bca77ed21cbd50df98fdfc0c0545aeab9:refs/remotes/origin/main
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.2474658Z From https://github.com/szzxli/soc-home-lab
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.2476048Z  * [new ref]         761fb17bca77ed21cbd50df98fdfc0c0545aeab9 -> origin/main
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.2478982Z ##[endgroup]
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.2479966Z ##[group]Determining the checkout info
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.2481146Z ##[endgroup]
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.2481982Z [command]/usr/bin/git sparse-checkout disable
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.2519971Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.2543656Z ##[group]Checking out the ref
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.2546112Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.3118646Z Switched to a new branch 'main'
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.3122180Z branch 'main' set up to track 'origin/main'.
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.3128846Z ##[endgroup]
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.3161808Z [command]/usr/bin/git log -1 --format=%H
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.3181398Z 761fb17bca77ed21cbd50df98fdfc0c0545aeab9
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.3188759Z ##[group]Removing auth
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.3190499Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.3214130Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.3419671Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.3436956Z http.https://github.com/.extraheader
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.3441558Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.3468719Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.3665168Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.3687790Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.3882127Z ##[endgroup]
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.4114635Z ##[group]Run actions/setup-python@v5
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.4115339Z with:
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.4115863Z   python-version: 3.12
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.4116450Z   check-latest: false
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.4121910Z   token: ***
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.4122556Z   update-environment: true
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.4123207Z   allow-prereleases: false
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.4123824Z   freethreaded: false
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.4124392Z ##[endgroup]
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.4961230Z ##[group]Installed versions
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.5027687Z (node:2202) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.5030235Z (Use `node --trace-deprecation ...` to show where the warning was created)
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.5031748Z Successfully set up CPython (3.12.16)
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.5033483Z ##[endgroup]
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.5307961Z ##[group]Run python -m pip install --quiet pytest requests pysigma "pyelftools>=0.30" scikit-learn pyyaml
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.5311424Z ^[[36;1mpython -m pip install --quiet pytest requests pysigma "pyelftools>=0.30" scikit-learn pyyaml^[[0m
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.5367003Z shell: /usr/bin/bash -e {0}
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.5367668Z env:
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.5368322Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.5369379Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.5370426Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.5371367Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.5372309Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.5373414Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+pytest	UNKNOWN STEP	2026-12-31T17:20:13.5374244Z ##[endgroup]
+pytest	UNKNOWN STEP	2026-12-31T17:20:24.9638240Z ##[group]Run set -e
+pytest	UNKNOWN STEP	2026-12-31T17:20:24.9638462Z ^[[36;1mset -e^[[0m
+pytest	UNKNOWN STEP	2026-12-31T17:20:24.9638607Z ^[[36;1mfor suite in \^[[0m
+pytest	UNKNOWN STEP	2026-12-31T17:20:24.9638769Z ^[[36;1m  web/tests \^[[0m
+pytest	UNKNOWN STEP	2026-12-31T17:20:24.9638920Z ^[[36;1m  tools/tests \^[[0m
+pytest	UNKNOWN STEP	2026-12-31T17:20:24.9639086Z ^[[36;1m  02-python-ioc-analyzer/tests \^[[0m
+pytest	UNKNOWN STEP	2026-12-31T17:20:24.9639268Z ^[[36;1m  04-rea-triage/tests \^[[0m
+pytest	UNKNOWN STEP	2026-12-31T17:20:24.9639485Z ^[[36;1m  05-soc-skills/skills/intent-drift-ledger/tests \^[[0m
+pytest	UNKNOWN STEP	2026-12-31T17:20:24.9639693Z ^[[36;1m  07-kev-hunting/tests \^[[0m
+pytest	UNKNOWN STEP	2026-12-31T17:20:24.9639870Z ^[[36;1m  08-nodered-flow-audit/tests \^[[0m
+pytest	UNKNOWN STEP	2026-12-31T17:20:24.9640046Z ^[[36;1m  09-pcap-forensics/tests \^[[0m
+pytest	UNKNOWN STEP	2026-12-31T17:20:24.9640217Z ^[[36;1m  10-multi-agent-lab/tests \^[[0m
+pytest	UNKNOWN STEP	2026-12-31T17:20:24.9640392Z ^[[36;1m  11-mcp-config-scan/tests \^[[0m
+pytest	UNKNOWN STEP	2026-12-31T17:20:24.9640567Z ^[[36;1m  labs/fuzzing-re/tests \^[[0m
+pytest	UNKNOWN STEP	2026-12-31T17:20:24.9640780Z ^[[36;1m  labs/traffic-lab/tests \^[[0m
+pytest	UNKNOWN STEP	2026-12-31T17:20:24.9641001Z ^[[36;1m  labs/log-anomaly-transfer/tests \^[[0m
+pytest	UNKNOWN STEP	2026-12-31T17:20:24.9641189Z ^[[36;1m  labs/agent-self-check/tests \^[[0m
+pytest	UNKNOWN STEP	2026-12-31T17:20:24.9641368Z ^[[36;1m  labs/attacker-type/tests \^[[0m
+pytest	UNKNOWN STEP	2026-12-31T17:20:24.9641539Z ^[[36;1m  tools/bounty-mcp/tests \^[[0m
+pytest	UNKNOWN STEP	2026-12-31T17:20:24.9641725Z ^[[36;1m  research/normalization-transfer/tests^[[0m
+pytest	UNKNOWN STEP	2026-12-31T17:20:24.9641903Z ^[[36;1mdo^[[0m
+pytest	UNKNOWN STEP	2026-12-31T17:20:24.9642043Z ^[[36;1m  echo "== $suite"^[[0m
+pytest	UNKNOWN STEP	2026-12-31T17:20:24.9642372Z ^[[36;1m  python -m pytest -q "$suite"^[[0m
+pytest	UNKNOWN STEP	2026-12-31T17:20:24.9642752Z ^[[36;1mdone^[[0m
+pytest	UNKNOWN STEP	2026-12-31T17:20:24.9675626Z shell: /usr/bin/bash -e {0}
+pytest	UNKNOWN STEP	2026-12-31T17:20:24.9675797Z env:
+pytest	UNKNOWN STEP	2026-12-31T17:20:24.9675998Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+pytest	UNKNOWN STEP	2026-12-31T17:20:24.9676260Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+pytest	UNKNOWN STEP	2026-12-31T17:20:24.9676515Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+pytest	UNKNOWN STEP	2026-12-31T17:20:24.9676785Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+pytest	UNKNOWN STEP	2026-12-31T17:20:24.9677051Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+pytest	UNKNOWN STEP	2026-12-31T17:20:24.9677284Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+pytest	UNKNOWN STEP	2026-12-31T17:20:24.9677490Z ##[endgroup]
+pytest	UNKNOWN STEP	2026-12-31T17:20:24.9725043Z == web/tests
+pytest	UNKNOWN STEP	2026-12-31T17:20:25.7072359Z .....................................................................    [100%]
+pytest	UNKNOWN STEP	2026-12-31T17:20:25.7072819Z 69 passed in 0.57s
+pytest	UNKNOWN STEP	2026-12-31T17:20:25.7244578Z == tools/tests
+pytest	UNKNOWN STEP	2026-12-31T17:20:26.8281712Z ........................................................................ [ 59%]
+pytest	UNKNOWN STEP	2026-12-31T17:20:29.4572876Z ..................................................                       [100%]
+pytest	UNKNOWN STEP	2026-12-31T17:20:29.4573184Z 122 passed in 3.62s
+pytest	UNKNOWN STEP	2026-12-31T17:20:29.4855369Z == 02-python-ioc-analyzer/tests
+pytest	UNKNOWN STEP	2026-12-31T17:20:29.8833978Z ............................                                             [100%]
+pytest	UNKNOWN STEP	2026-12-31T17:20:29.8834256Z 28 passed in 0.28s
+pytest	UNKNOWN STEP	2026-12-31T17:20:29.9091844Z == 04-rea-triage/tests
+pytest	UNKNOWN STEP	2026-12-31T17:20:30.0499163Z ..........                                                               [100%]
+pytest	UNKNOWN STEP	2026-12-31T17:20:30.0499559Z 10 passed in 0.03s
+pytest	UNKNOWN STEP	2026-12-31T17:20:30.0661789Z == 05-soc-skills/skills/intent-drift-ledger/tests
+pytest	UNKNOWN STEP	2026-12-31T17:20:30.1997173Z ...................                                                      [100%]
+pytest	UNKNOWN STEP	2026-12-31T17:20:30.1997407Z 19 passed in 0.03s
+pytest	UNKNOWN STEP	2026-12-31T17:20:30.2154206Z == 07-kev-hunting/tests
+pytest	UNKNOWN STEP	2026-12-31T17:20:31.1588214Z ........................................................................ [100%]
+pytest	UNKNOWN STEP	2026-12-31T17:20:31.1588592Z 72 passed in 0.83s
+pytest	UNKNOWN STEP	2026-12-31T17:20:31.1751464Z == 08-nodered-flow-audit/tests
+pytest	UNKNOWN STEP	2026-12-31T17:20:31.3283521Z ...................                                                      [100%]
+pytest	UNKNOWN STEP	2026-12-31T17:20:31.3283847Z 19 passed in 0.05s
+pytest	UNKNOWN STEP	2026-12-31T17:20:31.3431947Z == 09-pcap-forensics/tests
+pytest	UNKNOWN STEP	2026-12-31T17:20:31.4737457Z ......                                                                   [100%]
+pytest	UNKNOWN STEP	2026-12-31T17:20:31.4737787Z 6 passed in 0.02s
+pytest	UNKNOWN STEP	2026-12-31T17:20:31.4882983Z == 10-multi-agent-lab/tests
+pytest	UNKNOWN STEP	2026-12-31T17:20:31.6099242Z ........                                                                 [100%]
+pytest	UNKNOWN STEP	2026-12-31T17:20:31.6099575Z 8 passed in 0.02s
+pytest	UNKNOWN STEP	2026-12-31T17:20:31.6250989Z == 11-mcp-config-scan/tests
+pytest	UNKNOWN STEP	2026-12-31T17:20:31.7492992Z ........                                                                 [100%]
+pytest	UNKNOWN STEP	2026-12-31T17:20:31.7493434Z 8 passed in 0.02s
+pytest	UNKNOWN STEP	2026-12-31T17:20:31.7638893Z == labs/fuzzing-re/tests
+pytest	UNKNOWN STEP	2026-12-31T17:20:35.6250888Z ......                                                                   [100%]
+pytest	UNKNOWN STEP	2026-12-31T17:20:35.6251193Z 6 passed in 3.75s
+pytest	UNKNOWN STEP	2026-12-31T17:20:35.6413340Z == labs/traffic-lab/tests
+pytest	UNKNOWN STEP	2026-12-31T17:20:36.8007435Z ..                                                                       [100%]
+pytest	UNKNOWN STEP	2026-12-31T17:20:36.8007810Z 2 passed in 1.05s
+pytest	UNKNOWN STEP	2026-12-31T17:20:36.8158590Z == labs/log-anomaly-transfer/tests
+pytest	UNKNOWN STEP	2026-12-31T17:20:39.9878104Z ....                                                                     [100%]
+pytest	UNKNOWN STEP	2026-12-31T17:20:39.9878485Z 4 passed in 3.03s
+pytest	UNKNOWN STEP	2026-12-31T17:20:40.0686692Z == labs/agent-self-check/tests
+pytest	UNKNOWN STEP	2026-12-31T17:20:40.3937502Z .                                                                        [100%]
+pytest	UNKNOWN STEP	2026-12-31T17:20:40.3939033Z 1 passed in 0.21s
+pytest	UNKNOWN STEP	2026-12-31T17:20:40.4182949Z == labs/attacker-type/tests
+pytest	UNKNOWN STEP	2026-12-31T17:20:40.7230144Z .                                                                        [100%]
+pytest	UNKNOWN STEP	2026-12-31T17:20:40.7230486Z 1 passed in 0.19s
+pytest	UNKNOWN STEP	2026-12-31T17:20:40.7384282Z == tools/bounty-mcp/tests
+pytest	UNKNOWN STEP	2026-12-31T17:20:41.1570260Z .                                                                        [100%]
+pytest	UNKNOWN STEP	2026-12-31T17:20:41.1570512Z 1 passed in 0.31s
+pytest	UNKNOWN STEP	2026-12-31T17:20:41.1730074Z == research/normalization-transfer/tests
+pytest	UNKNOWN STEP	2026-12-31T17:20:42.1976856Z ................                                                         [100%]
+pytest	UNKNOWN STEP	2026-12-31T17:20:42.1977265Z =============================== warnings summary ===============================
+pytest	UNKNOWN STEP	2026-12-31T17:20:42.1977940Z research/normalization-transfer/tests/test_pipeline.py::test_unsupervised_detectors_fit_and_predict
+pytest	UNKNOWN STEP	2026-12-31T17:20:42.1978733Z   /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sklearn/decomposition/_truncated_svd.py:271: RuntimeWarning: invalid value encountered in divide
+pytest	UNKNOWN STEP	2026-12-31T17:20:42.1979299Z     self.explained_variance_ratio_ = exp_var / full_var
+pytest	UNKNOWN STEP	2026-12-31T17:20:42.1979426Z 
+pytest	UNKNOWN STEP	2026-12-31T17:20:42.1979565Z -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+pytest	UNKNOWN STEP	2026-12-31T17:20:42.1979799Z 16 passed, 1 warning in 0.88s
+pytest	UNKNOWN STEP	2026-12-31T17:20:42.3076781Z Post job cleanup.
+pytest	UNKNOWN STEP	2026-12-31T17:20:42.3810553Z (node:2838) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+pytest	UNKNOWN STEP	2026-12-31T17:20:42.3811170Z (Use `node --trace-deprecation ...` to show where the warning was created)
+pytest	UNKNOWN STEP	2026-12-31T17:20:42.3992157Z Post job cleanup.
+pytest	UNKNOWN STEP	2026-12-31T17:20:42.4548519Z [command]/usr/bin/git version
+pytest	UNKNOWN STEP	2026-12-31T17:20:42.4583800Z git version 2.56.1
+pytest	UNKNOWN STEP	2026-12-31T17:20:42.4605669Z Temporarily overriding HOME='/home/runner/work/_temp/7d5dd103-c3f6-4ab1-aef0-4521477bf17a' before making global git config changes
+pytest	UNKNOWN STEP	2026-12-31T17:20:42.4606377Z Adding repository directory to the temporary git global config as a safe directory
+pytest	UNKNOWN STEP	2026-12-31T17:20:42.4608662Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/soc-home-lab/soc-home-lab
+pytest	UNKNOWN STEP	2026-12-31T17:20:42.4640475Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+pytest	UNKNOWN STEP	2026-12-31T17:20:42.4669913Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+pytest	UNKNOWN STEP	2026-12-31T17:20:42.4954198Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+pytest	UNKNOWN STEP	2026-12-31T17:20:42.4973330Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+pytest	UNKNOWN STEP	2026-12-31T17:20:42.5200927Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+pytest	UNKNOWN STEP	2026-12-31T17:20:42.5228771Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+pytest	UNKNOWN STEP	2026-12-31T17:20:42.5544583Z Cleaning up orphan processes
+pytest	UNKNOWN STEP	2026-12-31T17:20:42.5827724Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

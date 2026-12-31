@@ -1,0 +1,56 @@
+[2026-12-31T12:07:54-08:00] $ git rev-parse HEAD
+[2026-12-31T12:07:54-08:00] cwd: /workspace/paper-v4-complete/repo/research/normalization-transfer
+[2026-12-31T12:07:54-08:00] ad0b27bd887ecd07f2c4b5e67bae55fcef4db347
+[2026-12-31T12:07:54-08:00] exit code: 0
+[2026-12-31T12:07:54-08:00] $ git status --short
+[2026-12-31T12:07:54-08:00] cwd: /workspace/paper-v4-complete/repo/research/normalization-transfer
+[2026-12-31T12:07:54-08:00] exit code: 0
+[2026-12-31T12:07:54-08:00] $ /workspace/paper-v4-complete/venv/bin/python --version
+[2026-12-31T12:07:54-08:00] cwd: /workspace/paper-v4-complete/repo/research/normalization-transfer
+[2026-12-31T12:07:54-08:00] Python 3.13.5
+[2026-12-31T12:07:54-08:00] exit code: 0
+[2026-12-31T12:07:54-08:00] $ /workspace/paper-v4-complete/venv/bin/python -m pytest -v -rs -p no:cacheprovider tests/ --junitxml=/workspace/paper-v4-complete/pkg/logs/tests/pytest_normalization_transfer.xml
+[2026-12-31T12:07:54-08:00] cwd: /workspace/paper-v4-complete/repo/research/normalization-transfer
+[2026-12-31T12:07:54-08:00] ============================= test session starts ==============================
+[2026-12-31T12:07:54-08:00] platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/paper-v4-complete/venv/bin/python
+[2026-12-31T12:07:54-08:00] rootdir: /workspace/paper-v4-complete/repo/research/normalization-transfer
+[2026-12-31T12:07:55-08:00] collecting ... collected 25 items
+[2026-12-31T12:07:55-08:00] 
+[2026-12-31T12:07:55-08:00] tests/test_pipeline.py::test_normalizer_restores_in_design_syntactic_perturbations PASSED [  4%]
+[2026-12-31T12:07:55-08:00] tests/test_pipeline.py::test_heldout_caret_quote_not_stripped_by_normalizer PASSED [  8%]
+[2026-12-31T12:07:55-08:00] tests/test_pipeline.py::test_negative_control_is_noop PASSED             [ 12%]
+[2026-12-31T12:07:55-08:00] tests/test_pipeline.py::test_sysmon_path_canonicalization_preserves_windows_backslash PASSED [ 16%]
+[2026-12-31T12:07:55-08:00] tests/test_pipeline.py::test_unsupervised_detectors_fit_and_predict PASSED [ 20%]
+[2026-12-31T12:07:55-08:00] tests/test_pipeline.py::test_sigma_detector_loads_windows_rules PASSED   [ 24%]
+[2026-12-31T12:07:55-08:00] tests/test_v2.py::test_provenance_and_labels PASSED                      [ 28%]
+[2026-12-31T12:07:55-08:00] tests/test_v2.py::test_each_normalization_step_restores_its_family[encoding] PASSED [ 32%]
+[2026-12-31T12:07:55-08:00] tests/test_v2.py::test_each_normalization_step_restores_its_family[path] PASSED [ 36%]
+[2026-12-31T12:07:55-08:00] tests/test_v2.py::test_each_normalization_step_restores_its_family[quote_case] PASSED [ 40%]
+[2026-12-31T12:07:55-08:00] tests/test_v2.py::test_each_normalization_step_restores_its_family[unicode] PASSED [ 44%]
+[2026-12-31T12:07:55-08:00] tests/test_v2.py::test_each_normalization_step_restores_its_family[whitespace] PASSED [ 48%]
+[2026-12-31T12:07:55-08:00] tests/test_v2.py::test_unicode_heldout_and_negative_control PASSED       [ 52%]
+[2026-12-31T12:07:55-08:00] tests/test_v2.py::test_community_rules_and_retained_obfuscation_evidence PASSED [ 56%]
+[2026-12-31T12:07:55-08:00] tests/test_v2.py::test_sigma_nested_all_and_windash PASSED               [ 60%]
+[2026-12-31T12:07:57-08:00] tests/test_v2.py::test_revised_detectors PASSED                          [ 64%]
+[2026-12-31T12:07:57-08:00] tests/test_v3.py::test_drain_template_recovery PASSED                    [ 68%]
+[2026-12-31T12:07:57-08:00] tests/test_v3.py::test_caret_quote_and_heldout PASSED                    [ 72%]
+[2026-12-31T12:07:57-08:00] tests/test_v3.py::test_structural_delta_ignores_benign_case_ws PASSED    [ 76%]
+[2026-12-31T12:07:57-08:00] tests/test_v4_corrections.py::test_task_d_uses_applicable_events PASSED  [ 80%]
+[2026-12-31T12:07:57-08:00] tests/test_v4_corrections.py::test_community_and_attribution_controls PASSED [ 84%]
+[2026-12-31T12:07:57-08:00] tests/test_v4_corrections.py::test_manuscript_claims_and_denominators PASSED [ 88%]
+[2026-12-31T12:07:57-08:00] tests/test_v4_tiers_dos.py::test_tier_monotonic_decoding PASSED          [ 92%]
+[2026-12-31T12:07:57-08:00] tests/test_v4_tiers_dos.py::test_dos_depth_cap_is_exact PASSED           [ 96%]
+[2026-12-31T12:07:57-08:00] tests/test_v4_tiers_dos.py::test_dos_length_truncation PASSED            [100%]
+[2026-12-31T12:07:57-08:00] 
+[2026-12-31T12:07:57-08:00] =============================== warnings summary ===============================
+[2026-12-31T12:07:57-08:00] tests/test_pipeline.py::test_unsupervised_detectors_fit_and_predict
+[2026-12-31T12:07:57-08:00]   /workspace/paper-v4-complete/venv/lib/python3.13/site-packages/sklearn/decomposition/_truncated_svd.py:271: RuntimeWarning: invalid value encountered in divide
+[2026-12-31T12:07:57-08:00]     self.explained_variance_ratio_ = exp_var / full_var
+[2026-12-31T12:07:57-08:00] 
+[2026-12-31T12:07:57-08:00] -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+[2026-12-31T12:07:57-08:00] - generated xml file: /workspace/paper-v4-complete/pkg/logs/tests/pytest_normalization_transfer.xml -
+[2026-12-31T12:07:57-08:00] ======================== 25 passed, 1 warning in 3.19s =========================
+[2026-12-31T12:07:58-08:00] exit code: 0
+[2026-12-31T12:07:58-08:00] $ git status --short
+[2026-12-31T12:07:58-08:00] cwd: /workspace/paper-v4-complete/repo/research/normalization-transfer
+[2026-12-31T12:07:58-08:00] exit code: 0

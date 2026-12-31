@@ -25,3 +25,7 @@ See `paper/paper.tex` (generated from `paper/paper_v2_template.tex` by `src/buil
 
 ## v4 corrections
 See [V4_CORRECTIONS.md](V4_CORRECTIONS.md) for the attribution controls and applicable-event denominators.
+
+## Verification logs
+
+Fresh unit-test logs, GitHub Actions logs for PRs #152–#157, and environment and dataset hashes are in [logs/tests](logs/tests/), [logs/ci](logs/ci/CI_INDEX.md), and [logs/environment](logs/environment/). An index of the complete review package is in [logs/README_PACKAGE.md](logs/README_PACKAGE.md); paths in that index refer to the extracted package.

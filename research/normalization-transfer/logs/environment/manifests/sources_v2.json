@@ -1,0 +1,158 @@
+{
+  "hdfs": {
+    "dataset": "Loghub HDFS_v1, first 100,000 structured lines and official anomaly labels",
+    "source": "logpai/loglizer",
+    "commit": "ac67f9727acb660687a77b9c8042553aaa185cd3",
+    "files": [
+      "data/HDFS/HDFS_100k.log_structured.csv",
+      "data/HDFS/anomaly_label.csv"
+    ],
+    "source_sha256": {
+      "HDFS_100k.log_structured.csv": "0b18e7d3e0bd991d3fc5d1c8b6a2a172fa268fd533d93a06c8ffe90130f4f213",
+      "anomaly_label.csv": "78de297d3862e37295951484028c1749bee4e3f06c2d563242c9d1999ff1abb0"
+    },
+    "license": "Loghub research/academic-use license; Loglizer code MIT",
+    "seed": 20261231,
+    "normal": 1200,
+    "anomaly": 150,
+    "available_blocks": {
+      "normal": 7627,
+      "anomaly": 313
+    },
+    "processing": "Grouped by block ID in file order; substituted block IDs with BLK; removed log level fields; collapsed consecutive identical messages; retained first and last 15 messages if more than 30.",
+    "sha256": "c9c183804eff9a86274e00b48543f8e8e22ed5bf89099e1ab29652dd1c0171d1"
+  },
+  "sigmahq": {
+    "repo": "SigmaHQ/sigma",
+    "commit": "a75d8c60219e454740c88a104b2526ad94bb03ba",
+    "license": "Detection Rule License 1.1",
+    "community": [
+      {
+        "path": "rules/windows/process_creation/proc_creation_win_hktl_covenant.yml",
+        "sha256": "e7669204f2abbc65cdbd4662ba37838b19309d5cdf0251c59b6b9af669c8b772"
+      },
+      {
+        "path": "rules/windows/process_creation/proc_creation_win_hktl_empire_powershell_launch.yml",
+        "sha256": "c07f78a61ca91483c50399e74bab4793f5d5d49e872c413c62fe3e728cc17806"
+      },
+      {
+        "path": "rules/windows/process_creation/proc_creation_win_instalutil_no_log_execution.yml",
+        "sha256": "099cf90030247eeaae483d446a2e2be8199e18c93e161ca10d5090ad38469506"
+      },
+      {
+        "path": "rules/windows/process_creation/proc_creation_win_mshta_inline_vbscript.yml",
+        "sha256": "ddde15abf9201d46a61405028237093ea725001860b835d4e6ed4ee4670317c9"
+      },
+      {
+        "path": "rules/windows/process_creation/proc_creation_win_ntdsutil_usage.yml",
+        "sha256": "5233da3c7563668f955a97980cd764a061a275befff67c49d3d7b476854a3ac7"
+      },
+      {
+        "path": "rules/windows/process_creation/proc_creation_win_powershell_defender_exclusion.yml",
+        "sha256": "79e0cd5fe180cd16dda6eea0ff145c3623d9d396dfeae3d865e1a83d766ccc43"
+      },
+      {
+        "path": "rules/windows/process_creation/proc_creation_win_powershell_encode.yml",
+        "sha256": "4074e3395e9ac63db901d77d1e83e8b0ef395c9ae25a8267a82ab24c6f97ce01"
+      },
+      {
+        "path": "rules/windows/process_creation/proc_creation_win_powershell_frombase64string.yml",
+        "sha256": "1c3d9cf80c8c1641405ae62d2bcf9c5cc579bb8bbb7ffee010b88aea0750fbef"
+      },
+      {
+        "path": "rules/windows/process_creation/proc_creation_win_powershell_script_engine_parent.yml",
+        "sha256": "29598ca9b9bce84ae8bea63238bbb14355f2ce203d12d512026e66423056ba03"
+      },
+      {
+        "path": "rules/windows/process_creation/proc_creation_win_powershell_susp_parameter_variation.yml",
+        "sha256": "92aa234c84196017d44a7c2a6d4598abefb2b33d1423f8f397f4e6485b8b3dfa"
+      },
+      {
+        "path": "rules/windows/process_creation/proc_creation_win_regsvr32_susp_parent.yml",
+        "sha256": "14ca4424714aceb1836053f17196e1bb347f9593f8f615e841d7971cc570a8bc"
+      },
+      {
+        "path": "rules/windows/process_creation/proc_creation_win_rundll32_mshtml_runhtmlapplication.yml",
+        "sha256": "61b53c6e7eedd34a5edf7e5e32434401845a6a9f4a7852ad845cab6a748e2b9d"
+      },
+      {
+        "path": "rules/windows/process_creation/proc_creation_win_schtasks_creation.yml",
+        "sha256": "2f8ca8539179e6851171dd23f0d2e5a690e59b30d949aa6e29d04e7b33f82227"
+      },
+      {
+        "path": "rules/windows/process_creation/proc_creation_win_schtasks_susp_pattern.yml",
+        "sha256": "e37e1791d894a6ddaab450631e89e5bbb121ded5e5a10c584c8be850bb4e4b27"
+      },
+      {
+        "path": "rules/windows/process_creation/proc_creation_win_susp_shell_spawn_susp_program.yml",
+        "sha256": "fead2064a763da44c4e345d360e65b3564651ad926ec6b65b404ce0d1310e83b"
+      },
+      {
+        "path": "rules/windows/process_creation/proc_creation_win_susp_webserver_child_process.yml",
+        "sha256": "06ed670862147a6112965cfc387861aa1dba3d29762f1e26f2e0ce61e33ffa51"
+      },
+      {
+        "path": "rules/windows/registry/registry_event/registry_event_shell_open_keys_manipulation.yml",
+        "sha256": "4f3511530d8c2acd286d641153d7f7cb4e9dc31fe58ae0068bf09626a8584618"
+      },
+      {
+        "path": "rules/windows/registry/registry_set/registry_set_bypass_uac_using_delegateexecute.yml",
+        "sha256": "761a9c03ca4d695dc25d43da1481405520419196b87a500dfed17b203a64b2a3"
+      },
+      {
+        "path": "rules/windows/registry/registry_set/registry_set_defender_exclusions.yml",
+        "sha256": "1f19512c3a12a7ee3cb411d082d53f2fc08ce739449243193991e30a55cfb89b"
+      },
+      {
+        "path": "rules/windows/registry/registry_set/registry_set_evtx_file_key_tamper.yml",
+        "sha256": "a4cee95129b278f7002768e0411adcff97ba82936467c410e00d6d0e4ea819e4"
+      },
+      {
+        "path": "rules/windows/registry/registry_set/registry_set_powershell_in_run_keys.yml",
+        "sha256": "78661c8677edd4babe021c8132729c385f06e0acded32ce3a2d1531af68e6f1c"
+      },
+      {
+        "path": "rules/windows/process_creation/proc_creation_win_esentutl_sensitive_file_copy.yml",
+        "sha256": "08db9b4219e9ba499c755bc0ae4edb8b1a4e88d973e0961cd2ed87d18df1cfd2"
+      },
+      {
+        "path": "rules/windows/process_creation/proc_creation_win_bitsadmin_download.yml",
+        "sha256": "26747eb1e298fb9243b12057545424ea3a51733c1dc9dc03dcbb2e32339e70bc"
+      },
+      {
+        "path": "rules/windows/process_creation/proc_creation_win_auditpol_susp_execution.yml",
+        "sha256": "7f8cb4a8250f361f33bec9eb5d20e83d04de438338eca2d6dc611236ba6a4152"
+      },
+      {
+        "path": "rules/windows/process_creation/proc_creation_win_wmic_process_creation.yml",
+        "sha256": "258f2c6718b4c6e5a150cd1474a84a3b4c246d485f6c58fe6cdd8c4f2fd6ad52"
+      },
+      {
+        "path": "rules/windows/process_creation/proc_creation_win_susp_shadow_copies_deletion.yml",
+        "sha256": "7eaeb361923239bbce4c3786d69fbde1dd97330894634215f3050f05a6effd3a"
+      }
+    ],
+    "obfuscation": [
+      {
+        "path": "rules/windows/process_creation/proc_creation_win_cmd_path_traversal.yml",
+        "sha256": "6424022d5f98b25fec0b4231bf2ea51baaf2956a026a0a61d9b26e01ca0d7c4f"
+      },
+      {
+        "path": "rules/windows/process_creation/proc_creation_win_conhost_path_traversal.yml",
+        "sha256": "4f70fa71b2b03619a80bfd775557451b538fc1bbb2e2a29ac16c8b4251e98c99"
+      },
+      {
+        "path": "rules/windows/process_creation/proc_creation_win_susp_commandline_path_traversal_evasion.yml",
+        "sha256": "0a3cd1fcc50ce028ed4ca0d3e34b8c58bda838e280201a5b8ce53cee3dcf78a9"
+      },
+      {
+        "path": "rules/windows/process_creation/proc_creation_win_susp_cli_obfuscation_unicode_img.yml",
+        "sha256": "9645afda651aa60f64219059d81e2e29e166ea4a4975b28218926c8968c5da58"
+      },
+      {
+        "path": "rules/windows/process_creation/proc_creation_win_susp_homoglyph_cyrillic_lookalikes.yml",
+        "sha256": "3a6b1fe7e89a86fc81e8cb4835ef5432e8de1429faa150b2f535bcc0ab5afb09"
+      }
+    ]
+  }
+}

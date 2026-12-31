@@ -1,0 +1,200 @@
+verify	UNKNOWN STEP	﻿2026-12-31T18:47:32.0749066Z Current runner version: '2.338.2'
+verify	UNKNOWN STEP	2026-12-31T18:47:32.0768927Z ##[group]Runner Image Provisioner
+verify	UNKNOWN STEP	2026-12-31T18:47:32.0769694Z Hosted Compute Agent
+verify	UNKNOWN STEP	2026-12-31T18:47:32.0770185Z Version: 20261207.648
+verify	UNKNOWN STEP	2026-12-31T18:47:32.0770698Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+verify	UNKNOWN STEP	2026-12-31T18:47:32.0771356Z Build Date: 2026-12-07T12:11:09Z
+verify	UNKNOWN STEP	2026-12-31T18:47:32.0771945Z Worker ID: {92cb4104-2fbf-4f91-a552-79d01c32c178}
+verify	UNKNOWN STEP	2026-12-31T18:47:32.0772530Z Region: westus2
+verify	UNKNOWN STEP	2026-12-31T18:47:32.0772989Z Cloud: Azure
+verify	UNKNOWN STEP	2026-12-31T18:47:32.0773426Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-31T18:47:32.0774510Z ##[group]Operating System
+verify	UNKNOWN STEP	2026-12-31T18:47:32.0775045Z Ubuntu
+verify	UNKNOWN STEP	2026-12-31T18:47:32.0775452Z 26.04.1
+verify	UNKNOWN STEP	2026-12-31T18:47:32.0775943Z LTS
+verify	UNKNOWN STEP	2026-12-31T18:47:32.0776362Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-31T18:47:32.0776880Z ##[group]Runner Image
+verify	UNKNOWN STEP	2026-12-31T18:47:32.0777397Z Image: ubuntu-26.04
+verify	UNKNOWN STEP	2026-12-31T18:47:32.0778022Z Version: 20261214.36.1
+verify	UNKNOWN STEP	2026-12-31T18:47:32.0779074Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+verify	UNKNOWN STEP	2026-12-31T18:47:32.0780345Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+verify	UNKNOWN STEP	2026-12-31T18:47:32.0781129Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-31T18:47:32.0782119Z ##[group]GITHUB_TOKEN Permissions
+verify	UNKNOWN STEP	2026-12-31T18:47:32.0783666Z Contents: read
+verify	UNKNOWN STEP	2026-12-31T18:47:32.0784136Z Issues: write
+verify	UNKNOWN STEP	2026-12-31T18:47:32.0784710Z Metadata: read
+verify	UNKNOWN STEP	2026-12-31T18:47:32.0785159Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-31T18:47:32.0786797Z Secret source: Actions
+verify	UNKNOWN STEP	2026-12-31T18:47:32.0787647Z Cache mode: write
+verify	UNKNOWN STEP	2026-12-31T18:47:32.0788456Z Prepare workflow directory
+verify	UNKNOWN STEP	2026-12-31T18:47:32.1044086Z Prepare all required actions
+verify	UNKNOWN STEP	2026-12-31T18:47:32.1100081Z Getting action download info
+verify	UNKNOWN STEP	2026-12-31T18:47:32.5109280Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+verify	UNKNOWN STEP	2026-12-31T18:47:33.2972374Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+verify	UNKNOWN STEP	2026-12-31T18:47:33.5427515Z Complete job name: verify
+verify	UNKNOWN STEP	2026-12-31T18:47:33.6321366Z ##[group]Run actions/checkout@v4
+verify	UNKNOWN STEP	2026-12-31T18:47:33.6322529Z with:
+verify	UNKNOWN STEP	2026-12-31T18:47:33.6323284Z   persist-credentials: false
+verify	UNKNOWN STEP	2026-12-31T18:47:33.6324209Z   repository: szzxli/soc-home-lab
+verify	UNKNOWN STEP	2026-12-31T18:47:33.6331167Z   token: ***
+verify	UNKNOWN STEP	2026-12-31T18:47:33.6331924Z   ssh-strict: true
+verify	UNKNOWN STEP	2026-12-31T18:47:33.6332701Z   ssh-user: git
+verify	UNKNOWN STEP	2026-12-31T18:47:33.6333432Z   clean: true
+verify	UNKNOWN STEP	2026-12-31T18:47:33.6334214Z   sparse-checkout-cone-mode: true
+verify	UNKNOWN STEP	2026-12-31T18:47:33.6335126Z   fetch-depth: 1
+verify	UNKNOWN STEP	2026-12-31T18:47:33.6335906Z   fetch-tags: false
+verify	UNKNOWN STEP	2026-12-31T18:47:33.6336680Z   show-progress: true
+verify	UNKNOWN STEP	2026-12-31T18:47:33.6337478Z   lfs: false
+verify	UNKNOWN STEP	2026-12-31T18:47:33.6338315Z   submodules: false
+verify	UNKNOWN STEP	2026-12-31T18:47:33.6339133Z   set-safe-directory: true
+verify	UNKNOWN STEP	2026-12-31T18:47:33.6340035Z   allow-unsafe-pr-checkout: false
+verify	UNKNOWN STEP	2026-12-31T18:47:33.6341167Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-31T18:47:33.7181710Z Syncing repository: szzxli/soc-home-lab
+verify	UNKNOWN STEP	2026-12-31T18:47:33.7184843Z ##[group]Getting Git version info
+verify	UNKNOWN STEP	2026-12-31T18:47:33.7186878Z Working directory is '/home/runner/work/soc-home-lab/soc-home-lab'
+verify	UNKNOWN STEP	2026-12-31T18:47:33.7594755Z [command]/usr/bin/git version
+verify	UNKNOWN STEP	2026-12-31T18:47:33.7636235Z git version 2.56.1
+verify	UNKNOWN STEP	2026-12-31T18:47:33.7656237Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-31T18:47:33.7669000Z Temporarily overriding HOME='/home/runner/work/_temp/9bddb170-0f20-43a7-9ef1-704bb56a2cc7' before making global git config changes
+verify	UNKNOWN STEP	2026-12-31T18:47:33.7673075Z Adding repository directory to the temporary git global config as a safe directory
+verify	UNKNOWN STEP	2026-12-31T18:47:33.7676768Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/soc-home-lab/soc-home-lab
+verify	UNKNOWN STEP	2026-12-31T18:47:33.7808073Z Deleting the contents of '/home/runner/work/soc-home-lab/soc-home-lab'
+verify	UNKNOWN STEP	2026-12-31T18:47:33.7830536Z ##[group]Initializing the repository
+verify	UNKNOWN STEP	2026-12-31T18:47:33.7842294Z [command]/usr/bin/git init /home/runner/work/soc-home-lab/soc-home-lab
+verify	UNKNOWN STEP	2026-12-31T18:47:33.7923117Z hint: Using 'master' as the name for the initial branch. This default branch name
+verify	UNKNOWN STEP	2026-12-31T18:47:33.7925148Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+verify	UNKNOWN STEP	2026-12-31T18:47:33.7927253Z hint: to use in all of your new repositories, which will suppress this warning,
+verify	UNKNOWN STEP	2026-12-31T18:47:33.7928768Z hint: call:
+verify	UNKNOWN STEP	2026-12-31T18:47:33.7929741Z hint:
+verify	UNKNOWN STEP	2026-12-31T18:47:33.7930652Z hint: 	git config --global init.defaultBranch <name>
+verify	UNKNOWN STEP	2026-12-31T18:47:33.7931969Z hint:
+verify	UNKNOWN STEP	2026-12-31T18:47:33.7933464Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+verify	UNKNOWN STEP	2026-12-31T18:47:33.7935581Z hint: 'development'. The just-created branch can be renamed via this command:
+verify	UNKNOWN STEP	2026-12-31T18:47:33.7936951Z hint:
+verify	UNKNOWN STEP	2026-12-31T18:47:33.7937732Z hint: 	git branch -m <name>
+verify	UNKNOWN STEP	2026-12-31T18:47:33.7938890Z hint:
+verify	UNKNOWN STEP	2026-12-31T18:47:33.7940025Z hint: Disable this message with "git config set advice.defaultBranchName false"
+verify	UNKNOWN STEP	2026-12-31T18:47:33.7942076Z Initialized empty Git repository in /home/runner/work/soc-home-lab/soc-home-lab/.git/
+verify	UNKNOWN STEP	2026-12-31T18:47:33.7945224Z [command]/usr/bin/git remote add origin https://github.com/szzxli/soc-home-lab
+verify	UNKNOWN STEP	2026-12-31T18:47:33.8961675Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-31T18:47:33.8963066Z ##[group]Disabling automatic garbage collection
+verify	UNKNOWN STEP	2026-12-31T18:47:33.8965093Z [command]/usr/bin/git config --local gc.auto 0
+verify	UNKNOWN STEP	2026-12-31T18:47:33.9001727Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-31T18:47:33.9003133Z ##[group]Setting up auth
+verify	UNKNOWN STEP	2026-12-31T18:47:33.9006466Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+verify	UNKNOWN STEP	2026-12-31T18:47:33.9034157Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+verify	UNKNOWN STEP	2026-12-31T18:47:34.1030922Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+verify	UNKNOWN STEP	2026-12-31T18:47:34.1063599Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+verify	UNKNOWN STEP	2026-12-31T18:47:34.1296137Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+verify	UNKNOWN STEP	2026-12-31T18:47:34.1326923Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+verify	UNKNOWN STEP	2026-12-31T18:47:34.1576389Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+verify	UNKNOWN STEP	2026-12-31T18:47:34.1615601Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-31T18:47:34.1617066Z ##[group]Fetching the repository
+verify	UNKNOWN STEP	2026-12-31T18:47:34.1626643Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7b6262045f0cd36c50c34197ee455133bbb90a20:refs/remotes/pull/155/merge
+verify	UNKNOWN STEP	2026-12-31T18:47:35.2996638Z From https://github.com/szzxli/soc-home-lab
+verify	UNKNOWN STEP	2026-12-31T18:47:35.2998258Z  * [new ref]         7b6262045f0cd36c50c34197ee455133bbb90a20 -> pull/155/merge
+verify	UNKNOWN STEP	2026-12-31T18:47:35.3000767Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-31T18:47:35.3001371Z ##[group]Determining the checkout info
+verify	UNKNOWN STEP	2026-12-31T18:47:35.3003035Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-31T18:47:35.3007872Z [command]/usr/bin/git sparse-checkout disable
+verify	UNKNOWN STEP	2026-12-31T18:47:35.3156476Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+verify	UNKNOWN STEP	2026-12-31T18:47:35.3190931Z ##[group]Checking out the ref
+verify	UNKNOWN STEP	2026-12-31T18:47:35.3193552Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/155/merge
+verify	UNKNOWN STEP	2026-12-31T18:47:35.4025411Z Note: switching to 'refs/remotes/pull/155/merge'.
+verify	UNKNOWN STEP	2026-12-31T18:47:35.4025824Z 
+verify	UNKNOWN STEP	2026-12-31T18:47:35.4026142Z You are in 'detached HEAD' state. You can look around, make experimental
+verify	UNKNOWN STEP	2026-12-31T18:47:35.4026802Z changes and commit them, and you can discard any commits you make in this
+verify	UNKNOWN STEP	2026-12-31T18:47:35.4027445Z state without impacting any branches by switching back to a branch.
+verify	UNKNOWN STEP	2026-12-31T18:47:35.4027962Z 
+verify	UNKNOWN STEP	2026-12-31T18:47:35.4028237Z If you want to create a new branch to retain commits you create, you may
+verify	UNKNOWN STEP	2026-12-31T18:47:35.4028865Z do so (now or later) by using -c with the switch command. Example:
+verify	UNKNOWN STEP	2026-12-31T18:47:35.4029239Z 
+verify	UNKNOWN STEP	2026-12-31T18:47:35.4029738Z   git switch -c <new-branch-name>
+verify	UNKNOWN STEP	2026-12-31T18:47:35.4030022Z 
+verify	UNKNOWN STEP	2026-12-31T18:47:35.4030202Z Or undo this operation with:
+verify	UNKNOWN STEP	2026-12-31T18:47:35.4030426Z 
+verify	UNKNOWN STEP	2026-12-31T18:47:35.4030552Z   git switch -
+verify	UNKNOWN STEP	2026-12-31T18:47:35.4030797Z 
+verify	UNKNOWN STEP	2026-12-31T18:47:35.4031075Z Turn off this advice by setting config variable advice.detachedHead to false
+verify	UNKNOWN STEP	2026-12-31T18:47:35.4031388Z 
+verify	UNKNOWN STEP	2026-12-31T18:47:35.4031710Z HEAD is now at 7b62620 Merge a55595862ec02b2bff04290e5c5253ef8c5bf8aa into 761fb17bca77ed21cbd50df98fdfc0c0545aeab9
+verify	UNKNOWN STEP	2026-12-31T18:47:35.4037109Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-31T18:47:35.4078469Z [command]/usr/bin/git log -1 --format=%H
+verify	UNKNOWN STEP	2026-12-31T18:47:35.4100168Z 7b6262045f0cd36c50c34197ee455133bbb90a20
+verify	UNKNOWN STEP	2026-12-31T18:47:35.4108506Z ##[group]Removing auth
+verify	UNKNOWN STEP	2026-12-31T18:47:35.4111322Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+verify	UNKNOWN STEP	2026-12-31T18:47:35.4136753Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+verify	UNKNOWN STEP	2026-12-31T18:47:35.4370787Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+verify	UNKNOWN STEP	2026-12-31T18:47:35.4390192Z http.https://github.com/.extraheader
+verify	UNKNOWN STEP	2026-12-31T18:47:35.4396461Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+verify	UNKNOWN STEP	2026-12-31T18:47:35.4471057Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+verify	UNKNOWN STEP	2026-12-31T18:47:35.4699260Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+verify	UNKNOWN STEP	2026-12-31T18:47:35.4726270Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+verify	UNKNOWN STEP	2026-12-31T18:47:35.4955539Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-31T18:47:35.5271788Z ##[group]Run actions/setup-python@v5
+verify	UNKNOWN STEP	2026-12-31T18:47:35.5272094Z with:
+verify	UNKNOWN STEP	2026-12-31T18:47:35.5272300Z   python-version: 3.12
+verify	UNKNOWN STEP	2026-12-31T18:47:35.5272529Z   check-latest: false
+verify	UNKNOWN STEP	2026-12-31T18:47:35.5274361Z   token: ***
+verify	UNKNOWN STEP	2026-12-31T18:47:35.5274581Z   update-environment: true
+verify	UNKNOWN STEP	2026-12-31T18:47:35.5274832Z   allow-prereleases: false
+verify	UNKNOWN STEP	2026-12-31T18:47:35.5275067Z   freethreaded: false
+verify	UNKNOWN STEP	2026-12-31T18:47:35.5275286Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-31T18:47:35.6369298Z ##[group]Installed versions
+verify	UNKNOWN STEP	2026-12-31T18:47:35.7724996Z (node:2201) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+verify	UNKNOWN STEP	2026-12-31T18:47:35.7726053Z (Use `node --trace-deprecation ...` to show where the warning was created)
+verify	UNKNOWN STEP	2026-12-31T18:47:35.7726653Z Successfully set up CPython (3.12.16)
+verify	UNKNOWN STEP	2026-12-31T18:47:35.7727343Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-31T18:47:35.7885481Z ##[group]Run python -m pip install --quiet pytest requests pysigma
+verify	UNKNOWN STEP	2026-12-31T18:47:35.7885979Z ^[[36;1mpython -m pip install --quiet pytest requests pysigma^[[0m
+verify	UNKNOWN STEP	2026-12-31T18:47:35.7886358Z ^[[36;1mpython -m pytest -q tools/tests^[[0m
+verify	UNKNOWN STEP	2026-12-31T18:47:35.8139113Z shell: /usr/bin/bash -e {0}
+verify	UNKNOWN STEP	2026-12-31T18:47:35.8139439Z env:
+verify	UNKNOWN STEP	2026-12-31T18:47:35.8139725Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+verify	UNKNOWN STEP	2026-12-31T18:47:35.8140139Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+verify	UNKNOWN STEP	2026-12-31T18:47:35.8140524Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+verify	UNKNOWN STEP	2026-12-31T18:47:35.8140875Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+verify	UNKNOWN STEP	2026-12-31T18:47:35.8141231Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+verify	UNKNOWN STEP	2026-12-31T18:47:35.8141584Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+verify	UNKNOWN STEP	2026-12-31T18:47:35.8141886Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-31T18:47:42.8003459Z ........................................................................ [ 59%]
+verify	UNKNOWN STEP	2026-12-31T18:47:47.6309931Z ..................................................                       [100%]
+verify	UNKNOWN STEP	2026-12-31T18:47:47.6310440Z 122 passed in 6.40s
+verify	UNKNOWN STEP	2026-12-31T18:47:47.6709233Z ##[group]Run set +e
+verify	UNKNOWN STEP	2026-12-31T18:47:47.6709642Z ^[[36;1mset +e^[[0m
+verify	UNKNOWN STEP	2026-12-31T18:47:47.6709882Z ^[[36;1mpython tools/verify_kev.py --report kev-report.md^[[0m
+verify	UNKNOWN STEP	2026-12-31T18:47:47.6710151Z ^[[36;1mcode=$?^[[0m
+verify	UNKNOWN STEP	2026-12-31T18:47:47.6710351Z ^[[36;1mecho "code=$code" >> "$GITHUB_OUTPUT"^[[0m
+verify	UNKNOWN STEP	2026-12-31T18:47:47.6710627Z ^[[36;1mcat kev-report.md >> "$GITHUB_STEP_SUMMARY"^[[0m
+verify	UNKNOWN STEP	2026-12-31T18:47:47.6710866Z ^[[36;1mexit 0^[[0m
+verify	UNKNOWN STEP	2026-12-31T18:47:47.6744212Z shell: /usr/bin/bash -e {0}
+verify	UNKNOWN STEP	2026-12-31T18:47:47.6744424Z env:
+verify	UNKNOWN STEP	2026-12-31T18:47:47.6744656Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+verify	UNKNOWN STEP	2026-12-31T18:47:47.6745023Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+verify	UNKNOWN STEP	2026-12-31T18:47:47.6745392Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+verify	UNKNOWN STEP	2026-12-31T18:47:47.6745719Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+verify	UNKNOWN STEP	2026-12-31T18:47:47.6746027Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+verify	UNKNOWN STEP	2026-12-31T18:47:47.6746380Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+verify	UNKNOWN STEP	2026-12-31T18:47:47.6746654Z ##[endgroup]
+verify	UNKNOWN STEP	2026-12-31T18:47:48.0204951Z feed source: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+verify	UNKNOWN STEP	2026-12-31T18:47:48.0205621Z ## KEV verification: all claims match
+verify	UNKNOWN STEP	2026-12-31T18:47:48.0205789Z 
+verify	UNKNOWN STEP	2026-12-31T18:47:48.0206186Z CISA KEV feed: catalog version **2026.12.31**, released 2026-12-31T16:00:17.7836Z, 1883 entries. Repo last verified 2026-12-31 (catalog 2026.12.31). Tracked CVEs: 285.
+verify	UNKNOWN STEP	2026-12-31T18:47:48.0206600Z 
+verify	UNKNOWN STEP	2026-12-31T18:47:48.0468132Z Post job cleanup.
+verify	UNKNOWN STEP	2026-12-31T18:47:48.1398025Z (node:2266) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+verify	UNKNOWN STEP	2026-12-31T18:47:48.1398725Z (Use `node --trace-deprecation ...` to show where the warning was created)
+verify	UNKNOWN STEP	2026-12-31T18:47:48.1530532Z Post job cleanup.
+verify	UNKNOWN STEP	2026-12-31T18:47:48.2250076Z [command]/usr/bin/git version
+verify	UNKNOWN STEP	2026-12-31T18:47:48.2284301Z git version 2.56.1
+verify	UNKNOWN STEP	2026-12-31T18:47:48.2312996Z Temporarily overriding HOME='/home/runner/work/_temp/9a3d2132-1af6-4d47-8434-54d143f98c5e' before making global git config changes
+verify	UNKNOWN STEP	2026-12-31T18:47:48.2314210Z Adding repository directory to the temporary git global config as a safe directory
+verify	UNKNOWN STEP	2026-12-31T18:47:48.2316920Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/soc-home-lab/soc-home-lab
+verify	UNKNOWN STEP	2026-12-31T18:47:48.2350694Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+verify	UNKNOWN STEP	2026-12-31T18:47:48.2380355Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+verify	UNKNOWN STEP	2026-12-31T18:47:48.2646971Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+verify	UNKNOWN STEP	2026-12-31T18:47:48.2682140Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+verify	UNKNOWN STEP	2026-12-31T18:47:48.2950530Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+verify	UNKNOWN STEP	2026-12-31T18:47:48.2981337Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+verify	UNKNOWN STEP	2026-12-31T18:47:48.3358610Z Cleaning up orphan processes
+verify	UNKNOWN STEP	2026-12-31T18:47:48.3709100Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,0 +1,1641 @@
+{
+  "collected": "2026-12-31T12:09:23-08:00",
+  "data_root": "/workspace/paper-v3-work/data",
+  "data": [
+    {
+      "path": "_tmp_bucket_blind36_Field_Mapping_Path_Only/proc_creation_win_hktl_stracciatella_execution.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1021,
+      "sha256": "4e695fa2e70993978daf43138a47e5e01e880b5dc5c1fd4a54e3fa3383db67dc"
+    },
+    {
+      "path": "_tmp_bucket_blind36_Field_Mapping_Path_Only/proc_creation_win_lsass_process_clone.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 945,
+      "sha256": "afe858cb17d6c9769eafbcf00495dbbe0463cc4fa7b01e053a6356b883df0125"
+    },
+    {
+      "path": "_tmp_bucket_blind36_Field_Mapping_Path_Only/proc_creation_win_regedit_trustedinstaller.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 695,
+      "sha256": "90922ca0e75bb783c18083365a787b2a64dee207d74893d08d4f49fdadde5418"
+    },
+    {
+      "path": "_tmp_bucket_blind36_Field_Mapping_Path_Only/proc_creation_win_uac_bypass_changepk_slui.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 942,
+      "sha256": "9831f2a312ac73313757b0ff6d18821f40ecd341bb004092bf8ccfd81332a9ec"
+    },
+    {
+      "path": "_tmp_bucket_blind36_Modifier_Hardened/proc_creation_win_cmd_curl_download_exec_combo.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 870,
+      "sha256": "9febe7da7a7bb4206637136fd19903ab283c65d17aed78637e8b9b1154c1df9b"
+    },
+    {
+      "path": "_tmp_bucket_blind36_Modifier_Hardened/proc_creation_win_rdrleakdiag_process_dumping.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1462,
+      "sha256": "713ec98ec8f981e81c127354f21f7701034c696bfbd3fa7e8e9f417baad67178"
+    },
+    {
+      "path": "_tmp_bucket_blind36_Modifier_Hardened/proc_creation_win_sysinternals_procdump_lsass.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1747,
+      "sha256": "dacd01969733dedd537ce3db1702ef1c7fb2158e984cf682c2136030ef765ed3"
+    },
+    {
+      "path": "_tmp_bucket_blind36_Multi_Field_Param_Combo/proc_creation_win_hktl_powersploit_empire_default_schtasks.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1344,
+      "sha256": "f80ce9e9df6e9127aa517483912677284c22f92823e22cb9d938bad65bd19a11"
+    },
+    {
+      "path": "_tmp_bucket_blind36_Multi_Field_Param_Combo/proc_creation_win_hktl_redmimicry_winnti_playbook.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 870,
+      "sha256": "3f20c7a40c3556dedf4d92e58271416b4f529f7f7212fb7b0c134cc1f9a46b30"
+    },
+    {
+      "path": "_tmp_bucket_blind36_Multi_Field_Param_Combo/proc_creation_win_hktl_rubeus.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1480,
+      "sha256": "47558b7a25f2292e1371f32c41d380f723a7e15efafa402b3103defbf9e16c29"
+    },
+    {
+      "path": "_tmp_bucket_blind36_Multi_Field_Param_Combo/proc_creation_win_lolbin_devtoolslauncher.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 768,
+      "sha256": "39366e87dfe170d334f81768d22fa8d96d4313813dc40bcd6f517c19103a9157"
+    },
+    {
+      "path": "_tmp_bucket_blind36_Multi_Field_Param_Combo/proc_creation_win_susp_gather_network_info_execution.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1273,
+      "sha256": "8a696a7e36fb1e8439c0937f9596058ac5d334123b2d564706f938b4050ac6d7"
+    },
+    {
+      "path": "_tmp_bucket_blind36_Multi_Field_Param_Combo/proc_creation_win_susp_lsass_dmp_cli_keywords.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1976,
+      "sha256": "7ed56c405df576f17acb8626f47d78972af75f484ce08d7ccd008e7f7447afdc"
+    },
+    {
+      "path": "_tmp_bucket_blind36_Pure_String_Literal/proc_creation_win_hktl_empire_powershell_launch.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1403,
+      "sha256": "c07f78a61ca91483c50399e74bab4793f5d5d49e872c413c62fe3e728cc17806"
+    },
+    {
+      "path": "_tmp_bucket_blind36_Pure_String_Literal/proc_creation_win_hktl_empire_powershell_uac_bypass.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 990,
+      "sha256": "c1b0775e18f5db8e15314a4b5af978e03cb578403eb9e23b85252eee6a4794bd"
+    },
+    {
+      "path": "_tmp_bucket_blind36_Pure_String_Literal/proc_creation_win_lolbin_susp_grpconv.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 700,
+      "sha256": "ac388faa2bbd6a851693ae98811b2faf0d90319aaa9791adc921b8d0cb5803c7"
+    },
+    {
+      "path": "_tmp_bucket_blind36_Wildcard_Regex/proc_creation_win_adplus_memory_dump.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1251,
+      "sha256": "b8666847beaaf628382df6d147ffa41ad6deac6b8f2225ccd8795a5a0eac6971"
+    },
+    {
+      "path": "_tmp_bucket_blind36_Wildcard_Regex/proc_creation_win_agentexecutor_susp_usage.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 2277,
+      "sha256": "964657f42295f37dd8c662cb1e341ab479f592dea3775cc90d6610ad5c563d18"
+    },
+    {
+      "path": "_tmp_bucket_blind36_Wildcard_Regex/proc_creation_win_bitsadmin_download_susp_extensions.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 2115,
+      "sha256": "7a862f3df49d08914053529dc5cf37e22509e8ea3fc0f4fac821c3cfaf6ccf79"
+    },
+    {
+      "path": "_tmp_bucket_blind36_Wildcard_Regex/proc_creation_win_cmd_no_space_execution.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 2310,
+      "sha256": "e670b384973fa0526946ac1bd44a3cbcbf4c7813e980623c0419bc8341f057c8"
+    },
+    {
+      "path": "_tmp_bucket_blind36_Wildcard_Regex/proc_creation_win_hktl_cobaltstrike_process_patterns.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1316,
+      "sha256": "6de1df3583feec2e612cd413230663a9e7734ecbdb90c96d09a91adbdeb1bc10"
+    },
+    {
+      "path": "_tmp_bucket_blind36_Wildcard_Regex/proc_creation_win_hktl_crackmapexec_patterns.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1374,
+      "sha256": "5a17890c7c5452a124e94b6a88c2c59e6ee619750a540582d6ed082a7a001f95"
+    },
+    {
+      "path": "_tmp_bucket_blind36_Wildcard_Regex/proc_creation_win_hktl_invoke_obfuscation_via_stdin.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 643,
+      "sha256": "35b8347033e5e9168b1730a7fc77a99f08c0ec406d801686de2716bb8fee560f"
+    },
+    {
+      "path": "_tmp_bucket_blind36_Wildcard_Regex/proc_creation_win_hktl_koadic.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1222,
+      "sha256": "969ec7f2bd9cf33c62e5bd052ef76b3274997d0b43f1cbc7beceb30626c3f353"
+    },
+    {
+      "path": "_tmp_bucket_blind36_Wildcard_Regex/proc_creation_win_office_susp_child_processes.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 5183,
+      "sha256": "2993cf572ea38382f76eaf8267df3d6d65b6e78e3685a8cd4c2b637ba4cbd41d"
+    },
+    {
+      "path": "_tmp_bucket_blind36_Wildcard_Regex/proc_creation_win_powershell_base64_wmi_classes.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 2878,
+      "sha256": "8cbaac4bf02c07046bee961f7190b5f70d2fba38f260121f56adb5104b2aa987"
+    },
+    {
+      "path": "_tmp_bucket_blind36_Wildcard_Regex/proc_creation_win_powershell_download_iex.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1431,
+      "sha256": "dcfb0a19e7a46a3fe9db13e95770d4c97e4d0ce409f5a51938b93625150338d9"
+    },
+    {
+      "path": "_tmp_bucket_blind36_Wildcard_Regex/proc_creation_win_rar_susp_greedy_compression.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1488,
+      "sha256": "6cb00a089f525cbbc99fbbfcef572838536e2a97e0d62ede0d08a9f25a0f3e7f"
+    },
+    {
+      "path": "_tmp_bucket_blind36_Wildcard_Regex/proc_creation_win_renamed_nircmd.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 894,
+      "sha256": "a38606f06612030cd96836e9b5626a60002168f22f08879bddf636a6874cf73f"
+    },
+    {
+      "path": "_tmp_bucket_blind36_Wildcard_Regex/proc_creation_win_rundll32_process_dump_via_comsvcs.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 2484,
+      "sha256": "bc057220abaa38f3c3110f72f4bae782f84aafb332e15cbd49a9d07be9abb102"
+    },
+    {
+      "path": "_tmp_bucket_blind36_Wildcard_Regex/proc_creation_win_sdiagnhost_susp_child.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1760,
+      "sha256": "a2aa75dc3117414fb5a678796fec20b4db59f848a073f4515d2c965cbc7463c8"
+    },
+    {
+      "path": "_tmp_bucket_blind36_Wildcard_Regex/proc_creation_win_sqlite_firefox_gecko_profile_data.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1107,
+      "sha256": "422002eb260a5007aac377fa7078d2109825e8a90fad6646690afee7f972c0fe"
+    },
+    {
+      "path": "_tmp_bucket_blind36_Wildcard_Regex/proc_creation_win_susp_data_exfiltration_via_cli.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 2391,
+      "sha256": "98043a3a37411be7b0bf4343f9c32e1a36927b3b3bf69bd1ebd58a3f23ebcc1b"
+    },
+    {
+      "path": "_tmp_bucket_blind36_Wildcard_Regex/proc_creation_win_susp_shadow_copies_deletion.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 2782,
+      "sha256": "7eaeb361923239bbce4c3786d69fbde1dd97330894634215f3050f05a6effd3a"
+    },
+    {
+      "path": "_tmp_bucket_blind36_Wildcard_Regex/proc_creation_win_sysinternals_procdump_evasion.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1303,
+      "sha256": "f2674f4d33d78ce5f6da477d67a0be784b389074490ee82b85e50305176b0c41"
+    },
+    {
+      "path": "_tmp_bucket_blind36_Wildcard_Regex/proc_creation_win_wuauclt_dll_loading.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1809,
+      "sha256": "d50f5048c54d3b1aa040a89233e6adb6c6a7ca849850ea6564329f1ce1eec1c8"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Field_Mapping_Path_Only/proc_creation_win_hktl_stracciatella_execution.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1021,
+      "sha256": "4e695fa2e70993978daf43138a47e5e01e880b5dc5c1fd4a54e3fa3383db67dc"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Field_Mapping_Path_Only/proc_creation_win_lsass_process_clone.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 945,
+      "sha256": "afe858cb17d6c9769eafbcf00495dbbe0463cc4fa7b01e053a6356b883df0125"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Field_Mapping_Path_Only/proc_creation_win_regedit_trustedinstaller.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 695,
+      "sha256": "90922ca0e75bb783c18083365a787b2a64dee207d74893d08d4f49fdadde5418"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Field_Mapping_Path_Only/proc_creation_win_uac_bypass_changepk_slui.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 942,
+      "sha256": "9831f2a312ac73313757b0ff6d18821f40ecd341bb004092bf8ccfd81332a9ec"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Field_Mapping_Path_Only/proc_creation_win_uac_bypass_computerdefaults.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 875,
+      "sha256": "7f084272de5acfe27850b86cfe0fa1577b792bb0c2566773586b08a0eb37f0f2"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Field_Mapping_Path_Only/proc_creation_win_uac_bypass_wsreset.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1236,
+      "sha256": "b84f210a35b29beca30d22ec990a0c75e6e0dec7f9a4f30b482a9e39584ab305"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Modifier_Hardened/proc_creation_win_cmd_curl_download_exec_combo.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 870,
+      "sha256": "9febe7da7a7bb4206637136fd19903ab283c65d17aed78637e8b9b1154c1df9b"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Modifier_Hardened/proc_creation_win_esentutl_sensitive_file_copy.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 2005,
+      "sha256": "08db9b4219e9ba499c755bc0ae4edb8b1a4e88d973e0961cd2ed87d18df1cfd2"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Modifier_Hardened/proc_creation_win_rdrleakdiag_process_dumping.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1462,
+      "sha256": "713ec98ec8f981e81c127354f21f7701034c696bfbd3fa7e8e9f417baad67178"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Modifier_Hardened/proc_creation_win_sysinternals_procdump_lsass.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1747,
+      "sha256": "dacd01969733dedd537ce3db1702ef1c7fb2158e984cf682c2136030ef765ed3"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Multi_Field_Param_Combo/proc_creation_win_hktl_c3_rundll32_pattern.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 721,
+      "sha256": "ac8341241bbe26f57479b3ecc491d6a17c6f9ad7c87c353f3f453dd3a1c63b65"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Multi_Field_Param_Combo/proc_creation_win_hktl_powersploit_empire_default_schtasks.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1344,
+      "sha256": "f80ce9e9df6e9127aa517483912677284c22f92823e22cb9d938bad65bd19a11"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Multi_Field_Param_Combo/proc_creation_win_hktl_pypykatz.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1005,
+      "sha256": "36f7b3a60daa510a75cc63c7dda2486004ead49d22b1707f1925a0efe1a25672"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Multi_Field_Param_Combo/proc_creation_win_hktl_redmimicry_winnti_playbook.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 870,
+      "sha256": "3f20c7a40c3556dedf4d92e58271416b4f529f7f7212fb7b0c134cc1f9a46b30"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Multi_Field_Param_Combo/proc_creation_win_hktl_rubeus.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1480,
+      "sha256": "47558b7a25f2292e1371f32c41d380f723a7e15efafa402b3103defbf9e16c29"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Multi_Field_Param_Combo/proc_creation_win_lolbin_devtoolslauncher.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 768,
+      "sha256": "39366e87dfe170d334f81768d22fa8d96d4313813dc40bcd6f517c19103a9157"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Multi_Field_Param_Combo/proc_creation_win_pua_ditsnap.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 751,
+      "sha256": "d90b8ecba29240ad787414f4b254e66d7d2d2e9dea1e4a82009107e9defb02db"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Multi_Field_Param_Combo/proc_creation_win_schtasks_powershell_persistence.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1362,
+      "sha256": "3be1832f83464fb355313ff9918027caaef29baf8ed79e8bf2711b2b40249f50"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Multi_Field_Param_Combo/proc_creation_win_susp_gather_network_info_execution.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1273,
+      "sha256": "8a696a7e36fb1e8439c0937f9596058ac5d334123b2d564706f938b4050ac6d7"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Multi_Field_Param_Combo/proc_creation_win_susp_lsass_dmp_cli_keywords.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1976,
+      "sha256": "7ed56c405df576f17acb8626f47d78972af75f484ce08d7ccd008e7f7447afdc"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Multi_Field_Param_Combo/proc_creation_win_wmic_susp_process_creation.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1941,
+      "sha256": "88d4ab0c508378b528bc49aa93222fad6e197e89933c2f43721847cb9208f60d"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Pure_String_Literal/proc_creation_win_hktl_dumpert.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 925,
+      "sha256": "9015cb4c23109b6d33d4d26d6a395c26bb0366abe05e75807ab56845c664aabb"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Pure_String_Literal/proc_creation_win_hktl_empire_powershell_launch.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1403,
+      "sha256": "c07f78a61ca91483c50399e74bab4793f5d5d49e872c413c62fe3e728cc17806"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Pure_String_Literal/proc_creation_win_hktl_empire_powershell_uac_bypass.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 990,
+      "sha256": "c1b0775e18f5db8e15314a4b5af978e03cb578403eb9e23b85252eee6a4794bd"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Pure_String_Literal/proc_creation_win_lolbin_susp_grpconv.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 700,
+      "sha256": "ac388faa2bbd6a851693ae98811b2faf0d90319aaa9791adc921b8d0cb5803c7"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_adplus_memory_dump.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1251,
+      "sha256": "b8666847beaaf628382df6d147ffa41ad6deac6b8f2225ccd8795a5a0eac6971"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_agentexecutor_susp_usage.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 2277,
+      "sha256": "964657f42295f37dd8c662cb1e341ab479f592dea3775cc90d6610ad5c563d18"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_bcdedit_boot_conf_tamper.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1420,
+      "sha256": "427a4c4f4e21d1b06f0cd89e15139f38096bf903c9f471fcbd5e460314fb095e"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_bginfo_suspicious_child_process.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1446,
+      "sha256": "9726c15d3ec2b113f08e301b222aa33f442cc51da9cff325eb937d5b687fe149"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_bitsadmin_download_susp_extensions.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 2115,
+      "sha256": "7a862f3df49d08914053529dc5cf37e22509e8ea3fc0f4fac821c3cfaf6ccf79"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_cmd_no_space_execution.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 2310,
+      "sha256": "e670b384973fa0526946ac1bd44a3cbcbf4c7813e980623c0419bc8341f057c8"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_cmd_shadowcopy_access.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1275,
+      "sha256": "da93a442dc129a525bac121ccfd8e213b5c2b423828ae1b31e15fcbe3da97453"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_dism_enable_powershell_web_access_feature.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1078,
+      "sha256": "51de13392e2b0a9ad6328e5bfa0172d6bdefa2777d77eb53efb613d6b997f334"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_eventvwr_susp_child_process.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1128,
+      "sha256": "6038dcc5714a06bba519c49406edd7d78173ed7cf300cf07aeba59bc099d622f"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_hktl_cobaltstrike_process_patterns.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1316,
+      "sha256": "6de1df3583feec2e612cd413230663a9e7734ecbdb90c96d09a91adbdeb1bc10"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_hktl_covenant.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1139,
+      "sha256": "e7669204f2abbc65cdbd4662ba37838b19309d5cdf0251c59b6b9af669c8b772"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_hktl_crackmapexec_patterns.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1374,
+      "sha256": "5a17890c7c5452a124e94b6a88c2c59e6ee619750a540582d6ed082a7a001f95"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_hktl_crackmapexec_powershell_obfuscation.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1268,
+      "sha256": "2930e5798428d3c325c19393d148906e2edf87c868aac0ea2c2b1eeb4605164a"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_hktl_invoke_obfuscation_stdin.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 988,
+      "sha256": "b906bbac20e5987144deae763c33e62d4f125ccf469b17714bca21c7f0e79025"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_hktl_invoke_obfuscation_via_stdin.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 643,
+      "sha256": "35b8347033e5e9168b1730a7fc77a99f08c0ec406d801686de2716bb8fee560f"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_hktl_invoke_obfuscation_via_use_clip.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 2042,
+      "sha256": "493b15801c9c79da93433b9553a5c89795e62486e48e0d5b720715de13c49085"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_hktl_koadic.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1222,
+      "sha256": "969ec7f2bd9cf33c62e5bd052ef76b3274997d0b43f1cbc7beceb30626c3f353"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_hktl_soaphound_execution.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1151,
+      "sha256": "d87f03146027357eb7bdbbcdace969e877e6042730693a955f27839355526875"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_imewbdld_download.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1067,
+      "sha256": "3fe7cc7cec558655dd44b96ab610d64d76702b4e96e16446d4729905a7b64fd6"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_mpcmdrun_download_arbitrary_file.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1012,
+      "sha256": "0678de9bf9094fbaa679603e9bd0f58be55a8caed768c7d72fff29ba7b34e083"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_office_susp_child_processes.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 5183,
+      "sha256": "2993cf572ea38382f76eaf8267df3d6d65b6e78e3685a8cd4c2b637ba4cbd41d"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_powershell_base64_encoded_cmd.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1582,
+      "sha256": "aaa77a412c21e6e98226e130b58f552c9e1a758bb0ae16822225b2fbc284b10c"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_powershell_base64_wmi_classes.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 2878,
+      "sha256": "8cbaac4bf02c07046bee961f7190b5f70d2fba38f260121f56adb5104b2aa987"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_powershell_download_iex.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1431,
+      "sha256": "dcfb0a19e7a46a3fe9db13e95770d4c97e4d0ce409f5a51938b93625150338d9"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_powershell_susp_parent_process.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1917,
+      "sha256": "65c6e32685197796a5b3225a331afd375bd022cb5d772699482aed96bca792b5"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_powershell_webclient_casing.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 5955,
+      "sha256": "05771c89660565522d100bd659e42adb15bc5a63a48ab4aa1d1629789cc1e8d3"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_pua_seatbelt.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1974,
+      "sha256": "a7b84f7a341de4371b3752717a4e03ba64c2c44c86ad286f93c5ed43799c70e8"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_pua_wsudo_susp_execution.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1048,
+      "sha256": "3d2b9d79823e1ef2a60bd92f1eac2545208980f5d2945624c9c43d7d4d0c8b3d"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_rar_susp_greedy_compression.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1488,
+      "sha256": "6cb00a089f525cbbc99fbbfcef572838536e2a97e0d62ede0d08a9f25a0f3e7f"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_regsvr32_remote_share.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 791,
+      "sha256": "ff87c3b14c7c63995289ba8d8395482597ea346d9ce27363bd0a60f08942e338"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_renamed_createdump.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1427,
+      "sha256": "2ce32c18b80acbc2c3b27c2eec40e0db1faf18ed76c2fc799d78c9c4620948b3"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_renamed_dctask64.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1284,
+      "sha256": "68ac85d0eb535b82980b0c82945e46f95e875a0191068f1a3fbc146e4d2aca56"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_renamed_nircmd.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 894,
+      "sha256": "a38606f06612030cd96836e9b5626a60002168f22f08879bddf636a6874cf73f"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_rundll32_process_dump_via_comsvcs.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 2484,
+      "sha256": "bc057220abaa38f3c3110f72f4bae782f84aafb332e15cbd49a9d07be9abb102"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_rundll32_shell32_susp_execution.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1000,
+      "sha256": "93e5a1c863ce51e31f010d12794cc387ccad996357dd48b82effab2210c47797"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_rundll32_sys.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 796,
+      "sha256": "c04a0e54cce5f0c435841ab7ef1e349d3a3aa6e76189ad3bef58bf2c3018572b"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_schtasks_folder_combos.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1200,
+      "sha256": "603e20ba5fe2881e3f3f12f52cf4e91ac03042093c9789bdf2b4b5fcfd1c8778"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_schtasks_schedule_type.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1589,
+      "sha256": "d64abddf2a77d85c273cd26279dc4e6789162a590925f6fbcb1d93a678da4634"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_sdiagnhost_susp_child.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1760,
+      "sha256": "a2aa75dc3117414fb5a678796fec20b4db59f848a073f4515d2c965cbc7463c8"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_sqlite_firefox_gecko_profile_data.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1107,
+      "sha256": "422002eb260a5007aac377fa7078d2109825e8a90fad6646690afee7f972c0fe"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_susp_abusing_debug_privilege.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1521,
+      "sha256": "cb4b8268a9024158c2a50219bdc2cd4ffd5157f65e7db6185d26feeac2e065f6"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_susp_data_exfiltration_via_cli.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 2391,
+      "sha256": "98043a3a37411be7b0bf4343f9c32e1a36927b3b3bf69bd1ebd58a3f23ebcc1b"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_susp_ntds.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 2761,
+      "sha256": "95c5582a06d713fbc76aac7132476e022c27d1cb21ec21afaf86414212063155"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_susp_sensitive_file_access_shadowcopy.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1409,
+      "sha256": "53d41d67a59a307462c186bad0edb50b8a52ec352ebd3c18e8bf6fc5bceb027f"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_susp_shadow_copies_deletion.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 2782,
+      "sha256": "7eaeb361923239bbce4c3786d69fbde1dd97330894634215f3050f05a6effd3a"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_sysinternals_procdump_evasion.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1303,
+      "sha256": "f2674f4d33d78ce5f6da477d67a0be784b389074490ee82b85e50305176b0c41"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_uac_bypass_cmstp.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1224,
+      "sha256": "6c28b33446b35b40892f9a2612ba1d938b5030300075df79037ffbf5e0e8aba8"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_vmware_toolbox_cmd_persistence_susp.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1281,
+      "sha256": "056e8c73368b1574746426f1b90e7a307f48ed95c414f938fd25f7a0add8c809"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_wbadmin_restore_sensitive_files.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1536,
+      "sha256": "8a48de5af417debaa994ce13618bc71c89eee5ab2bc08308e0a5db204c1d34f3"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_webshell_chopper.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1086,
+      "sha256": "bd83b28a410589b85ce907907a56adb48b973b2f6372a27c24c1be58464afc19"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_wmic_namespace_defender.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1407,
+      "sha256": "c9a86aec4376680f12e5593945773462279b8db848c6dd9dfa7c09b3d274b444"
+    },
+    {
+      "path": "_tmp_bucket_blind77_Wildcard_Regex/proc_creation_win_wuauclt_dll_loading.yml",
+      "category": "derived temporary rule bucket",
+      "bytes": 1809,
+      "sha256": "d50f5048c54d3b1aa040a89233e6adb6c6a7ca849850ea6564329f1ce1eec1c8"
+    },
+    {
+      "path": "loghub/BGL.log",
+      "category": "extracted from downloaded archive",
+      "bytes": 743185031,
+      "sha256": "666130b15ef44eb32fd02bd053e6c6e007c37696b5e7e8b9d8e45b729876a5d2"
+    },
+    {
+      "path": "loghub/BGL.zip",
+      "category": "raw downloaded archive",
+      "bytes": 57489019,
+      "sha256": "d67fd82a711aea0157a9b83175892c6ee60e384a2ddf5bc51f39118453816da8",
+      "md5": "4452953c470f2d95fcb32d5f6e733f7a"
+    },
+    {
+      "path": "loghub/HDFS.log",
+      "category": "extracted from downloaded archive",
+      "bytes": 1577982906,
+      "sha256": "0783096174d7832c618337f9609e06e04abd86ddd7089b3c12b407e63bfebc52"
+    },
+    {
+      "path": "loghub/HDFS_v1.zip",
+      "category": "raw downloaded archive",
+      "bytes": 186645559,
+      "sha256": "04f919f2185821f23f045dca611a7586429bdabc601bd7b43f30005f8e289b01",
+      "md5": "76a24b4d9a6164d543fb275f89773260"
+    },
+    {
+      "path": "loghub/preprocessed/anomaly_label.csv",
+      "category": "extracted from downloaded archive",
+      "bytes": 18637554,
+      "sha256": "1c711ed6c8848fc3243fb4d092f172f31d128c8a6ec7f26ebba72ab931885ed8"
+    },
+    {
+      "path": "processed/bgl_test_anom.jsonl",
+      "category": "derived train/validation/test split",
+      "bytes": 853638,
+      "sha256": "06fc97eb8dd327ab825815e945c63b377452b191127785f131a9b4b84c0c6c2e"
+    },
+    {
+      "path": "processed/bgl_test_norm.jsonl",
+      "category": "derived train/validation/test split",
+      "bytes": 2246032,
+      "sha256": "21c4b73ec11dff7ebb88a1e7909ba9233fc477d20db3365dc87cf97855dd0a06"
+    },
+    {
+      "path": "processed/bgl_train.jsonl",
+      "category": "derived train/validation/test split",
+      "bytes": 3235997,
+      "sha256": "8914349a69449e6e73f5edfe17902590f18a1fcdf34f7944c85dd2807cfc1281"
+    },
+    {
+      "path": "processed/bgl_val.jsonl",
+      "category": "derived train/validation/test split",
+      "bytes": 1152838,
+      "sha256": "d9125a655055b59da500a8b52e8b35675cba92a2db61efd1aeacf48dc1cdf697"
+    },
+    {
+      "path": "processed/hdfs_test_anom.jsonl",
+      "category": "derived train/validation/test split",
+      "bytes": 1284122,
+      "sha256": "9685a458988707db9fc2f26af63994e3ea4bfe7640403244df0b016d7a434419"
+    },
+    {
+      "path": "processed/hdfs_test_norm.jsonl",
+      "category": "derived train/validation/test split",
+      "bytes": 47334805,
+      "sha256": "5b2db718e5849ef015cf2f7d940e511968acc65db52a6a5d6fbdecd5f053d07c"
+    },
+    {
+      "path": "processed/hdfs_train.jsonl",
+      "category": "derived train/validation/test split",
+      "bytes": 39017432,
+      "sha256": "7b6dca40905b5faf6467322349a1644943196e7d4cd43794e7d8ff4e6234eee1"
+    },
+    {
+      "path": "processed/hdfs_val.jsonl",
+      "category": "derived train/validation/test split",
+      "bytes": 9771117,
+      "sha256": "e9ac70946044e3688c5fb9541bf66013760b14a0c4de7a7110730f4276b730ae"
+    },
+    {
+      "path": "sigmahq_blind/blind_manifest.json",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 3508,
+      "sha256": "7b1c1dee9808c65b45fc7b5916f33e51792447bf3fb3d5a008dc399ba9ca76fb"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_adplus_memory_dump.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1251,
+      "sha256": "b8666847beaaf628382df6d147ffa41ad6deac6b8f2225ccd8795a5a0eac6971"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_agentexecutor_susp_usage.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 2277,
+      "sha256": "964657f42295f37dd8c662cb1e341ab479f592dea3775cc90d6610ad5c563d18"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_bcdedit_boot_conf_tamper.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1420,
+      "sha256": "427a4c4f4e21d1b06f0cd89e15139f38096bf903c9f471fcbd5e460314fb095e"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_bginfo_suspicious_child_process.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1446,
+      "sha256": "9726c15d3ec2b113f08e301b222aa33f442cc51da9cff325eb937d5b687fe149"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_bitsadmin_download_susp_extensions.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 2115,
+      "sha256": "7a862f3df49d08914053529dc5cf37e22509e8ea3fc0f4fac821c3cfaf6ccf79"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_cmd_curl_download_exec_combo.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 870,
+      "sha256": "9febe7da7a7bb4206637136fd19903ab283c65d17aed78637e8b9b1154c1df9b"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_cmd_no_space_execution.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 2310,
+      "sha256": "e670b384973fa0526946ac1bd44a3cbcbf4c7813e980623c0419bc8341f057c8"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_cmd_shadowcopy_access.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1275,
+      "sha256": "da93a442dc129a525bac121ccfd8e213b5c2b423828ae1b31e15fcbe3da97453"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_dism_enable_powershell_web_access_feature.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1078,
+      "sha256": "51de13392e2b0a9ad6328e5bfa0172d6bdefa2777d77eb53efb613d6b997f334"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_esentutl_sensitive_file_copy.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 2005,
+      "sha256": "08db9b4219e9ba499c755bc0ae4edb8b1a4e88d973e0961cd2ed87d18df1cfd2"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_eventvwr_susp_child_process.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1128,
+      "sha256": "6038dcc5714a06bba519c49406edd7d78173ed7cf300cf07aeba59bc099d622f"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_hktl_c3_rundll32_pattern.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 721,
+      "sha256": "ac8341241bbe26f57479b3ecc491d6a17c6f9ad7c87c353f3f453dd3a1c63b65"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_hktl_cobaltstrike_process_patterns.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1316,
+      "sha256": "6de1df3583feec2e612cd413230663a9e7734ecbdb90c96d09a91adbdeb1bc10"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_hktl_covenant.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1139,
+      "sha256": "e7669204f2abbc65cdbd4662ba37838b19309d5cdf0251c59b6b9af669c8b772"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_hktl_crackmapexec_patterns.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1374,
+      "sha256": "5a17890c7c5452a124e94b6a88c2c59e6ee619750a540582d6ed082a7a001f95"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_hktl_crackmapexec_powershell_obfuscation.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1268,
+      "sha256": "2930e5798428d3c325c19393d148906e2edf87c868aac0ea2c2b1eeb4605164a"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_hktl_dumpert.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 925,
+      "sha256": "9015cb4c23109b6d33d4d26d6a395c26bb0366abe05e75807ab56845c664aabb"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_hktl_empire_powershell_launch.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1403,
+      "sha256": "c07f78a61ca91483c50399e74bab4793f5d5d49e872c413c62fe3e728cc17806"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_hktl_empire_powershell_uac_bypass.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 990,
+      "sha256": "c1b0775e18f5db8e15314a4b5af978e03cb578403eb9e23b85252eee6a4794bd"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_hktl_invoke_obfuscation_stdin.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 988,
+      "sha256": "b906bbac20e5987144deae763c33e62d4f125ccf469b17714bca21c7f0e79025"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_hktl_invoke_obfuscation_via_stdin.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 643,
+      "sha256": "35b8347033e5e9168b1730a7fc77a99f08c0ec406d801686de2716bb8fee560f"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_hktl_invoke_obfuscation_via_use_clip.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 2042,
+      "sha256": "493b15801c9c79da93433b9553a5c89795e62486e48e0d5b720715de13c49085"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_hktl_koadic.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1222,
+      "sha256": "969ec7f2bd9cf33c62e5bd052ef76b3274997d0b43f1cbc7beceb30626c3f353"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_hktl_powersploit_empire_default_schtasks.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1344,
+      "sha256": "f80ce9e9df6e9127aa517483912677284c22f92823e22cb9d938bad65bd19a11"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_hktl_pypykatz.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1005,
+      "sha256": "36f7b3a60daa510a75cc63c7dda2486004ead49d22b1707f1925a0efe1a25672"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_hktl_redmimicry_winnti_playbook.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 870,
+      "sha256": "3f20c7a40c3556dedf4d92e58271416b4f529f7f7212fb7b0c134cc1f9a46b30"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_hktl_rubeus.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1480,
+      "sha256": "47558b7a25f2292e1371f32c41d380f723a7e15efafa402b3103defbf9e16c29"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_hktl_soaphound_execution.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1151,
+      "sha256": "d87f03146027357eb7bdbbcdace969e877e6042730693a955f27839355526875"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_hktl_stracciatella_execution.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1021,
+      "sha256": "4e695fa2e70993978daf43138a47e5e01e880b5dc5c1fd4a54e3fa3383db67dc"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_imewbdld_download.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1067,
+      "sha256": "3fe7cc7cec558655dd44b96ab610d64d76702b4e96e16446d4729905a7b64fd6"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_lolbin_devtoolslauncher.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 768,
+      "sha256": "39366e87dfe170d334f81768d22fa8d96d4313813dc40bcd6f517c19103a9157"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_lolbin_susp_grpconv.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 700,
+      "sha256": "ac388faa2bbd6a851693ae98811b2faf0d90319aaa9791adc921b8d0cb5803c7"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_lsass_process_clone.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 945,
+      "sha256": "afe858cb17d6c9769eafbcf00495dbbe0463cc4fa7b01e053a6356b883df0125"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_mpcmdrun_download_arbitrary_file.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1012,
+      "sha256": "0678de9bf9094fbaa679603e9bd0f58be55a8caed768c7d72fff29ba7b34e083"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_office_susp_child_processes.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 5183,
+      "sha256": "2993cf572ea38382f76eaf8267df3d6d65b6e78e3685a8cd4c2b637ba4cbd41d"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_powershell_base64_encoded_cmd.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1582,
+      "sha256": "aaa77a412c21e6e98226e130b58f552c9e1a758bb0ae16822225b2fbc284b10c"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_powershell_base64_wmi_classes.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 2878,
+      "sha256": "8cbaac4bf02c07046bee961f7190b5f70d2fba38f260121f56adb5104b2aa987"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_powershell_download_iex.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1431,
+      "sha256": "dcfb0a19e7a46a3fe9db13e95770d4c97e4d0ce409f5a51938b93625150338d9"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_powershell_susp_parent_process.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1917,
+      "sha256": "65c6e32685197796a5b3225a331afd375bd022cb5d772699482aed96bca792b5"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_powershell_webclient_casing.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 5955,
+      "sha256": "05771c89660565522d100bd659e42adb15bc5a63a48ab4aa1d1629789cc1e8d3"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_pua_ditsnap.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 751,
+      "sha256": "d90b8ecba29240ad787414f4b254e66d7d2d2e9dea1e4a82009107e9defb02db"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_pua_seatbelt.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1974,
+      "sha256": "a7b84f7a341de4371b3752717a4e03ba64c2c44c86ad286f93c5ed43799c70e8"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_pua_wsudo_susp_execution.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1048,
+      "sha256": "3d2b9d79823e1ef2a60bd92f1eac2545208980f5d2945624c9c43d7d4d0c8b3d"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_rar_susp_greedy_compression.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1488,
+      "sha256": "6cb00a089f525cbbc99fbbfcef572838536e2a97e0d62ede0d08a9f25a0f3e7f"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_rdrleakdiag_process_dumping.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1462,
+      "sha256": "713ec98ec8f981e81c127354f21f7701034c696bfbd3fa7e8e9f417baad67178"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_regedit_trustedinstaller.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 695,
+      "sha256": "90922ca0e75bb783c18083365a787b2a64dee207d74893d08d4f49fdadde5418"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_regsvr32_remote_share.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 791,
+      "sha256": "ff87c3b14c7c63995289ba8d8395482597ea346d9ce27363bd0a60f08942e338"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_renamed_createdump.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1427,
+      "sha256": "2ce32c18b80acbc2c3b27c2eec40e0db1faf18ed76c2fc799d78c9c4620948b3"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_renamed_dctask64.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1284,
+      "sha256": "68ac85d0eb535b82980b0c82945e46f95e875a0191068f1a3fbc146e4d2aca56"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_renamed_nircmd.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 894,
+      "sha256": "a38606f06612030cd96836e9b5626a60002168f22f08879bddf636a6874cf73f"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_rundll32_process_dump_via_comsvcs.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 2484,
+      "sha256": "bc057220abaa38f3c3110f72f4bae782f84aafb332e15cbd49a9d07be9abb102"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_rundll32_shell32_susp_execution.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1000,
+      "sha256": "93e5a1c863ce51e31f010d12794cc387ccad996357dd48b82effab2210c47797"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_rundll32_sys.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 796,
+      "sha256": "c04a0e54cce5f0c435841ab7ef1e349d3a3aa6e76189ad3bef58bf2c3018572b"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_schtasks_folder_combos.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1200,
+      "sha256": "603e20ba5fe2881e3f3f12f52cf4e91ac03042093c9789bdf2b4b5fcfd1c8778"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_schtasks_powershell_persistence.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1362,
+      "sha256": "3be1832f83464fb355313ff9918027caaef29baf8ed79e8bf2711b2b40249f50"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_schtasks_schedule_type.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1589,
+      "sha256": "d64abddf2a77d85c273cd26279dc4e6789162a590925f6fbcb1d93a678da4634"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_sdiagnhost_susp_child.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1760,
+      "sha256": "a2aa75dc3117414fb5a678796fec20b4db59f848a073f4515d2c965cbc7463c8"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_sqlite_firefox_gecko_profile_data.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1107,
+      "sha256": "422002eb260a5007aac377fa7078d2109825e8a90fad6646690afee7f972c0fe"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_susp_abusing_debug_privilege.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1521,
+      "sha256": "cb4b8268a9024158c2a50219bdc2cd4ffd5157f65e7db6185d26feeac2e065f6"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_susp_data_exfiltration_via_cli.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 2391,
+      "sha256": "98043a3a37411be7b0bf4343f9c32e1a36927b3b3bf69bd1ebd58a3f23ebcc1b"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_susp_gather_network_info_execution.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1273,
+      "sha256": "8a696a7e36fb1e8439c0937f9596058ac5d334123b2d564706f938b4050ac6d7"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_susp_lsass_dmp_cli_keywords.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1976,
+      "sha256": "7ed56c405df576f17acb8626f47d78972af75f484ce08d7ccd008e7f7447afdc"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_susp_ntds.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 2761,
+      "sha256": "95c5582a06d713fbc76aac7132476e022c27d1cb21ec21afaf86414212063155"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_susp_sensitive_file_access_shadowcopy.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1409,
+      "sha256": "53d41d67a59a307462c186bad0edb50b8a52ec352ebd3c18e8bf6fc5bceb027f"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_susp_shadow_copies_deletion.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 2782,
+      "sha256": "7eaeb361923239bbce4c3786d69fbde1dd97330894634215f3050f05a6effd3a"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_sysinternals_procdump_evasion.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1303,
+      "sha256": "f2674f4d33d78ce5f6da477d67a0be784b389074490ee82b85e50305176b0c41"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_sysinternals_procdump_lsass.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1747,
+      "sha256": "dacd01969733dedd537ce3db1702ef1c7fb2158e984cf682c2136030ef765ed3"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_uac_bypass_changepk_slui.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 942,
+      "sha256": "9831f2a312ac73313757b0ff6d18821f40ecd341bb004092bf8ccfd81332a9ec"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_uac_bypass_cmstp.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1224,
+      "sha256": "6c28b33446b35b40892f9a2612ba1d938b5030300075df79037ffbf5e0e8aba8"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_uac_bypass_computerdefaults.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 875,
+      "sha256": "7f084272de5acfe27850b86cfe0fa1577b792bb0c2566773586b08a0eb37f0f2"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_uac_bypass_wsreset.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1236,
+      "sha256": "b84f210a35b29beca30d22ec990a0c75e6e0dec7f9a4f30b482a9e39584ab305"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_vmware_toolbox_cmd_persistence_susp.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1281,
+      "sha256": "056e8c73368b1574746426f1b90e7a307f48ed95c414f938fd25f7a0add8c809"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_wbadmin_restore_sensitive_files.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1536,
+      "sha256": "8a48de5af417debaa994ce13618bc71c89eee5ab2bc08308e0a5db204c1d34f3"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_webshell_chopper.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1086,
+      "sha256": "bd83b28a410589b85ce907907a56adb48b973b2f6372a27c24c1be58464afc19"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_wmic_namespace_defender.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1407,
+      "sha256": "c9a86aec4376680f12e5593945773462279b8db848c6dd9dfa7c09b3d274b444"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_wmic_susp_process_creation.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1941,
+      "sha256": "88d4ab0c508378b528bc49aa93222fad6e197e89933c2f43721847cb9208f60d"
+    },
+    {
+      "path": "sigmahq_blind/proc_creation_win_wuauclt_dll_loading.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1809,
+      "sha256": "d50f5048c54d3b1aa040a89233e6adb6c6a7ca849850ea6564329f1ce1eec1c8"
+    },
+    {
+      "path": "sigmahq_blind_36/proc_creation_win_adplus_memory_dump.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1251,
+      "sha256": "b8666847beaaf628382df6d147ffa41ad6deac6b8f2225ccd8795a5a0eac6971"
+    },
+    {
+      "path": "sigmahq_blind_36/proc_creation_win_agentexecutor_susp_usage.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 2277,
+      "sha256": "964657f42295f37dd8c662cb1e341ab479f592dea3775cc90d6610ad5c563d18"
+    },
+    {
+      "path": "sigmahq_blind_36/proc_creation_win_bitsadmin_download_susp_extensions.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 2115,
+      "sha256": "7a862f3df49d08914053529dc5cf37e22509e8ea3fc0f4fac821c3cfaf6ccf79"
+    },
+    {
+      "path": "sigmahq_blind_36/proc_creation_win_cmd_curl_download_exec_combo.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 870,
+      "sha256": "9febe7da7a7bb4206637136fd19903ab283c65d17aed78637e8b9b1154c1df9b"
+    },
+    {
+      "path": "sigmahq_blind_36/proc_creation_win_cmd_no_space_execution.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 2310,
+      "sha256": "e670b384973fa0526946ac1bd44a3cbcbf4c7813e980623c0419bc8341f057c8"
+    },
+    {
+      "path": "sigmahq_blind_36/proc_creation_win_hktl_cobaltstrike_process_patterns.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1316,
+      "sha256": "6de1df3583feec2e612cd413230663a9e7734ecbdb90c96d09a91adbdeb1bc10"
+    },
+    {
+      "path": "sigmahq_blind_36/proc_creation_win_hktl_crackmapexec_patterns.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1374,
+      "sha256": "5a17890c7c5452a124e94b6a88c2c59e6ee619750a540582d6ed082a7a001f95"
+    },
+    {
+      "path": "sigmahq_blind_36/proc_creation_win_hktl_empire_powershell_launch.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1403,
+      "sha256": "c07f78a61ca91483c50399e74bab4793f5d5d49e872c413c62fe3e728cc17806"
+    },
+    {
+      "path": "sigmahq_blind_36/proc_creation_win_hktl_empire_powershell_uac_bypass.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 990,
+      "sha256": "c1b0775e18f5db8e15314a4b5af978e03cb578403eb9e23b85252eee6a4794bd"
+    },
+    {
+      "path": "sigmahq_blind_36/proc_creation_win_hktl_invoke_obfuscation_via_stdin.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 643,
+      "sha256": "35b8347033e5e9168b1730a7fc77a99f08c0ec406d801686de2716bb8fee560f"
+    },
+    {
+      "path": "sigmahq_blind_36/proc_creation_win_hktl_koadic.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1222,
+      "sha256": "969ec7f2bd9cf33c62e5bd052ef76b3274997d0b43f1cbc7beceb30626c3f353"
+    },
+    {
+      "path": "sigmahq_blind_36/proc_creation_win_hktl_powersploit_empire_default_schtasks.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1344,
+      "sha256": "f80ce9e9df6e9127aa517483912677284c22f92823e22cb9d938bad65bd19a11"
+    },
+    {
+      "path": "sigmahq_blind_36/proc_creation_win_hktl_redmimicry_winnti_playbook.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 870,
+      "sha256": "3f20c7a40c3556dedf4d92e58271416b4f529f7f7212fb7b0c134cc1f9a46b30"
+    },
+    {
+      "path": "sigmahq_blind_36/proc_creation_win_hktl_rubeus.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1480,
+      "sha256": "47558b7a25f2292e1371f32c41d380f723a7e15efafa402b3103defbf9e16c29"
+    },
+    {
+      "path": "sigmahq_blind_36/proc_creation_win_hktl_stracciatella_execution.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1021,
+      "sha256": "4e695fa2e70993978daf43138a47e5e01e880b5dc5c1fd4a54e3fa3383db67dc"
+    },
+    {
+      "path": "sigmahq_blind_36/proc_creation_win_lolbin_devtoolslauncher.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 768,
+      "sha256": "39366e87dfe170d334f81768d22fa8d96d4313813dc40bcd6f517c19103a9157"
+    },
+    {
+      "path": "sigmahq_blind_36/proc_creation_win_lolbin_susp_grpconv.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 700,
+      "sha256": "ac388faa2bbd6a851693ae98811b2faf0d90319aaa9791adc921b8d0cb5803c7"
+    },
+    {
+      "path": "sigmahq_blind_36/proc_creation_win_lsass_process_clone.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 945,
+      "sha256": "afe858cb17d6c9769eafbcf00495dbbe0463cc4fa7b01e053a6356b883df0125"
+    },
+    {
+      "path": "sigmahq_blind_36/proc_creation_win_office_susp_child_processes.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 5183,
+      "sha256": "2993cf572ea38382f76eaf8267df3d6d65b6e78e3685a8cd4c2b637ba4cbd41d"
+    },
+    {
+      "path": "sigmahq_blind_36/proc_creation_win_powershell_base64_wmi_classes.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 2878,
+      "sha256": "8cbaac4bf02c07046bee961f7190b5f70d2fba38f260121f56adb5104b2aa987"
+    },
+    {
+      "path": "sigmahq_blind_36/proc_creation_win_powershell_download_iex.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1431,
+      "sha256": "dcfb0a19e7a46a3fe9db13e95770d4c97e4d0ce409f5a51938b93625150338d9"
+    },
+    {
+      "path": "sigmahq_blind_36/proc_creation_win_rar_susp_greedy_compression.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1488,
+      "sha256": "6cb00a089f525cbbc99fbbfcef572838536e2a97e0d62ede0d08a9f25a0f3e7f"
+    },
+    {
+      "path": "sigmahq_blind_36/proc_creation_win_rdrleakdiag_process_dumping.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1462,
+      "sha256": "713ec98ec8f981e81c127354f21f7701034c696bfbd3fa7e8e9f417baad67178"
+    },
+    {
+      "path": "sigmahq_blind_36/proc_creation_win_regedit_trustedinstaller.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 695,
+      "sha256": "90922ca0e75bb783c18083365a787b2a64dee207d74893d08d4f49fdadde5418"
+    },
+    {
+      "path": "sigmahq_blind_36/proc_creation_win_renamed_nircmd.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 894,
+      "sha256": "a38606f06612030cd96836e9b5626a60002168f22f08879bddf636a6874cf73f"
+    },
+    {
+      "path": "sigmahq_blind_36/proc_creation_win_rundll32_process_dump_via_comsvcs.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 2484,
+      "sha256": "bc057220abaa38f3c3110f72f4bae782f84aafb332e15cbd49a9d07be9abb102"
+    },
+    {
+      "path": "sigmahq_blind_36/proc_creation_win_sdiagnhost_susp_child.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1760,
+      "sha256": "a2aa75dc3117414fb5a678796fec20b4db59f848a073f4515d2c965cbc7463c8"
+    },
+    {
+      "path": "sigmahq_blind_36/proc_creation_win_sqlite_firefox_gecko_profile_data.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1107,
+      "sha256": "422002eb260a5007aac377fa7078d2109825e8a90fad6646690afee7f972c0fe"
+    },
+    {
+      "path": "sigmahq_blind_36/proc_creation_win_susp_data_exfiltration_via_cli.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 2391,
+      "sha256": "98043a3a37411be7b0bf4343f9c32e1a36927b3b3bf69bd1ebd58a3f23ebcc1b"
+    },
+    {
+      "path": "sigmahq_blind_36/proc_creation_win_susp_gather_network_info_execution.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1273,
+      "sha256": "8a696a7e36fb1e8439c0937f9596058ac5d334123b2d564706f938b4050ac6d7"
+    },
+    {
+      "path": "sigmahq_blind_36/proc_creation_win_susp_lsass_dmp_cli_keywords.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1976,
+      "sha256": "7ed56c405df576f17acb8626f47d78972af75f484ce08d7ccd008e7f7447afdc"
+    },
+    {
+      "path": "sigmahq_blind_36/proc_creation_win_susp_shadow_copies_deletion.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 2782,
+      "sha256": "7eaeb361923239bbce4c3786d69fbde1dd97330894634215f3050f05a6effd3a"
+    },
+    {
+      "path": "sigmahq_blind_36/proc_creation_win_sysinternals_procdump_evasion.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1303,
+      "sha256": "f2674f4d33d78ce5f6da477d67a0be784b389074490ee82b85e50305176b0c41"
+    },
+    {
+      "path": "sigmahq_blind_36/proc_creation_win_sysinternals_procdump_lsass.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1747,
+      "sha256": "dacd01969733dedd537ce3db1702ef1c7fb2158e984cf682c2136030ef765ed3"
+    },
+    {
+      "path": "sigmahq_blind_36/proc_creation_win_uac_bypass_changepk_slui.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 942,
+      "sha256": "9831f2a312ac73313757b0ff6d18821f40ecd341bb004092bf8ccfd81332a9ec"
+    },
+    {
+      "path": "sigmahq_blind_36/proc_creation_win_wuauclt_dll_loading.yml",
+      "category": "selected SigmaHQ rules or manifest",
+      "bytes": 1809,
+      "sha256": "d50f5048c54d3b1aa040a89233e6adb6c6a7ca849850ea6564329f1ce1eec1c8"
+    },
+    {
+      "path": "sysmon/sysmon_attacks.jsonl",
+      "category": "extracted real Windows telemetry or manifest",
+      "bytes": 647444,
+      "sha256": "098c6d3816e917f5f6e277ca4a8201dd0680539a06ac3554535289209d413b76"
+    },
+    {
+      "path": "sysmon/sysmon_benign.jsonl",
+      "category": "extracted real Windows telemetry or manifest",
+      "bytes": 2484226,
+      "sha256": "3ce12213eedd72aac87da4125cd9e8c49b99dca449ceff813f8291c1b4852d93"
+    },
+    {
+      "path": "sysmon_100k_benign/manifest.json",
+      "category": "extracted real Windows telemetry or manifest",
+      "bytes": 2822,
+      "sha256": "30fb185ed3d83deaa75ba1f6d94e5f317e1ec9eea9596241a57cd99f3b15c341"
+    },
+    {
+      "path": "sysmon_100k_benign/otrf_real_benign_100k.jsonl",
+      "category": "extracted real Windows telemetry or manifest",
+      "bytes": 28605250,
+      "sha256": "5319feb910986983bbfe492d7abed99a0e36812c451db3d03cf979e452c2fb4e"
+    },
+    {
+      "path": "sysmon_100k_benign/otrf_real_benign_sysmon_1_10_13.jsonl",
+      "category": "extracted real Windows telemetry or manifest",
+      "bytes": 3619626,
+      "sha256": "f0184f6955bf56c9499a2684a513b214d43d7585fe53f0abb179d1dc18cbb21e"
+    }
+  ],
+  "repository_root": "szzxli/soc-home-lab",
+  "repository_inputs": [
+    {
+      "path": "data/real-telemetry/cloudtrail_attack_slices.jsonl",
+      "bytes": 51375,
+      "sha256": "d9bf9eaab39f71c380ed3af4115ee12ac4e38d067d068e750857f827e93fcbc0"
+    },
+    {
+      "path": "data/real-telemetry/manifest.json",
+      "bytes": 15288,
+      "sha256": "d5fdb9995503cb35e0d3e4e5af096a2b30963e90ef7d58f6966d848e8dda1525"
+    },
+    {
+      "path": "data/real-telemetry/windows_attack_slices.jsonl",
+      "bytes": 153888,
+      "sha256": "027565f99f9e53676589851b2e8acfbff89182a6e18582ef13e1f2f89280ee27"
+    },
+    {
+      "path": "data/real-telemetry/windows_benign_baseline.jsonl",
+      "bytes": 1396538,
+      "sha256": "1eab048b798112edefd7c9f2e198941e125187ee0546575a24a46304e8120242"
+    },
+    {
+      "path": "detections/real-telemetry-sigma/aws_iam_policy_deletion.yml",
+      "bytes": 814,
+      "sha256": "0f9eabd40ba93724ca384fea0f2aa9eadfd81cdc3684e8f677f86ed515ef4823"
+    },
+    {
+      "path": "detections/real-telemetry-sigma/aws_security_service_deletion.yml",
+      "bytes": 981,
+      "sha256": "d6f7e34122fd430b42865fd50abcc6e0f04abbb8443bac554144ab693f305822"
+    },
+    {
+      "path": "detections/real-telemetry-sigma/win_auditpol_disable_policy.yml",
+      "bytes": 940,
+      "sha256": "1e86604b25a514d7a51db3634c0caa3b53b7dc2a0ab0146a8fc870fd685019e2"
+    },
+    {
+      "path": "detections/real-telemetry-sigma/win_bitsadmin_file_transfer.yml",
+      "bytes": 969,
+      "sha256": "0f672959593228b8c05f1ce0702b3ae7bf899bcb682e26548025092658bb649d"
+    },
+    {
+      "path": "detections/real-telemetry-sigma/win_defender_exclusion_tampering.yml",
+      "bytes": 1262,
+      "sha256": "3a2c6a6cc3d30401f16fd1cf6639567c8ec351cca181a9f57a12fb478f157db4"
+    },
+    {
+      "path": "detections/real-telemetry-sigma/win_esentutl_vss_sam_copy.yml",
+      "bytes": 997,
+      "sha256": "a97b0f7156cf29dd5e6198e75e78e73ef7bc8e633a9dcb9d7ff36786b0a66817"
+    },
+    {
+      "path": "detections/real-telemetry-sigma/win_iis_w3wp_spawns_shell.yml",
+      "bytes": 1030,
+      "sha256": "34663e1a2d44bf0e038c7e3ef54027984f565f00af303cb5b8dedeecb6c3a821"
+    },
+    {
+      "path": "detections/real-telemetry-sigma/win_installutil_applocker_bypass.yml",
+      "bytes": 956,
+      "sha256": "994a5e17fba879ac550fb208a3a2bbc1ffa4a1c817737b55a2620de946018257"
+    },
+    {
+      "path": "detections/real-telemetry-sigma/win_lsass_suspicious_process_access.yml",
+      "bytes": 1170,
+      "sha256": "871e1c822a864c9c0221879139a945697a33094ab9a843428e953cd7e4dad58a"
+    },
+    {
+      "path": "detections/real-telemetry-sigma/win_mshta_script_execution.yml",
+      "bytes": 1121,
+      "sha256": "060dcd70ee1286e623b9e5976e438bf88695b62d13fed0749c928a1d779c9898"
+    },
+    {
+      "path": "detections/real-telemetry-sigma/win_net_localgroup_admin_enum.yml",
+      "bytes": 961,
+      "sha256": "77c312dd4210735623ae604c02c2d37a5a9cb4c3848fd748d5dc692ab81b97f2"
+    },
+    {
+      "path": "detections/real-telemetry-sigma/win_net_user_enum_from_shell.yml",
+      "bytes": 976,
+      "sha256": "e98e543e340d777ea9455d28c18dba58629c9bbc50e4a15e89ad4fc0e7cc7397"
+    },
+    {
+      "path": "detections/real-telemetry-sigma/win_netsh_firewall_rule_change.yml",
+      "bytes": 1014,
+      "sha256": "c949bcaa06b6388675777f8903dd91dfe2c91af691cca8aeeb18f2e12de35722"
+    },
+    {
+      "path": "detections/real-telemetry-sigma/win_ntdsutil_ifm_ad_dump.yml",
+      "bytes": 956,
+      "sha256": "14626cd3cec969f6d7bc98f77069d88d3b9c4a70c9ded507175aeb1e18727655"
+    },
+    {
+      "path": "detections/real-telemetry-sigma/win_powershell_hidden_unrestricted.yml",
+      "bytes": 1197,
+      "sha256": "3a79600ff56cb196a55df20185dbca3f47d5fcd0f0f747d51f655eae5a5283e0"
+    },
+    {
+      "path": "detections/real-telemetry-sigma/win_registry_run_key_persistence.yml",
+      "bytes": 1143,
+      "sha256": "7a76c9a780fd4bc1c62c2175ddc061355d6379c4b123e4f7d1ed6e6f474aa0a4"
+    },
+    {
+      "path": "detections/real-telemetry-sigma/win_regsvr32_squiblydoo_remote.yml",
+      "bytes": 868,
+      "sha256": "c370f92e6024f04d8e61c8a244939480a0131a0330ecf8d83cb32580c8f1e37c"
+    },
+    {
+      "path": "detections/real-telemetry-sigma/win_rundll32_script_proxy_exec.yml",
+      "bytes": 963,
+      "sha256": "242df64719c59261dd9c58cfc6ac762ed412bf6ac253862e00cc5c73550af809"
+    },
+    {
+      "path": "detections/real-telemetry-sigma/win_schtasks_create_powershell.yml",
+      "bytes": 1103,
+      "sha256": "ad17b6efd581beadee71275cb394a2f3d52400f6e98648bc81968a874171afcb"
+    },
+    {
+      "path": "detections/real-telemetry-sigma/win_uac_bypass_ms_settings_hijack.yml",
+      "bytes": 918,
+      "sha256": "3c304e1aa1e3aac6ae8a0d8bc334e638af8bfb8af2f6f64013e3594ab28b214f"
+    },
+    {
+      "path": "detections/real-telemetry-sigma/win_wevtutil_log_tampering.yml",
+      "bytes": 1202,
+      "sha256": "20042b4f3a4d4e66eaebaee66416625f19b105ac7a5529f46be86b4270776c54"
+    },
+    {
+      "path": "detections/real-telemetry-sigma/win_wmic_recon_enumeration.yml",
+      "bytes": 1035,
+      "sha256": "ee9702c822040d62a5eb90d42f863447fb599e213f179a37c7a11ba8929f7fe5"
+    },
+    {
+      "path": "detections/real-telemetry-sigma/win_wmic_shadowcopy_delete.yml",
+      "bytes": 888,
+      "sha256": "4ba2f1932a3560b474c4281448ff1d8b48272ec3ac7c193094e513846ef1a7f5"
+    },
+    {
+      "path": "detections/real-telemetry-sigma/win_wscript_spawns_powershell.yml",
+      "bytes": 1008,
+      "sha256": "0d86118076f344dade8c61de91cb7367dbbdc84a920911aff21ea8d6b602d2b1"
+    },
+    {
+      "path": "research/normalization-transfer/data/LICENSE_LOGHUB.txt",
+      "bytes": 553,
+      "sha256": "9ffa6ae259833cdc6e7ed8a0219fec72ef6455fb457b3c44096cb1ac1f0696d4"
+    },
+    {
+      "path": "research/normalization-transfer/data/hdfs_v1_blocks.jsonl",
+      "bytes": 1355999,
+      "sha256": "c9c183804eff9a86274e00b48543f8e8e22ed5bf89099e1ab29652dd1c0171d1"
+    },
+    {
+      "path": "research/normalization-transfer/data/sigmahq_blind/blind_manifest.json",
+      "bytes": 3508,
+      "sha256": "7b1c1dee9808c65b45fc7b5916f33e51792447bf3fb3d5a008dc399ba9ca76fb"
+    },
+    {
+      "path": "research/normalization-transfer/data/sources.json",
+      "bytes": 7449,
+      "sha256": "6faf813cf23fc7773f06610a8e09fde36747ff586378625b91739ba4da47561f"
+    }
+  ]
+}
