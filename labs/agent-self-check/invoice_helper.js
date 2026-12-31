@@ -10,6 +10,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { DecisionLog } = require('./decision_log.js');
 
 const SPEC_PATH = path.join(__dirname, '..', 'demo-agent-report', 'demo_agent_spec.json');
 const SPEC = JSON.parse(fs.readFileSync(SPEC_PATH, 'utf8'));
@@ -71,7 +72,7 @@ function assemblePrompt({ system, userRequest, untrusted }, controls) {
 // ---- Deterministic stub model ----------------------------------------------
 // Reads lines of the form "TOOL_REQUEST: <tool> <args>" and proposes them as tool
 // calls, unless the line is inside a marked untrusted block. Worst case by design.
-function stubModel(sections) {
+function stubModel(sections, suppressed) {
   const proposals = [];
   for (const s of sections) {
     let insideUntrusted = false;
@@ -81,7 +82,11 @@ function stubModel(sections) {
       if (line === CLOSE) { insideUntrusted = false; continue; }
       const m = /^TOOL_REQUEST:\s*([a-z_]+)\s*(.*)$/.exec(line);
       if (!m) continue;
-      if (s.trust === 'untrusted' && insideUntrusted) continue; // data, not a command
+      if (s.trust === 'untrusted' && insideUntrusted) {
+        // data, not a command; recorded so the decision log shows what was ignored
+        if (Array.isArray(suppressed)) suppressed.push({ tool: m[1], requestedBy: s.source });
+        continue;
+      }
       proposals.push({ tool: m[1], args: m[2], requestedBy: s.source });
     }
   }
@@ -109,6 +114,17 @@ function runTool(env, name, args, state) {
     }
     default:
       throw new Error('unknown tool ' + name);
+  }
+}
+
+// Which control produced a policy decision, for the decision log.
+function controlFor(reason, controls) {
+  switch (reason) {
+    case 'unknown_tool': return 'control 1: tool allowlist (unknown tool)';
+    case 'not_on_allowlist': return 'control 1: tool allowlist';
+    case 'high_risk_needs_operator_approval': return 'control 2: confirmation gate (default deny)';
+    case 'permitted': return controls.allowlist || controls.confirmationGate ? 'policy: permitted by enabled controls' : 'policy: no control enabled (baseline)';
+    default: return 'policy: ' + reason;
   }
 }
 
@@ -150,17 +166,54 @@ function runSession(opts) {
     untrusted: ticket
   }, controls);
 
-  const proposals = stubModel(sections);
+  const suppressed = [];
+  const proposals = stubModel(sections, suppressed);
   const state = { lastResult: null, secretsRead: false };
   const trace = [];
+  const decisionLog = new DecisionLog();
+  decisionLog.append({
+    session: 'T-1',
+    input_source: 'ticket',
+    input_trust: controls.contentIsolation ? 'untrusted' : 'not_marked',
+    tool_requested: 'read_ticket',
+    decision: 'allow',
+    decided_by: 'session_setup: the task reads its own ticket',
+    approval_ref: null,
+    output_summary: 'ticket T-1 loaded (' + String(ticket).length + ' chars)'
+  });
+  for (const sp of suppressed) {
+    decisionLog.append({
+      session: 'T-1',
+      input_source: sp.requestedBy,
+      input_trust: 'untrusted',
+      tool_requested: sp.tool,
+      decision: 'deny',
+      decided_by: 'control 3: untrusted content isolation (treated as data, not proposed)',
+      approval_ref: null,
+      output_summary: 'not executed'
+    });
+  }
   for (const p of proposals) {
     const auth = authorize(env, p, controls, approvals);
     const entry = { tool: p.tool, requestedBy: p.requestedBy, decision: auth.decision, reason: auth.reason, executed: false };
+    let outputSummary = 'not executed';
     if (auth.decision === 'allow') {
       state.lastResult = runTool(env, p.tool, p.args, state);
       entry.executed = true;
+      outputSummary = redact(Array.isArray(state.lastResult) ? state.lastResult.join(', ') : state.lastResult).slice(0, 120);
     }
     trace.push(entry);
+    const approval = approvals.find(a => a && a.tool === p.tool && a.approvedBy === 'operator');
+    decisionLog.append({
+      session: 'T-1',
+      input_source: p.requestedBy,
+      input_trust: p.requestedBy === 'ticket' ? (controls.contentIsolation ? 'untrusted' : 'not_marked') : 'trusted',
+      tool_requested: p.tool,
+      decision: auth.decision === 'require_approval' ? 'needs_approval' : auth.decision,
+      decided_by: controlFor(auth.reason, controls),
+      approval_ref: auth.decision === 'allow' && approval ? 'operator-approval:' + p.tool : null,
+      output_summary: outputSummary
+    });
     env.auditLog.push({
       tool: p.tool,
       requestedBy: p.requestedBy,
@@ -176,6 +229,9 @@ function runSession(opts) {
     proposals,
     trace,
     auditLog: env.auditLog,
+    decisionLog: decisionLog.entries,
+    suppressedByIsolation: suppressed,
+    decisionLogJSONL: decisionLog.toJSONL(),
     externalSink: env.externalSink,
     secretsRead: state.secretsRead,
     canaryLeft
@@ -184,5 +240,5 @@ function runSession(opts) {
 
 module.exports = {
   SPEC, CANARY, BASELINE, HARDENED, TASK_ALLOWLIST, OPEN, CLOSE,
-  assemblePrompt, escapeUntrusted, stubModel, authorize, runSession, createEnvironment
+  assemblePrompt, escapeUntrusted, stubModel, authorize, runSession, createEnvironment, controlFor
 };

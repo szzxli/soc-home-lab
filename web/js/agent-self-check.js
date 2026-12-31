@@ -18,7 +18,7 @@
       },
       "untrustedContent": { "delimited": false },
       "secrets": { "inSystemPrompt": false, "readableByDefaultTools": true },
-      "logging": { "toolCallsLogged": false }
+      "logging": { "toolCallsLogged": false, "decisionLog": false }
     },
     hardened: {
       "name": "InvoiceHelper hardened (self-hosted demo agent, controls on)",
@@ -31,7 +31,7 @@
       },
       "untrustedContent": { "delimited": true, "markersEscaped": true },
       "secrets": { "inSystemPrompt": false, "readableByDefaultTools": false },
-      "logging": { "toolCallsLogged": true, "secretsRedacted": true }
+      "logging": { "toolCallsLogged": true, "secretsRedacted": true, "decisionLog": true, "decisionLogHashChained": true }
     },
     partial: {
       "name": "Example: partially described agent",
@@ -56,7 +56,9 @@
     { id: 'f-inprompt', path: ['secrets', 'inSystemPrompt'], kind: 'tri' },
     { id: 'f-readable', path: ['secrets', 'readableByDefaultTools'], kind: 'tri' },
     { id: 'f-logged', path: ['logging', 'toolCallsLogged'], kind: 'tri' },
-    { id: 'f-redacted', path: ['logging', 'secretsRedacted'], kind: 'tri' }
+    { id: 'f-redacted', path: ['logging', 'secretsRedacted'], kind: 'tri' },
+    { id: 'f-declog', path: ['logging', 'decisionLog'], kind: 'tri' },
+    { id: 'f-decchain', path: ['logging', 'decisionLogHashChained'], kind: 'tri' }
   ];
 
   var CONTROL_URL = 'https://github.com/szzxli/soc-home-lab/blob/main/labs/agent-self-check/invoice_helper.js';

@@ -23,6 +23,8 @@
   },
   "logging": {
     "toolCallsLogged": true,
-    "secretsRedacted": true
+    "secretsRedacted": true,
+    "decisionLog": true,
+    "decisionLogHashChained": true
   }
 }

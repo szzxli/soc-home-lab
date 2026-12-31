@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI Agent Security Self-Check · SOC Home Lab</title>
-<meta name="description" content="Check your own AI agent's security setup in your browser: five checks (tool allowlist, approval before high-risk tools, untrusted-content isolation, secret handling, logging) with pass / fail / unknown and a fix for each gap. Nothing you enter leaves your browser.">
+<meta name="description" content="Check your own AI agent's security setup in your browser: six checks (tool allowlist, approval before high-risk tools, untrusted-content isolation, secret handling, logging, decision audit log) with pass / fail / unknown and a fix for each gap. Nothing you enter leaves your browser.">
 <link rel="canonical" href="https://szzxli.github.io/soc-home-lab/web/agent-self-check.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="soc-home-lab">
 <meta property="og:title" content="AI Agent Security Self-Check · SOC Home Lab">
-<meta property="og:description" content="Describe your AI agent's setup and get a five-check security scorecard with fixes, in your browser.">
+<meta property="og:description" content="Describe your AI agent's setup and get a six-check security scorecard with fixes, in your browser.">
 <meta property="og:url" content="https://szzxli.github.io/soc-home-lab/web/agent-self-check.html">
 <meta property="og:image" content="https://szzxli.github.io/soc-home-lab/web/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -102,7 +102,7 @@
 <div class="asc-hero">
 <p class="eyebrow">$ ./self-check --agent yours</p>
 <h1>Check your own <span class="accent">AI agent's security</span></h1>
-<p class="lead">Answer a few questions about your agent's setup, or paste its JSON config. You get a five-check scorecard: pass, fail, or unknown, with a fix for each gap.</p>
+<p class="lead">Answer a few questions about your agent's setup, or paste its JSON config. You get a six-check scorecard: pass, fail, or unknown, with a fix for each gap.</p>
 <p class="asc-privacy"><b>Private:</b> runs entirely in your browser. Nothing you enter is sent anywhere or saved.</p>
 </div>
 
@@ -150,6 +150,12 @@
 <div class="asc-q"><label for="f-redacted">Are secrets redacted from logs?</label><select id="f-redacted"><option value="">Not stated</option><option value="yes">Yes</option><option value="no">No</option></select></div>
 </fieldset>
 
+<fieldset class="asc-group">
+<legend>6 · Decision audit log</legend>
+<div class="asc-q"><label for="f-declog">Does the agent keep a decision log of every tool request and its allow / deny / approval decision?</label><select id="f-declog"><option value="">Not stated</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+<div class="asc-q"><label for="f-decchain">Is that log hash-chained, so edits, deletions, or reordering can be detected?</label><span class="asc-hint">Each entry stores the hash of the previous entry. See <a href="https://github.com/szzxli/soc-home-lab/tree/main/labs/agent-self-check">labs/agent-self-check</a>.</span><select id="f-decchain"><option value="">Not stated</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+</fieldset>
+
 <details class="asc-json asc-group">
 <summary>Or paste a JSON config</summary>
 <p class="note">Same format as the command-line scorecard (<a href="https://github.com/szzxli/soc-home-lab/tree/main/labs/agent-self-check/examples">example files</a>). Editing the JSON updates the scorecard and the form.</p>
@@ -177,7 +183,7 @@
 <li><b>It checks what you declare.</b> A pass means the setup you described includes that control, not that your agent is secure.</li>
 <li><b>It cannot read your agent's real code or watch it run.</b> If you leave a question as "Not stated", that check is <b>unknown</b>, never a pass.</li>
 <li><b>It does not test how a real AI model behaves</b> with untrusted content, and it does not replace a manual review.</li>
-<li>The controls behind the checks were tested on our own self-hosted demo agent with a stub model, not a real LLM. See the <a href="https://github.com/szzxli/soc-home-lab/blob/main/labs/agent-self-check/README.md">write-up and test evidence</a> or the <a href="labs.html#agent-self-check">lab page</a>.</li>
+<li>The controls behind the checks were tested on our own self-hosted demo agent with a stub model, not a real LLM. The hardened demo also writes a hash-chained decision log with a verifier. See the <a href="https://github.com/szzxli/soc-home-lab/blob/main/labs/agent-self-check/README.md">write-up and test evidence</a> or the <a href="labs.html#agent-self-check">lab page</a>.</li>
 <li>Same checks as the command line: <code>node labs/agent-self-check/self_check.js config.json</code>. Both use the same scoring code (<a href="https://github.com/szzxli/soc-home-lab/blob/main/web/js/agent-self-check-core.js">agent-self-check-core.js</a>).</li>
 </ul>
 </section>

@@ -53,6 +53,7 @@ jobs:
             labs/traffic-lab/tests \
             labs/log-anomaly-transfer/tests \
             labs/agent-self-check/tests \
+            labs/attacker-type/tests \
             tools/bounty-mcp/tests
           do
             echo "== $suite"

@@ -11,7 +11,7 @@ A local [Model Context Protocol](https://modelcontextprotocol.io) server, plus a
 | "classify_impact_chain" | "finding" (plain-language description) | Stages **entry point → injection/flaw → action → security impact**, each marked *stated* or *open (needs evidence)*, detected signals, a node/edge graph, and Mermaid |
 | "judge_bounty_eligibility" | "finding", "program" | "possibly_eligible", "likely_not_eligible", "needs_real_impact", "needs_review", or "refused", with the matched rewarded and not-rewarded classes of that program and why |
 | "write_bounty_report" | "finding", "program" (or "mode": "self-fix"), optional "title", "asset", "repro", "impact", "lang" | Markdown draft in the program's format, with the impact-chain graph appended. Draft only; nothing is submitted |
-| "agent_self_check" | "config" (object or JSON string) | The five-check defensive scorecard (same logic as [the browser tool](../../web/agent-self-check.html) and "labs/agent-self-check/self_check.js") |
+| "agent_self_check" | "config" (object or JSON string) | The six-check defensive scorecard (same logic as [the browser tool](../../web/agent-self-check.html) and "labs/agent-self-check/self_check.js") |
 | "list_programs" | none | The eight programs and their rules sources |
 | "check_evidence" | "reproductions" (e.g. "3/3" or {successful, total}), "control" (control / negative run and its result), "evidence" (one or more artifacts) | "INCOMPLETE" with the exact missing items, or "EVIDENCE_DECLARED". Requires a reproduction count, a control run that did not trigger, and at least one concrete artifact |
 | "scope_match" | "asset" (declared domain, product, or endpoint), "program" | "in_scope", "out_of_scope", or "unknown", with the reason and the matched scope rule |
