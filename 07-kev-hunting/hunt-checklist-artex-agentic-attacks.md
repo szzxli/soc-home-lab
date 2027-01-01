@@ -166,6 +166,121 @@ incident when they coincide with a §2 signal:
       in under three hours, an alert that waits for morning triage is
       a post-mortem. Page on the §3 incident correlation.
 
+## 7. Behavior habits when the markers are missing
+
+Operators can drop the branded user agents and headers, so also hunt by
+behavior. The habits below are summarized by [StopARTEX, "How ARTEX attacks"](https://stopartex.com/ttps)
+(updated 2027-01-01) from the published reports linked in each line. Other AI
+tools share some of these habits, so a match is a hunt lead, **not proof** of
+ARTEX. The detector reports them per source as `BEHAVIOR` (one strong habit,
+or two supporting habits) or `BEHAVIOR_WEAK` (one supporting habit only).
+Behavior habits never raise a verdict to `INCIDENT` by themselves.
+
+- [ ] **Bursts, then long pauses** (`BURST_THEN_PAUSE`): bursts of 1 to 14
+      requests about a second apart, then a pause of 25 to 31 seconds
+      ([Unit 42, 2026-11-11](https://unit42.paloaltonetworks.com/artex-and-ai-powered-red-teaming-tools/);
+      [Unit 42 threat intel, 2026-10-30](https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-10-30-activity-using-ARTEX-agentic-AI.txt)).
+      Google Threat Intelligence saw execution bursts of roughly 2 to 25
+      seconds, with extended pauses between them
+      ([GTIG, 2026-10-30](https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks)).
+      The detector needs at least two such cycles.
+- [ ] **Made-up names before real guesses** (`NOT_FOUND_CALIBRATION`): a
+      request for a made-up user, page or file, often starting `zz` or
+      containing `nonexistent`, to learn what "not found" looks like, then
+      real guesses within seconds
+      ([Unit 42 threat intel, 2026-10-30](https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-10-30-activity-using-ARTEX-agentic-AI.txt);
+      [Datadog Security Labs, 2026-11-09](https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/)).
+- [ ] **Step-number tokens** (`STEP_NUMBER_TOKEN`): intent IDs such as
+      `i8831` in file names, accounts, cloud resources and user agents, and
+      names starting `artex` or `artx`
+      ([Wiz, 2026-11-25](https://www.wiz.io/blog/agentic-offensive-frameworks-intent-ids-artex-cairn);
+      [AWS, 2026-12-18](https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/)).
+      Wiz notes that Cairn-family frameworks also leak `iNNN` IDs, and that
+      ARTEX IDs climb over time but are rarely consecutive.
+- [ ] **Small test writes** (`WRITE_THEN_DELETE`, `WRITE_THEN_READBACK`): a
+      tiny file written and deleted again (Google saw a test blob written and
+      deleted in about 330-400 ms), or a write followed straight away by a
+      read-back (Unit 42: within one to two seconds)
+      ([GTIG, 2026-10-30](https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks);
+      [Unit 42 threat intel, 2026-10-30](https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-10-30-activity-using-ARTEX-agentic-AI.txt)).
+- [ ] **Near-identical retries** (`NEAR_IDENTICAL_RETRY`): runs of
+      near-identical requests, each fixing the last error. Detailed error
+      messages help this go faster
+      ([GTIG, 2026-10-30](https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks);
+      [FBI IC3, 2026-11-13](https://www.ic3.gov/CSA/2026/261113.pdf)).
+- [ ] **Duplicate writes** (`DUPLICATE_REQUESTS`): several agents work at
+      once, so look for duplicate requests and for one agent overwriting
+      another's work ([FBI IC3, 2026-11-13](https://www.ic3.gov/CSA/2026/261113.pdf)).
+      The detector counts only repeated writes, because browser reloads
+      repeat GETs all the time.
+
+Reported speed, single cases unless noted (from the same StopARTEX page):
+
+| Step | Reported time | Source |
+|---|---|---|
+| Test file written to Azure storage and deleted | 0.4 seconds | [GTIG, 2026-10-30](https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks) |
+| Access token found in public code and used | 25 seconds | [Apify](https://blog.apify.com/apify-security-incident-november-2026/) |
+| Cloudflare block bypassed | 2 min 49 s | [Eye Security, 2026-11-24](https://eye.security/blog/ai-vs-ai-artex-autonomous-attack-incident-response/) |
+| Back from new addresses after a block | under 10 minutes | [S-RM, 2026-11-04](https://www.s-rminform.com/latest-thinking/artex-in-the-wild-lessons-from-responding-to-agentic-ai-attacks) |
+| 129 of 135 accounts locked by password guessing | 11 minutes | [CrowdStrike, 2026-12-10](https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/) |
+| 57,000 customer records taken | 42 minutes | [Okta, 2026-12-01](https://www.okta.com/blog/threat-intelligence/how-attackers-use-agentic-offensive-frameworks/) |
+| Target picked to privileged access (several intrusions) | under 3 hours | [Microsoft, 2026-10-21](https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/); [FBI IC3, 2026-11-13](https://www.ic3.gov/CSA/2026/261113.pdf) |
+
+The same habits are reported by the
+[attacker-type classifier](../labs/attacker-type/README.md#artex-like-behavior-indicator)
+as an `artex_like` indicator on HTTP access logs.
+
+## 8. Flaws StopARTEX links to ARTEX, checked against CISA KEV
+
+StopARTEX lists flaws that ARTEX used, tried, or hit on decoys
+([StopARTEX flaws table](https://stopartex.com/ttps), updated 2027-01-01).
+Checked against the live CISA KEV feed on 2027-01-01 (catalog 2026.12.31).
+This section is an index: it adds no detection content beyond what each
+linked pack or the cited source says.
+
+Already covered by a hunt pack:
+
+- [ ] CVE-2026-142748 (.NET Framework on IIS, NemesIIS), in CISA KEV: [IIS December 2026 pack](hunt-checklist-iis-december-2026.md)
+- [ ] CVE-2025-29927 (Next.js middleware), in CISA KEV: [Next.js pack](hunt-checklist-cve-2025-29927.md)
+
+In CISA KEV, no hunt pack in this repo yet. Hunt entries: confirm the
+product is exposed, apply the vendor fix named by StopARTEX, and review the
+vendor advisory and the KEV entry before writing detections.
+
+- [ ] CVE-2022-29464 (WSO2 Identity Server / API Manager), added to CISA KEV 2022-04-25. StopARTEX source: [ZenoX](https://public.vydar.net/ZenoX_PROMPT_SPIDER_Relatorio_de_Pesquisa_1.3.pdf).
+- [ ] CVE-2026-102489 (Zammad), added to CISA KEV 2026-10-02. StopARTEX source: [DIVD](https://www.divd.nl/hacked/).
+- [ ] CVE-2026-102490 (Zammad), added to CISA KEV 2026-10-02. StopARTEX source: [DIVD](https://www.divd.nl/hacked/).
+- [ ] CVE-2026-76466 (Cisco Expressway, ARTEX suspected), added to CISA KEV 2026-11-20. StopARTEX source: [F6](https://www.f6.ru/blog/CVE-2026-76466/).
+- [ ] CVE-2026-104286 (Fortinet FortiMail), added to CISA KEV 2026-10-01. StopARTEX source: [Etugen](https://etugen.io/blog/artex-autonomous-swarm-financial-igaming/).
+- [ ] CVE-2024-55591 (Fortinet FortiOS / FortiProxy), added to CISA KEV 2025-01-14. StopARTEX source: [Etugen](https://etugen.io/blog/artex-autonomous-swarm-financial-igaming/).
+- [ ] CVE-2024-21762 (Fortinet FortiOS / FortiProxy), added to CISA KEV 2024-02-09. StopARTEX source: [Etugen](https://etugen.io/blog/artex-autonomous-swarm-financial-igaming/).
+- [ ] CVE-2024-4879 (ServiceNow), added to CISA KEV 2024-07-29. StopARTEX source: [Zafran](https://www.zafran.io/resources/ai-agents-breached-federal-agencies).
+- [ ] CVE-2024-5217 (ServiceNow), added to CISA KEV 2024-07-29. StopARTEX source: [Zafran](https://www.zafran.io/resources/ai-agents-breached-federal-agencies).
+- [ ] CVE-2024-3400 (PAN-OS GlobalProtect), added to CISA KEV 2024-04-12. StopARTEX source: [Zafran](https://www.zafran.io/resources/ai-agents-breached-federal-agencies).
+- [ ] CVE-2023-4966 (Citrix NetScaler, CitrixBleed), added to CISA KEV 2023-10-18. StopARTEX source: [Zafran](https://www.zafran.io/resources/ai-agents-breached-federal-agencies).
+- [ ] CVE-2026-116779 (FreeSWITCH, ARTEX suspected), added to CISA KEV 2026-11-09. StopARTEX source: [Previdian](https://blog.previdian.com/uncovering-an-artex-linked-offensive-operation-in-the-wild/).
+- [ ] CVE-2021-41773 (Apache HTTP Server 2.4.49), added to CISA KEV 2021-11-03. StopARTEX source: [AI Honeypot](https://ai-honeypot.reworr.com/detections/2026-12-21-finland-apache-artex).
+- [ ] CVE-2024-36401 (GeoServer), added to CISA KEV 2024-07-15. StopARTEX source: [VulnCheck](https://www.vulncheck.com/blog/hunting-for-artex).
+- [ ] CVE-2025-3248 (Langflow), added to CISA KEV 2025-05-05. StopARTEX source: [VulnCheck](https://www.vulncheck.com/blog/hunting-for-artex).
+- [ ] CVE-2024-0012 (PAN-OS management page), added to CISA KEV 2024-11-18. StopARTEX source: [Lupovis](https://www.lupovis.io/blog/artex-ai-console-vpn-gateway-19-hours-137-products).
+- [ ] CVE-2024-9474 (PAN-OS management page), added to CISA KEV 2024-11-18. StopARTEX source: [Lupovis](https://www.lupovis.io/blog/artex-ai-console-vpn-gateway-19-hours-137-products).
+- [ ] CVE-2023-46805 (Ivanti Connect Secure / Policy Secure), added to CISA KEV 2024-01-10. StopARTEX source: [Lupovis](https://www.lupovis.io/blog/artex-ai-console-vpn-gateway-19-hours-137-products).
+- [ ] CVE-2024-21887 (Ivanti Connect Secure / Policy Secure), added to CISA KEV 2024-01-10. StopARTEX source: [Lupovis](https://www.lupovis.io/blog/artex-ai-console-vpn-gateway-19-hours-137-products).
+- [ ] CVE-2026-39987 (Marimo), added to CISA KEV 2026-04-23. StopARTEX source: [AI Honeypot](https://ai-honeypot.reworr.com/detections/2026-12-10-canada-marimo).
+- [ ] CVE-2026-42271 (LiteLLM), added to CISA KEV 2026-06-08. StopARTEX source: [AI Honeypot](https://ai-honeypot.reworr.com/detections/2026-12-08-germany-gateway).
+- [ ] CVE-2026-133968 (MONAI Label, ARTEX suspected), added to CISA KEV 2026-11-23. StopARTEX source: [Previdian](https://blog.previdian.com/uncovering-an-artex-linked-offensive-operation-in-the-wild/).
+
+Reported by StopARTEX, not in CISA KEV (catalog 2026.12.31):
+
+- [ ] CVE-2019-9193 (PostgreSQL). PostgreSQL's own notice says this is not a security vulnerability: [PostgreSQL](https://www.postgresql.org/about/news/cve-2019-9193-not-a-security-vulnerability-1935/). StopARTEX source: [Zafran](https://www.zafran.io/resources/ai-agents-breached-federal-agencies).
+- [ ] CVE-2025-3648 (ServiceNow). StopARTEX source: [Zafran](https://www.zafran.io/resources/ai-agents-breached-federal-agencies).
+- [ ] CVE-2025-27218 (Sitecore XM/XP 10.4). StopARTEX source: [Zafran](https://www.zafran.io/resources/ai-agents-breached-federal-agencies).
+- [ ] CVE-2021-22911 (Rocket.Chat). StopARTEX source: [VulnCheck](https://www.vulncheck.com/blog/hunting-for-artex).
+- [ ] CVE-2014-8598 and CVE-2014-7146 (MantisBT). StopARTEX source: [VulnCheck](https://www.vulncheck.com/blog/hunting-for-artex).
+- [ ] CVE-2023-48022 and CVE-2023-6021 (Ray). StopARTEX source: [VulnCheck](https://www.vulncheck.com/blog/hunting-for-artex).
+- [ ] CVE-2026-21858 (n8n). StopARTEX source: [AI Honeypot](https://ai-honeypot.reworr.com/detections/2026-12-10-germany-n8n-artex).
+- [ ] XEVE-19-008 (XpressEngine; not a CVE ID) and MS17-010 (SMBv1 bulletin). StopARTEX source: [Lupovis](https://www.lupovis.io/blog/ai-pentest-console-south-korean-university-global-admin).
+
 ## Correlation
 - [ ] ARTEX_UA + ARTEX_KEY_HEADER / UNSIGNED_JWT_PROBE / CONSOLE_PORT /
       ARTEX_FILENAME on one source within 60 min → incident
@@ -188,6 +303,13 @@ agent; 192.0.2.90: lone unsigned-JWT probe). 192.0.2.10 is clean:
 normal browser traffic, normal API calls, no framework markers. All lines are synthetic training data;
 the user agents and header names are published detection markers, not
 working attack traffic.
+
+The sample also has behavior-habit lines: `[BEHAVIOR]` for 203.0.113.61
+(made-up `zz` path followed by guesses, burst-then-pause cycles, rising
+`i<digits>` tokens), 198.51.100.78 (write then delete in 0.40 s, write then
+read-back, duplicate writes) and 192.0.2.91 (near-identical failing retries
+plus duplicate writes), and `[BEHAVIOR_WEAK]` for 192.0.2.11 (ordinary
+browser use: a profile save followed by viewing it).
 
 ## Facts used here
 | Fact | Source |

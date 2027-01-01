@@ -1967,6 +1967,236 @@
       "vendorProject": "GNU",
       "product": "glibc",
       "note": "Local privilege escalation in AT_SECURE (setuid) programs via unsanitized OUTPUT_CHARSET environment variable (GLIBC-SA-2026-0033, public 2026-12-08; CVSS v3.1 7.8). glibc 2.2-2.44 affected per advisory; practical exploit needs local code execution, setuid programs, and installed translations (researcher write-up 2026-12-29, public exploit reported 2026-12-30). Fix in glibc 2.45 plus branch backports (2.44-98, 2.43-104, 2.42-123, 2.41-186, 2.40-276, 2.39-341, 2.38-263, 2.37-232, 2.36-304, 2.35-440, 2.34-566); distributions shipped backports from 2026-12-08, older releases may remain unpatched. No in-the-wild exploitation reported at 2026-12-31 check; not in CISA KEV (catalog 2026.12.31)."
+    },
+    "CVE-2022-29464": {
+      "inKev": true,
+      "vendorProject": "WSO2",
+      "product": "Multiple Products",
+      "vulnerabilityName": "WSO2 Multiple Products Unrestrictive Upload of File Vulnerability",
+      "dateAdded": "2022-04-25",
+      "dueDate": "2022-05-16"
+    },
+    "CVE-2026-102489": {
+      "inKev": true,
+      "vendorProject": "Zammad GmbH",
+      "product": "Zammad",
+      "vulnerabilityName": "Zammad GmbH Zammad Session Fixation Vulnerability",
+      "dateAdded": "2026-10-02",
+      "dueDate": "2026-10-05"
+    },
+    "CVE-2026-102490": {
+      "inKev": true,
+      "vendorProject": "Zammad GmbH",
+      "product": "Zammad",
+      "vulnerabilityName": "Zammad GmbH Zammad Improper Privilege Management Vulnerability",
+      "dateAdded": "2026-10-02",
+      "dueDate": "2026-10-05"
+    },
+    "CVE-2026-76466": {
+      "inKev": true,
+      "vendorProject": "Cisco",
+      "product": "Expressway Series",
+      "vulnerabilityName": "Cisco Expressway Series Use of Hard-coded Credentials Vulnerability",
+      "dateAdded": "2026-11-20",
+      "dueDate": "2026-11-23"
+    },
+    "CVE-2026-104286": {
+      "inKev": true,
+      "vendorProject": "Fortinet",
+      "product": "FortiMail",
+      "vulnerabilityName": "Fortinet FortiMail Path Traversal Vulnerability",
+      "dateAdded": "2026-10-01",
+      "dueDate": "2026-10-04"
+    },
+    "CVE-2024-55591": {
+      "inKev": true,
+      "vendorProject": "Fortinet",
+      "product": "FortiOS and FortiProxy",
+      "vulnerabilityName": "Fortinet FortiOS and FortiProxy Authentication Bypass Vulnerability",
+      "dateAdded": "2025-01-14",
+      "dueDate": "2025-01-21"
+    },
+    "CVE-2024-21762": {
+      "inKev": true,
+      "vendorProject": "Fortinet",
+      "product": "FortiOS",
+      "vulnerabilityName": "Fortinet FortiOS Out-of-Bound Write Vulnerability",
+      "dateAdded": "2024-02-09",
+      "dueDate": "2024-02-16"
+    },
+    "CVE-2024-4879": {
+      "inKev": true,
+      "vendorProject": "ServiceNow",
+      "product": "Utah, Vancouver, and Washington DC Now Platform",
+      "vulnerabilityName": "ServiceNow Improper Input Validation Vulnerability",
+      "dateAdded": "2024-07-29",
+      "dueDate": "2024-08-19"
+    },
+    "CVE-2024-5217": {
+      "inKev": true,
+      "vendorProject": "ServiceNow",
+      "product": "Utah, Vancouver, and Washington DC Now Platform",
+      "vulnerabilityName": "ServiceNow Incomplete List of Disallowed Inputs Vulnerability",
+      "dateAdded": "2024-07-29",
+      "dueDate": "2024-08-19"
+    },
+    "CVE-2024-3400": {
+      "inKev": true,
+      "vendorProject": "Palo Alto Networks",
+      "product": "PAN-OS",
+      "vulnerabilityName": "Palo Alto Networks PAN-OS Command Injection Vulnerability",
+      "dateAdded": "2024-04-12",
+      "dueDate": "2024-04-19"
+    },
+    "CVE-2023-4966": {
+      "inKev": true,
+      "vendorProject": "Citrix",
+      "product": "NetScaler ADC and NetScaler Gateway",
+      "vulnerabilityName": "Citrix NetScaler ADC and NetScaler Gateway Buffer Overflow Vulnerability",
+      "dateAdded": "2023-10-18",
+      "dueDate": "2023-11-08"
+    },
+    "CVE-2026-116779": {
+      "inKev": true,
+      "vendorProject": "SignalWire",
+      "product": "FreeSwitch",
+      "vulnerabilityName": "SignalWire FreeSwitch Code Injection Vulnerability",
+      "dateAdded": "2026-11-09",
+      "dueDate": "2026-11-12"
+    },
+    "CVE-2021-41773": {
+      "inKev": true,
+      "vendorProject": "Apache",
+      "product": "HTTP Server",
+      "vulnerabilityName": "Apache HTTP Server Path Traversal Vulnerability",
+      "dateAdded": "2021-11-03",
+      "dueDate": "2021-11-17"
+    },
+    "CVE-2024-36401": {
+      "inKev": true,
+      "vendorProject": "OSGeo",
+      "product": "GeoServer",
+      "vulnerabilityName": "OSGeo GeoServer GeoTools Eval Injection Vulnerability",
+      "dateAdded": "2024-07-15",
+      "dueDate": "2024-08-05"
+    },
+    "CVE-2025-3248": {
+      "inKev": true,
+      "vendorProject": "Langflow",
+      "product": "Langflow",
+      "vulnerabilityName": "Langflow Missing Authentication Vulnerability",
+      "dateAdded": "2025-05-05",
+      "dueDate": "2025-05-26"
+    },
+    "CVE-2024-0012": {
+      "inKev": true,
+      "vendorProject": "Palo Alto Networks",
+      "product": "PAN-OS",
+      "vulnerabilityName": "Palo Alto Networks PAN-OS Management Interface Authentication Bypass Vulnerability",
+      "dateAdded": "2024-11-18",
+      "dueDate": "2024-12-09"
+    },
+    "CVE-2024-9474": {
+      "inKev": true,
+      "vendorProject": "Palo Alto Networks",
+      "product": "PAN-OS",
+      "vulnerabilityName": "Palo Alto Networks PAN-OS Management Interface OS Command Injection Vulnerability",
+      "dateAdded": "2024-11-18",
+      "dueDate": "2024-12-09"
+    },
+    "CVE-2023-46805": {
+      "inKev": true,
+      "vendorProject": "Ivanti",
+      "product": "Connect Secure and Policy Secure",
+      "vulnerabilityName": "Ivanti Connect Secure and Policy Secure Authentication Bypass Vulnerability",
+      "dateAdded": "2024-01-10",
+      "dueDate": "2024-01-22"
+    },
+    "CVE-2024-21887": {
+      "inKev": true,
+      "vendorProject": "Ivanti",
+      "product": "Connect Secure and Policy Secure",
+      "vulnerabilityName": "Ivanti Connect Secure and Policy Secure Command Injection Vulnerability",
+      "dateAdded": "2024-01-10",
+      "dueDate": "2024-01-22"
+    },
+    "CVE-2026-39987": {
+      "inKev": true,
+      "vendorProject": "Marimo",
+      "product": "Marimo",
+      "vulnerabilityName": "Marimo Remote Code Execution Vulnerability",
+      "dateAdded": "2026-04-23",
+      "dueDate": "2026-05-07"
+    },
+    "CVE-2026-42271": {
+      "inKev": true,
+      "vendorProject": "BerriAI",
+      "product": "LiteLLM",
+      "vulnerabilityName": "BerriAI LiteLLM Command Injection Vulnerability",
+      "dateAdded": "2026-06-08",
+      "dueDate": "2026-06-22"
+    },
+    "CVE-2026-133968": {
+      "inKev": true,
+      "vendorProject": "Project MONAI",
+      "product": "MONAI Label",
+      "vulnerabilityName": "Project MONAI MONAI Label Path Traversal Vulnerability",
+      "dateAdded": "2026-11-23",
+      "dueDate": "2026-11-26"
+    },
+    "CVE-2019-9193": {
+      "inKev": false,
+      "vendorProject": "PostgreSQL",
+      "product": "PostgreSQL",
+      "note": "PostgreSQL says CVE-2019-9193 is not a security vulnerability. Not in CISA KEV at the 2027-01-01 check (catalog 2026.12.31)."
+    },
+    "CVE-2025-3648": {
+      "inKev": false,
+      "vendorProject": "ServiceNow",
+      "product": "Now Platform",
+      "note": "Listed by StopARTEX among flaws ARTEX used or tried. Not in CISA KEV at the 2027-01-01 check (catalog 2026.12.31)."
+    },
+    "CVE-2025-27218": {
+      "inKev": false,
+      "vendorProject": "Sitecore",
+      "product": "XM and XP",
+      "note": "Listed by StopARTEX among flaws ARTEX used or tried. Not in CISA KEV at the 2027-01-01 check (catalog 2026.12.31)."
+    },
+    "CVE-2021-22911": {
+      "inKev": false,
+      "vendorProject": "Rocket.Chat",
+      "product": "Rocket.Chat",
+      "note": "Listed by StopARTEX as seen on decoys. Not in CISA KEV at the 2027-01-01 check (catalog 2026.12.31)."
+    },
+    "CVE-2014-8598": {
+      "inKev": false,
+      "vendorProject": "MantisBT",
+      "product": "MantisBT",
+      "note": "Listed by StopARTEX as seen on decoys. Not in CISA KEV at the 2027-01-01 check (catalog 2026.12.31)."
+    },
+    "CVE-2014-7146": {
+      "inKev": false,
+      "vendorProject": "MantisBT",
+      "product": "MantisBT",
+      "note": "Listed by StopARTEX as seen on decoys. Not in CISA KEV at the 2027-01-01 check (catalog 2026.12.31)."
+    },
+    "CVE-2023-48022": {
+      "inKev": false,
+      "vendorProject": "Ray",
+      "product": "Ray",
+      "note": "Listed by StopARTEX as seen on decoys. Not in CISA KEV at the 2027-01-01 check (catalog 2026.12.31)."
+    },
+    "CVE-2023-6021": {
+      "inKev": false,
+      "vendorProject": "Ray",
+      "product": "Ray",
+      "note": "Listed by StopARTEX as seen on decoys. Not in CISA KEV at the 2027-01-01 check (catalog 2026.12.31)."
+    },
+    "CVE-2026-21858": {
+      "inKev": false,
+      "vendorProject": "n8n",
+      "product": "n8n",
+      "note": "Listed by StopARTEX as seen on decoys. Not in CISA KEV at the 2027-01-01 check (catalog 2026.12.31)."
     }
   },
   "packs": [

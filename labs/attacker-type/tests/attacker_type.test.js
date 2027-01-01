@@ -124,3 +124,32 @@ test('committed synthetic stealth-and-products set matches generator', () => {
   const disk = fs.readFileSync(path.join(__dirname, '..', 'data', 'synthetic-stealth-and-products.jsonl'), 'utf8');
   assert.equal(disk, gen.generate());
 });
+
+test('committed synthetic ARTEX-habit set matches generator', () => {
+  const disk = fs.readFileSync(path.join(DATA, 'synthetic-artex-habits.jsonl'), 'utf8');
+  assert.equal(disk, require('../generate_artex_eval.js').generate());
+});
+
+test('artex_like flags ARTEX-habit sessions, including the jittered-stealth profile with habits, without changing verdicts', () => {
+  const { evaluateArtex } = require('../evaluate_artex.js');
+  const o = evaluateArtex(fs.readFileSync(path.join(DATA, 'synthetic-artex-habits.jsonl'), 'utf8'));
+  assert.equal(o['artex-habits'].artex_like, 20);
+  assert.equal(o['stealth-jittered-artex-habits'].artex_like, 15);
+  // the original blind spot shows none of the habits: still 0/15
+  assert.equal(o['stealth-jittered-with-assets'].artex_like, 0);
+  assert.equal(o['stealth-jittered-with-assets'].verdicts.human, 15);
+  assert.equal(o['human-benign-habits'].artex_like, 0);
+  assert.equal(o['human-normal-browser'].artex_like, 0);
+});
+
+test('artex_like never changes the four-class verdict on the existing sets and does not match there', () => {
+  for (const f of ['synthetic-sessions.jsonl', 'synthetic-stress.jsonl', 'synthetic-stealth-and-products.jsonl']) {
+    const r = c.classifyText(fs.readFileSync(path.join(DATA, f), 'utf8'));
+    for (const s of r.sessions) {
+      assert.ok(s.artex_like && typeof s.artex_like.match === 'boolean', s.session);
+      assert.equal(s.artex_like.match, false, s.session + ' unexpectedly artex_like');
+    }
+  }
+  const e = evaluate(fs.readFileSync(path.join(DATA, 'synthetic-sessions.jsonl'), 'utf8'));
+  assert.equal(e.splits.holdout.accuracy_including_unknown.k, 117);
+});

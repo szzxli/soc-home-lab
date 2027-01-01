@@ -26,7 +26,7 @@
     "cloudtrailAttackEvents": 37,
     "cloudtrailBenignBaselineEvents": 2829,
     "kevVerifiedPairsBefore": 20,
-    "kevTotalInCatalog": 104,
+    "kevTotalInCatalog": 105,
     "existingRulesEvaluated": 6,
     "existingRulesWithRealTP": 3,
     "newRealTelemetryRules": 24,
