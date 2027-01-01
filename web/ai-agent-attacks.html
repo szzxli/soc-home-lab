@@ -79,6 +79,7 @@
 <li>Look for the framework API key header <code>X-ARTX-KEY</code>.</li>
 <li>Look for unsigned JWT probes, including an <code>alg</code> / <code>none</code> marker in the URI.</li>
 <li>Treat connections to the unauthenticated recording proxy port as a supporting marker only; correlate by source and time before calling an incident.</li>
+<li id="artex-habits">If the branded markers are missing, look for behavior habits: bursts of requests about a second apart followed by 25-31 s pauses, made-up <code>zz</code> / <code>nonexistent</code> names before real guesses, rising <code>i8831</code>-style step numbers, a tiny write deleted within a second, near-identical retries, and duplicate writes. Other AI tools share some of these habits, so a match is not proof of ARTEX. Sources and the CVE cross-check are in sections 7 and 8 of the checklist; the <a href="labs.html#attacker-type">attacker-type classifier</a> reports them as <code>artex_like</code>.</li>
 </ol>
 <p class="sub">Framework mapping: OWASP LLM06:2025 Excessive Agency; MITRE ATLAS AML.T0053 AI Agent Tool Invocation.</p>
 </section>

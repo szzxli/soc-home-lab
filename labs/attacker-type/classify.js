@@ -407,6 +407,194 @@ function features(evs) {
   };
 }
 
+// ---------------------------------------------------------------- ARTEX-like behavior habits
+//
+// Behavior habits summarized by StopARTEX (https://stopartex.com/ttps, updated
+// 1 Jan 2027) from published reports. Each habit is a hunt lead, not proof:
+// other AI tools share some of these habits, and so do some ordinary clients.
+//   burst_then_pause        Unit 42 (11 Nov 2026): bursts of 1-14 requests about a
+//                           second apart, then a pause of 25-31 s.
+//   not_found_calibration   Unit 42 (30 Oct 2026), Datadog, Wiz: a made-up name
+//                           starting "zz" or containing "nonexistent", followed
+//                           within seconds by real guesses.
+//   step_number_tokens      Wiz (25 Nov 2026), AWS (18 Dec 2026): intent IDs
+//                           i<digits> and artex/artx name prefixes.
+//   write_then_delete       Google Threat Intelligence (30 Oct 2026): tiny test
+//                           blob written and deleted in ~330-400 ms.
+//   write_then_readback     Unit 42 (30 Oct 2026): each write followed by a GET
+//                           read-back within one to two seconds.
+//   near_identical_retry    Google Threat Intelligence, FBI (13 Nov 2026): rapid
+//                           retries with small, incremental changes after errors.
+//   duplicate_requests      FBI (13 Nov 2026): sub-agents generating duplicate
+//                           requests or overwriting each other.
+// Thresholds marked "lab" below are our own operational choices, not published
+// figures.
+
+const ARTEX_SHORT_GAP = [0.5, 1.5];      // lab: "about a second apart"
+const ARTEX_PAUSE = [25, 31];            // Unit 42
+const ARTEX_BURST_MAX = 14;              // Unit 42: 1 to 14 requests
+const ARTEX_FOLLOW_S = 10;               // lab: "within seconds"
+const ARTEX_DELETE_S = 1;                // lab: "<1 s" (reported ~0.33-0.4 s)
+const ARTEX_READBACK_S = 2;              // Unit 42: one to two seconds
+const ARTEX_RETRY_S = 10;                // lab
+const ARTEX_DUP_S = 1;                   // lab: concurrent duplicate
+const STEP_TOKEN_RE = /(?:^|[^a-z0-9])i(\d{3,6})(?![0-9])/gi;
+const NAME_PREFIX_RE = /(?:^|[^a-z])(artex|artx)/i;
+const CALIBRATION_RE = /(?:^|[\/_.\-@=])zz|(?:nonexistent|notexist|no[-_]such)/i;
+const WRITE_METHODS = new Set(['PUT', 'POST', 'PATCH']);
+
+function decodeSafe(s) {
+  try { return decodeURIComponent(String(s).replace(/\+/g, ' ')); } catch (e) { return String(s); }
+}
+
+function editDistance(a, b) {
+  if (a === b) return 0;
+  if (!a.length) return b.length;
+  if (!b.length) return a.length;
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+    prev = cur;
+  }
+  return prev[b.length];
+}
+
+function targetOf(e) { return e.path + (e.query ? '?' + e.query : ''); }
+
+function artexHabits(evs) {
+  const n = evs.length;
+  const habits = [];
+  const add = (habit, strength, evidence) => habits.push({ habit, strength, evidence });
+  const textOf = e => decodeSafe(e.path) + ' ' + decodeSafe(e.query || '') + ' ' + (e.ua || '');
+
+  // 1. burst-then-pause cadence
+  {
+    const cycles = [];
+    let i = 0;
+    while (i < n - 1) {
+      let j = i;
+      while (j < n - 1) {
+        const g = evs[j + 1].ts - evs[j].ts;
+        if (g >= ARTEX_SHORT_GAP[0] && g <= ARTEX_SHORT_GAP[1]) j++; else break;
+      }
+      const size = j - i + 1;
+      if (j < n - 1) {
+        const pause = evs[j + 1].ts - evs[j].ts;
+        if (size >= 2 && size <= ARTEX_BURST_MAX && pause >= ARTEX_PAUSE[0] && pause <= ARTEX_PAUSE[1]) {
+          cycles.push(size + ' requests ~1 s apart, then a ' + pause.toFixed(1) + ' s pause');
+          i = j + 1;
+          continue;
+        }
+      }
+      i = j > i ? j : i + 1;
+    }
+    if (cycles.length >= 2) add('burst_then_pause', 'supporting', cycles.length + ' burst-then-pause cycles: ' + cycles.slice(0, 3).join('; '));
+  }
+
+  // 2. not-found calibration probes
+  {
+    const found = [];
+    for (let i = 0; i < n; i++) {
+      const t = decodeSafe(evs[i].path) + ' ' + decodeSafe(evs[i].query || '');
+      if (!CALIBRATION_RE.test(t)) continue;
+      let later = 0;
+      for (let k = i + 1; k < n && evs[k].ts - evs[i].ts <= ARTEX_FOLLOW_S; k++) {
+        const tk = decodeSafe(evs[k].path) + ' ' + decodeSafe(evs[k].query || '');
+        if (!CALIBRATION_RE.test(tk) && targetOf(evs[k]) !== targetOf(evs[i])) later++;
+      }
+      if (later >= 2) found.push(targetOf(evs[i]) + ' (status ' + evs[i].status + '), then ' + later + ' other requests within ' + ARTEX_FOLLOW_S + ' s');
+    }
+    if (found.length) add('not_found_calibration', 'strong', found.slice(0, 3).join('; '));
+  }
+
+  // 3. rising step-number tokens and artex/artx prefixes
+  {
+    const seq = [];
+    const prefixes = new Set();
+    for (const e of evs) {
+      const t = textOf(e);
+      for (const m of t.matchAll(STEP_TOKEN_RE)) seq.push(parseInt(m[1], 10));
+      const p = NAME_PREFIX_RE.exec(t);
+      if (p) prefixes.add(p[0].replace(/^[^a-z]/i, '').toLowerCase());
+    }
+    const distinct = [...new Set(seq)];
+    let rising = distinct.length >= 2;
+    for (let i = 1; i < distinct.length && rising; i++) if (distinct[i] <= distinct[i - 1]) rising = false;
+    if (rising) add('step_number_tokens', 'strong', 'rising intent-style IDs in order: ' + distinct.slice(0, 6).map(x => 'i' + x).join(', '));
+    else if (distinct.length) add('step_number_tokens', 'supporting', 'intent-style ID token(s): ' + distinct.slice(0, 6).map(x => 'i' + x).join(', ') + ' (not rising)');
+    if (prefixes.size) add('artex_name_prefix', 'supporting', 'name token(s): ' + [...prefixes].join(', '));
+  }
+
+  // 4. write-then-delete and write-then-readback
+  {
+    const del = [], back = [];
+    for (let i = 0; i < n; i++) {
+      if (!WRITE_METHODS.has(evs[i].method)) continue;
+      for (let k = i + 1; k < n; k++) {
+        const dt = evs[k].ts - evs[i].ts;
+        if (dt > ARTEX_READBACK_S) break;
+        if (evs[k].path !== evs[i].path) continue;
+        if (evs[k].method === 'DELETE' && dt < ARTEX_DELETE_S) del.push(evs[i].method + ' then DELETE ' + evs[i].path + ' after ' + dt.toFixed(2) + ' s');
+        if (evs[k].method === 'GET' && evs[k].status < 400) back.push(evs[i].method + ' then GET ' + evs[i].path + ' after ' + dt.toFixed(2) + ' s');
+      }
+    }
+    if (del.length) add('write_then_delete', 'strong', del.slice(0, 3).join('; '));
+    if (back.length) add('write_then_readback', 'supporting', back.slice(0, 3).join('; '));
+  }
+
+  // 5. near-identical retries fixing the previous error
+  {
+    const chains = [];
+    let i = 0;
+    while (i < n) {
+      if (evs[i].status < 400) { i++; continue; }
+      const chain = [targetOf(evs[i])];
+      let k = i;
+      while (k < n - 1) {
+        let m = k + 1;
+        while (m < n && evs[m].ts - evs[k].ts <= ARTEX_RETRY_S && !(evs[m].status >= 400)) m++;
+        if (m >= n || evs[m].ts - evs[k].ts > ARTEX_RETRY_S || evs[m].status < 400) break;
+        const a = targetOf(evs[k]), b = targetOf(evs[m]);
+        const d = editDistance(a, b);
+        if (d === 0 || d > Math.max(2, Math.floor(0.3 * Math.max(a.length, b.length)))) break;
+        chain.push(b);
+        k = m;
+      }
+      if (chain.length >= 3) chains.push(chain.slice(0, 4).join(' -> '));
+      i = k + 1;
+    }
+    if (chains.length) add('near_identical_retry', 'supporting', chains.length + ' chain(s) of near-identical failing requests: ' + chains.slice(0, 2).join('; '));
+  }
+
+  // 6. duplicate write requests close together (GET reloads and double-clicks are
+  //    common for ordinary browsers, so only repeated writes count)
+  {
+    const dups = [];
+    for (let i = 0; i < n; i++) {
+      for (let k = i + 1; k < n && evs[k].ts - evs[i].ts <= ARTEX_DUP_S; k++) {
+        if (evs[i].method !== 'GET' && evs[k].method === evs[i].method && targetOf(evs[k]) === targetOf(evs[i])) {
+          dups.push(evs[i].method + ' ' + targetOf(evs[i]) + ' twice within ' + (evs[k].ts - evs[i].ts).toFixed(2) + ' s');
+          break;
+        }
+      }
+    }
+    if (dups.length >= 2) add('duplicate_requests', 'supporting', dups.length + ' duplicated requests: ' + dups.slice(0, 3).join('; '));
+  }
+
+  const strong = habits.filter(h => h.strength === 'strong').length;
+  const supporting = habits.length - strong;
+  return {
+    match: strong >= 1 || supporting >= 2,
+    strong_habits: strong,
+    supporting_habits: supporting,
+    habits,
+    note: 'Hunt lead only. Other AI tools share some of these habits, and ordinary clients can produce some of them, so a match is not proof of ARTEX.'
+  };
+}
+
 function maxBurst(evs, window) {
   let best = 0, j = 0;
   for (let i = 0; i < evs.length; i++) {
@@ -472,6 +660,7 @@ function classifySession(id, evs) {
     verdict,
     confidence,
     product_identification: f.product_id,
+    artex_like: artexHabits(evs),
     scores,
     signals: fired.filter(s => verdict === 'unknown' || s.supports === verdict),
     other_signals: fired.filter(s => verdict !== 'unknown' && s.supports !== verdict),
@@ -500,6 +689,6 @@ function classifyText(text, opts) {
 
 module.exports = {
   parseLog, groupSessions, features, identifyAgentProduct,
-  classifySession, classifyText,
+  classifySession, classifyText, artexHabits,
   RULES, PRODUCT_SIGNATURES, LABELS, MIN_REQUESTS, MIN_SCORE, MIN_MARGIN
 };

@@ -21,3 +21,39 @@
 2026-11-23T16:00:00Z proxy-01 192.0.2.10 GET /help ua="Mozilla/5.0 (Windows NT 10.0; Win64; x64)" headers="accept:text/html" dstport=443
 2026-11-23T17:01:00Z proxy-01 198.51.100.77 GET /artex/report ua="artex-auth-pentest" headers="accept:application/json" dstport=443
 2026-11-23T17:02:30Z proxy-01 198.51.100.77 POST /api/users ua="artex-auth-pentest" headers="accept:application/json" dstport=443
+# Behavior-habit lines (added 2027-01-01, still SYNTHETIC). Optional status=NNN
+# field. 203.0.113.61: made-up "zz" path, then guesses, in burst-then-pause
+# cycles, with rising i<digits> step tokens. 198.51.100.78: tiny write then
+# delete in 0.40 s, a write followed by a read-back, and duplicate writes.
+# 192.0.2.91: near-identical failing retries. 192.0.2.11: ordinary browser use
+# (reload duplicates and a save followed by a view) that must stay unflagged.
+2026-11-23T18:00:00.0Z proxy-01 203.0.113.61 GET /zz_nonexistent_41 ua="python-requests/2.32.3" headers="accept:*/*" dstport=443 status=404
+2026-11-23T18:00:01.1Z proxy-01 203.0.113.61 GET /admin ua="python-requests/2.32.3" headers="accept:*/*" dstport=443 status=404
+2026-11-23T18:00:02.0Z proxy-01 203.0.113.61 GET /backup.zip ua="python-requests/2.32.3" headers="accept:*/*" dstport=443 status=404
+2026-11-23T18:00:03.2Z proxy-01 203.0.113.61 GET /files/i8831-verify ua="python-requests/2.32.3" headers="accept:*/*" dstport=443 status=404
+2026-11-23T18:00:30.5Z proxy-01 203.0.113.61 GET /files/i8842-probe ua="python-requests/2.32.3" headers="accept:*/*" dstport=443 status=200
+2026-11-23T18:00:31.4Z proxy-01 203.0.113.61 GET /api/users ua="python-requests/2.32.3" headers="accept:*/*" dstport=443 status=200
+2026-11-23T18:00:32.5Z proxy-01 203.0.113.61 GET /api/users/1 ua="python-requests/2.32.3" headers="accept:*/*" dstport=443 status=200
+2026-11-23T18:01:00.0Z proxy-01 203.0.113.61 GET /files/i8850-export ua="python-requests/2.32.3" headers="accept:*/*" dstport=443 status=200
+2026-11-23T18:10:00.0Z proxy-01 198.51.100.78 PUT /storage/probe.txt ua="Mozilla/5.0" headers="accept:*/*" dstport=443 status=201
+2026-11-23T18:10:00.4Z proxy-01 198.51.100.78 DELETE /storage/probe.txt ua="Mozilla/5.0" headers="accept:*/*" dstport=443 status=204
+2026-11-23T18:10:05.0Z proxy-01 198.51.100.78 PUT /api/records/7 ua="Mozilla/5.0" headers="accept:*/*" dstport=443 status=200
+2026-11-23T18:10:06.2Z proxy-01 198.51.100.78 GET /api/records/7 ua="Mozilla/5.0" headers="accept:*/*" dstport=443 status=200
+2026-11-23T18:10:10.0Z proxy-01 198.51.100.78 PUT /api/records/7 ua="Mozilla/5.0" headers="accept:*/*" dstport=443 status=200
+2026-11-23T18:10:10.3Z proxy-01 198.51.100.78 PUT /api/records/7 ua="Mozilla/5.0" headers="accept:*/*" dstport=443 status=409
+2026-11-23T18:10:14.0Z proxy-01 198.51.100.78 POST /api/notes ua="Mozilla/5.0" headers="accept:*/*" dstport=443 status=201
+2026-11-23T18:10:14.5Z proxy-01 198.51.100.78 POST /api/notes ua="Mozilla/5.0" headers="accept:*/*" dstport=443 status=201
+2026-11-23T18:20:00Z proxy-01 192.0.2.91 GET /api/v1/documnets ua="curl/8.5.0" headers="accept:*/*" dstport=443 status=404
+2026-11-23T18:20:03Z proxy-01 192.0.2.91 GET /api/v1/document ua="curl/8.5.0" headers="accept:*/*" dstport=443 status=404
+2026-11-23T18:20:06Z proxy-01 192.0.2.91 GET /api/v1/documents/ ua="curl/8.5.0" headers="accept:*/*" dstport=443 status=404
+2026-11-23T18:20:09Z proxy-01 192.0.2.91 GET /api/v1/documents ua="curl/8.5.0" headers="accept:*/*" dstport=443 status=200
+2026-11-23T18:30:00Z proxy-01 192.0.2.11 GET /reports ua="Mozilla/5.0 (Windows NT 10.0; Win64; x64)" headers="accept:text/html" dstport=443 status=200
+2026-11-23T18:30:00Z proxy-01 192.0.2.11 GET /reports ua="Mozilla/5.0 (Windows NT 10.0; Win64; x64)" headers="accept:text/html" dstport=443 status=200
+2026-11-23T18:30:09Z proxy-01 192.0.2.11 GET /reports/2026 ua="Mozilla/5.0 (Windows NT 10.0; Win64; x64)" headers="accept:text/html" dstport=443 status=200
+2026-11-23T18:30:09Z proxy-01 192.0.2.11 GET /reports/2026 ua="Mozilla/5.0 (Windows NT 10.0; Win64; x64)" headers="accept:text/html" dstport=443 status=200
+2026-11-23T18:30:30Z proxy-01 192.0.2.11 POST /profile ua="Mozilla/5.0 (Windows NT 10.0; Win64; x64)" headers="accept:text/html" dstport=443 status=200
+2026-11-23T18:30:31Z proxy-01 192.0.2.11 GET /profile ua="Mozilla/5.0 (Windows NT 10.0; Win64; x64)" headers="accept:text/html" dstport=443 status=200
+2026-11-23T18:20:12Z proxy-01 192.0.2.91 POST /api/v1/documents/3/publish ua="curl/8.5.0" headers="accept:*/*" dstport=443 status=200
+2026-11-23T18:20:12Z proxy-01 192.0.2.91 POST /api/v1/documents/3/publish ua="curl/8.5.0" headers="accept:*/*" dstport=443 status=200
+2026-11-23T18:20:15Z proxy-01 192.0.2.91 PUT /api/v1/export ua="curl/8.5.0" headers="accept:*/*" dstport=443 status=200
+2026-11-23T18:20:15Z proxy-01 192.0.2.91 PUT /api/v1/export ua="curl/8.5.0" headers="accept:*/*" dstport=443 status=200

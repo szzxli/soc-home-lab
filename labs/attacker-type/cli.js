@@ -31,6 +31,10 @@ if (args.includes('--json')) {
     console.log('  scores: ai_agent=' + s.scores.ai_agent + ' human=' + s.scores.human + ' scanner=' + s.scores.scanner + ' | requests=' + s.features.requests);
     for (const g of s.signals) console.log('  + [' + g.supports + '] ' + g.signal + ': ' + g.detail);
     for (const g of s.other_signals) console.log('  - [' + g.supports + '] ' + g.signal + ': ' + g.detail);
+    if (s.artex_like && s.artex_like.habits.length) {
+      console.log('  artex_like: ' + (s.artex_like.match ? 'match' : 'no match') + ' (hunt lead, not proof)');
+      for (const h of s.artex_like.habits) console.log('    * ' + h.habit + ' [' + h.strength + ']: ' + h.evidence);
+    }
   }
   for (const e of r.parse_errors) console.log('parse error line ' + e.line + ': ' + e.problem);
 }

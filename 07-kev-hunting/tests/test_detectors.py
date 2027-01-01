@@ -166,11 +166,17 @@ def test_pingidm_detector():
 
 def test_artex_agentic_detector():
     res = load("artex-agentic-detect.py").analyze(SAMPLES / "artex-proxy.log")
-    assert verdicts(res) == {"203.0.113.60": "INCIDENT",
-                            "198.51.100.77": "INCIDENT",
-                            "198.51.100.30": "SUSPICIOUS",
-                            "192.0.2.90": "SUSPICIOUS"}
-    assert flagged_lines(res) == {16, 17, 18, 19, 20, 22, 23}
+    v = verdicts(res)
+    assert {k: v[k] for k in ("203.0.113.60", "198.51.100.77", "198.51.100.30", "192.0.2.90")} == {        "203.0.113.60": "INCIDENT", "198.51.100.77": "INCIDENT",
+        "198.51.100.30": "SUSPICIOUS", "192.0.2.90": "SUSPICIOUS"}
+    # sources added for the behavior habits (see test_artex_behavior_habits)
+    assert set(v) == {"203.0.113.60", "198.51.100.77", "198.51.100.30", "192.0.2.90",
+                      "203.0.113.61", "198.51.100.78", "192.0.2.91", "192.0.2.11"}
+    marker_lines = {h[0] for x in res.values() for h in x["hits"]
+                    if h[2] not in {"BURST_THEN_PAUSE", "NOT_FOUND_CALIBRATION", "STEP_NUMBER_TOKEN",
+                                    "WRITE_THEN_DELETE", "WRITE_THEN_READBACK", "NEAR_IDENTICAL_RETRY",
+                                    "DUPLICATE_REQUESTS"}}
+    assert marker_lines == {16, 17, 18, 19, 20, 22, 23}
     kinds77 = {h[2] for h in res["198.51.100.77"]["hits"]}
     assert kinds77 == {"ARTEX_UA", "ARTEX_FILENAME"}
     kinds = {h[2] for h in res["203.0.113.60"]["hits"]}
@@ -180,6 +186,26 @@ def test_artex_agentic_detector():
     assert res["192.0.2.90"]["hits"][0][2] == "UNSIGNED_JWT_PROBE"
     assert "192.0.2.10" not in res  # normal browser traffic, authenticated
     # API calls, ordinary destination ports
+
+
+def test_artex_behavior_habits():
+    """Behavior habits from the StopARTEX habit list (synthetic sample lines)."""
+    res = load("artex-agentic-detect.py").analyze(SAMPLES / "artex-proxy.log")
+    # marker verdicts are unchanged by the behavior habits
+    assert verdicts(res)["203.0.113.60"] == "INCIDENT"
+    assert verdicts(res)["198.51.100.77"] == "INCIDENT"
+    kinds61 = {h[2] for h in res["203.0.113.61"]["hits"]}
+    assert kinds61 == {"NOT_FOUND_CALIBRATION", "BURST_THEN_PAUSE", "STEP_NUMBER_TOKEN"}
+    assert res["203.0.113.61"]["verdict"] == "BEHAVIOR"
+    kinds78 = {h[2] for h in res["198.51.100.78"]["hits"]}
+    assert kinds78 == {"WRITE_THEN_DELETE", "WRITE_THEN_READBACK", "DUPLICATE_REQUESTS"}
+    assert res["198.51.100.78"]["verdict"] == "BEHAVIOR"
+    kinds91 = {h[2] for h in res["192.0.2.91"]["hits"]}
+    assert kinds91 == {"NEAR_IDENTICAL_RETRY", "DUPLICATE_REQUESTS"}
+    assert res["192.0.2.91"]["verdict"] == "BEHAVIOR"
+    # ordinary browser use: a save followed by a view is listed, but only as weak
+    assert res["192.0.2.11"]["verdict"] == "BEHAVIOR_WEAK"
+    assert "192.0.2.10" not in res
 
 
 def test_optimizely_supply_chain_detector():
