@@ -1961,6 +1961,12 @@
       "vendorProject": "Linux",
       "product": "Linux kernel",
       "note": "ConfusedTCP: type confusion (CWE-843) in IPv4 ICMP error handling (tcp_v4_err / udp_err / ipv4_sk_update_pmtu) caches an IPv4 route in an IPv6 socket, so the next IPv6 send reads out of bounds and corrupts kernel memory; CVSS v3.1 9.8 (Linux CNA), researcher rates 8.1. Unauthenticated remote trigger on dual-stack hosts with an open TCP port (SYN-cookie route needs spoofable source addresses; hash-collision route is slower); remote crash demonstrated on default Ubuntu 24.04, code execution only in a lab with KASLR off. Disclosed 2026-12-29; fixed in 7.4, 7.3.11, 6.18.71, 6.12.124, 6.6.167, 6.1.197 (last three released 2026-12-30); 5.15 / 5.10 have no upstream fix. No in-the-wild exploitation reported and researcher PoC withheld at disclosure; not in CISA KEV at the 2026-12-30 check (catalog 2026.12.30)."
+    },
+    "CVE-2026-136270": {
+      "inKev": false,
+      "vendorProject": "GNU",
+      "product": "glibc",
+      "note": "Local privilege escalation in AT_SECURE (setuid) programs via unsanitized OUTPUT_CHARSET environment variable (GLIBC-SA-2026-0033, public 2026-12-08; CVSS v3.1 7.8). glibc 2.2-2.44 affected per advisory; practical exploit needs local code execution, setuid programs, and installed translations (researcher write-up 2026-12-29, public exploit reported 2026-12-30). Fix in glibc 2.45 plus branch backports (2.44-98, 2.43-104, 2.42-123, 2.41-186, 2.40-276, 2.39-341, 2.38-263, 2.37-232, 2.36-304, 2.35-440, 2.34-566); distributions shipped backports from 2026-12-08, older releases may remain unpatched. No in-the-wild exploitation reported at 2026-12-31 check; not in CISA KEV (catalog 2026.12.31)."
     }
   },
   "packs": [
@@ -3770,6 +3776,28 @@
           "Install a fixed kernel (or distro backport) and reboot",
           "Where no fix exists, apply the ICMP error firewall mitigation",
           "Hunt kernel panics mentioning ip6_xmit in previous-boot logs"
+        ]
+      }
+    },
+    {
+      "id": "glibc-output-charset-136270",
+      "title": "glibc OUTPUT_CHARSET local root in setuid programs (CVE-2026-136270)",
+      "file": "07-kev-hunting/hunt-checklist-glibc-output-charset-136270.md",
+      "cves": [
+        "CVE-2026-136270"
+      ],
+      "vendorAdvisory": {
+        "label": "GLIBC-SA-2026-0033",
+        "url": "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0033;hb=HEAD"
+      },
+      "lab": {
+        "title": "glibc OUTPUT_CHARSET — Local Root Review",
+        "summary": "Unsanitized OUTPUT_CHARSET reaches AT_SECURE setuid programs in glibc 2.2-2.44 (CVE-2026-136270, CVSS v3.1 7.8, advisory 2026-12-08, researcher write-up 2026-12-29, public exploit reported 2026-12-30). Local code execution plus installed translations turns a foothold into root on shared hosts, CI runners and containers. Install the distribution glibc backport and restart long-running services; containers carry their own glibc.",
+        "tasks": [
+          "Inventory glibc versions on shared hosts, CI runners and container images",
+          "Install distribution glibc backports; restart services or reboot",
+          "Check for installed translations and reachable setuid programs",
+          "Hunt setuid program crashes and unexpected root shells"
         ]
       }
     }

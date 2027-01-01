@@ -361,6 +361,7 @@ enough of the attack chain to hunt on.
 - [CAREL boss supervisors predictable privileged credentials (CVE-2026-149358)](hunt-checklist-carel-boss-149358.md)
 - [mailcow SOGo unauthenticated file read to every mailbox (CVE-2026-160795)](hunt-checklist-mailcow-sogo-160795.md)
 - [Linux kernel ConfusedTCP remote memory corruption (CVE-2026-157840)](hunt-checklist-linux-confusedtcp-157840.md)
+- [glibc OUTPUT_CHARSET local root in setuid programs (CVE-2026-136270)](hunt-checklist-glibc-output-charset-136270.md)
 
 The in-repo detectors above ship with their samples; three of them (BeyondTrust, Atlassian, Nextcloud) also ship a **noisy** sample variant in [`samples/noisy/`](./samples/noisy/)
 (thousands of lines, benign look-alikes, missing fields). Expected TP/FP numbers
