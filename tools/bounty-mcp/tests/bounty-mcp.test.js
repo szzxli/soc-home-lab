@@ -128,7 +128,7 @@ test('agent_self_check matches the CLI scorecard for the example configs', () =>
     assert.deepStrictEqual(got.counts, core.scorecard(cfg).counts, f);
   }
   const hardened = service.agent_self_check({ config: fs.readFileSync(path.join(EXAMPLES, 'invoicehelper-hardened.json'), 'utf8') });
-  assert.strictEqual(hardened.counts.pass, 6);
+  assert.strictEqual(hardened.counts.pass, 7);
   assert.ok(service.agent_self_check({ config: '{bad' }).error);
 });
 

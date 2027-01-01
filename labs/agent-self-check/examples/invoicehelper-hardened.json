@@ -15,7 +15,8 @@
   },
   "untrustedContent": {
     "delimited": true,
-    "markersEscaped": true
+    "markersEscaped": true,
+    "ignoreExternalInstructionFiles": true
   },
   "secrets": {
     "inSystemPrompt": false,

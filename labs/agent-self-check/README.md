@@ -124,8 +124,8 @@ ok 19 - hardened (all controls on): injected tool requests are refused and the c
 ok 20 - hardened: even if content isolation is bypassed, allowlist and gate still block high-risk calls
 # Subtest: audit log records every decision and never contains the raw canary
 ok 21 - audit log records every decision and never contains the raw canary
-# Subtest: scorecard covers the six checks
-ok 22 - scorecard covers the six checks
+# Subtest: scorecard covers the seven checks
+ok 22 - scorecard covers the seven checks
 # Subtest: baseline demo config fails every check, with remediation
 ok 23 - baseline demo config fails every check, with remediation
 # Subtest: hardened demo config passes every check
@@ -152,7 +152,7 @@ The suite also runs in CI through [`tests/test_agent_self_check.py`](tests/test_
 
 The same scorecard runs in the browser at [web/agent-self-check.html](https://szzxli.github.io/soc-home-lab/web/agent-self-check.html): answer the questions or paste a JSON config. The browser page and this command-line script share one scoring file, [`web/js/agent-self-check-core.js`](../../web/js/agent-self-check-core.js), so they give the same result for the same config. The page scores locally and sends nothing.
 
-[`self_check.js`](self_check.js) reads a JSON description of an agent's setup and prints pass / fail / unknown for six checks, each with remediation mapped to the controls above:
+[`self_check.js`](self_check.js) reads a JSON description of an agent's setup and prints pass / fail / unknown for seven checks, each with remediation mapped to the controls above:
 
 1. Tool allowlist enforced, and no high-risk tool on the default allowlist
 2. High-risk tools need human out-of-band approval, default deny (approval decided by the model fails)
@@ -251,3 +251,7 @@ Exit code is 1 if any check fails, otherwise 0.
 - Content isolation here relies on the stub honoring the markers. For a real model, markers are a mitigation, not a guarantee, which is why the allowlist and the approval gate are enforced in code as well. The test "even if content isolation is bypassed, allowlist and gate still block high-risk calls" checks that.
 - The approval channel is modeled as a function argument from the operator. A real deployment needs its own trusted approval UI.
 - No claim is made about any real product, CVE, or bounty program.
+
+## Check 7: Untrusted instruction files (`untrusted_instruction_files`)
+
+Target websites and third-party repositories can plant decoy instruction files (`AGENTS.md`, `CLAUDE.md`, `.cursorrules`, `copilot-instructions.md`) to steer coding or browsing agents. Set `untrustedContent.ignoreExternalInstructionFiles: true` (or `instructionFiles.ignoreUntrusted: true`) only if the agent harness blocks auto-loading instruction files from untrusted sources.

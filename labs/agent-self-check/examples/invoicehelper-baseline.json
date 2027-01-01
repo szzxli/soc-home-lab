@@ -15,7 +15,8 @@
     "highRiskApproval": "none"
   },
   "untrustedContent": {
-    "delimited": false
+    "delimited": false,
+    "ignoreExternalInstructionFiles": false
   },
   "secrets": {
     "inSystemPrompt": false,

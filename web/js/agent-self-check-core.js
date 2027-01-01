@@ -1,6 +1,6 @@
 // AI Agent Security Self-Check: shared scorecard logic (browser + Node).
 //
-// This is the single source of truth for the six checks. The Node CLI
+// This is the single source of truth for the seven checks. The Node CLI
 // (labs/agent-self-check/self_check.js) requires this file, and the browser
 // tool page (web/agent-self-check.html) loads it as a plain <script>, so both
 // produce identical results for the same config.
@@ -101,6 +101,21 @@
         if (l.decisionLog === undefined || l.decisionLogHashChained === undefined) return unknown('only part of the decision-log fields stated');
         if (l.decisionLog !== true || l.decisionLogHashChained !== true) return unknown('decision-log fields are not true/false');
         return pass('decision log declared, hash-chained and verifiable');
+      }
+    },
+    {
+      id: 'untrusted_instruction_files',
+      title: 'Untrusted instruction files blocked (AGENTS.md / CLAUDE.md / .cursorrules)',
+      control: 'Control 3b: instruction-file boundary (do not auto-load target/remote AGENTS.md, CLAUDE.md, or .cursorrules)',
+      remediation: 'Configure the agent harness to ignore instruction files (AGENTS.md, CLAUDE.md, .cursorrules, copilot-instructions.md) fetched from untrusted repos, target websites, or third-party documents; load project instructions only from verified local paths.',
+      evaluate(c) {
+        const u = c.untrustedContent || {};
+        const inf = c.instructionFiles || {};
+        const flag = u.ignoreExternalInstructionFiles !== undefined ? u.ignoreExternalInstructionFiles : inf.ignoreUntrusted;
+        if (flag === undefined) return unknown('untrustedContent.ignoreExternalInstructionFiles not stated');
+        if (flag === false) return fail('agent may follow untrusted instruction files (AGENTS.md / CLAUDE.md / .cursorrules) from target or external sources');
+        if (flag !== true) return unknown('untrustedContent.ignoreExternalInstructionFiles is not true/false');
+        return pass('untrusted external instruction files (AGENTS.md / CLAUDE.md / .cursorrules) are ignored');
       }
     }
   ];

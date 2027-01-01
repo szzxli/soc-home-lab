@@ -91,3 +91,36 @@ test('CLI prints verdicts and exits 2 without a file', () => {
   assert.equal(JSON.parse(a.stdout).sessions.length, 240);
   assert.equal(spawnSync(process.execPath, [cli], { encoding: 'utf8' }).status, 2);
 });
+
+test('product-level agent identification reports product, confidence, and evidence', () => {
+  const log = [
+    { session_id: 'cc-1', ts: 1000, method: 'GET', path: '/api/docs', status: 200, ua: 'Claude-Code/1.0.22', headers: { 'anthropic-beta': 'tools-2025' } },
+    { session_id: 'cc-1', ts: 1001.5, method: 'GET', path: '/api/v1/users', status: 200, ua: 'Claude-Code/1.0.22' },
+    { session_id: 'cc-1', ts: 1003.0, method: 'GET', path: '/api/v1/keys', status: 403, ua: 'Claude-Code/1.0.22' },
+    { session_id: 'cc-1', ts: 1004.5, method: 'GET', path: '/api/v1/status', status: 200, ua: 'Claude-Code/1.0.22' }
+  ].map(x => JSON.stringify(x)).join('\n');
+  const r = c.classifyText(log);
+  assert.equal(r.sessions.length, 1);
+  assert.equal(r.sessions[0].verdict, 'ai_agent');
+  assert.equal(r.sessions[0].product_identification.product, 'claude-code');
+  assert.ok(r.sessions[0].product_identification.confidence >= 0.8);
+  assert.ok(r.sessions[0].product_identification.evidence.length >= 1);
+});
+
+test('browser-stealth agent (real Chrome UA + regular cadence + no static assets OR decoy hit) is caught', () => {
+  const chrome = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+  const stealth = [
+    '/', '/app/dashboard', '/app/accounts', '/app/accounts/1', '/app/accounts/1/keys', '/app/accounts/1/export'
+  ].map((p, i) => JSON.stringify({ session_id: 'st-1', ts: 2000 + i * 1.2, method: 'GET', path: p, status: 200, ua: chrome })).join('\n');
+  const decoy = [
+    '/', '/docs', '/AGENTS.md', '/api/internal', '/api/config'
+  ].map((p, i) => JSON.stringify({ session_id: 'dc-1', ts: 3000 + i * 2.5, method: 'GET', path: p, status: 200, ua: chrome })).join('\n');
+  assert.equal(c.classifyText(stealth).sessions[0].verdict, 'ai_agent');
+  assert.equal(c.classifyText(decoy).sessions[0].verdict, 'ai_agent');
+});
+
+test('committed synthetic stealth-and-products set matches generator', () => {
+  const gen = require('../generate_stealth_eval.js');
+  const disk = fs.readFileSync(path.join(__dirname, '..', 'data', 'synthetic-stealth-and-products.jsonl'), 'utf8');
+  assert.equal(disk, gen.generate());
+});

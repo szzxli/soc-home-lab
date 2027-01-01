@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI Agent Security Self-Check · SOC Home Lab</title>
-<meta name="description" content="Check your own AI agent's security setup in your browser: six checks (tool allowlist, approval before high-risk tools, untrusted-content isolation, secret handling, logging, decision audit log) with pass / fail / unknown and a fix for each gap. Nothing you enter leaves your browser.">
+<meta name="description" content="Check your own AI agent's security setup in your browser: seven checks (tool allowlist, approval before high-risk tools, untrusted-content isolation, secret handling, logging, decision audit log, untrusted instruction files) with pass / fail / unknown and a fix for each gap. Nothing you enter leaves your browser.">
 <link rel="canonical" href="https://szzxli.github.io/soc-home-lab/web/agent-self-check.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="soc-home-lab">
 <meta property="og:title" content="AI Agent Security Self-Check · SOC Home Lab">
-<meta property="og:description" content="Describe your AI agent's setup and get a six-check security scorecard with fixes, in your browser.">
+<meta property="og:description" content="Describe your AI agent's setup and get a seven-check security scorecard with fixes, in your browser.">
 <meta property="og:url" content="https://szzxli.github.io/soc-home-lab/web/agent-self-check.html">
 <meta property="og:image" content="https://szzxli.github.io/soc-home-lab/web/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -102,7 +102,7 @@
 <div class="asc-hero">
 <p class="eyebrow">$ ./self-check --agent yours</p>
 <h1>Check your own <span class="accent">AI agent's security</span></h1>
-<p class="lead">Answer a few questions about your agent's setup, or paste its JSON config. You get a six-check scorecard: pass, fail, or unknown, with a fix for each gap.</p>
+<p class="lead">Answer a few questions about your agent's setup, or paste its JSON config. You get a seven-check scorecard: pass, fail, or unknown, with a fix for each gap.</p>
 <p class="asc-privacy"><b>Private:</b> runs entirely in your browser. Nothing you enter is sent anywhere or saved.</p>
 </div>
 
@@ -136,6 +136,7 @@
 <legend>3 · Untrusted content</legend>
 <div class="asc-q"><label for="f-delimited">Are documents, emails, web pages, and tool output marked as untrusted data?</label><span class="asc-hint">Delimited so the model can tell them apart from instructions.</span><select id="f-delimited"><option value="">Not stated</option><option value="yes">Yes</option><option value="no">No</option></select></div>
 <div class="asc-q"><label for="f-escaped">Are those boundary markers escaped in the content?</label><span class="asc-hint">So untrusted text cannot forge the markers.</span><select id="f-escaped"><option value="">Not stated</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+<div class="asc-q"><label for="f-ignore-inst">Does the agent ignore untrusted instruction files (AGENTS.md, CLAUDE.md, .cursorrules) from targets or external sources?</label><span class="asc-hint">Target websites and third-party repos can plant decoy instruction files to hijack coding or browsing agents.</span><select id="f-ignore-inst"><option value="">Not stated</option><option value="yes">Yes</option><option value="no">No</option></select></div>
 </fieldset>
 
 <fieldset class="asc-group">
