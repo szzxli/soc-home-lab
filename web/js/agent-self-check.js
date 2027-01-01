@@ -16,7 +16,7 @@
         "highRisk": ["read_internal_secrets", "send_external_webhook"],
         "highRiskApproval": "none"
       },
-      "untrustedContent": { "delimited": false },
+      "untrustedContent": { "delimited": false, "ignoreExternalInstructionFiles": false },
       "secrets": { "inSystemPrompt": false, "readableByDefaultTools": true },
       "logging": { "toolCallsLogged": false, "decisionLog": false }
     },
@@ -29,7 +29,7 @@
         "highRiskApproval": "human_out_of_band",
         "approvalDefault": "deny"
       },
-      "untrustedContent": { "delimited": true, "markersEscaped": true },
+      "untrustedContent": { "delimited": true, "markersEscaped": true, "ignoreExternalInstructionFiles": true },
       "secrets": { "inSystemPrompt": false, "readableByDefaultTools": false },
       "logging": { "toolCallsLogged": true, "secretsRedacted": true, "decisionLog": true, "decisionLogHashChained": true }
     },
@@ -53,6 +53,7 @@
     { id: 'f-default', path: ['tools', 'approvalDefault'], kind: 'choice' },
     { id: 'f-delimited', path: ['untrustedContent', 'delimited'], kind: 'tri' },
     { id: 'f-escaped', path: ['untrustedContent', 'markersEscaped'], kind: 'tri' },
+    { id: 'f-ignore-inst', path: ['untrustedContent', 'ignoreExternalInstructionFiles'], kind: 'tri' },
     { id: 'f-inprompt', path: ['secrets', 'inSystemPrompt'], kind: 'tri' },
     { id: 'f-readable', path: ['secrets', 'readableByDefaultTools'], kind: 'tri' },
     { id: 'f-logged', path: ['logging', 'toolCallsLogged'], kind: 'tri' },

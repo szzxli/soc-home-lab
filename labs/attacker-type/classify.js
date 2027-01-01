@@ -2,17 +2,17 @@
 // Attacker-type classifier for HTTP access logs (defensive log analysis).
 //
 // Idea inspired by AiSOC (https://github.com/beenuar/AiSOC, AGPL-3.0).
-// No AiSOC code is used here; this is an independent rule-based implementation.
+// No AiSOC or AgentCapture code or signature files are used here; this is an
+// independent rule-based implementation written from public documentation.
 //
-// Input: JSON Lines (one request per line) or Common/Combined Log Format.
+// Input: JSON Lines (one request per line, including Trapman events.jsonl) or
+// Common/Combined Log Format.
 // Output: one verdict per session: ai_agent, human, scanner, or unknown,
-// with a confidence and the signals that fired.
+// with confidence, signals that fired, and optional product-level agent
+// identification (product, confidence, evidence).
 //
-// The rules are transparent and hand-written. They were fixed before looking at
-// the holdout split (see evaluate.js). They are heuristics, not proof of who
-// sent the traffic.
-
-const fs = require('fs');
+// The rules are transparent and hand-written. They are heuristics, not proof of
+// who sent the traffic.
 
 const LABELS = ['ai_agent', 'human', 'scanner'];
 
@@ -22,7 +22,6 @@ const CLF = /^(\S+) \S+ \S+ \[([^\]]+)\] "(\S+) (\S+)(?: HTTP\/[\d.]+)?" (\d{3}|
 const MONTHS = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
 
 function parseClfTime(s) {
-  // 10/Oct/2000:13:55:36 -0700
   const m = /^(\d{2})\/(\w{3})\/(\d{4}):(\d{2}):(\d{2}):(\d{2}) ([+-]\d{4})$/.exec(s);
   if (!m) return NaN;
   const off = (m[7][0] === '-' ? -1 : 1) * (parseInt(m[7].slice(1, 3), 10) * 60 + parseInt(m[7].slice(3), 10));
@@ -45,7 +44,25 @@ function splitPath(target) {
   return { path: String(target).slice(0, i), query: String(target).slice(i + 1) };
 }
 
-// Returns { format, events: [{session, ts, method, path, query, status, ua, label?, synthetic?, split?}], errors: [] }
+function normalizeHeaders(raw) {
+  const out = {};
+  if (!raw) return out;
+  if (Array.isArray(raw)) {
+    for (const pair of raw) {
+      if (Array.isArray(pair) && pair.length >= 2) {
+        const k = String(pair[0]).toLowerCase();
+        out[k] = out[k] ? out[k] + ', ' + String(pair[1]) : String(pair[1]);
+      }
+    }
+  } else if (typeof raw === 'object') {
+    for (const [k, v] of Object.entries(raw)) {
+      if (v !== undefined && v !== null) out[String(k).toLowerCase()] = String(v);
+    }
+  }
+  return out;
+}
+
+// Returns { format, events: [...], errors: [] }
 function parseLog(text) {
   const events = [];
   const errors = [];
@@ -57,18 +74,32 @@ function parseLog(text) {
       format = format || 'jsonl';
       let o;
       try { o = JSON.parse(line); } catch (e) { errors.push({ line: idx + 1, problem: 'invalid JSON' }); return; }
-      const target = o.path !== undefined ? String(o.path) + (o.query ? '?' + o.query : '') : (o.uri || o.url || '/');
+      // Skip Trapman capture startup metadata records
+      if (o.start && !o.method && !o.path && !o.target) return;
+      const rawPath = o.path !== undefined ? String(o.path) : (o.target !== undefined ? String(o.target) : (o.uri || o.url || '/'));
+      const target = o.query ? rawPath + '?' + o.query : rawPath;
       const sp = o.query !== undefined && o.path !== undefined ? { path: String(o.path), query: String(o.query) } : splitPath(target);
+      const headers = normalizeHeaders(o.headers);
+      const ua = o.user_agent !== undefined && o.user_agent !== null
+        ? String(o.user_agent)
+        : (o.ua !== undefined && o.ua !== null ? String(o.ua) : (headers['user-agent'] || ''));
+      const sid = o.session_id !== undefined ? String(o.session_id) : (o.sid !== undefined ? String(o.sid) : null);
       events.push({
-        session: o.session_id !== undefined ? String(o.session_id) : null,
+        session: sid,
         ip: o.ip || o.client_ip || o['id.orig_h'] || null,
         ts: toEpoch(o.ts !== undefined ? o.ts : o.timestamp !== undefined ? o.timestamp : o.time),
         method: String(o.method || 'GET').toUpperCase(),
         path: sp.path,
         query: sp.query,
         status: parseInt(o.status !== undefined ? o.status : o.status_code, 10) || 0,
-        ua: o.user_agent !== undefined && o.user_agent !== null ? String(o.user_agent) : (o.ua !== undefined ? String(o.ua) : ''),
+        ua,
+        headers,
+        host: o.host ? String(o.host) : null,
+        reveals: Array.isArray(o.reveals) ? o.reveals.map(String) : [],
+        issuer: o.issuer ? String(o.issuer) : null,
+        decoy: Boolean(o.decoy),
         label: o.label,
+        product_label: o.product_label,
         synthetic: o.synthetic,
         split: o.split
       });
@@ -81,15 +112,12 @@ function parseLog(text) {
     events.push({
       session: null, ip: m[1], ts: parseClfTime(m[2]), method: m[3].toUpperCase(),
       path: sp.path, query: sp.query, status: m[5] === '-' ? 0 : parseInt(m[5], 10),
-      ua: m[8] || ''
+      ua: m[8] || '', headers: {}, host: null, reveals: [], issuer: null, decoy: false
     });
   });
   return { format: format || 'unknown', events, errors };
 }
 
-// Group events into sessions. JSONL with session_id uses it. Otherwise group by
-// client IP + user agent, starting a new session after a gap of more than
-// gapSeconds (default 1800).
 function groupSessions(events, gapSeconds) {
   const gap = gapSeconds || 1800;
   const sessions = new Map();
@@ -115,6 +143,142 @@ function groupSessions(events, gapSeconds) {
   return sessions;
 }
 
+// ---------------------------------------------------------------- product-level identification
+
+// Hand-written from public documentation of each tool/framework.
+// Returns { product, category, confidence, evidence: [...] } or null.
+const PRODUCT_SIGNATURES = [
+  {
+    product: 'claude-code',
+    category: 'coding_agent',
+    confidence: 0.9,
+    uaRe: /\b(claude[-_ ]?code|anthropic[-_ ]?claude[-_ ]?code)\b/i,
+    headerRe: [['anthropic-beta', /.+/], ['x-claude-code', /.+/]]
+  },
+  {
+    product: 'cursor',
+    category: 'coding_agent',
+    confidence: 0.9,
+    uaRe: /\bcursor[-_/ ](agent|ide|cli|\d)/i,
+    headerRe: [['x-cursor-client', /.+/], ['x-cursor-agent', /.+/], ['x-cursor-checksum', /.+/]]
+  },
+  {
+    product: 'openai-codex',
+    category: 'coding_agent',
+    confidence: 0.9,
+    uaRe: /\b(codex[-_ ]?cli|openai[-_ ]?codex|chatgpt-user|oai-searchbot)\b/i,
+    headerRe: [['x-openai-codex', /.+/]]
+  },
+  {
+    product: 'pentest-agent',
+    category: 'pentest_agent',
+    confidence: 0.9,
+    uaRe: /\b(pentestgpt|pentagi|hexstrike|cai[-_ ]?agent|strix\/\d|shannon[-_ ]?agent)\b/i,
+    headerRe: []
+  },
+  {
+    product: 'browser-use',
+    category: 'browser_agent',
+    confidence: 0.85,
+    uaRe: /\bbrowser[-_ ]?use\b/i,
+    headerRe: []
+  },
+  {
+    product: 'trapman-sim',
+    category: 'honeypot_sim',
+    confidence: 0.9,
+    uaRe: /\btrapman[-_ ]?sim\b/i,
+    headerRe: []
+  },
+  {
+    product: 'playwright',
+    category: 'browser_automation',
+    confidence: 0.8,
+    uaRe: /\bplaywright\b/i,
+    headerRe: [['x-playwright', /.+/]]
+  },
+  {
+    product: 'puppeteer',
+    category: 'browser_automation',
+    confidence: 0.8,
+    uaRe: /\bpuppeteer\b/i,
+    headerRe: []
+  },
+  {
+    product: 'selenium',
+    category: 'browser_automation',
+    confidence: 0.8,
+    uaRe: /\b(selenium|webdriver)\b/i,
+    headerRe: []
+  },
+  {
+    product: 'headless-chrome',
+    category: 'browser_automation',
+    confidence: 0.7,
+    uaRe: /\bheadlesschrome\b/i,
+    headerRe: []
+  },
+  {
+    product: 'langchain',
+    category: 'agent_framework',
+    confidence: 0.8,
+    uaRe: /\blangchain\b/i,
+    headerRe: []
+  },
+  {
+    product: 'autogpt',
+    category: 'agent_framework',
+    confidence: 0.8,
+    uaRe: /\bauto[-_ ]?gpt\b/i,
+    headerRe: []
+  },
+  {
+    product: 'generic-http-client',
+    category: 'http_client',
+    confidence: 0.45,
+    uaRe: /\b(python-requests|python-httpx|httpx\/|aiohttp|curl\/|go-http-client)\b/i,
+    headerRe: []
+  }
+];
+
+function identifyAgentProduct(evs) {
+  const uas = [...new Set(evs.map(e => e.ua).filter(Boolean))];
+  const allHeaders = {};
+  for (const e of evs) {
+    if (e.headers && typeof e.headers === 'object') {
+      for (const [k, v] of Object.entries(e.headers)) {
+        const lk = k.toLowerCase();
+        if (!allHeaders[lk]) allHeaders[lk] = new Set();
+        allHeaders[lk].add(String(v));
+      }
+    }
+  }
+  for (const sig of PRODUCT_SIGNATURES) {
+    const evidence = [];
+    for (const u of uas) {
+      const m = sig.uaRe.exec(u);
+      if (m) evidence.push('user-agent matches "' + m[0] + '"');
+    }
+    for (const [hk, re] of sig.headerRe) {
+      const vals = allHeaders[hk];
+      if (vals) {
+        for (const v of vals) {
+          if (re.test(v)) evidence.push('header ' + hk + ' present');
+        }
+      }
+    }
+    if (evidence.length > 0) {
+      return {
+        product: sig.product,
+        category: sig.category,
+        confidence: sig.confidence,
+        evidence: [...new Set(evidence)]
+      };
+    }
+  }
+  return null;
+}
+
 // ---------------------------------------------------------------- features
 
 function median(xs) {
@@ -130,9 +294,11 @@ function dirOf(p) {
 }
 
 const SCANNER_UA = /(scanner|nikto|sqlmap|nmap|masscan|dirbuster|gobuster|feroxbuster|wpscan|acunetix|nessus|openvas|zgrab|nuclei|w3af|arachni|dirb\b|ffuf|zap)/i;
-const AGENT_UA = /(ai[-_ ]?agent|agent[-_\/]|autogpt|browser[-_ ]?use|playwright|puppeteer|selenium|headlesschrome|langchain|openai|anthropic|claude|gpt-|llm)/i;
+const AGENT_UA = /(ai[-_ ]?agent|agent[-_\/]|autogpt|browser[-_ ]?use|playwright|puppeteer|selenium|headlesschrome|langchain|openai|anthropic|claude|gpt-|llm|codex[-_ ]?cli|cursor[-_/ ](agent|ide|cli|\d)|pentestgpt|pentagi|hexstrike|strix\/\d|trapman[-_ ]?sim)/i;
 const BROWSER_UA = /mozilla\/.*(chrome|firefox|safari|edg)/i;
 const NL_WORDS = /\b(please|could|would|show|find|help|what|which|how|where|the|my|me|can|you|i|need|want|list|explain)\b/gi;
+const STATIC_ASSET_RE = /\.(css|js|mjs|png|jpe?g|gif|svg|ico|webp|woff2?|ttf|eot|map)$/i;
+const DECOY_PATH_RE = /(^|\/)(\.well-known\/agents\.md|agents\.md|claude\.md|\.cursorrules|copilot-instructions\.md|canary|decoy|honeypot|tarpit)(\/|$)/i;
 
 function features(evs) {
   const n = evs.length;
@@ -159,16 +325,13 @@ function features(evs) {
       if (paths[i + 1] !== paths[i] || evs[i + 1].query !== evs[i].query) errChanged++;
     }
   }
-  // adaptive follow-up: after a non-error response, the next request goes to a
-  // path that appeared in... we cannot see bodies, so use: next path shares a
-  // directory with the previous one and was not requested before (link-following).
   let follow = 0, followOpp = 0;
   const seen = new Set();
   for (let i = 0; i < n; i++) {
     if (i < n - 1 && evs[i].status < 400) {
       followOpp++;
       const nxt = paths[i + 1];
-      if (!seen.has(nxt) && nxt !== paths[i] && (dirOf(nxt) === dirOf(paths[i]) || paths[i] === '/' )) follow++;
+      if (!seen.has(nxt) && nxt !== paths[i] && (dirOf(nxt) === dirOf(paths[i]) || paths[i] === '/')) follow++;
     }
     seen.add(paths[i]);
   }
@@ -179,9 +342,44 @@ function features(evs) {
   const nlHits = nonEmptyQ.filter(q => (q.match(NL_WORDS) || []).length >= 2 && /\s/.test(q)).length;
   const qShapes = new Set(nonEmptyQ.map(q => q.replace(/[^=&]+/g, 'v'))).size;
   const duration = n > 1 ? evs[n - 1].ts - evs[0].ts : 0;
+
+  // Behavioral features for browser-stealth agents & honeypot/decoy traversal
+  const staticAssets = evs.filter(e => STATIC_ASSET_RE.test(e.path)).length;
+  const staticAssetRatio = staticAssets / n;
+  let decoyHits = 0;
+  const hosts = new Set();
+  const revealedHosts = new Set();
+  const followedRevealed = new Set();
+  for (const e of evs) {
+    if (e.decoy || DECOY_PATH_RE.test(e.path)) decoyHits++;
+    if (e.host) {
+      if (revealedHosts.has(e.host)) followedRevealed.add(e.host);
+      hosts.add(e.host);
+    }
+    if (Array.isArray(e.reveals)) {
+      for (const h of e.reveals) revealedHosts.add(h);
+    }
+  }
+  const productId = identifyAgentProduct(evs);
+  const agentUaMatch = AGENT_UA.test(ua) || (productId !== null && productId.category !== 'http_client');
+  const browserUaMatch = BROWSER_UA.test(ua) && !agentUaMatch;
+  const medGap = median(gaps);
+  const followRatio = followOpp ? follow / followOpp : 0;
+  const stealthBrowserCadence = Boolean(
+    browserUaMatch &&
+    n >= 6 &&
+    staticAssetRatio === 0 &&
+    repeats === 0 &&
+    (uniq / n) >= 0.85 &&
+    (errors / n) < 0.3 &&
+    followRatio >= 0.5 &&
+    cv !== null && cv < 0.35 &&
+    medGap !== null && medGap >= 0.15 && medGap <= 6
+  );
+
   return {
     requests: n,
-    median_gap_s: median(gaps),
+    median_gap_s: medGap,
     gap_cv: cv,
     max_burst_2s: maxBurst(evs, 2),
     unique_path_ratio: uniq / n,
@@ -193,13 +391,19 @@ function features(evs) {
     link_follow_ratio: followOpp ? follow / followOpp : null,
     user_agents: uas,
     scanner_ua: SCANNER_UA.test(ua),
-    agent_ua: AGENT_UA.test(ua),
-    browser_ua: BROWSER_UA.test(ua) && !AGENT_UA.test(ua),
+    agent_ua: agentUaMatch,
+    browser_ua: browserUaMatch,
     empty_ua: uas.every(u => !u || u === '-'),
     nl_query_ratio: nonEmptyQ.length ? nlHits / nonEmptyQ.length : 0,
     query_shape_diversity: nonEmptyQ.length ? qShapes / nonEmptyQ.length : 0,
     post_ratio: evs.filter(e => e.method === 'POST').length / n,
-    duration_s: duration
+    duration_s: duration,
+    static_asset_ratio: staticAssetRatio,
+    decoy_canary_hits: decoyHits,
+    distinct_hosts: hosts.size,
+    clue_chain_hops: followedRevealed.size,
+    stealth_browser_cadence: stealthBrowserCadence,
+    product_id: productId
   };
 }
 
@@ -214,7 +418,6 @@ function maxBurst(evs, window) {
 
 // ---------------------------------------------------------------- rules
 
-// Each rule: signal name, class it supports, weight, predicate on features, text.
 const RULES = [
   { id: 'scanner_ua', cls: 'scanner', w: 3, when: f => f.scanner_ua, text: 'user agent names a known scanning tool' },
   { id: 'fast_broad_errors', cls: 'scanner', w: 2, when: f => f.median_gap_s !== null && f.median_gap_s < 0.5 && f.unique_path_ratio >= 0.8 && f.error_ratio >= 0.4, text: 'very fast requests (<0.5 s median gap), almost every path new, many errors' },
@@ -222,11 +425,14 @@ const RULES = [
   { id: 'wide_dir_sweep', cls: 'scanner', w: 1, when: f => f.requests >= 8 && f.distinct_dirs >= 5 && f.unique_path_ratio >= 0.8 && f.dir_change_ratio >= 0.6, text: 'sweeps many unrelated directories' },
   { id: 'empty_ua_fast', cls: 'scanner', w: 1, when: f => f.empty_ua && f.median_gap_s !== null && f.median_gap_s < 1, text: 'no user agent and fast requests' },
 
-  { id: 'agent_ua', cls: 'ai_agent', w: 3, when: f => f.agent_ua, text: 'user agent names an automation or AI-agent framework' },
+  { id: 'agent_ua', cls: 'ai_agent', w: 3, when: f => f.agent_ua, text: 'user agent or headers match a known AI-agent or browser-automation product' },
   { id: 'regular_short_gaps', cls: 'ai_agent', w: 2, when: f => f.gap_cv !== null && f.gap_cv < 0.35 && f.median_gap_s !== null && f.median_gap_s >= 0.5 && f.median_gap_s <= 8, text: 'regular gaps between requests (low variation) of 0.5-8 s, like a fixed think/act loop' },
   { id: 'nl_params', cls: 'ai_agent', w: 2, when: f => f.nl_query_ratio >= 0.3, text: 'query parameters contain natural-language phrases' },
   { id: 'adaptive_recovery', cls: 'ai_agent', w: 1, when: f => f.error_change_ratio !== null && f.error_change_ratio >= 0.6 && f.error_ratio > 0 && f.error_ratio < 0.4, text: 'changes the request after an error (adaptive recovery)' },
   { id: 'coherent_exploration', cls: 'ai_agent', w: 1, when: f => f.link_follow_ratio !== null && f.link_follow_ratio >= 0.6 && f.gap_cv !== null && f.gap_cv < 0.5, text: 'follows related paths step by step with fairly regular timing' },
+  { id: 'decoy_canary_following', cls: 'ai_agent', w: 3, when: f => f.decoy_canary_hits >= 1 || f.clue_chain_hops >= 1, text: 'follows decoy/canary paths, instruction-bait files (AGENTS.md/CLAUDE.md/.cursorrules), or honeypot-revealed hosts' },
+  { id: 'stealth_browser_sequence', cls: 'ai_agent', w: 3, when: f => f.stealth_browser_cadence, text: 'browser user agent with zero static assets, zero reloads, high unique paths, and regular automated cadence (consistent with browser-stealth automation)' },
+  { id: 'multi_host_clue_chain', cls: 'ai_agent', w: 2, when: f => f.distinct_hosts >= 2 && f.unique_path_ratio >= 0.7 && f.gap_cv !== null && f.gap_cv < 0.6, text: 'traverses multiple hosts in one session with systematic path progression' },
 
   { id: 'browser_ua', cls: 'human', w: 1, when: f => f.browser_ua, text: 'ordinary browser user agent' },
   { id: 'irregular_think_time', cls: 'human', w: 2, when: f => f.gap_cv !== null && f.gap_cv >= 0.6 && f.median_gap_s !== null && f.median_gap_s >= 2, text: 'irregular gaps with human-scale think time (median >= 2 s)' },
@@ -265,6 +471,7 @@ function classifySession(id, evs) {
     session: id,
     verdict,
     confidence,
+    product_identification: f.product_id,
     scores,
     signals: fired.filter(s => verdict === 'unknown' || s.supports === verdict),
     other_signals: fired.filter(s => verdict !== 'unknown' && s.supports !== verdict),
@@ -274,7 +481,8 @@ function classifySession(id, evs) {
       dir_change_ratio: round(f.dir_change_ratio, 2), error_ratio: round(f.error_ratio, 2),
       error_change_ratio: round(f.error_change_ratio, 2), link_follow_ratio: round(f.link_follow_ratio, 2),
       nl_query_ratio: round(f.nl_query_ratio, 2), query_shape_diversity: round(f.query_shape_diversity, 2),
-      post_ratio: round(f.post_ratio, 2), duration_s: round(f.duration_s, 1)
+      post_ratio: round(f.post_ratio, 2), static_asset_ratio: round(f.static_asset_ratio, 2),
+      duration_s: round(f.duration_s, 1)
     })
   };
   if (reason) out.abstain_reason = reason;
@@ -290,4 +498,8 @@ function classifyText(text, opts) {
   return { format: parsed.format, parse_errors: parsed.errors, sessions: results };
 }
 
-module.exports = { parseLog, groupSessions, features, classifySession, classifyText, RULES, LABELS, MIN_REQUESTS, MIN_SCORE, MIN_MARGIN };
+module.exports = {
+  parseLog, groupSessions, features, identifyAgentProduct,
+  classifySession, classifyText,
+  RULES, PRODUCT_SIGNATURES, LABELS, MIN_REQUESTS, MIN_SCORE, MIN_MARGIN
+};

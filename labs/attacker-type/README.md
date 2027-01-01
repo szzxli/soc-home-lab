@@ -121,3 +121,25 @@ confusion matrix: rows = label, columns = verdict [ai_agent, human, scanner, unk
 - No response bodies are available in access logs, so "adaptive follow-up" is approximated from paths and status codes.
 - Sessions grouped by IP + user agent merge different users behind NAT or shared proxies.
 - Real labeled data is needed before any accuracy claim. Until then, treat verdicts as triage hints.
+
+## Product-level identification and browser-stealth behavioral features
+
+The classifier also runs `identifyAgentProduct(evs)` against hand-written User-Agent and header signatures derived from public documentation (e.g., `claude-code`, `cursor`, `openai-codex`, `browser-use`, `pentest-agent`, `playwright`, `puppeteer`, `selenium`, `trapman-sim`) and reports `{ product, category, confidence, evidence }`. No third-party AGPL code or signature files are copied.
+
+For stealth browser agents that present an ordinary Chrome/Firefox User-Agent (for example, CloakBrowser or MCP-driven browser automation), two additional behavioral rules fire:
+- `stealth_browser_sequence`: ordinary browser UA with zero static asset fetches (`.css`, `.js`, images), zero reloads, high unique path ratio (`>= 0.85`), low error ratio (`< 0.30`), coherent link/path progression, and tight regular cadence (`gap_cv < 0.35`, `0.15–6 s` median gap).
+- `decoy_canary_following`: visitor requests decoy/canary paths or instruction-bait files (`AGENTS.md`, `CLAUDE.md`, `.cursorrules`) or follows honeypot-revealed hosts (`reveals` chains such as Trapman).
+
+### Synthetic stealth & product-ID evaluation (`data/synthetic-stealth-and-products.jsonl`)
+
+All 90 sessions in `data/synthetic-stealth-and-products.jsonl` are **synthetic** (`synthetic: true`), generated deterministically by `generate_stealth_eval.js`:
+
+| Synthetic group | Label | Predicted `ai_agent` | Predicted `human` | Recall (95% Wilson CI) |
+|---|---|---|---|---|
+| Named product agents (5 products × 6) | `ai_agent` | 30 / 30 | 0 / 30 | 1.00 (0.886–1.000); product ID 30/30 |
+| Stealth browser (Chrome UA, regular cadence, no assets) | `ai_agent` | 15 / 15 | 0 / 15 | 1.00 (0.796–1.000) |
+| Stealth browser hitting decoy/bait (`AGENTS.md`/`CLAUDE.md`) | `ai_agent` | 15 / 15 | 0 / 15 | 1.00 (0.796–1.000) |
+| Normal human browser (Chrome UA, assets, irregular gaps) | `human` | 0 / 15 | 15 / 15 | 1.00 (0.796–1.000) |
+| **Hard blind spot**: stealth agent with human-like jitter + assets + no decoy hits | `ai_agent` | **0 / 15** | **15 / 15** | **0.00 (0.000–0.204)** |
+
+**What it misses:** A stealth browser agent that loads page assets, adds human-scale random think-time jitter, revisits pages, and avoids decoy/canary paths is indistinguishable from a human in HTTP access logs alone (0/15 caught above). Pair log heuristics with deception/canary traps (see `labs/trapman-tarpit/`) rather than relying on User-Agent or cadence rules alone.

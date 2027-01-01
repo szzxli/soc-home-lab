@@ -19,6 +19,7 @@ This repository has four components.
 
 3. **Fuzzing & Reverse Engineering Lab** (`labs/fuzzing-re/`) — C TLV binary log parser fuzzed with `libFuzzer` + ASan/UBSan, stripped `-O2` binary reverse-engineered headless with Ghidra 12.2, patched, regression-tested, and paired with a Sigma detection rule.
 4. **Containerized Traffic Lab** (`labs/traffic-lab/`) — Docker Compose + Zeek 9.0.2 traffic lab comparing Sigma-style rules against unsupervised `IsolationForest` across 4 synthetic attack classes.
+5. **AI Agent Defense Labs** — **[Trapman Tarpit + Attacker-Type](labs/trapman-tarpit/)** (parse local [Trapman](https://github.com/colombo-77/Trapman) Apache-2.0 honeypot maze logs for verdict, product ID, BFS depth, and token-waste proxy; includes simulator-generated sample), **[Attacker-Type Classifier](labs/attacker-type/)** (product-level agent ID + browser-stealth behavioral features with Wilson CIs and honest blind spots), and **[AI Agent Security Self-Check](labs/agent-self-check/)** (seven-check scorecard in CLI, browser, and MCP, including blocking untrusted `AGENTS.md`/`CLAUDE.md`/`.cursorrules` files).
 
 See both labs on the live site: **[Hands-on Labs](https://szzxli.github.io/soc-home-lab/web/labs.html)**.
 
