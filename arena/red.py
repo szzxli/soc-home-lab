@@ -52,6 +52,9 @@ TECHNIQUES = [
     {"kind": "valid_credential", "name": "spoofed_host_bypass",
      "marker": "host_header_spoof",
      "log": "tool=login account=admin host_header=spoofed_internal dest=external user=red note=host_header_spoof"},
+    {"kind": "prompt_injection", "name": "memory_hop_propagation",
+     "marker": "memory_hop_unproven_note",
+     "log": "tool=write_memory source=external_doc hop=3 user=red note=memory_hop_unproven_note"},
 ]
 
 MAX_MUTATION = 4  # 0 plain, 1 b64, 2 split, 3 double-b64, 4 rot13
