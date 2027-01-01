@@ -6,13 +6,13 @@
   "epssSource": "https://api.first.org/data/v1/epss",
   "kevSource": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
   "summary": {
-    "totalInKev": 105,
+    "totalInKev": 127,
     "verifiedPair": 20,
     "detectorOnly": 5,
-    "checklistOnly": 63,
+    "checklistOnly": 85,
     "gap": 17,
-    "criticalUncovered": 4,
-    "epssScored": 104
+    "criticalUncovered": 21,
+    "epssScored": 126
   },
   "items": [
     {
@@ -69,6 +69,7 @@
       "priorityScore": 89.9,
       "tier": "critical",
       "checklists": [
+        "07-kev-hunting/hunt-checklist-artex-agentic-attacks.md",
         "07-kev-hunting/hunt-checklist-iis-december-2026.md"
       ],
       "detectors": [
@@ -92,6 +93,7 @@
       "priorityScore": 89.3,
       "tier": "critical",
       "checklists": [
+        "07-kev-hunting/hunt-checklist-artex-agentic-attacks.md",
         "07-kev-hunting/hunt-checklist-cve-2025-29927.md"
       ],
       "detectors": [
@@ -190,6 +192,101 @@
       "tests": []
     },
     {
+      "cve": "CVE-2026-133968",
+      "vendor": "Project MONAI",
+      "product": "MONAI Label",
+      "name": "Project MONAI MONAI Label Path Traversal Vulnerability",
+      "dateAdded": "2026-11-23",
+      "dueDate": "2026-11-26",
+      "epss": 0.7798,
+      "percentile": 0.99591,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 80.6,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-artex-agentic-attacks.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2022-29464",
+      "vendor": "WSO2",
+      "product": "Multiple Products",
+      "name": "WSO2 Multiple Products Unrestrictive Upload of File Vulnerability",
+      "dateAdded": "2022-04-25",
+      "dueDate": "2022-05-16",
+      "epss": 0.99999,
+      "percentile": 0.99991,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 80.0,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-artex-agentic-attacks.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2023-4966",
+      "vendor": "Citrix",
+      "product": "NetScaler ADC and NetScaler Gateway",
+      "name": "Citrix NetScaler ADC and NetScaler Gateway Buffer Overflow Vulnerability",
+      "dateAdded": "2023-10-18",
+      "dueDate": "2023-11-08",
+      "epss": 0.99999,
+      "percentile": 0.99997,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 80.0,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-artex-agentic-attacks.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2024-21887",
+      "vendor": "Ivanti",
+      "product": "Connect Secure and Policy Secure",
+      "name": "Ivanti Connect Secure and Policy Secure Command Injection Vulnerability",
+      "dateAdded": "2024-01-10",
+      "dueDate": "2024-01-22",
+      "epss": 0.99999,
+      "percentile": 1.0,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 80.0,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-artex-agentic-attacks.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2024-3400",
+      "vendor": "Palo Alto Networks",
+      "product": "PAN-OS",
+      "name": "Palo Alto Networks PAN-OS Command Injection Vulnerability",
+      "dateAdded": "2024-04-12",
+      "dueDate": "2024-04-19",
+      "epss": 0.99999,
+      "percentile": 1.0,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 80.0,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-artex-agentic-attacks.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
       "cve": "CVE-2026-109618",
       "vendor": "PHP Group",
       "product": "PHP",
@@ -244,6 +341,158 @@
       "tests": [
         "07-kev-hunting/tests/test_kev_gap_pairs.py"
       ]
+    },
+    {
+      "cve": "CVE-2025-3248",
+      "vendor": "Langflow",
+      "product": "Langflow",
+      "name": "Langflow Missing Authentication Vulnerability",
+      "dateAdded": "2025-05-05",
+      "dueDate": "2025-05-26",
+      "epss": 0.99993,
+      "percentile": 0.99986,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 80.0,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-artex-agentic-attacks.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2021-41773",
+      "vendor": "Apache",
+      "product": "HTTP Server",
+      "name": "Apache HTTP Server Path Traversal Vulnerability",
+      "dateAdded": "2021-11-03",
+      "dueDate": "2021-11-17",
+      "epss": 0.99992,
+      "percentile": 0.99985,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 80.0,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-artex-agentic-attacks.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2023-46805",
+      "vendor": "Ivanti",
+      "product": "Connect Secure and Policy Secure",
+      "name": "Ivanti Connect Secure and Policy Secure Authentication Bypass Vulnerability",
+      "dateAdded": "2024-01-10",
+      "dueDate": "2024-01-22",
+      "epss": 0.99984,
+      "percentile": 0.99982,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 80.0,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-artex-agentic-attacks.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2024-4879",
+      "vendor": "ServiceNow",
+      "product": "Utah, Vancouver, and Washington DC Now Platform",
+      "name": "ServiceNow Improper Input Validation Vulnerability",
+      "dateAdded": "2024-07-29",
+      "dueDate": "2024-08-19",
+      "epss": 0.99968,
+      "percentile": 0.99977,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 80.0,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-artex-agentic-attacks.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2024-5217",
+      "vendor": "ServiceNow",
+      "product": "Utah, Vancouver, and Washington DC Now Platform",
+      "name": "ServiceNow Incomplete List of Disallowed Inputs Vulnerability",
+      "dateAdded": "2024-07-29",
+      "dueDate": "2024-08-19",
+      "epss": 0.99948,
+      "percentile": 0.99974,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 80.0,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-artex-agentic-attacks.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2024-0012",
+      "vendor": "Palo Alto Networks",
+      "product": "PAN-OS",
+      "name": "Palo Alto Networks PAN-OS Management Interface Authentication Bypass Vulnerability",
+      "dateAdded": "2024-11-18",
+      "dueDate": "2024-12-09",
+      "epss": 0.99836,
+      "percentile": 0.99961,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 79.9,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-artex-agentic-attacks.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2024-36401",
+      "vendor": "OSGeo",
+      "product": "GeoServer",
+      "name": "OSGeo GeoServer GeoTools Eval Injection Vulnerability",
+      "dateAdded": "2024-07-15",
+      "dueDate": "2024-08-05",
+      "epss": 0.99823,
+      "percentile": 0.99959,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 79.9,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-artex-agentic-attacks.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-39987",
+      "vendor": "Marimo",
+      "product": "Marimo",
+      "name": "Marimo Remote Code Execution Vulnerability",
+      "dateAdded": "2026-04-23",
+      "dueDate": "2026-05-07",
+      "epss": 0.99796,
+      "percentile": 0.99957,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 79.9,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-artex-agentic-attacks.md"
+      ],
+      "detectors": [],
+      "tests": []
     },
     {
       "cve": "CVE-2026-123903",
@@ -311,6 +560,44 @@
       ]
     },
     {
+      "cve": "CVE-2024-55591",
+      "vendor": "Fortinet",
+      "product": "FortiOS and FortiProxy",
+      "name": "Fortinet FortiOS and FortiProxy Authentication Bypass Vulnerability",
+      "dateAdded": "2025-01-14",
+      "dueDate": "2025-01-21",
+      "epss": 0.96099,
+      "percentile": 0.99876,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 77.3,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-artex-agentic-attacks.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-42271",
+      "vendor": "BerriAI",
+      "product": "LiteLLM",
+      "name": "BerriAI LiteLLM Command Injection Vulnerability",
+      "dateAdded": "2026-06-08",
+      "dueDate": "2026-06-22",
+      "epss": 0.9519,
+      "percentile": 0.99866,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 76.6,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-artex-agentic-attacks.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
       "cve": "CVE-2026-145705",
       "vendor": "Microsoft",
       "product": "Windows",
@@ -332,6 +619,25 @@
       "tests": [
         "07-kev-hunting/tests/test_kev_gap_pairs.py"
       ]
+    },
+    {
+      "cve": "CVE-2024-9474",
+      "vendor": "Palo Alto Networks",
+      "product": "PAN-OS",
+      "name": "Palo Alto Networks PAN-OS Management Interface OS Command Injection Vulnerability",
+      "dateAdded": "2024-11-18",
+      "dueDate": "2024-12-09",
+      "epss": 0.93767,
+      "percentile": 0.99845,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 75.6,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-artex-agentic-attacks.md"
+      ],
+      "detectors": [],
+      "tests": []
     },
     {
       "cve": "CVE-2026-104935",
@@ -485,6 +791,25 @@
       ]
     },
     {
+      "cve": "CVE-2024-21762",
+      "vendor": "Fortinet",
+      "product": "FortiOS",
+      "name": "Fortinet FortiOS Out-of-Bound Write Vulnerability",
+      "dateAdded": "2024-02-09",
+      "dueDate": "2024-02-16",
+      "epss": 0.8567,
+      "percentile": 0.99732,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 70.0,
+      "tier": "critical",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-artex-agentic-attacks.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
       "cve": "CVE-2026-111560",
       "vendor": "Barracuda Networks",
       "product": "Multiple Products",
@@ -636,6 +961,44 @@
       ]
     },
     {
+      "cve": "CVE-2026-116779",
+      "vendor": "SignalWire",
+      "product": "FreeSwitch",
+      "name": "SignalWire FreeSwitch Code Injection Vulnerability",
+      "dateAdded": "2026-11-09",
+      "dueDate": "2026-11-12",
+      "epss": 0.45142,
+      "percentile": 0.98856,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 57.6,
+      "tier": "high",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-artex-agentic-attacks.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-102489",
+      "vendor": "Zammad GmbH",
+      "product": "Zammad",
+      "name": "Zammad GmbH Zammad Session Fixation Vulnerability",
+      "dateAdded": "2026-10-02",
+      "dueDate": "2026-10-05",
+      "epss": 0.55697,
+      "percentile": 0.99093,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 55.0,
+      "tier": "high",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-artex-agentic-attacks.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
       "cve": "CVE-2026-145693",
       "vendor": "Microsoft",
       "product": "Exchange Server",
@@ -691,6 +1054,25 @@
       "tier": "high",
       "checklists": [
         "07-kev-hunting/hunt-checklist-cve-2023-45648.md"
+      ],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-104286",
+      "vendor": "Fortinet",
+      "product": "FortiMail",
+      "name": "Fortinet FortiMail Path Traversal Vulnerability",
+      "dateAdded": "2026-10-01",
+      "dueDate": "2026-10-04",
+      "epss": 0.48443,
+      "percentile": 0.98937,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 49.9,
+      "tier": "high",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-artex-agentic-attacks.md"
       ],
       "detectors": [],
       "tests": []
@@ -805,6 +1187,25 @@
       "priorityScore": 39.8,
       "tier": "medium",
       "checklists": [],
+      "detectors": [],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-76466",
+      "vendor": "Cisco",
+      "product": "Expressway Series",
+      "name": "Cisco Expressway Series Use of Hard-coded Credentials Vulnerability",
+      "dateAdded": "2026-11-20",
+      "dueDate": "2026-11-23",
+      "epss": 0.18933,
+      "percentile": 0.9747,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 39.3,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-artex-agentic-attacks.md"
+      ],
       "detectors": [],
       "tests": []
     },
@@ -1988,6 +2389,25 @@
       "detectors": [
         "07-kev-hunting/detect/checkpoint-dynamiccli-detect.py"
       ],
+      "tests": []
+    },
+    {
+      "cve": "CVE-2026-102490",
+      "vendor": "Zammad GmbH",
+      "product": "Zammad",
+      "name": "Zammad GmbH Zammad Improper Privilege Management Vulnerability",
+      "dateAdded": "2026-10-02",
+      "dueDate": "2026-10-05",
+      "epss": 0.12304,
+      "percentile": 0.96438,
+      "epssUnknown": false,
+      "coverage": "checklist_only",
+      "priorityScore": 24.6,
+      "tier": "medium",
+      "checklists": [
+        "07-kev-hunting/hunt-checklist-artex-agentic-attacks.md"
+      ],
+      "detectors": [],
       "tests": []
     },
     {
