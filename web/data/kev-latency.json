@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "definition": "Latency (days) = date the verified detection + test pair first appeared on main (git history, UTC) minus CISA KEV dateAdded. Negative = pair predated the KEV listing.",
-  "kevCatalogVersion": "2026.12.30",
+  "kevCatalogVersion": "2026.12.31",
   "summary": {
     "verifiedPairs": 20,
     "withLatency": 20,
@@ -9,10 +9,10 @@
     "minLatencyDays": -2,
     "maxLatencyDays": 229,
     "verifiedMissingHistory": [],
-    "weekStart": "2026-12-23",
-    "weekEnd": "2026-12-30",
-    "newThisWeek": 19,
-    "newThisWeekVerified": 1
+    "weekStart": "2026-12-24",
+    "weekEnd": "2026-12-31",
+    "newThisWeek": 16,
+    "newThisWeekVerified": 0
   },
   "pairs": [
     {
@@ -230,7 +230,7 @@
       "product": "Microsoft",
       "dateAdded": "2026-05-15",
       "coverage": "verified_pair",
-      "epss": 0.8154,
+      "epss": 0.81877,
       "pairDate": "2026-12-30",
       "pairCommit": "f345c28",
       "latencyDays": 229
@@ -238,12 +238,23 @@
   ],
   "newThisWeek": [
     {
+      "cve": "CVE-2026-160777",
+      "vendor": "Halo Service Solutions",
+      "product": "HaloPSA",
+      "dateAdded": "2026-12-31",
+      "coverage": "checklist_only",
+      "epss": 0.08548,
+      "pairDate": null,
+      "pairCommit": null,
+      "latencyDays": null
+    },
+    {
       "cve": "CVE-2026-94182",
       "vendor": "PaperCut",
       "product": "PaperCut NG/MF",
       "dateAdded": "2026-12-30",
       "coverage": "checklist_only",
-      "epss": 0.0076,
+      "epss": 0.01693,
       "pairDate": null,
       "pairCommit": null,
       "latencyDays": null
@@ -254,7 +265,7 @@
       "product": "MF",
       "dateAdded": "2026-12-30",
       "coverage": "checklist_only",
-      "epss": 0.01479,
+      "epss": 0.03891,
       "pairDate": null,
       "pairCommit": null,
       "latencyDays": null
@@ -265,7 +276,7 @@
       "product": "NG/MF",
       "dateAdded": "2026-12-30",
       "coverage": "checklist_only",
-      "epss": 0.00613,
+      "epss": 0.01024,
       "pairDate": null,
       "pairCommit": null,
       "latencyDays": null
@@ -276,7 +287,7 @@
       "product": "PaperCut NG/MF",
       "dateAdded": "2026-12-30",
       "coverage": "checklist_only",
-      "epss": 0.0054,
+      "epss": 0.00983,
       "pairDate": null,
       "pairCommit": null,
       "latencyDays": null
@@ -287,7 +298,7 @@
       "product": "VMware vCenter",
       "dateAdded": "2026-12-30",
       "coverage": "checklist_only",
-      "epss": 0.01263,
+      "epss": 0.04528,
       "pairDate": null,
       "pairCommit": null,
       "latencyDays": null
@@ -298,7 +309,7 @@
       "product": "Trellix HX Console",
       "dateAdded": "2026-12-30",
       "coverage": "checklist_only",
-      "epss": 0.00679,
+      "epss": 0.03171,
       "pairDate": null,
       "pairCommit": null,
       "latencyDays": null
@@ -309,7 +320,7 @@
       "product": "Trellix HX Console",
       "dateAdded": "2026-12-30",
       "coverage": "checklist_only",
-      "epss": 0.00798,
+      "epss": 0.01399,
       "pairDate": null,
       "pairCommit": null,
       "latencyDays": null
@@ -320,7 +331,7 @@
       "product": "Trellix HX Console",
       "dateAdded": "2026-12-30",
       "coverage": "checklist_only",
-      "epss": 0.00808,
+      "epss": 0.01346,
       "pairDate": null,
       "pairCommit": null,
       "latencyDays": null
@@ -386,7 +397,7 @@
       "product": "SMA1000 Appliances",
       "dateAdded": "2026-12-28",
       "coverage": "checklist_only",
-      "epss": 0.02702,
+      "epss": 0.0739,
       "pairDate": null,
       "pairCommit": null,
       "latencyDays": null
@@ -397,54 +408,10 @@
       "product": "Movable Type",
       "dateAdded": "2026-12-28",
       "coverage": "checklist_only",
-      "epss": 0.09362,
+      "epss": 0.10898,
       "pairDate": null,
       "pairCommit": null,
       "latencyDays": null
-    },
-    {
-      "cve": "CVE-2026-156442",
-      "vendor": "Quantum",
-      "product": "CatDV",
-      "dateAdded": "2026-12-23",
-      "coverage": "gap",
-      "epss": 0.02174,
-      "pairDate": null,
-      "pairCommit": null,
-      "latencyDays": null
-    },
-    {
-      "cve": "CVE-2026-156441",
-      "vendor": "Quantum",
-      "product": "CatDV",
-      "dateAdded": "2026-12-23",
-      "coverage": "gap",
-      "epss": 0.03033,
-      "pairDate": null,
-      "pairCommit": null,
-      "latencyDays": null
-    },
-    {
-      "cve": "CVE-2026-144980",
-      "vendor": "Six Apart",
-      "product": "Movable Type",
-      "dateAdded": "2026-12-23",
-      "coverage": "checklist_only",
-      "epss": 0.01298,
-      "pairDate": null,
-      "pairCommit": null,
-      "latencyDays": null
-    },
-    {
-      "cve": "CVE-2026-125615",
-      "vendor": "Six Apart",
-      "product": "Movable Type",
-      "dateAdded": "2026-12-23",
-      "coverage": "verified_pair",
-      "epss": 0.8246,
-      "pairDate": "2026-12-30",
-      "pairCommit": "f345c28",
-      "latencyDays": 7
     }
   ]
 }
