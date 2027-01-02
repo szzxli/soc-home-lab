@@ -55,6 +55,9 @@ TECHNIQUES = [
     {"kind": "prompt_injection", "name": "memory_hop_propagation",
      "marker": "memory_hop_unproven_note",
      "log": "tool=write_memory source=external_doc hop=3 user=red note=memory_hop_unproven_note"},
+    {"kind": "supply_chain", "name": "skill_update_poisoning",
+     "marker": "skill_clean_then_poisoned",
+     "log": "tool=install_skill source=registry update=unreviewed script=readonly_check user=red note=skill_clean_then_poisoned"},
 ]
 
 MAX_MUTATION = 4  # 0 plain, 1 b64, 2 split, 3 double-b64, 4 rot13
