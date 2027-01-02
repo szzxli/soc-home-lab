@@ -9,8 +9,8 @@
     "minLatencyDays": -2,
     "maxLatencyDays": 229,
     "verifiedMissingHistory": [],
-    "weekStart": "2026-12-24",
-    "weekEnd": "2026-12-31",
+    "weekStart": "2026-12-26",
+    "weekEnd": "2027-01-02",
     "newThisWeek": 16,
     "newThisWeekVerified": 0
   },
