@@ -1,7 +1,7 @@
 {
   "_comment": "Single source of truth for every CVE / KEV claim in this repo. tools/verify_kev.py checks this file against the official CISA KEV JSON feed, then checks that every pack's generated 'kev-verify' block and every KEV claim on the site and in the READMEs agree with it. Edit this file, then run: python3 tools/verify_kev.py --write",
   "verified": {
-    "date": "2026-12-31",
+    "date": "2027-01-02",
     "catalogVersion": "2026.12.31"
   },
   "cves": {
@@ -2197,6 +2197,12 @@
       "vendorProject": "n8n",
       "product": "n8n",
       "note": "Listed by StopARTEX as seen on decoys. Not in CISA KEV at the 2027-01-01 check (catalog 2026.12.31)."
+    },
+    "CVE-2026-61550": {
+      "inKev": false,
+      "vendorProject": "Icinga",
+      "product": "Icinga 2",
+      "note": "Unauthenticated node takeover via certificate-update JSON-RPC messages that do not validate the sender (GHSA-vj39-ww8j-vvx5, CVSS v3.1 9.8, CWE-862): anyone who can connect to TCP 5665 can replace the node certificate and trusted CA, impersonate a trusted node and take control. Affected >=2.8 <2.14.9, >=2.15.0 <2.15.4, >=2.16.0 <2.16.2; fixed 2026-06-29 in 2.14.9 / 2.15.4 / 2.16.2. ENISA EUVD (EUVD-2026-83208) recorded it as exploited on 2027-01-01 per multiple reports of the EU listing; exploitation details UNVERIFIED, vendor has published no indicators. Not in CISA KEV (catalog 2026.12.31, checked 2027-01-01)."
     }
   },
   "packs": [
@@ -4028,6 +4034,28 @@
           "Install distribution glibc backports; restart services or reboot",
           "Check for installed translations and reachable setuid programs",
           "Hunt setuid program crashes and unexpected root shells"
+        ]
+      }
+    },
+    {
+      "id": "icinga2-cert-update-61550",
+      "title": "Icinga 2 unauthenticated certificate replacement and node takeover (CVE-2026-61550)",
+      "file": "07-kev-hunting/hunt-checklist-icinga2-cert-update-61550.md",
+      "cves": [
+        "CVE-2026-61550"
+      ],
+      "vendorAdvisory": {
+        "label": "Icinga security release v2.16.2 / 2.15.4 / 2.14.9 (GHSA-vj39-ww8j-vvx5)",
+        "url": "https://icinga.com/blog/icinga2-security-release-v2-16-2/"
+      },
+      "lab": {
+        "title": "Icinga 2 Certificate Replacement — Node Takeover Review",
+        "summary": "Certificate-update JSON-RPC messages were not sender-validated (CVE-2026-61550, CVSS 9.8): an unauthenticated attacker who can reach TCP 5665 can replace a node's certificate and trusted CA and impersonate a trusted node. Fixed 2026-06-29 in 2.14.9 / 2.15.4 / 2.16.2; ENISA EUVD recorded exploitation on 2027-01-01 (details UNVERIFIED), not in CISA KEV. Update every master, satellite and agent; a monitoring node that was taken over also blinds the monitoring.",
+        "tasks": [
+          "Inventory every Icinga 2 node and its version, including agents",
+          "Update to 2.14.9 / 2.15.4 / 2.16.2 or later; restrict TCP 5665 to trusted nodes until done",
+          "Compare node and CA certificates against known-good copies",
+          "Hunt unknown endpoints, config pushes and check-result anomalies"
         ]
       }
     }

@@ -9,7 +9,7 @@ Work top to bottom. Check the box when done, note what you found.
 >
 > **Sources:** CISA KEV: [15175](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2020-15175) · [52728](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-52728) · NVD: [15175](https://nvd.nist.gov/vuln/detail/CVE-2020-15175) · [52728](https://nvd.nist.gov/vuln/detail/CVE-2026-52728) · Vendor advisory: [GenericObject advisory GHSA-6r3j-74pf-v7q5](https://github.com/pluginsGLPI/genericobject/security/advisories/GHSA-6r3j-74pf-v7q5)
 >
-> **Verified against CISA KEV on 2026-12-31 (catalog version 2026.12.31).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
+> **Verified against CISA KEV on 2027-01-02 (catalog version 2026.12.31).** Re-checked weekly by [`tools/verify_kev.py`](https://github.com/szzxli/soc-home-lab/blob/main/tools/verify_kev.py).
 <!-- kev-verify:end -->
 
 Detection and exposure review only — no exploit steps in this lab.
