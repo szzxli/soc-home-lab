@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0",
   "cadence": "hourly-near-real-time",
-  "updatedAtUtc": "2027-01-02T09:03:28Z",
-  "updatedAtPt": "2027-01-02 01:03 PST",
+  "updatedAtUtc": "2027-01-02T16:13:45Z",
+  "updatedAtPt": "2027-01-02 08:13 PST",
   "sources": [
     {
       "name": "OpenAI Safety Bug Bounty (Bugcrowd)",
@@ -19,10 +19,8 @@
     {
       "name": "GitHub Security Advisories",
       "url": "https://github.com/advisories",
-      "status": "unavailable",
-      "error": "unavailable",
-      "count": 0,
-      "lastKnownAtPt": "2026-12-31 08:21 PST"
+      "status": "ok",
+      "count": 6
     }
   ],
   "items": [
